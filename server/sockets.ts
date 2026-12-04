@@ -75,7 +75,8 @@ export const Sockets = new class {
 			// Autoconfigure when running in cloud environments.
 			try {
 				const cloudenv = (require as any)('cloud-env');
-				bindAddress = cloudenv.get('IP', bindAddress);
+				// SSB X: respeta Config.bindaddress (cloud-env pondría 0.0.0.0 y se expondría el puerto)
+				if (!Config.bindaddress) bindAddress = cloudenv.get('IP', bindAddress);
 				port = cloudenv.get('PORT', port);
 			} catch {}
 		}

@@ -17,7 +17,49 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
+import { ssbxSets } from '../data/mods/gen9ssbx/sets';
+import { validateSSBXSet, validateSSBXTeam, tierLetter } from '../data/mods/gen9ssbx/validator';
+
+// SSB X: formatos por tier del VR de La cocina ("Tier B" = sets B+, B, B- y de tiers inferiores).
+// Solo se crean para las letras que tengan algún set rankeado.
+const SSBX_LETTERS = ['S', 'A', 'B', 'C', 'D'];
+const ssbxTierFormats: import('../sim/dex-formats').FormatList = SSBX_LETTERS
+	.map((letter, i) => ({ letter, i }))
+	.filter(({ i }) => ssbxSets.some(s => tierLetter(s.tier) === i))
+	.map(({ letter, i }) => ({
+		name: `[Gen 9] SSB X Tier ${letter}`,
+		desc: `Sets aprobados de La cocina del SSB de tier ${letter} o inferior en el VR.`,
+		mod: 'gen9ssbx',
+		ruleset: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+		validateSet(set: PokemonSet) { return validateSSBXSet(set, i); },
+		onValidateTeam(team: PokemonSet[]) { return validateSSBXTeam(team); },
+	}));
+
 export const Formats: import('../sim/dex-formats').FormatList = [
+	// SSB X (La cocina del SSB)
+	///////////////////////////////////////////////////////////////////
+
+	{
+		section: "SSB X",
+		column: 1,
+	},
+	{
+		name: "[Gen 9] SSB X Random Battle",
+		desc: "Equipos aleatorios con los sets aprobados de La cocina del SSB.",
+		mod: 'gen9ssbx',
+		team: 'randomSSBX',
+		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+	},
+	{
+		name: "[Gen 9] SSB X",
+		desc: "Hazte el equipo con cualquier set aprobado de La cocina del SSB (importa el paste de la web).",
+		mod: 'gen9ssbx',
+		ruleset: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+		validateSet(set) { return validateSSBXSet(set); },
+		onValidateTeam(team) { return validateSSBXTeam(team); },
+	},
+	...ssbxTierFormats,
+
 
 	// Featured Tiers
 	///////////////////////////////////////////////////////////////////

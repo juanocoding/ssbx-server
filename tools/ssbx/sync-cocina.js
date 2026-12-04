@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+/**
+ * SSB X: trae los sets APROBADOS de La cocina del SSB y genera data/mods/gen9ssbx/sets.ts.
+ *
+ *   node tools/ssbx/sync-cocina.js            (descarga de la web)
+ *   node tools/ssbx/sync-cocina.js fichero.json  (usa un JSON ya descargado)
+ *
+ * Después: `node build` y reiniciar el servidor (o /hotpatch formats si eres admin).
+ * Las mecánicas custom (movimientos y habilidades) se programan a mano en
+ * data/mods/gen9ssbx/moves.ts y abilities.ts: este script avisa de las que faltan.
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const API = 'https://la-cocina-del-ssb.vercel.app/api/sets?approved=1';
+const MOD = path.resolve(__dirname, '../../data/mods/gen9ssbx');
+const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const STAT_NAMES = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe', spatk: 'spa', spdef: 'spd' };
+
+function parseSpread(text) {
+	const out = {};
+	for (const part of text.split('/')) {
+		const m = /^\s*(\d+)\s+([A-Za-z ]+?)\s*$/.exec(part);
+		if (!m) continue;
+		const stat = STAT_NAMES[toID(m[2])];
+		if (stat) out[stat] = Math.min(255, Number(m[1]));
+	}
+	return out;
+}
+
+/** Pokepaste de un solo set → objeto. Los movimientos "A / B" se guardan como lista de opciones. */
+function parsePaste(text) {
+	const lines = String(text).replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+	const set = { moves: [] };
+	let first = lines.shift() || '';
+	const at = first.lastIndexOf(' @ ');
+	if (at >= 0) { set.item = first.slice(at + 3).trim(); first = first.slice(0, at).trim(); }
+	const g = /\s\((M|F)\)$/.exec(first);
+	if (g) { set.gender = g[1]; first = first.slice(0, g.index).trim(); }
+	const ns = /^(.*?)\s*\(([^()]+)\)$/.exec(first);
+	if (ns) { set.nick = ns[1].trim(); set.species = ns[2].trim(); } else set.species = first;
+	for (const line of lines) {
+		if (line.startsWith('Ability:')) set.ability = line.slice(8).trim();
+		else if (line.startsWith('EVs:')) set.evs = parseSpread(line.slice(4));
+		else if (line.startsWith('IVs:')) set.ivs = parseSpread(line.slice(4));
+		else if (line.startsWith('Level:')) set.level = Number(line.slice(6)) || 100;
+		else if (line.startsWith('Tera Type:')) set.teraType = line.slice(10).trim();
+		else if (line.startsWith('Shiny:')) set.shiny = /yes/i.test(line);
+		else if (/ Nature$/.test(line)) set.nature = line.replace(/ Nature$/, '').trim();
+		else if (line.startsWith('-')) {
+			set.moves.push(line.slice(1).split('/').map(m => m.trim()).filter(Boolean));
+		}
+	}
+	return set;
+}
+
+function convert(s) {
+	const p = parsePaste(s.text);
+	const custom = s.custom || null;
+	const out = {
+		name: s.name,
+		species: s.species || p.species,
+		item: p.item || '',
+		ability: p.ability || '',
+		moves: p.moves,
+		nature: p.nature || 'Serious',
+		evs: Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, p.evs || {}),
+		ivs: Object.assign({ hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, p.ivs || {}),
+		gender: p.gender || '',
+		tier: s.tier || null,
+		mode: s.mode,
+		description: s.description || '',
+	};
+	if (s.types && s.origTypes && s.types.join('/') !== s.origTypes.join('/')) out.types = s.types;
+	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
+		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
+	}
+	if (custom?.kind === 'move') out.customMove = custom.name;
+	if (custom?.kind === 'ability') out.customAbility = custom.name;
+	if (s.customAbility?.name) out.customAbility = s.customAbility.name;
+	return out;
+}
+
+async function main() {
+	const file = process.argv[2];
+	const data = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : await (await fetch(API)).json();
+	if (!Array.isArray(data.approved)) throw new Error('Respuesta inesperada de la API (falta "approved").');
+	const sets = data.approved.map(convert);
+	const names = new Set();
+	for (const s of sets) {
+		const id = toID(s.name);
+		if (!id || names.has(id)) throw new Error(`Nombre de set vacío o repetido: ${s.name}`);
+		names.add(id);
+	}
+	const body = `// GENERADO por tools/ssbx/sync-cocina.js a partir de ${API}\n` +
+		`// No lo edites a mano: vuelve a ejecutar el script.\n` +
+		`import type { SSBXSet } from './types';\n\n` +
+		`export const ssbxSets: SSBXSet[] = ${JSON.stringify(sets, null, '\t')};\n`;
+	fs.writeFileSync(path.join(MOD, 'sets.ts'), body);
+	console.log(`sets.ts: ${sets.length} sets aprobados.`);
+
+	// Aviso de customs sin programar
+	const moves = fs.readFileSync(path.join(MOD, 'moves.ts'), 'utf8');
+	const abilities = fs.readFileSync(path.join(MOD, 'abilities.ts'), 'utf8');
+	for (const s of sets) {
+		if (s.customMove && !moves.includes(`\t${toID(s.customMove)}: {`)) {
+			console.log(`FALTA programar el movimiento "${s.customMove}" (${s.name}) en moves.ts: ${s.description}`);
+		}
+		if (s.customAbility && !abilities.includes(`\t${toID(s.customAbility)}: {`)) {
+			console.log(`FALTA programar la habilidad "${s.customAbility}" (${s.name}) en abilities.ts: ${s.description}`);
+		}
+	}
+}
+
+main().catch(e => { console.error(e.message || e); process.exit(1); });

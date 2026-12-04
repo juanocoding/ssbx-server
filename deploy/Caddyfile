@@ -1,0 +1,43 @@
+# SSB X: Caddy delante de Pokémon Showdown (HTTPS automático con Let's Encrypt).
+# deploy.sh sustituye SSBX_DOMAIN (p. ej. ssbx.duckdns.org) y copia esto a /etc/caddy/Caddyfile.
+# Para que salga el certificado, la Security List / NSG de Oracle debe abrir 80 y 443 (TCP).
+
+
+SSBX_DOMAIN {
+	encode zstd gzip
+
+	# Servidor de combates: SockJS / WebSocket (wss://SSBX_DOMAIN/showdown/...).
+	# Showdown escucha solo en 127.0.0.1:8000 y confía en el X-Forwarded-For de aquí (Config.proxyip).
+	handle /showdown/* {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	# Cliente (estático, compilado). Nada más del disco es accesible.
+	handle {
+		root * /opt/ssbx/client/play.pokemonshowdown.com
+		@root path /
+		rewrite @root /ssbx.html
+		# Ficheros que no hace falta servir
+		@hidden path /src/* /config-test.js /*.php /dirindex/* /.git* /*.map
+		respond @hidden 404
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/ssbx-access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
