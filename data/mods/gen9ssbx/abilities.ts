@@ -2,10 +2,10 @@
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
 	// Ngolatria
 	novemberrain: {
-		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock). En ella pesan el doble los demás.",
-		desc: "Al entrar al campo invoca lluvia pesada durante 5 turnos (8 con Damp Rock). La lluvia pesada tiene todos " +
-			"los efectos de la lluvia normal, hace fallar los ataques de Fuego y duplica el peso de todos los Pokémon " +
-			"que no tengan November Rain.",
+		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock), insustituible. Los demás pesan el doble.",
+		desc: "Al entrar al campo invoca lluvia pesada durante 5 turnos (8 con Damp Rock). La lluvia pesada tiene los " +
+			"mismos efectos que la lluvia normal (Agua x1.5, Fuego x0.5), ningún otro clima la puede sustituir mientras " +
+			"dura y duplica el peso de todos los Pokémon que no tengan November Rain.",
 		name: "November Rain",
 		onStart(source) {
 			this.field.setWeather('primordialsea', source);
