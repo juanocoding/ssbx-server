@@ -14,7 +14,7 @@ function findSet(set: PokemonSet): SSBXSet | string {
 	if (bySpecies.length > 1) {
 		return `Hay varios sets de ${set.species} (${bySpecies.map(s => s.name).join(', ')}): pon como mote el nombre del set.`;
 	}
-	return `${set.name || set.species} no es un set aprobado de La cocina del SSB.`;
+	return `${set.name || set.species} no es un set enviado a La cocina del SSB.`;
 }
 
 /**
@@ -33,7 +33,9 @@ export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] |
 	}
 	if (toID(set.species) !== toID(s.species)) problems.push(`${label} tiene que ser ${s.species}.`);
 	if (toID(set.item) !== toID(s.item)) problems.push(`${label} tiene que llevar ${s.item || 'ningún objeto'}.`);
-	if (toID(set.ability) !== toID(s.ability)) problems.push(`${label} tiene que tener ${s.ability}.`);
+	const abilities = s.abilities || [s.ability];
+	const ability = abilities.find(a => toID(a) === toID(set.ability));
+	if (!ability) problems.push(`${label} tiene que tener ${abilities.join(' o ')}.`);
 	const userMoves = (set.moves || []).map(toID).filter(Boolean);
 	const chosen: string[] = [];
 	const used = new Set<number>();
@@ -52,7 +54,7 @@ export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] |
 	set.name = s.name;
 	set.species = s.species;
 	set.item = s.item;
-	set.ability = s.ability;
+	set.ability = ability!;
 	set.moves = chosen;
 	set.nature = s.nature;
 	set.evs = { ...s.evs };

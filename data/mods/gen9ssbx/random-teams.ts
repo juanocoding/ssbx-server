@@ -13,7 +13,7 @@ export class RandomSSBXTeams extends RandomTeams {
 				name: s.name,
 				species: s.species,
 				item: s.item,
-				ability: s.ability,
+				ability: s.abilities ? this.sample(s.abilities) : s.ability,
 				moves: s.moves.map(options => this.sample(options)),
 				nature: s.nature,
 				evs: { ...s.evs },

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * SSB X: trae los sets APROBADOS de La cocina del SSB y genera data/mods/gen9ssbx/sets.ts.
+ * SSB X: trae los sets ENVIADOS a La cocina del SSB (aprobados y pendientes) y genera
+ * data/mods/gen9ssbx/sets.ts. Los pendientes se marcan con approved: false.
  *
- *   node tools/ssbx/sync-cocina.js            (descarga de la web)
- *   node tools/ssbx/sync-cocina.js fichero.json  (usa un JSON ya descargado)
+ *   node tools/ssbx/sync-cocina.js                 (descarga de la web)
+ *   node tools/ssbx/sync-cocina.js fichero.json    (usa un JSON ya descargado)
+ *   node tools/ssbx/sync-cocina.js --approved-only (solo los aprobados)
  *
  * Después: `node build` y reiniciar el servidor (o /hotpatch formats si eres admin).
  * Las mecánicas custom (movimientos y habilidades) se programan a mano en
@@ -42,7 +44,11 @@ function parsePaste(text) {
 	const ns = /^(.*?)\s*\(([^()]+)\)$/.exec(first);
 	if (ns) { set.nick = ns[1].trim(); set.species = ns[2].trim(); } else set.species = first;
 	for (const line of lines) {
-		if (line.startsWith('Ability:')) set.ability = line.slice(8).trim();
+		if (line.startsWith('Ability:')) {
+			// "Ability: A / B" (sets con slashes): se puede elegir cualquiera.
+			set.abilities = line.slice(8).split('/').map(a => a.trim()).filter(Boolean);
+			set.ability = set.abilities[0] || '';
+		}
 		else if (line.startsWith('EVs:')) set.evs = parseSpread(line.slice(4));
 		else if (line.startsWith('IVs:')) set.ivs = parseSpread(line.slice(4));
 		else if (line.startsWith('Level:')) set.level = Number(line.slice(6)) || 100;
@@ -65,6 +71,7 @@ function convert(s) {
 		item: p.item || '',
 		ability: p.ability || '',
 		moves: p.moves,
+		approved: !!s.approved,
 		nature: p.nature || 'Serious',
 		evs: Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, p.evs || {}),
 		ivs: Object.assign({ hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, p.ivs || {}),
@@ -73,6 +80,7 @@ function convert(s) {
 		mode: s.mode,
 		description: s.description || '',
 	};
+	if (p.abilities && p.abilities.length > 1) out.abilities = p.abilities;
 	if (s.types && s.origTypes && s.types.join('/') !== s.origTypes.join('/')) out.types = s.types;
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
 		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
@@ -84,10 +92,13 @@ function convert(s) {
 }
 
 async function main() {
-	const file = process.argv[2];
+	const args = process.argv.slice(2);
+	const approvedOnly = args.includes('--approved-only');
+	const file = args.find(a => !a.startsWith('--'));
 	const data = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : await (await fetch(API)).json();
 	if (!Array.isArray(data.approved)) throw new Error('Respuesta inesperada de la API (falta "approved").');
-	const sets = data.approved.map(convert);
+	const sent = approvedOnly ? data.approved : [...data.approved, ...(data.pending || [])];
+	const sets = sent.map(convert);
 	const names = new Set();
 	for (const s of sets) {
 		const id = toID(s.name);
@@ -99,7 +110,8 @@ async function main() {
 		`import type { SSBXSet } from './types';\n\n` +
 		`export const ssbxSets: SSBXSet[] = ${JSON.stringify(sets, null, '\t')};\n`;
 	fs.writeFileSync(path.join(MOD, 'sets.ts'), body);
-	console.log(`sets.ts: ${sets.length} sets aprobados.`);
+	const nApproved = sets.filter(s => s.approved).length;
+	console.log(`sets.ts: ${sets.length} sets (${nApproved} aprobados, ${sets.length - nApproved} pendientes).`);
 
 	// Aviso de customs sin programar
 	const moves = fs.readFileSync(path.join(MOD, 'moves.ts'), 'utf8');

@@ -4,12 +4,16 @@ export interface SSBXSet {
 	species: string;
 	item: string;
 	ability: string;
+	/** Habilidades a elegir ("Ability: A / B" en el paste); ability es la primera. */
+	abilities?: string[];
 	/** Cada hueco es una lista de opciones ("A / B" en el paste). */
 	moves: string[][];
 	nature: string;
 	evs: StatsTable;
 	ivs: StatsTable;
 	gender: string;
+	/** false = enviado a La cocina pero aún sin aprobar. */
+	approved: boolean;
 	/** Tier del VR (S, A+, ..., D) o null si aún no está rankeado. */
 	tier: string | null;
 	mode: string;

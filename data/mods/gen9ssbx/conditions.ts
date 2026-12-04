@@ -62,4 +62,155 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			return owner.baseAbility === 'adaptability' ? 2 : 1.5;
 		},
 	},
+	// Campo Eclipse (Eclipse Surge, de Lits): como un campo normal, afecta a los Pokémon en el suelo.
+	eclipseterrain: {
+		name: "Eclipse Terrain",
+		effectType: 'Terrain',
+		duration: 5,
+		durationCallback(source) {
+			if (source?.hasItem('terrainextender')) return 8;
+			return 5;
+		},
+		onBasePowerPriority: 6,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.type === 'Dark' && attacker.isGrounded() && !attacker.isSemiInvulnerable()) {
+				return this.chainModify([5120, 4096]);
+			}
+		},
+		onModifyAtkPriority: 1,
+		onModifyAtk(atk, pokemon) {
+			if ((pokemon.hasType('Fairy') || pokemon.hasType('Fire')) && pokemon.isGrounded()) return this.chainModify(0.75);
+		},
+		onModifySpAPriority: 1,
+		onModifySpA(spa, pokemon) {
+			if ((pokemon.hasType('Fairy') || pokemon.hasType('Fire')) && pokemon.isGrounded()) return this.chainModify(0.75);
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 2,
+		onResidual(pokemon) {
+			if (pokemon.hasType('Dark') && pokemon.isGrounded() && !pokemon.isSemiInvulnerable()) {
+				this.heal(pokemon.baseMaxhp / 16, pokemon, pokemon);
+			}
+		},
+		onFieldStart(field, source, effect) {
+			if (effect?.effectType === 'Ability') {
+				this.add('-fieldstart', 'Eclipse Terrain', '[from] ability: ' + effect.name, `[of] ${source}`);
+			} else {
+				this.add('-fieldstart', 'Eclipse Terrain');
+			}
+		},
+		onFieldResidualOrder: 27,
+		onFieldResidualSubOrder: 7,
+		onFieldEnd() {
+			this.add('-fieldend', 'Eclipse Terrain');
+		},
+	},
+	// Ice Age (habilidad de +daniel UX mur): granizo fuerte que dura mientras el Pokémon siga en el campo.
+	iceage: {
+		name: "Ice Age",
+		effectType: 'Weather',
+		duration: 0,
+		// No se pueden usar movimientos de tipo Fuego (ni de estado).
+		onTryMovePriority: 1,
+		onTryMove(attacker, defender, move) {
+			if (move.type === 'Fire') {
+				this.add('-fail', attacker, move, '[from] Ice Age');
+				this.attrLastMove('[still]');
+				return null;
+			}
+		},
+		// Los ataques de tipo Agua pasan a ser de tipo Hielo con un 20% más de potencia.
+		onModifyTypePriority: -2,
+		onModifyType(move) {
+			if (move.type === 'Water' && move.category !== 'Status') {
+				move.type = 'Ice';
+				(move as any).ssbxIceAge = true;
+			}
+		},
+		onBasePowerPriority: 6,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((move as any).ssbxIceAge) return this.chainModify([4915, 4096]);
+		},
+		// Los de tipo Hielo: x1.5 de Defensa (como con nieve) e inmunes a los ataques de tipo Hielo.
+		onModifyDefPriority: 10,
+		onModifyDef(def, pokemon) {
+			if (pokemon.hasType('Ice')) return this.modify(def, 1.5);
+		},
+		onTryHitPriority: 4,
+		onTryHit(target, source, move) {
+			if (move.type === 'Ice' && move.category !== 'Status' && target !== source && target.hasType('Ice')) {
+				this.add('-immune', target, '[from] Ice Age');
+				return null;
+			}
+		},
+		onFieldStart(field, source, effect) {
+			if (effect?.effectType === 'Ability') {
+				this.add('-weather', 'Ice Age', '[from] ability: ' + effect.name, `[of] ${source}`);
+			} else {
+				this.add('-weather', 'Ice Age');
+			}
+		},
+		onFieldResidualOrder: 1,
+		onFieldResidual() {
+			this.add('-weather', 'Ice Age', '[upkeep]');
+			this.eachEvent('Weather');
+		},
+		// Daño de granizo (1/16) a los que no son de tipo Hielo (Overcoat, Safety Goggles... lo evitan).
+		onWeather(target) {
+			if (!target.runStatusImmunity('hail')) return;
+			this.damage(target.baseMaxhp / 16);
+		},
+		onFieldEnd() {
+			this.add('-weather', 'none');
+		},
+	},
+	// Rocas Ardientes (burning rock, de Flamita): Stealth Rock de tipo Fuego.
+	burningrocks: {
+		name: "Burning Rocks",
+		onSideStart(side) {
+			this.add('-sidestart', side, 'Burning Rocks');
+		},
+		onSwitchIn(pokemon) {
+			if (pokemon.hasItem('heavydutyboots')) return;
+			const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('burningrock')), -6, 6);
+			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
+		},
+	},
+	// Confusión: con Lucy in the sky with diamonds no se golpea a sí mismo; ese turno ataca con +15%.
+	confusion: {
+		inherit: true,
+		onBeforeMove(pokemon) {
+			pokemon.volatiles['confusion'].time--;
+			if (!pokemon.volatiles['confusion'].time) {
+				pokemon.removeVolatile('confusion');
+				return;
+			}
+			this.add('-activate', pokemon, 'confusion');
+			if (!this.randomChance(33, 100)) {
+				return;
+			}
+			if (pokemon.hasAbility('lucyintheskywithdiamonds')) {
+				this.add('-activate', pokemon, 'ability: Lucy in the sky with diamonds');
+				pokemon.addVolatile('ssbxlucy');
+				return;
+			}
+			this.activeTarget = pokemon;
+			const damage = this.actions.getConfusionDamage(pokemon, 40);
+			if (typeof damage !== 'number') throw new Error("Confusion damage not dealt");
+			const activeMove = { id: this.toID('confused'), effectType: 'Move', type: '???' };
+			this.damage(damage, pokemon, pokemon, activeMove as ActiveMove);
+			return false;
+		},
+	},
+	ssbxlucy: {
+		name: "SSBX Lucy",
+		duration: 1,
+		onBasePowerPriority: 20,
+		onBasePower(basePower) {
+			return this.chainModify([4710, 4096]);
+		},
+		onAfterMove(pokemon) {
+			pokemon.removeVolatile('ssbxlucy');
+		},
+	},
 };
