@@ -15,10 +15,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		priority: 0,
 		flags: { metronome: 1 },
-		onPrepareHit(target, source) {
-			this.attrLastMove('[still]');
-			this.add('-anim', source, 'Psychic', source);
-		},
+		// Animación propia en el cliente (battle-animations-moves.ts).
 		onHitField(target, source, move) {
 			this.field.setWeather(this.sample(WEATHERS), source, move);
 			this.field.setTerrain(this.sample(TERRAINS), source, move);
