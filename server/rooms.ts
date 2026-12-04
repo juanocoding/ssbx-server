@@ -87,6 +87,8 @@ interface UserTable {
 
 export interface RoomSettings {
 	title: string;
+	/** SSB X: id fijo de la sala, para poder cambiarle el nombre visible (lo usa la sala lobby). */
+	roomid?: string;
 	auth: { [userid: string]: GroupSymbol };
 	creationTime: number;
 	section?: RoomSection;
@@ -784,7 +786,8 @@ export abstract class BasicRoom {
 		if (newTitle.includes(',') || newTitle.includes('|')) {
 			throw new Chat.ErrorMessage(`Room title "${newTitle}" can't contain any of: ,|`);
 		}
-		if ((!newID.includes('-') || newID.startsWith('groupchat-')) && newTitle.includes('-')) {
+		// SSB X: la sala lobby (id fijo "lobby") se llama TESTEOS-SSB-X, con guiones.
+		if (newID !== 'lobby' && (!newID.includes('-') || newID.startsWith('groupchat-')) && newTitle.includes('-')) {
 			throw new Chat.ErrorMessage(`Room title "${newTitle}" can't contain -`);
 		}
 		if (newID.length > MAX_CHATROOM_ID_LENGTH) throw new Chat.ErrorMessage("The given room title is too long.");
@@ -1224,7 +1227,9 @@ export class GlobalRoomState {
 
 		if (!this.settingsList.length) {
 			this.settingsList = [{
-				title: 'Lobby',
+				title: 'TESTEOS-SSB-X', // SSB X: nombre de la sala principal
+				roomid: 'lobby',
+				aliases: ['testeosssbx', 'testeos-ssb-x'],
 				auth: {},
 				creationTime: Date.now(),
 				autojoin: true,
@@ -1260,7 +1265,8 @@ export class GlobalRoomState {
 			// because the hyphens in chatrooms don't have any special
 			// meaning, unlike in helptickets, groupchats, battles etc
 			// where they are used for shared modlogs and the like
-			const id = toID(settings.title) as RoomID;
+			// SSB X: "roomid" permite cambiar el nombre visible de una sala sin cambiar su id (p. ej. lobby).
+			const id = (settings.roomid || toID(settings.title)) as RoomID;
 			Monitor.notice("RESTORE CHATROOM: " + id);
 			const room = Rooms.createChatRoom(id, settings.title, settings);
 			if (room.settings.aliases) {

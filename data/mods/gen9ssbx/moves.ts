@@ -22,8 +22,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onHitField(target, source, move) {
 			this.field.setWeather(this.sample(WEATHERS), source, move);
 			this.field.setTerrain(this.sample(TERRAINS), source, move);
-			this.field.addPseudoWeather('gravity', source, move);
-			this.field.addPseudoWeather('trickroom', source, move);
+			// "Genera" Gravity y Trick Room: si ya están, se quedan (Trick Room normal se quitaría al repetirlo).
+			if (!this.field.getPseudoWeather('gravity')) this.field.addPseudoWeather('gravity', source, move);
+			if (!this.field.getPseudoWeather('trickroom')) this.field.addPseudoWeather('trickroom', source, move);
 		},
 		target: "all",
 		type: "Psychic",

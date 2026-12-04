@@ -6145,3 +6145,10 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Desync Clause Mod', 'Max Team Size = 24', 'Max Move Count = 24', 'Max Level = 9999', 'Default Level = 100'],
 	},
 ];
+
+// SSB X: en este servidor solo se ven los formatos SSB X. El resto sigue definido (partes internas
+// de Showdown los usan), pero oculto: no sale en la lista, ni para buscar, retar o hacer torneos.
+for (const format of Formats) {
+	if (!('name' in format) || format.name.includes('SSB X')) continue;
+	Object.assign(format, { searchShow: false, challengeShow: false, tournamentShow: false });
+}
