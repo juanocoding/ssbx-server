@@ -29,6 +29,12 @@ SSBX_DOMAIN {
 		# Ficheros que no hace falta servir
 		@hidden path /src/* /config-test.js /*.php /dirindex/* /.git* /*.map
 		respond @hidden 404
+		# Enlaces a salas (/battle-gen9ssbx-77) abiertos en otra pestaña: el cliente navega con #sala.
+		@room {
+			path_regexp room ^/([a-z0-9][a-z0-9-]{0,99})$
+			not file
+		}
+		redir @room /#{re.room.1} 302
 		file_server
 	}
 

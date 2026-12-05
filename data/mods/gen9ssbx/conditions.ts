@@ -1,6 +1,18 @@
 import type { ModdedConditionData } from "../../../sim/dex-conditions";
 import { ssbxSetOf } from "./rulesets";
 
+/**
+ * Patita Mañosa: la habilidad del dueño original del ataque prestado, si es de las que cambian el tipo del
+ * ataque (tienen onModifyType: Dragonize, Pixilate, Refrigerate, Arctic Resilience...). Si el usuario es el
+ * propio dueño, su habilidad ya actúa sola.
+ */
+function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon) {
+	const owner = (move as any).ssbxOwner as Pokemon | undefined;
+	if (!owner || owner === user) return null;
+	const ability = battle.dex.abilities.get(owner.baseAbility);
+	return typeof ability.onModifyType === 'function' ? ability : null;
+}
+
 export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true } } = {
 	// Lluvia pesada de November Rain: dura 5 turnos (8 con Damp Rock), funciona como la lluvia
 	// normal (Agua x1.5, Fuego x0.5, y todo lo que mira la lluvia: Thunder, Hurricane, Weather Ball,
@@ -35,10 +47,24 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.eachEvent('Weather');
 		},
 	},
-	// Patita Mañosa: el ataque prestado usa el Ataque / At. Esp. del dueño original del movimiento.
+	// Patita Mañosa: el ataque prestado se usa como si lo usara su dueño original: su Ataque / At. Esp., su STAB y
+	// las habilidades que cambian el tipo del ataque (Dragonize, Pixilate, Arctic Resilience...) con su potenciador.
 	ssbxborrowedstat: {
 		name: "SSBX Borrowed Stat",
 		duration: 1,
+		onModifyTypePriority: -1,
+		onModifyType(move, pokemon) {
+			const ability = ssbxOwnerTypeAbility(this, move, pokemon);
+			if (ability) (ability.onModifyType as any).call(this, move, pokemon);
+		},
+		onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, defender, move) {
+			const ability = ssbxOwnerTypeAbility(this, move, attacker);
+			// Las -ate marcan move.typeChangerBoosted con el efecto actual (esta condición) y potencian si coincide.
+			if (ability && typeof ability.onBasePower === 'function') {
+				return (ability.onBasePower as any).call(this, basePower, attacker, defender, move);
+			}
+		},
 		onModifyAtkPriority: 100,
 		onModifyAtk(atk, attacker, defender, move) {
 			const owner = (move as any).ssbxOwner as Pokemon | undefined;

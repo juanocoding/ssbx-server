@@ -524,9 +524,26 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Al final de cada turno usa Metronome.",
 		name: "Entropia",
 		onResidualOrder: 29,
+		// No actúa el turno en que entra a mitad de turno (como Speed Boost). Lo que haga el Metronome es solo para
+		// este turno: los efectos "de un turno" (retroceso de Ice Fang, Protect, Roost, Follow Me, Quick Guard...)
+		// se quitan al acabar, si no durarían todo el turno siguiente.
 		onResidual(pokemon) {
-			if (!pokemon.hp || !pokemon.isActive) return;
+			if (!pokemon.hp || !pokemon.isActive || !pokemon.activeTurns) return;
+			const before = new Map<Pokemon | Side, Set<string>>();
+			for (const p of this.getAllActive()) before.set(p, new Set(Object.keys(p.volatiles)));
+			for (const side of this.sides) before.set(side, new Set(Object.keys(side.sideConditions)));
 			this.actions.useMove('metronome', pokemon);
+			for (const p of this.getAllActive()) {
+				for (const [id, state] of Object.entries(p.volatiles)) {
+					if (before.get(p)?.has(id)) continue;
+					if (id === 'flinch' || state.duration === 1) p.removeVolatile(id);
+				}
+			}
+			for (const side of this.sides) {
+				for (const [id, state] of Object.entries(side.sideConditions)) {
+					if (!before.get(side)?.has(id) && state.duration === 1) side.removeSideCondition(id);
+				}
+			}
 		},
 		flags: {},
 		num: -1022,
