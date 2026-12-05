@@ -18,7 +18,7 @@ function randomFoe(pokemon: Pokemon, filter?: (foe: Pokemon) => boolean) {
 
 /** Quita la carga de los movimientos de dos turnos (como Power Herb, sin gastar objeto). */
 function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: ActiveMove, ability: string) {
-	battle.add('-activate', pokemon, `ability: ${ability}`);
+	battle.add('-activate', pokemon, `ability: ${ability}`, '[ssbxmsg] charge');
 	battle.attrLastMove('[still]');
 	battle.addMove('-anim', pokemon, move.name, target);
 	return false;
@@ -83,7 +83,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			// El Snarl de la propia habilidad ya lleva "[from] ability: Medio Malo" en la línea del movimiento.
 			if (!(move as any).ssbxMedioMaloShown && move.sourceEffect !== 'mediomalo') {
 				(move as any).ssbxMedioMaloShown = true;
-				this.add('-activate', attacker, 'ability: Medio Malo');
+				// Debajo del aviso el cliente dice qué ha hecho: potenciar el ataque Siniestro y/o usar su At. Esp.
+				const msgs = [];
+				if (move.type === 'Dark') msgs.push('boost');
+				if ((move as any).ssbxMedioMaloSpA) msgs.push('spa');
+				this.add('-activate', attacker, 'ability: Medio Malo', `[ssbxmsg] ${msgs.join(',')}`, `[ssbxmove] ${move.name}`);
 			}
 			if (move.type === 'Dark') return this.chainModify(1.5);
 		},
@@ -102,7 +106,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onDamage(damage, target, source, effect) {
 			if (target.item && effect.effectType !== 'Move') {
 				if (effect.effectType === 'Ability') this.add('-activate', source, 'ability: ' + effect.name);
-				this.add('-activate', target, 'ability: Medio Malo');
+				this.add('-activate', target, 'ability: Medio Malo', '[ssbxmsg] block', `[ssbxeffect] ${effect.name}`);
 				return false;
 			}
 		},
@@ -190,7 +194,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onDamagePriority: -30,
 		onDamage(damage, target, source, effect) {
 			if (target.hp === target.maxhp && damage >= target.hp && effect?.effectType === 'Move') {
-				this.add('-ability', target, 'Temporada de Primavera');
+				this.add('-activate', target, 'ability: Temporada de Primavera', '[ssbxmsg] endure');
 				return target.hp - 1;
 			}
 		},
@@ -252,11 +256,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 					showMsg = true;
 				}
 			}
-			if (showMsg) this.add('-activate', target, 'ability: Glitch');
+			if (showMsg) this.add('-activate', target, 'ability: Glitch', '[ssbxmsg] stickyweb');
 		},
 		onSetStatus(status, target, source, effect) {
 			if (effect?.id === 'toxicspikes') {
-				this.add('-activate', target, 'ability: Glitch');
+				this.add('-activate', target, 'ability: Glitch', '[ssbxmsg] toxicspikes');
 				return false;
 			}
 		},
@@ -278,10 +282,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			const bella: Pokemon | undefined = pokemon.m.ssbxBella;
 			if (!bella) return;
 			if (pokemon.m.ssbxBellaKilled) {
-				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbx] strong');
+				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbx] strong', '[ssbxmsg] beast');
 				this.boost({ atk: 2 }, pokemon, pokemon, null, true);
 			} else if (!bella.fainted) {
-				this.add('-activate', pokemon, 'ability: La Bella y la Bestia');
+				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbxmsg] beauty');
 				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
 			}
 		},
@@ -320,7 +324,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			// Aviso una vez por ataque (el cliente añade los diamantes al ataque).
 			if (!(move as any).ssbxLucyShown) {
 				(move as any).ssbxLucyShown = true;
-				this.add('-activate', attacker, 'ability: Lucy in the sky with diamonds');
+				const msgs = [];
+				if (typeBoost) msgs.push('boost');
+				if (confused) msgs.push('confused');
+				this.add('-activate', attacker, 'ability: Lucy in the sky with diamonds',
+					`[ssbxmsg] ${msgs.join(',')}`, `[ssbxmove] ${move.name}`);
 			}
 			if (typeBoost) this.chainModify([5120, 4096]);
 			if (confused) this.chainModify([4710, 4096]);
@@ -368,7 +376,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		// Las stats se cambian en la regla "SSB X Sets" (rulesets.ts) para que valgan desde el principio.
 		// El aviso al entrar es para que el cliente le ponga el aura roja.
 		onStart(pokemon) {
-			this.add('-activate', pokemon, 'ability: Training Arc');
+			this.add('-activate', pokemon, 'ability: Training Arc', '[ssbxmsg] training');
 		},
 		flags: {},
 		num: -1017,
@@ -384,7 +392,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Bosque Brumoso",
 		onStart(pokemon) {
 			if (pokemon.species.baseSpecies !== 'Ivysaur') return;
-			this.boost({ def: 4, spd: 4 }, pokemon);
+			// Aviso con lo que hace (niebla y conjuro) y luego las subidas, sin repetir el aviso.
+			this.add('-activate', pokemon, 'ability: Bosque Brumoso', '[ssbxmsg] forest');
+			this.boost({ def: 4, spd: 4 }, pokemon, pokemon, null, true);
 			// Para que se vea en la barra de PS (y el cliente ponga la niebla verde). Se quitan solos al cambiar.
 			this.add('-start', pokemon, 'Mist', '[silent]');
 			this.add('-start', pokemon, 'Lucky Chant', '[silent]');
@@ -467,7 +477,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (move.typeChangerBoosted !== this.effect) return;
 			if (!(move as any).ssbxArcticShown) {
 				(move as any).ssbxArcticShown = true;
-				this.add('-activate', pokemon, 'ability: Arctic Resilience');
+				this.add('-activate', pokemon, 'ability: Arctic Resilience', '[ssbxmsg] refrigerate', `[ssbxmove] ${move.name}`);
 			}
 			return this.chainModify([4915, 4096]);
 		},
