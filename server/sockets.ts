@@ -11,6 +11,7 @@
  * @license MIT
  */
 
+import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as http from 'http';
 import * as https from 'https';
@@ -20,6 +21,26 @@ import { crashlogger, ProcessManager, Streams } from '../lib';
 import { IPTools } from './ip-tools';
 import { type ChannelID, extractChannelMessages } from '../sim/battle';
 import { StaticServer } from '../lib/static-server';
+
+/**
+ * SSB X: Showdown solo entiende IPv4 y, detrás de Tailscale Funnel, llegan testers con IPv6
+ * (getHost lanzaba "Bad IP address"). Cada IPv6 se convierte en una IPv4 ficticia y fija sacada de su
+ * prefijo /64 (lo que suele ser una casa o un móvil), dentro de 240.0.0.0/4, que no existe en Internet.
+ * Así los baneos, límites y "misma IP" siguen funcionando por persona.
+ */
+export function ssbxIPv4(ip: string) {
+	if (!ip?.includes(':')) return ip;
+	const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip);
+	if (mapped) return mapped[1];
+	const [head, tail] = ip.split('%')[0].toLowerCase().split('::');
+	const left = head ? head.split(':') : [];
+	const right = tail ? tail.split(':') : [];
+	const groups = tail === undefined ? left :
+		[...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+	const prefix = groups.slice(0, 4).map(g => (parseInt(g, 16) || 0).toString(16)).join(':');
+	const h = crypto.createHash('sha256').update(prefix).digest();
+	return `${240 + (h[0] % 14)}.${h[1]}.${h[2]}.${h[3]}`;
+}
 
 type StreamWorker = ProcessManager.StreamWorker;
 
@@ -499,6 +520,7 @@ export class ServerStream extends Streams.ObjectReadWriteStream<string> {
 			}
 		}
 
+		socketip = ssbxIPv4(socketip);
 		this.push(`*${socketid}\n${socketip}\n${socket.protocol}`);
 
 		socket.on('data', message => {

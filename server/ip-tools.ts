@@ -480,7 +480,11 @@ export const IPTools = new class {
 			}
 
 			const ipNumber = IPTools.ipToNumber(ip);
-			if (ipNumber === null) throw new Error(`Bad IP address: '${ip}'`);
+			// SSB X: una IP que Showdown no entiende (IPv6...) no debe tumbar el proceso; se queda sin host.
+			if (ipNumber === null) {
+				resolve('unknown?/unknown');
+				return;
+			}
 			for (const range of IPTools.ranges) {
 				if (ipNumber >= range.minIP && ipNumber <= range.maxIP) {
 					resolve(range.host);
