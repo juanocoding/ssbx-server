@@ -315,7 +315,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Prism Armor",
 		"moves": [
 			[
-				"DRAGON BREAK"
+				"Dragon break"
 			],
 			[
 				"Thousand Arrows"
@@ -349,7 +349,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": null,
 		"mode": "custom",
 		"description": "cambia el tipo del usuario de dragon/tierra a fairy/tierra y viceversa. Es del tipo principal del pokemon. Se mantiene al switchear.",
-		"customMove": "DRAGON BREAK"
+		"customMove": "Dragon break"
 	},
 	{
 		"name": "Eternity_Showdown",
@@ -659,7 +659,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Sand Force",
 		"moves": [
 			[
-				"La maldicion de ahmed adil"
+				"La maldición de ahmed adil"
 			],
 			[
 				"Diamond Storm"
@@ -693,7 +693,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": null,
 		"mode": "custom",
 		"description": "Summon Lluvia, Sol, Nieve, Arena, Tailwind y +1 atk en ese orden (el movimiento termina\nsiendo sandstorm + tailwind + atk 1)\n24pp, categoria estado TIPO TIERRA\nPriority: 0\nEl atk es individual para el usuario",
-		"customMove": "La maldicion de ahmed adil"
+		"customMove": "La maldición de ahmed adil"
 	},
 	{
 		"name": "Lits",

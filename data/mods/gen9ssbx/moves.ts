@@ -97,7 +97,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		category: "Physical",
-		name: "DRAGON BREAK",
+		name: "Dragon break",
 		shortDesc: "Es del tipo principal del usuario. Luego cambia Dragón <-> Hada (se mantiene al cambiar).",
 		pp: 24,
 		noPPBoosts: true,
@@ -113,7 +113,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (next.join('/') === current.join('/') || !source.setType(next)) return;
 			// Lo aplica de nuevo la regla "SSB X Sets" cada vez que vuelve a entrar.
 			source.m.ssbxTypes = next;
-			this.add('-start', source, 'typechange', next.join('/'), '[from] move: DRAGON BREAK');
+			this.add('-start', source, 'typechange', next.join('/'), '[from] move: Dragon break');
 		},
 		target: "normal",
 		type: "Dragon",
@@ -126,12 +126,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 85,
 		category: "Physical",
 		name: "Betrayal",
-		shortDesc: "Antes de golpear pasa al rival las bajadas de stats y el estado del usuario. Si falla, el usuario cae.",
+		shortDesc: "Al golpear pasa al rival las bajadas de stats y el estado del usuario. Si falla por precisión, el usuario cae.",
 		pp: 24,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
-		hasCrashDamage: true,
 		// Se hace al calcular el daño: ya ha acertado y el Ataque del usuario cuenta sin sus bajadas.
 		onBasePower(basePower, source, target, move) {
 			if ((move as any).ssbxBetrayed) return;
@@ -154,7 +153,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				target.trySetStatus(status, source, move);
 			}
 		},
+		// Falla por precisión: el usuario se debilita (con Protect, inmunidades, etc. no pasa nada).
+		// Un fallo por precisión deja "-miss" en el log; Protect e inmunidades no (Fly/Dig también dan "-miss": se excluyen).
 		onMoveFail(target, source, move) {
+			if ((move as any).ssbxBetrayed || !target || target.isSemiInvulnerable()) return;
+			const start = this.log.map(l => l.startsWith(`|move|${source}|`)).lastIndexOf(true);
+			if (!this.log.slice(start).some(l => l.startsWith(`|-miss|${source}`))) return;
 			this.damage(source.baseMaxhp, source, source, this.dex.conditions.get('Betrayal'));
 		},
 		target: "normal",
@@ -188,12 +192,12 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Custom",
 	},
 	// ahmed adil
-	lamaldiciondeahmedadil: {
+	lamaldicindeahmedadil: {
 		num: -2007,
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
-		name: "La maldicion de ahmed adil",
+		name: "La maldición de ahmed adil",
 		shortDesc: "Pone lluvia, sol, nieve y arena (en ese orden: acaba en arena), Tailwind y +1 Atk al usuario.",
 		pp: 24,
 		noPPBoosts: true,

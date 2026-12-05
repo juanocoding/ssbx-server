@@ -131,17 +131,10 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onBasePower(basePower, attacker, defender, move) {
 			if ((move as any).ssbxIceAge) return this.chainModify([4915, 4096]);
 		},
-		// Los de tipo Hielo: x1.5 de Defensa (como con nieve) e inmunes a los ataques de tipo Hielo.
+		// Los de tipo Hielo: x1.5 de Defensa (como con nieve).
 		onModifyDefPriority: 10,
 		onModifyDef(def, pokemon) {
 			if (pokemon.hasType('Ice')) return this.modify(def, 1.5);
-		},
-		onTryHitPriority: 4,
-		onTryHit(target, source, move) {
-			if (move.type === 'Ice' && move.category !== 'Status' && target !== source && target.hasType('Ice')) {
-				this.add('-immune', target, '[from] Ice Age');
-				return null;
-			}
 		},
 		onFieldStart(field, source, effect) {
 			if (effect?.effectType === 'Ability') {
@@ -153,12 +146,6 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onFieldResidualOrder: 1,
 		onFieldResidual() {
 			this.add('-weather', 'Ice Age', '[upkeep]');
-			this.eachEvent('Weather');
-		},
-		// Daño de granizo (1/16) a los que no son de tipo Hielo (Overcoat, Safety Goggles... lo evitan).
-		onWeather(target) {
-			if (!target.runStatusImmunity('hail')) return;
-			this.damage(target.baseMaxhp / 16);
 		},
 		onFieldEnd() {
 			this.add('-weather', 'none');
@@ -176,10 +163,14 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
 	},
-	// Confusión: con Lucy in the sky with diamonds no se golpea a sí mismo; ese turno ataca con +15%.
+	// Confusión: con Lucy in the sky with diamonds no se golpea ni se le pasa (el +15% está en la habilidad).
 	confusion: {
 		inherit: true,
 		onBeforeMove(pokemon) {
+			if (pokemon.hasAbility('lucyintheskywithdiamonds')) {
+				this.add('-activate', pokemon, 'confusion');
+				return;
+			}
 			pokemon.volatiles['confusion'].time--;
 			if (!pokemon.volatiles['confusion'].time) {
 				pokemon.removeVolatile('confusion');
@@ -189,28 +180,12 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			if (!this.randomChance(33, 100)) {
 				return;
 			}
-			if (pokemon.hasAbility('lucyintheskywithdiamonds')) {
-				this.add('-activate', pokemon, 'ability: Lucy in the sky with diamonds');
-				pokemon.addVolatile('ssbxlucy');
-				return;
-			}
 			this.activeTarget = pokemon;
 			const damage = this.actions.getConfusionDamage(pokemon, 40);
 			if (typeof damage !== 'number') throw new Error("Confusion damage not dealt");
 			const activeMove = { id: this.toID('confused'), effectType: 'Move', type: '???' };
 			this.damage(damage, pokemon, pokemon, activeMove as ActiveMove);
 			return false;
-		},
-	},
-	ssbxlucy: {
-		name: "SSBX Lucy",
-		duration: 1,
-		onBasePowerPriority: 20,
-		onBasePower(basePower) {
-			return this.chainModify([4710, 4096]);
-		},
-		onAfterMove(pokemon) {
-			pokemon.removeVolatile('ssbxlucy');
 		},
 	},
 };

@@ -47,8 +47,31 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			}
 			return modified;
 		},
+		// La Bella y la Bestia (Justfranco): La Bella es el primer Pokémon de tipo Hada del equipo (orden del teambuilder).
+		onBegin() {
+			for (const side of this.sides) {
+				for (const bestia of side.pokemon) {
+					if (bestia.baseAbility !== 'labellaylabestia') continue;
+					const bella = side.pokemon.find(p => p !== bestia && p.hasType('Fairy'));
+					if (!bella) continue;
+					bestia.m.ssbxBella = bella;
+					bella.m.ssbxBestia = bestia;
+				}
+			}
+		},
+		onFaint(target, source, effect) {
+			const bestia: Pokemon | undefined = target.m.ssbxBestia;
+			if (!bestia || effect?.effectType !== 'Move' || !source || source.side === target.side) return;
+			bestia.m.ssbxBellaKilled = true;
+		},
 		onSwitchInPriority: 101,
 		onSwitchIn(pokemon) {
+			// La Bella gana +1 de Velocidad al entrar mientras La Bestia siga con vida.
+			const bestia: Pokemon | undefined = pokemon.m.ssbxBestia;
+			if (bestia && !bestia.fainted) {
+				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', `[of] ${bestia}`);
+				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
+			}
 			if (pokemon.terastallized) return;
 			// Tipos cambiados en combate que se mantienen al cambiar (DRAGON BREAK).
 			if (pokemon.m.ssbxTypes && pokemon.setType(pokemon.m.ssbxTypes)) {

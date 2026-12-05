@@ -2,6 +2,8 @@ import { ssbxSets } from './sets';
 import type { SSBXSet } from './types';
 
 const toID = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+/** Ids de movimientos escritos sin tilde → id real (toID quita las letras con tilde). */
+const MOVE_ALIASES: { [id: string]: string } = { lamaldiciondeahmedadil: 'lamaldicindeahmedadil' };
 export const TIER_ORDER = ['S', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D'];
 /** Índice de la letra del tier (S=0, A=1, B=2, C=3, D=4); los sets sin rankear, 5. */
 export const tierLetter = (tier: string | null) => (tier ? 'SABCD'.indexOf(tier[0]) : 5);
@@ -36,7 +38,7 @@ export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] |
 	const abilities = s.abilities || [s.ability];
 	const ability = abilities.find(a => toID(a) === toID(set.ability));
 	if (!ability) problems.push(`${label} tiene que tener ${abilities.join(' o ')}.`);
-	const userMoves = (set.moves || []).map(toID).filter(Boolean);
+	const userMoves = (set.moves || []).map(m => MOVE_ALIASES[toID(m)] || toID(m)).filter(Boolean);
 	const chosen: string[] = [];
 	const used = new Set<number>();
 	for (const options of s.moves) {

@@ -19,6 +19,12 @@ const API = 'https://la-cocina-del-ssb.vercel.app/api/sets?approved=1';
 const MOD = path.resolve(__dirname, '../../data/mods/gen9ssbx');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+/** Nombres oficiales de customs que en La cocina están escritos de otra forma (mismo id sin tildes). */
+const RENAMES = {
+	dragonbreak: 'Dragon break',
+	lamaldiciondeahmedadil: 'La maldición de ahmed adil',
+};
+const rename = name => RENAMES[toID(name)] || name;
 const STAT_NAMES = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe', spatk: 'spa', spdef: 'spd' };
 
 function parseSpread(text) {
@@ -70,7 +76,7 @@ function convert(s) {
 		species: s.species || p.species,
 		item: p.item || '',
 		ability: p.ability || '',
-		moves: p.moves,
+		moves: p.moves.map(options => options.map(rename)),
 		approved: !!s.approved,
 		nature: p.nature || 'Serious',
 		evs: Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, p.evs || {}),
@@ -85,7 +91,7 @@ function convert(s) {
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
 		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
 	}
-	if (custom?.kind === 'move') out.customMove = custom.name;
+	if (custom?.kind === 'move') out.customMove = rename(custom.name);
 	if (custom?.kind === 'ability') out.customAbility = custom.name;
 	if (s.customAbility?.name) out.customAbility = s.customAbility.name;
 	return out;

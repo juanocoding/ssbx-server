@@ -70,8 +70,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	mediomalo: {
 		shortDesc: "Siniestro x1.5. Con objeto: contacto usa su mayor stat de ataque, Snarl al entrar y Magic Guard.",
 		desc: "Los movimientos de tipo Siniestro tienen un 50% más de potencia. Mientras lleve un objeto: sus " +
-			"movimientos de contacto usan su At. Esp. si es mayor que su Ataque, al entrar al campo usa Snarl y no " +
-			"recibe daño indirecto (como Magic Guard).",
+			"movimientos de contacto usan su At. Esp. contra la Def. Esp. del rival si su At. Esp. es mayor que su " +
+			"Ataque, al entrar al campo usa Snarl y no recibe daño indirecto (como Magic Guard).",
 		name: "Medio Malo",
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
@@ -79,7 +79,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		onModifyMove(move, pokemon) {
 			if (!pokemon.item || !move.flags['contact'] || move.category === 'Status') return;
-			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) move.overrideOffensiveStat = 'spa';
+			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) {
+				move.overrideOffensiveStat = 'spa';
+				move.overrideDefensiveStat = 'spd';
+			}
 		},
 		onStart(pokemon) {
 			if (!pokemon.item) return;
@@ -135,12 +138,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Gogods
 	mediotempo: {
-		shortDesc: "Al entrar pone Trick Room (si ya está, no lo quita).",
+		shortDesc: "Al entrar usa Trick Room (si ya estaba, lo quita, como el movimiento).",
 		name: "Medio tempo",
 		onStart(pokemon) {
-			if (this.field.getPseudoWeather('trickroom')) return;
 			this.add('-activate', pokemon, 'ability: Medio tempo');
-			this.field.addPseudoWeather('trickroom', pokemon, this.effect);
+			this.actions.useMove('trickroom', pokemon);
 		},
 		flags: {},
 		num: -1007,
@@ -205,7 +207,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Zambetsu
 	yesmommymummy: {
-		shortDesc: "Al entrar, los rivales pasan a tener Mummy hasta que cambien.",
+		shortDesc: "Al entrar, los rivales pasan a tener Mummy hasta que cambien (aunque este Pokémon se vaya).",
 		name: "Yes Mommy (Mummy)",
 		onStart(pokemon) {
 			for (const foe of pokemon.foes()) {
@@ -250,10 +252,23 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Justfranco (PENDIENTE: hay que decidir cómo se elige "La Bella")
+	// Justfranco. La Bella es el primer Pokémon de tipo Hada del equipo (en el orden del teambuilder).
 	labellaylabestia: {
-		shortDesc: "(Efecto pendiente de aclarar: de momento no hace nada.)",
+		shortDesc: "Enlazado al 1er Hada del equipo: ambos +1 Vel al entrar; si un rival la debilita, +2 Atk al entrar.",
+		desc: "La Bella es el primer Pokémon de tipo Hada del equipo, en el orden del teambuilder. Mientras los dos " +
+			"sigan con vida, ambos ganan +1 de Velocidad cada vez que entran al campo. Si un ataque de un rival " +
+			"debilita a La Bella, este Pokémon gana +2 de Ataque cada vez que entra (y ya no +1 de Velocidad).",
 		name: "La Bella y la Bestia",
+		// El enlace, el +1 de La Bella y lo de "debilitada por un rival" están en la regla SSB X Sets (rulesets.ts).
+		onStart(pokemon) {
+			const bella: Pokemon | undefined = pokemon.m.ssbxBella;
+			if (!bella) return;
+			if (pokemon.m.ssbxBellaKilled) {
+				this.boost({ atk: 2 }, pokemon);
+			} else if (!bella.fainted) {
+				this.boost({ spe: 1 }, pokemon);
+			}
+		},
 		flags: {},
 		num: -1013,
 		gen: 9,
@@ -276,15 +291,17 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Isaac579
 	lucyintheskywithdiamonds: {
-		shortDesc: "Hada y Volador x1.25. Confundido no se golpea: en vez de eso ese ataque va con +15%.",
-		desc: "Los movimientos de tipo Hada y Volador tienen un 25% más de potencia. Cuando está confundido, en los " +
-			"turnos en los que se golpearía a sí mismo (33%) no lo hace: usa su movimiento con un 15% más de potencia.",
+		shortDesc: "Hada y Volador x1.25. Confundido: nunca se golpea, +15% de potencia y solo se cura cambiando.",
+		desc: "Los movimientos de tipo Hada y Volador tienen un 25% más de potencia. Mientras está confundido nunca " +
+			"se golpea a sí mismo y sus ataques tienen un 15% más de potencia; la confusión no se le pasa con los " +
+			"turnos, solo cambiando.",
 		name: "Lucy in the sky with diamonds",
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
-			if (move.type === 'Fairy' || move.type === 'Flying') return this.chainModify([5120, 4096]);
+			if (move.type === 'Fairy' || move.type === 'Flying') this.chainModify([5120, 4096]);
+			if (attacker.volatiles['confusion']) this.chainModify([4710, 4096]);
 		},
-		// La parte de la confusión está en conditions.ts (confusion y ssbxlucy).
+		// Que no se golpee ni se le pase la confusión está en conditions.ts (confusion).
 		flags: {},
 		num: -1015,
 		gen: 9,
@@ -292,12 +309,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// +daniel UX mur
 	iceage: {
-		shortDesc: "Al entrar pone Ice Age mientras esté en el campo (granizo fuerte: ver descripción).",
+		shortDesc: "Al entrar pone Ice Age mientras esté en el campo: sin Fuego, Agua pasa a Hielo x1.2, Hielo x1.5 Def.",
 		desc: "Al entrar pone el clima Ice Age, que dura mientras este Pokémon siga en el campo (como Desolate Land). " +
-			"Ice Age: los que no son de tipo Hielo pierden 1/16 de sus PS cada turno; no se pueden usar movimientos de " +
-			"tipo Fuego; los movimientos de daño de tipo Agua pasan a ser de tipo Hielo con un 20% más de potencia; los " +
-			"de tipo Hielo tienen x1.5 de Defensa y son inmunes a los ataques de tipo Hielo. Solo lo pueden sustituir " +
-			"Desolate Land, Primordial Sea (y November Rain) y Delta Stream.",
+			"Ice Age: no se pueden usar movimientos de tipo Fuego; los movimientos de daño de tipo Agua pasan a ser de " +
+			"tipo Hielo con un 20% más de potencia; los de tipo Hielo tienen x1.5 de Defensa. No hace daño de " +
+			"granizo. Solo lo pueden sustituir Desolate Land, Primordial Sea (y November Rain) y Delta Stream.",
 		name: "Ice Age",
 		onStart(source) {
 			this.field.setWeather('iceage');
