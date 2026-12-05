@@ -36,4 +36,10 @@ exports.subprocesses = {
 	exports.loginserverpublickeyid = 1;
 	exports.loginserverpublickey = fs.existsSync(pub) ? fs.readFileSync(pub, 'utf8') : '';
 	exports.legalhosts = ['ssbx'];
+
+	// Replays: el servidor las manda a ese mismo servicio (client/tools/ssbx-replays.js) con este token secreto
+	// (config/ssbx-servertoken.txt, lo copia start-testers.ps1) y quedan en https://<dominio>/replay/<id>.
+	const token = path.join(__dirname, 'ssbx-servertoken.txt');
+	exports.servertoken = fs.existsSync(token) ? fs.readFileSync(token, 'utf8').trim() : '';
+	exports.routes = { ...exports.routes, replays: `${process.env.SSBX_PUBLIC_HOST || '127.0.0.1:8080'}/replay` };
 }
