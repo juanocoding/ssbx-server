@@ -20,5 +20,8 @@ Orden:
 Para meter sets nuevos de La cocina: volver a ejecutar `deploy.sh` (los customs nuevos hay que programarlos antes
 en `data/mods/gen9ssbx/moves.ts` / `abilities.ts`; `tools/ssbx/sync-cocina.js` avisa de los que faltan).
 
-**Pendiente:** el login (fase Discord). En la VM el servidor NO arranca con `--no-security`, así que hasta
-entonces no se puede elegir nombre; en local sí (`start-local.ps1`).
+**Login con Discord** (`client/tools/ssbx-login.js`): en local lo sirve `serve-local.js`; en la VM tiene que ir como
+proceso aparte en `127.0.0.1:8090` (`node client/tools/ssbx-login.js 8090`, con `SSBX_LOGIN_DIR` en una carpeta
+privada del usuario `ssbx`) y Caddy le pasa `/ssbx-login/*`. Copiar su `public.pem` a `config/ssbx-login-public.pem`
+y arrancar el servidor con `SSBX_LOGIN_URL=http://127.0.0.1:8090/ssbx-login/`. **Pendiente:** su unidad systemd y
+añadirlo a `deploy.sh` (aún sin probar en una VM).

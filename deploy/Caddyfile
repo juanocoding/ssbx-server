@@ -14,6 +14,13 @@ SSBX_DOMAIN {
 		}
 	}
 
+	# Login con Discord (client/tools/ssbx-login.js, solo en 127.0.0.1:8090). Config.loginserver apunta a él.
+	handle /ssbx-login/* {
+		reverse_proxy 127.0.0.1:8090 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
 	# Cliente (estático, compilado). Nada más del disco es accesible.
 	handle {
 		root * /opt/ssbx/client/play.pokemonshowdown.com
