@@ -884,7 +884,8 @@ export const commands: Chat.ChatCommands = {
 					};
 					if (ability.flags['cantsuppress']) details["&#10003; Not affected by Gastro Acid"] = "";
 					if (ability.flags['breakable']) details["&#10003; Ignored by Mold Breaker"] = "";
-					if (ability.isNonstandard) {
+					// SSB X: las habilidades custom de La cocina sí se pueden usar en sus formatos.
+					if (ability.isNonstandard && ability.isNonstandard !== 'Custom') {
 						details[TL.ui.unobtainableInGen.replace('{NUMBER}', `${dex.gen}`)] = "";
 					}
 				}

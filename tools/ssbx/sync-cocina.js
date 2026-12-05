@@ -91,6 +91,16 @@ function convert(s) {
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
 		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
 	}
+	// Lo que enseña la tarjeta del set en La cocina (comando /ssb).
+	out.card = {
+		text: String(s.text || ''),
+		approvalNumber: s.approvalNumber || null,
+		origTypes: s.origTypes || [],
+		statsLine: s.stats?.line || null,
+		custom: custom ? { kind: custom.kind, name: custom.name, line: custom.line || null } : null,
+		customAbilityName: s.customAbility?.name || null,
+		abilityDescription: s.abilityDescription || '',
+	};
 	if (custom?.kind === 'move') out.customMove = rename(custom.name);
 	if (custom?.kind === 'ability') out.customAbility = custom.name;
 	if (s.customAbility?.name) out.customAbility = s.customAbility.name;

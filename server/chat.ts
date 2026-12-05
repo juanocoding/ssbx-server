@@ -327,7 +327,9 @@ export abstract class MessageContext {
 	}
 	extractFormat(formatOrMod?: string, allowRules?: boolean): { dex: ModdedDex, format: Format | null, isMatch: boolean } {
 		if (!formatOrMod) {
-			return { dex: Dex.includeData(), format: null, isMatch: false };
+			// SSB X: por defecto se usa el mod de SSB X (gen 9 + los customs de La cocina) en /dt, /ms, /ds...
+			const dex = 'gen9ssbx' in Dex.dexes ? Dex.mod('gen9ssbx') : Dex;
+			return { dex: dex.includeData(), format: null, isMatch: false };
 		}
 
 		const format = Dex.formats.get(formatOrMod);

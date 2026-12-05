@@ -35,6 +35,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "all",
 		type: "Psychic",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Jozar
@@ -71,6 +72,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		callsMove: true,
 		target: "self",
 		type: "Grass",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// +juano
@@ -89,6 +91,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		selfSwitch: true,
 		target: "normal",
 		type: "Flying",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// ROSADITO
@@ -117,6 +120,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Dragon",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Dorron
@@ -163,6 +167,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Poison",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// &Crocs
@@ -189,6 +194,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		selfSwitch: true,
 		target: "normal",
 		type: "Poison",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// ahmed adil
@@ -212,6 +218,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "self",
 		type: "Ground",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Fran
@@ -231,6 +238,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Water",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Hairoll
@@ -258,6 +266,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Psychic",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// +Clorodulce (PENDIENTE: el efecto no está claro, de momento solo daña)
@@ -274,6 +283,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1, heal: 1 },
 		target: "normal",
 		type: "Dark",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// StevenCox
@@ -290,6 +300,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1 },
 		target: "normal",
 		type: "Water",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Low
@@ -309,6 +320,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1 },
 		target: "normal",
 		type: "Fire",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Flamita
@@ -328,6 +340,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Fire",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Irpachuza
@@ -348,6 +361,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Ghost",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// ExcaEmeBe
@@ -380,6 +394,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Normal",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// ZetaAlfa
@@ -396,6 +411,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1 },
 		target: "normal",
 		type: "Normal",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Yui
@@ -419,6 +435,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Poison",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// GhiteOff
@@ -442,6 +459,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "self",
 		type: "Poison",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 	// Ataque de la habilidad Cucharero (Eternity_Showdown). No lo lleva ningún set.
@@ -459,6 +477,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		multihit: 5,
 		target: "normal",
 		type: "Steel",
+		gen: 9,
 		isNonstandard: "Custom",
 	},
 

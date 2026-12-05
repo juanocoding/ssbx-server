@@ -24,4 +24,17 @@ export interface SSBXSet {
 	baseStats?: StatsTable;
 	customMove?: string;
 	customAbility?: string;
+	/** Datos de la tarjeta del set en La cocina (para /ssb). */
+	card?: SSBXCard;
+}
+
+export interface SSBXCard {
+	/** El paste tal cual está en La cocina. */
+	text: string;
+	approvalNumber: number | null;
+	origTypes: string[];
+	statsLine: string | null;
+	custom: { kind: string, name: string, line: string | null } | null;
+	customAbilityName: string | null;
+	abilityDescription: string;
 }

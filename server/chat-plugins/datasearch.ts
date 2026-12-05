@@ -2072,6 +2072,12 @@ function runMovesearch(target: string, cmd: string, message: string, isTest: boo
 	for (const moveid of validMoves) {
 		const move = mod.moves.get(moveid);
 		if (move.gen <= mod.gen) {
+			// SSB X: los movimientos custom de La cocina salen en las búsquedas del mod gen9ssbx
+			// (menos Cucharas, que solo usa la habilidad Cucharero).
+			if (mod.currentMod === 'gen9ssbx' && move.isNonstandard === 'Custom') {
+				if (move.id !== 'cucharas') dex[moveid] = move;
+				continue;
+			}
 			if (
 				(!nationalSearch && move.isNonstandard && move.isNonstandard !== "Gmax") ||
 				(nationalSearch && move.isNonstandard && !["Gmax", "Past", "Unobtainable"].includes(move.isNonstandard)) ||
