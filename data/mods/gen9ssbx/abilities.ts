@@ -13,6 +13,9 @@ function randomFoe(pokemon: Pokemon, filter?: (foe: Pokemon) => boolean) {
 	const foes = pokemon.foes().filter(foe => foe.hp && (!filter || filter(foe)));
 	return foes.length ? pokemon.battle.sample(foes) : null;
 }
+// Las habilidades que usan un movimiento no añaden su propio "-activate": la línea del movimiento ya lleva
+// "[from] ability: ..." y el cliente enseñaría el aviso dos veces.
+
 /** Quita la carga de los movimientos de dos turnos (como Power Herb, sin gastar objeto). */
 function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: ActiveMove, ability: string) {
 	battle.add('-activate', pokemon, `ability: ${ability}`);
@@ -54,11 +57,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Al final de cada turno: 5 golpes de 10 BP de tipo Acero especiales a un rival al azar (nunca falla).",
 		name: "Cucharero",
 		onResidualOrder: 29,
+		// No se activa el turno en que entra a mitad de turno (como Speed Boost).
 		onResidual(pokemon) {
-			if (!pokemon.hp || !pokemon.isActive) return;
+			if (!pokemon.hp || !pokemon.isActive || !pokemon.activeTurns) return;
 			const target = randomFoe(pokemon);
 			if (!target) return;
-			this.add('-activate', pokemon, 'ability: Cucharero');
 			this.actions.useMove('cucharas', pokemon, { target });
 		},
 		flags: {},
@@ -77,7 +80,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
 			if (move.type !== 'Dark' && !(move as any).ssbxMedioMaloSpA) return;
-			if (!(move as any).ssbxMedioMaloShown) {
+			// El Snarl de la propia habilidad ya lleva "[from] ability: Medio Malo" en la línea del movimiento.
+			if (!(move as any).ssbxMedioMaloShown && move.sourceEffect !== 'mediomalo') {
 				(move as any).ssbxMedioMaloShown = true;
 				this.add('-activate', attacker, 'ability: Medio Malo');
 			}
@@ -93,7 +97,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		onStart(pokemon) {
 			if (!pokemon.item) return;
-			this.add('-activate', pokemon, 'ability: Medio Malo');
 			this.actions.useMove('snarl', pokemon);
 		},
 		onDamage(damage, target, source, effect) {
@@ -117,7 +120,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Gambler's Fallacy",
 		onAfterMove(source, target, move) {
 			if (move.id !== 'chatter' || !source.hp) return;
-			this.add('-activate', source, "ability: Gambler's Fallacy");
 			this.actions.useMove(this.sample(GAMBLER_MOVES), source);
 		},
 		flags: {},
@@ -136,8 +138,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (!target) return;
 			const move = this.dex.getActiveMove('leechseed');
 			move.accuracy = true;
-			this.add('-activate', pokemon, 'ability: Plantera');
 			this.actions.useMove(move, pokemon, { target });
+		},
+		// Aviso silencioso al entrar: el cliente le pone detrás la imagen de Plantera, transparente como un aura.
+		onStart(pokemon) {
+			this.add('-activate', pokemon, 'ability: Plantera', '[silent]');
 		},
 		flags: {},
 		num: -1006,
@@ -149,7 +154,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Al entrar usa Trick Room (si ya estaba, lo quita, como el movimiento).",
 		name: "Medio tempo",
 		onStart(pokemon) {
-			this.add('-activate', pokemon, 'ability: Medio tempo');
 			this.actions.useMove('trickroom', pokemon);
 		},
 		flags: {},
@@ -512,7 +516,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onResidualOrder: 29,
 		onResidual(pokemon) {
 			if (!pokemon.hp || !pokemon.isActive) return;
-			this.add('-activate', pokemon, 'ability: Entropia');
 			this.actions.useMove('metronome', pokemon);
 		},
 		flags: {},
