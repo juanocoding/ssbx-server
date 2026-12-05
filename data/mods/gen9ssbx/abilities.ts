@@ -73,8 +73,14 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"movimientos de contacto usan su At. Esp. contra la Def. Esp. del rival si su At. Esp. es mayor que su " +
 			"Ataque, al entrar al campo usa Snarl y no recibe daño indirecto (como Magic Guard).",
 		name: "Medio Malo",
+		// El aviso de la habilidad sale cada vez que hace algo (una vez por ataque, al calcular el daño).
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
+			if (move.type !== 'Dark' && !(move as any).ssbxMedioMaloSpA) return;
+			if (!(move as any).ssbxMedioMaloShown) {
+				(move as any).ssbxMedioMaloShown = true;
+				this.add('-activate', attacker, 'ability: Medio Malo');
+			}
 			if (move.type === 'Dark') return this.chainModify(1.5);
 		},
 		onModifyMove(move, pokemon) {
@@ -82,6 +88,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) {
 				move.overrideOffensiveStat = 'spa';
 				move.overrideDefensiveStat = 'spd';
+				(move as any).ssbxMedioMaloSpA = true;
 			}
 		},
 		onStart(pokemon) {
@@ -92,6 +99,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onDamage(damage, target, source, effect) {
 			if (target.item && effect.effectType !== 'Move') {
 				if (effect.effectType === 'Ability') this.add('-activate', source, 'ability: ' + effect.name);
+				this.add('-activate', target, 'ability: Medio Malo');
 				return false;
 			}
 		},
@@ -197,6 +205,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Al entrar pone Tailwind. Además tiene Levitate.",
 		name: "Made In Heaven",
 		onStart(pokemon) {
+			this.add('-activate', pokemon, 'ability: Made In Heaven');
 			pokemon.side.addSideCondition('tailwind', pokemon, this.effect);
 		},
 		// La parte de Levitate está en scripts.ts (isGrounded).
@@ -260,13 +269,16 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"debilita a La Bella, este Pokémon gana +2 de Ataque cada vez que entra (y ya no +1 de Velocidad).",
 		name: "La Bella y la Bestia",
 		// El enlace, el +1 de La Bella y lo de "debilitada por un rival" están en la regla SSB X Sets (rulesets.ts).
+		// "[ssbx] strong": el cliente le pone el aura rosa fuerte, que se queda el resto del combate.
 		onStart(pokemon) {
 			const bella: Pokemon | undefined = pokemon.m.ssbxBella;
 			if (!bella) return;
 			if (pokemon.m.ssbxBellaKilled) {
-				this.boost({ atk: 2 }, pokemon);
+				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbx] strong');
+				this.boost({ atk: 2 }, pokemon, pokemon, null, true);
 			} else if (!bella.fainted) {
-				this.boost({ spe: 1 }, pokemon);
+				this.add('-activate', pokemon, 'ability: La Bella y la Bestia');
+				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
 			}
 		},
 		flags: {},
@@ -298,8 +310,16 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Lucy in the sky with diamonds",
 		onBasePowerPriority: 21,
 		onBasePower(basePower, attacker, defender, move) {
-			if (move.type === 'Fairy' || move.type === 'Flying') this.chainModify([5120, 4096]);
-			if (attacker.volatiles['confusion']) this.chainModify([4710, 4096]);
+			const typeBoost = move.type === 'Fairy' || move.type === 'Flying';
+			const confused = !!attacker.volatiles['confusion'];
+			if (!typeBoost && !confused) return;
+			// Aviso una vez por ataque (el cliente añade los diamantes al ataque).
+			if (!(move as any).ssbxLucyShown) {
+				(move as any).ssbxLucyShown = true;
+				this.add('-activate', attacker, 'ability: Lucy in the sky with diamonds');
+			}
+			if (typeBoost) this.chainModify([5120, 4096]);
+			if (confused) this.chainModify([4710, 4096]);
 		},
 		// Que no se golpee ni se le pase la confusión está en conditions.ts (confusion).
 		flags: {},
@@ -342,6 +362,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Sus stats base son las de Scalemons (las 5 sin PS escaladas para sumar 600 con los PS).",
 		name: "Training Arc",
 		// Las stats se cambian en la regla "SSB X Sets" (rulesets.ts) para que valgan desde el principio.
+		// El aviso al entrar es para que el cliente le ponga el aura roja.
+		onStart(pokemon) {
+			this.add('-activate', pokemon, 'ability: Training Arc');
+		},
 		flags: {},
 		num: -1017,
 		gen: 9,
@@ -349,13 +373,19 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// %Buchi
 	bosquebrumoso: {
-		shortDesc: "Solo en Ivysaur: al entrar +4 Def y +4 SpD; tiene siempre los efectos de Mist y Safeguard.",
+		shortDesc: "Solo en Ivysaur: al entrar +4 Def y +4 SpD; siempre tiene Neblina (Mist) y Conjuro (Lucky Chant).",
+		desc: "Solo se activa en Ivysaur. Cada vez que entra al combate gana +4 de Defensa y +4 de Def. Esp. Mientras " +
+			"siga en el campo tiene los efectos de Neblina (los rivales no le pueden bajar las stats) y de Conjuro " +
+			"(no recibe golpes críticos).",
 		name: "Bosque Brumoso",
 		onStart(pokemon) {
 			if (pokemon.species.baseSpecies !== 'Ivysaur') return;
 			this.boost({ def: 4, spd: 4 }, pokemon);
+			// Para que se vea en la barra de PS (y el cliente ponga la niebla verde). Se quitan solos al cambiar.
+			this.add('-start', pokemon, 'Mist', '[silent]');
+			this.add('-start', pokemon, 'Lucky Chant', '[silent]');
 		},
-		// Mist: los rivales no le pueden bajar stats.
+		// Neblina: los rivales no le pueden bajar stats.
 		onTryBoost(boost, target, source, effect) {
 			if (target.species.baseSpecies !== 'Ivysaur' || !source || target === source) return;
 			let showMsg = false;
@@ -366,21 +396,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 					showMsg = true;
 				}
 			}
-			if (showMsg && !(effect as ActiveMove).secondaries) this.add('-activate', target, 'ability: Bosque Brumoso');
+			if (showMsg && !(effect as ActiveMove).secondaries) this.add('-activate', target, 'move: Mist');
 		},
-		// Safeguard: los rivales no le pueden poner estados, confusión ni Yawn.
-		onSetStatus(status, target, source, effect) {
-			if (target.species.baseSpecies !== 'Ivysaur' || !effect || !source || target === source) return;
-			if (effect.id === 'yawn') return;
-			if (effect.effectType === 'Move' && !effect.secondaries) this.add('-activate', target, 'ability: Bosque Brumoso');
-			return null;
-		},
-		onTryAddVolatile(status, target, source, effect) {
-			if (target.species.baseSpecies !== 'Ivysaur' || !source || target === source) return;
-			if (status.id === 'confusion' || status.id === 'yawn') {
-				if (effect?.effectType === 'Move' && !effect.secondaries) this.add('-activate', target, 'ability: Bosque Brumoso');
-				return null;
-			}
+		// Conjuro: no recibe golpes críticos.
+		onCriticalHit(target) {
+			if (target.species.baseSpecies === 'Ivysaur') return false;
 		},
 		flags: { breakable: 1 },
 		num: -1018,
@@ -413,7 +433,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (lastMove.isMax && lastMove.baseMove) lastMove = this.dex.moves.get(lastMove.baseMove);
 			const deducted = source.deductPP(lastMove.id, 3);
 			if (!deducted) return;
-			this.add('-activate', source, 'move: Eerie Spell', lastMove.name, deducted, '[from] ability: Réquiem', `[of] ${target}`);
+			// Primero el aviso de la habilidad y luego el de los PP, con el Pokémon que los pierde.
+			this.add('-activate', target, 'ability: Réquiem');
+			this.add('-activate', source, 'move: Eerie Spell', lastMove.name, deducted);
 		},
 		flags: { breakable: 1 },
 		num: -1019,
@@ -436,8 +458,14 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			}
 		},
 		onBasePowerPriority: 23,
+		// El aviso solo sale al atacar (Refrigerate), no al defender (Ice Scales).
 		onBasePower(basePower, pokemon, target, move) {
-			if (move.typeChangerBoosted === this.effect) return this.chainModify([4915, 4096]);
+			if (move.typeChangerBoosted !== this.effect) return;
+			if (!(move as any).ssbxArcticShown) {
+				(move as any).ssbxArcticShown = true;
+				this.add('-activate', pokemon, 'ability: Arctic Resilience');
+			}
+			return this.chainModify([4915, 4096]);
 		},
 		onSourceModifyDamage(damage, source, target, move) {
 			if (move.category === 'Special') return this.chainModify(0.5);
