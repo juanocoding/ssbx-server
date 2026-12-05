@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SSB X: instala o actualiza el servidor y el cliente en la VM (Ubuntu 24.04 ARM). Como root:
 #   sudo SSBX_DOMAIN=ssbx.duckdns.org \
-#        SERVER_REPO=https://github.com/USUARIO/pokemon-showdown.git \
-#        CLIENT_REPO=https://github.com/USUARIO/pokemon-showdown-client.git \
+#        SERVER_REPO=https://github.com/juanocoding/ssbx-server.git \
+#        CLIENT_REPO=https://github.com/juanocoding/ssbx-client.git \
 #        bash deploy.sh
 # Volver a ejecutarlo = actualizar (git pull, sets de La cocina, build y reinicio).
 # Antes, una vez: harden-ubuntu.sh.
@@ -11,7 +11,7 @@ set -euo pipefail
 : "${SSBX_DOMAIN:?Falta SSBX_DOMAIN (p. ej. ssbx.duckdns.org)}"
 : "${SERVER_REPO:?Falta SERVER_REPO (URL git del fork del servidor)}"
 : "${CLIENT_REPO:?Falta CLIENT_REPO (URL git del fork del cliente)}"
-BRANCH="${BRANCH:-master}"
+BRANCH="${BRANCH:-ssbx}"
 APP=/opt/ssbx
 NODE_MAJOR=22
 

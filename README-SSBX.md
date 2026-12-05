@@ -1,6 +1,6 @@
 # SSB X — servidor
 
-Fork de [smogon/pokemon-showdown](https://github.com/smogon/pokemon-showdown) para SSB X, el evento de
+Fork de [smogon/pokemon-showdown](https://github.com/smogon/pokemon-showdown) para SSB X (código: [juanocoding/ssbx-server](https://github.com/juanocoding/ssbx-server), rama `ssbx`; cliente: [juanocoding/ssbx-client](https://github.com/juanocoding/ssbx-client)), el evento de
 La cocina del SSB. Licencia: **AGPLv3** (ver `LICENSE`). Como el servidor es público, su código fuente
 (con estos cambios) debe estar disponible para quien lo use: el cliente enlaza a este repositorio.
 
