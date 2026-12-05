@@ -53,6 +53,8 @@ export const roomlogTable = roomlogDB?.getTable<RoomlogRow>('roomlogs');
  * `logs/chat/<ROOMID>/<YEAR>-<MONTH>/<YEAR>-<MONTH>-<DAY>.txt`
  * It contains (nearly) everything.
  */
+let ssbxScrollbackDirReady = false;
+
 export class Roomlog {
 	/**
 	 * Battle rooms are multichannel, which means their logs are split
@@ -96,6 +98,7 @@ export class Roomlog {
 
 		this.log = [];
 		this.broadcastBuffer = [];
+		this.ssbxRestoreScrollback();
 
 		this.roomlogStream = undefined;
 		this.roomlogFilename = '';
@@ -349,6 +352,45 @@ export class Roomlog {
 			this.log.splice(0, truncationLength);
 			this.numTruncatedLines += truncationLength;
 		}
+		this.ssbxSaveScrollback();
+	}
+	/**
+	 * SSB X: los últimos mensajes de las salas de chat (los mismos 100 que guarda en memoria) se escriben en
+	 * logs/ssbx-scrollback/<sala>.json y se recuperan al arrancar, así no se pierden al relanzar el servidor
+	 * para aplicar cambios. No vale para combates ni chats de grupo, que no sobreviven a un reinicio.
+	 */
+	private ssbxKeepsScrollback() {
+		return !this.isMultichannel && !this.noAutoTruncate && /^[a-z0-9]+$/.test(this.roomid) &&
+			!Config.nofswriting;
+	}
+	private ssbxScrollbackPath() {
+		return Monitor.logPath(`ssbx-scrollback/${this.roomid}.json`);
+	}
+	private ssbxRestoreScrollback() {
+		if (!this.ssbxKeepsScrollback()) return;
+		let saved: unknown;
+		try {
+			saved = JSON.parse(this.ssbxScrollbackPath().readIfExistsSync() || '[]');
+		} catch {
+			return;
+		}
+		if (!Array.isArray(saved)) return;
+		const lines = saved.filter((line): line is string => typeof line === 'string').slice(-100);
+		if (!lines.length) return;
+		lines.push(`|raw|<div class="chat"><small>— Servidor reiniciado —</small></div>`);
+		this.log = lines;
+		this.visibleMessageCount = lines.filter(
+			line => ['|c|', '|c:|', '|raw|', '|html|', '|uhtml'].some(k => line.startsWith(k))
+		).length;
+	}
+	private ssbxSaveScrollback() {
+		if (!this.ssbxKeepsScrollback()) return;
+		const path = this.ssbxScrollbackPath();
+		if (!ssbxScrollbackDirReady) {
+			Monitor.logPath('ssbx-scrollback').mkdirpSync();
+			ssbxScrollbackDirReady = true;
+		}
+		path.writeUpdate(() => JSON.stringify(this.log), { throttle: 2000 });
 	}
 	/**
 	 * Returns the total number of lines in the roomlog, including truncated lines.
