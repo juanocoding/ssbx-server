@@ -185,9 +185,32 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		},
 		onSwitchIn(pokemon) {
 			if (pokemon.hasItem('heavydutyboots')) return;
-			const typeMod = this.clampIntRange(pokemon.runEffectiveness(this.dex.getActiveMove('burningrock')), -6, 6);
+			// Como Stealth Rock: cuenta como efecto de estado (no como ataque: Delta Stream, Tera Shell... no actúan).
+			const move = this.dex.getActiveMove('burningrock');
+			move.category = 'Status';
+			const typeMod = this.clampIntRange(pokemon.runEffectiveness(move), -6, 6);
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
+	},
+	// Rocas Eléctricas (Electrodynamics, de Music): Stealth Rock de tipo Eléctrico. A los de tipo Tierra no les afectan.
+	electricrocks: {
+		name: "Electric Rocks",
+		onSideStart(side) {
+			this.add('-sidestart', side, 'Electric Rocks');
+		},
+		onSwitchIn(pokemon) {
+			if (pokemon.hasItem('heavydutyboots')) return;
+			const move = this.dex.getActiveMove('electrodynamics');
+			move.category = 'Status';
+			if (!pokemon.runImmunity(move)) return;
+			const typeMod = this.clampIntRange(pokemon.runEffectiveness(move), -6, 6);
+			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
+		},
+	},
+	// Raider (Animero): cuántas veces ha actuado ya sobre este Pokémon (máximo 2). Se pierde al cambiar.
+	ssbxraider: {
+		name: "SSBX Raider",
+		noCopy: true,
 	},
 	// Confusión: con Lucy in the sky with diamonds no se golpea ni se le pasa (el +15% está en la habilidad).
 	confusion: {

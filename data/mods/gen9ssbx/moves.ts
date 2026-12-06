@@ -5,11 +5,71 @@ import { Moves as BaseMoves } from '../../moves';
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
 
-/** Rocas Ardientes (de burning rock) también se quitan con Rapid Spin, Mortal Spin, Defog y Tidy Up. */
+/** Trampas de rocas custom: Rocas Ardientes (burning rock) y Rocas Eléctricas (Electrodynamics). */
+const SSBX_ROCKS: [string, string][] = [['burningrocks', 'Burning Rocks'], ['electricrocks', 'Electric Rocks']];
+/** Las rocas custom también se quitan con Rapid Spin, Mortal Spin, Defog y Tidy Up. */
 function removeBurningRocks(battle: Battle, side: Side, ...from: string[]) {
-	if (!side.removeSideCondition('burningrocks')) return false;
-	battle.add('-sideend', side, 'Burning Rocks', ...from);
-	return true;
+	let removed = false;
+	for (const [id, name] of SSBX_ROCKS) {
+		if (!side.removeSideCondition(id)) continue;
+		battle.add('-sideend', side, name, ...from);
+		removed = true;
+	}
+	return removed;
+}
+
+/** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
+const DRACONIDS_UPGRADES: { [id: string]: string } = {
+	peck: 'dragonascent', flamewheel: 'vcreate', tackle: 'extremespeed', bulldoze: 'earthquake',
+};
+/**
+ * Draconids' Fervent Wish: cuenta las curaciones de Wish (hacen falta 2) y de Healing Wish / Lunar Dance (basta 1)
+ * que han funcionado (salen en el registro). Al llegar, megaevoluciona y mejora sus ataques.
+ */
+export function ssbxFerventWish(battle: Battle, pokemon: Pokemon, kind: 'wish' | 'healingwish') {
+	if (!pokemon.hp || !pokemon.isActive || pokemon.m.ssbxDraconidsDone) return;
+	if (!pokemon.hasAbility('draconidsferventwish')) return;
+	pokemon.m.ssbxDraconids = (pokemon.m.ssbxDraconids || 0) + (kind === 'wish' ? 1 : 2);
+	if (pokemon.m.ssbxDraconids < 2) {
+		battle.add('-activate', pokemon, "ability: Draconids' Fervent Wish", '[ssbxmsg] wishcount');
+		return;
+	}
+	pokemon.m.ssbxDraconidsDone = true;
+	battle.add('-activate', pokemon, "ability: Draconids' Fervent Wish", '[ssbxmsg] wishmega');
+	const mega = battle.dex.species.get('Rayquaza-Mega');
+	if (pokemon.species.id === 'rayquaza') {
+		pokemon.formeChange(mega, battle.dex.abilities.get('draconidsferventwish'), true);
+	}
+	// Ataques mejorados (también los de base, para que se mantengan al cambiar). Los PP se conservan en proporción.
+	const renamed: { [from: string]: string } = {};
+	for (const slots of [pokemon.moveSlots, pokemon.baseMoveSlots]) {
+		for (const [i, slot] of slots.entries()) {
+			const to = DRACONIDS_UPGRADES[slot.id];
+			if (!to) continue;
+			const move = battle.dex.moves.get(to);
+			const maxpp = slot.maxpp === 1 ? 1 : (move.noPPBoosts ? move.pp : move.pp * 8 / 5);
+			const pp = slot.maxpp ? Math.ceil(maxpp * slot.pp / slot.maxpp) : maxpp;
+			slots[i] = { ...slot, move: move.name, id: move.id, pp, maxpp };
+			renamed[slot.id] = move.id;
+		}
+	}
+	// Si estaba bloqueado en uno (Choice, Encore, Disable), pasa a ser el mejorado.
+	for (const volatile of ['choicelock', 'encore', 'disable']) {
+		const state = pokemon.volatiles[volatile];
+		if (state?.move && renamed[state.move]) state.move = renamed[state.move];
+	}
+	if (pokemon.lastMove && renamed[pokemon.lastMove.id]) pokemon.lastMove = battle.dex.getActiveMove(renamed[pokemon.lastMove.id]);
+}
+
+/** Electrodynamics (Music): el tipo secundario del usuario pasa a ser Eléctrico (Aurorus: Roca/Eléctrico) para siempre. */
+function electrodynamicsType(battle: Battle, source: Pokemon) {
+	if (!source.hp || source.terastallized) return;
+	const types = source.getTypes(true);
+	const next = types[0] === 'Electric' || types[0] === '???' ? ['Electric'] : [types[0], 'Electric'];
+	if (next.join('/') === types.join('/') || !source.setType(next)) return;
+	// Lo aplica de nuevo la regla "SSB X Sets" cada vez que vuelve a entrar.
+	source.m.ssbxTypes = next;
+	battle.add('-start', source, 'typechange', next.join('/'), '[from] move: Electrodynamics');
 }
 
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
@@ -451,14 +511,59 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: { snatch: 1, heal: 1 },
 		onHit(pokemon) {
-			if (pokemon.getItem().isBerry) pokemon.eatItem(true);
-			this.heal(pokemon.baseMaxhp / 4, pokemon, pokemon);
-			if (pokemon.item) return;
-			const berry = this.sample(['petayaberry', 'apicotberry', 'ganlonberry']);
-			if (pokemon.setItem(berry)) this.add('-item', pokemon, pokemon.getItem(), '[from] move: MM..FOOD');
+			// Si lleva baya se la come (hace efecto aunque no le toque). Si no puede comérsela (Magic Room, Embargo...),
+			// se pierde igual: el movimiento consiste en comérsela.
+			const held = pokemon.getItem();
+			if (held.isBerry && !pokemon.eatItem(true)) {
+				pokemon.setItem('');
+				this.add('-enditem', pokemon, held.name, '[from] move: MM..FOOD');
+			}
+			const healed = this.heal(pokemon.baseMaxhp / 4, pokemon, pokemon);
+			// Baya nueva siempre que no tenga objeto (ya se la había comido, se la quitaron con Knock Off, Thief...).
+			let gotBerry = false;
+			if (!pokemon.item) {
+				const berry = this.sample(['petayaberry', 'apicotberry', 'ganlonberry']);
+				if (pokemon.setItem(berry)) {
+					this.add('-item', pokemon, pokemon.getItem(), '[from] move: MM..FOOD');
+					gotBerry = true;
+				}
+			}
+			if (!healed && !gotBerry && !held.isBerry) return false;
 		},
 		target: "self",
 		type: "Poison",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Music
+	electrodynamics: {
+		num: -2019,
+		accuracy: 95,
+		basePower: 60,
+		category: "Special",
+		name: "Electrodynamics",
+		shortDesc: "Pone Rocas Eléctricas (Stealth Rock de tipo Eléctrico) y el usuario pasa a ser de tipo Roca/Eléctrico.",
+		desc: "Si golpea, pone Rocas Eléctricas en el campo rival (como Stealth Rock, pero con la tabla de tipos del tipo " +
+			"Eléctrico: no afectan a los de tipo Tierra) y el tipo secundario del usuario pasa a ser Eléctrico (Aurorus " +
+			"queda Roca/Eléctrico) aunque cambie.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onAfterHit(target, source, move) {
+			if (!move.hasSheerForce && source.hp) {
+				for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('electricrocks', source);
+			}
+			electrodynamicsType(this, source);
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			if (!move.hasSheerForce && source.hp) {
+				for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('electricrocks', source);
+			}
+			electrodynamicsType(this, source);
+		},
+		target: "normal",
+		type: "Electric",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -481,7 +586,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Custom",
 	},
 
-	// Quitar Rocas Ardientes (burning rock) igual que el resto de trampas.
+	// Quitar las rocas custom igual que el resto de trampas.
 	rapidspin: {
 		inherit: true,
 		onAfterHit(target, pokemon, move) {
@@ -528,25 +633,82 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			return (BaseMoves.tidyup as any).onHit.call(this, pokemon, target, move) || removed;
 		},
 	},
+	// Draconids' Fervent Wish: estas curaciones cuentan (solo si funcionan, es decir, si salen en el registro).
+	wish: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.wish.condition as any),
+			onEnd(target: Pokemon) {
+				if (target && !target.fainted) {
+					const damage = this.heal(this.effectState.hp, target, target);
+					if (damage) {
+						this.add('-heal', target, target.getHealth, '[from] move: Wish', '[wisher] ' + this.effectState.source.name);
+						ssbxFerventWish(this, target, 'wish');
+					}
+				}
+			},
+		},
+	},
+	healingwish: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.healingwish.condition as any),
+			onSwap(target: Pokemon) {
+				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
+					target.heal(target.maxhp);
+					target.clearStatus();
+					this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
+					target.side.removeSlotCondition(target, 'healingwish');
+					ssbxFerventWish(this, target, 'healingwish');
+				}
+			},
+		},
+	},
+	lunardance: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.lunardance.condition as any),
+			onSwap(target: Pokemon) {
+				if (
+					!target.fainted && (
+						target.hp < target.maxhp ||
+						target.status ||
+						target.moveSlots.some(moveSlot => moveSlot.pp < moveSlot.maxpp)
+					)
+				) {
+					target.heal(target.maxhp);
+					target.clearStatus();
+					for (const moveSlot of target.moveSlots) {
+						moveSlot.pp = moveSlot.maxpp;
+					}
+					this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
+					target.side.removeSlotCondition(target, 'lunardance');
+					ssbxFerventWish(this, target, 'healingwish');
+				}
+			},
+		},
+	},
 	courtchange: {
 		inherit: true,
 		onHitField(target, source, move) {
-			// Intercambia también las Rocas Ardientes (solo en combates de 2 lados).
+			// Intercambia también las rocas custom (solo en combates de 2 lados).
 			let swapped = false;
 			if (this.gameType !== 'freeforall') {
-				const mine = source.side.sideConditions['burningrocks'];
-				const theirs = source.side.foe.sideConditions['burningrocks'];
-				delete source.side.sideConditions['burningrocks'];
-				delete source.side.foe.sideConditions['burningrocks'];
-				if (mine) {
-					source.side.foe.sideConditions['burningrocks'] = mine;
-					mine.target = source.side.foe;
+				for (const [id] of SSBX_ROCKS) {
+					const mine = source.side.sideConditions[id];
+					const theirs = source.side.foe.sideConditions[id];
+					delete source.side.sideConditions[id];
+					delete source.side.foe.sideConditions[id];
+					if (mine) {
+						source.side.foe.sideConditions[id] = mine;
+						mine.target = source.side.foe;
+					}
+					if (theirs) {
+						source.side.sideConditions[id] = theirs;
+						theirs.target = source.side;
+					}
+					if (mine || theirs) swapped = true;
 				}
-				if (theirs) {
-					source.side.sideConditions['burningrocks'] = theirs;
-					theirs.target = source.side;
-				}
-				swapped = !!(mine || theirs);
 			}
 			const result = (BaseMoves.courtchange as any).onHitField.call(this, target, source, move);
 			if (result === false && swapped) {

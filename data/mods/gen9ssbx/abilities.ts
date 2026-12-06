@@ -4,7 +4,7 @@ const GAMBLER_MOVES = [
 	'growl', 'harden', 'metronome', 'lunardance', 'attract', 'forestscurse', 'holdhands', 'grudge', 'healingwish',
 ];
 /** Trampas que hacen daño al entrar (Glitch cura en vez de dañar). */
-const DAMAGE_HAZARDS = ['stealthrock', 'spikes', 'gmaxsteelsurge', 'burningrocks'];
+const DAMAGE_HAZARDS = ['stealthrock', 'spikes', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
 /** Climas que pueden sustituir a Ice Age. */
 const ICE_AGE_BREAKERS = ['desolateland', 'primordialsea', 'deltastream'];
 
@@ -23,6 +23,26 @@ function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: Act
 	battle.addMove('-anim', pokemon, move.name, target);
 	return false;
 }
+/** Raider: anula (Disable) un ataque al azar del rival que tenga PP. */
+function raiderDisable(battle: Battle, target: Pokemon, source: Pokemon) {
+	if (target.volatiles['disable']) return false;
+	const slots = target.moveSlots.filter(slot => slot.pp > 0 && slot.id !== 'struggle');
+	if (!slots.length) return false;
+	// Disable anula el último movimiento usado: se le hace creer que el último es el elegido al azar.
+	const lastMove = target.lastMove;
+	target.lastMove = battle.dex.getActiveMove(battle.sample(slots).id);
+	const ok = target.addVolatile('disable', source, battle.dex.abilities.get('raider'));
+	target.lastMove = lastMove;
+	return !!ok;
+}
+/** Raider: le quita el objeto al rival (el efecto de Knock Off, sin el ataque). */
+function raiderItem(battle: Battle, target: Pokemon, source: Pokemon) {
+	const item = target.takeItem(source);
+	if (!item) return false;
+	battle.add('-enditem', target, item.name, '[from] ability: Raider', `[of] ${source}`);
+	return true;
+}
+
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
 	// Ngolatria
 	novemberrain: {
@@ -564,6 +584,169 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: {},
 		num: -1023,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// francofrancofranco. La cuenta y la megaevolución están en moves.ts (ssbxFerventWish), que la llaman Wish,
+	// Healing Wish y Lunar Dance cuando curan.
+	draconidsferventwish: {
+		shortDesc: "Tras recibir 2 Wish o 1 Healing Wish/Lunar Dance que funcionen: megaevoluciona y mejora sus ataques.",
+		desc: "Al recibir con éxito 2 Wish, o 1 Healing Wish o Lunar Dance (con éxito = sale en el registro: no cuenta si " +
+			"estaba al 100% de PS, sin estado y, con Lunar Dance, sin PP gastados), megaevoluciona y sus ataques mejoran: " +
+			"Peck → Dragon Ascent, Flame Wheel → V-create, Tackle → Extreme Speed, Bulldoze → Earthquake.",
+		name: "Draconids' Fervent Wish",
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		num: -1024,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// DYA
+	uncegarroamego: {
+		shortDesc: "Al entrar roba los cambios de stats del rival (subidas y bajadas) y pasa a ser de su tipo principal.",
+		name: "Un Cegarro Amego",
+		onStart(pokemon) {
+			const foe = pokemon.foes().find(p => p.hp) || null;
+			if (!foe) return;
+			const stolen: SparseBoostsTable = {};
+			let any = false;
+			let stat: BoostID;
+			for (stat in foe.boosts) {
+				if (!foe.boosts[stat]) continue;
+				stolen[stat] = foe.boosts[stat];
+				any = true;
+			}
+			// Saca la navaja (animación en el cliente) y, si el rival tenía cambios de stats, se los roba.
+			this.add('-activate', pokemon, 'ability: Un Cegarro Amego', `[of] ${foe}`, `[ssbxmsg] ${any ? 'cegarro,steal' : 'cegarro'}`);
+			if (any) {
+				foe.clearBoosts();
+				this.add('-clearboost', foe, '[silent]');
+				this.boost(stolen, pokemon, pokemon, null, true, true);
+			}
+			const type = foe.getTypes()[0];
+			if (type && type !== '???' && !pokemon.terastallized && pokemon.getTypes().join() !== type && pokemon.setType(type)) {
+				this.add('-start', pokemon, 'typechange', type, '[from] ability: Un Cegarro Amego');
+			}
+		},
+		flags: {},
+		num: -1025,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Ezpark
+	tevoyarobar: {
+		shortDesc: "Respondón (Contrary). Si el rival está a la mitad de PS o menos: sus ataques +1 prioridad y x2 daño.",
+		desc: "Siempre tiene el efecto de Respondón (Contrary): los cambios de stats le afectan al revés. Además, si el " +
+			"rival está a la mitad de sus PS o menos, sus ataques tienen +1 de prioridad y hacen el doble de daño.",
+		name: "Te voy a robar",
+		// Respondón
+		onChangeBoost(boost, target, source, effect) {
+			if (effect && effect.id === 'zpower') return;
+			let i: BoostID;
+			for (i in boost) {
+				boost[i]! *= -1;
+			}
+		},
+		onModifyPriority(priority, pokemon, target, move) {
+			if (move.category === 'Status') return;
+			const foe = target && target !== pokemon ? target : pokemon.foes().find(p => p.hp);
+			if (foe && foe.hp * 2 <= foe.maxhp) return priority + 1;
+		},
+		onModifyMove(move, pokemon, target) {
+			(move as any).ssbxRobar = false;
+			if (move.category === 'Status' || !target || target === pokemon || target.isAlly(pokemon)) return;
+			if (!target.hp || target.hp * 2 > target.maxhp) return;
+			(move as any).ssbxRobar = true;
+			this.add('-activate', pokemon, 'ability: Te voy a robar', `[of] ${target}`, '[ssbxmsg] robar', `[ssbxmove] ${move.name}`);
+		},
+		onBasePowerPriority: 21,
+		onBasePower(basePower, attacker, defender, move) {
+			// Al atacar lo decide onModifyMove; en la potencia que enseña el tooltip, la vida actual del rival.
+			let robar = (move as any).ssbxRobar;
+			if (robar === undefined) robar = defender && defender !== attacker && defender.hp * 2 <= defender.maxhp;
+			if (robar) return this.chainModify(2);
+		},
+		flags: { breakable: 1 },
+		num: -1026,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// SoyProYeah
+	wonderofu: {
+		shortDesc: "Sus debilidades son resistencias (trampas incluidas). Cada 3 golpes recibidos: Future Sight neutro.",
+		desc: "Todas sus debilidades pasan a ser resistencias (x2 → x0.5, x4 → x0.25), también con las trampas. Cada 3 " +
+			"golpes de ataque recibidos (cada golpe de un multigolpe cuenta; los de estado no) lanza un Future Sight al " +
+			"Pokémon que le ha dado el tercero: hace daño neutro a todos los tipos (también a los de tipo Siniestro) y " +
+			"tiene STAB si el usuario es de tipo Psíquico. La cuenta vuelve a 0 al cambiar.",
+		name: "Wonder of U",
+		onEffectiveness(typeMod, target, type, move) {
+			if (!target || !move) return;
+			const types = target.getTypes();
+			// Se mira la eficacia total (no tipo a tipo) y se corrige al llegar al último tipo.
+			if (type !== types[types.length - 1]) return;
+			let total = 0;
+			for (const t of types) {
+				total += this.singleEvent('Effectiveness', move, null, target, t, move, this.dex.getEffectiveness(move, t));
+			}
+			if (total <= 0) return;
+			return typeMod - 2 * total;
+		},
+		onDamagingHit(damage, target, source, move) {
+			if (!source || source === target || move.category === 'Status') return;
+			this.effectState.hits = (this.effectState.hits || 0) + 1;
+			if (this.effectState.hits < 3) return;
+			this.effectState.hits = 0;
+			if (!target.hp || !source.isActive) return;
+			if (!source.side.addSlotCondition(source, 'futuremove')) return;
+			Object.assign(source.side.slotConditions[source.position]['futuremove'], {
+				move: 'futuresight',
+				source: target,
+				moveData: {
+					id: 'futuresight',
+					name: "Future Sight",
+					accuracy: 100,
+					basePower: 120,
+					category: "Special",
+					priority: 0,
+					flags: { futuremove: 1 },
+					// Daño neutro a todos los tipos, también a los de tipo Siniestro.
+					ignoreImmunity: true,
+					onEffectiveness() {
+						return 0;
+					},
+					effectType: 'Move',
+					type: 'Psychic',
+				},
+			});
+			this.add('-activate', target, 'ability: Wonder of U');
+			this.add('-start', target, 'move: Future Sight');
+		},
+		flags: { breakable: 1 },
+		num: -1027,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Animero
+	raider: {
+		shortDesc: "Tras golpear: anula un ataque al azar del rival o le quita el objeto. Máx. 2 veces por rival hasta que cambie.",
+		name: "Raider",
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (!move || move.category === 'Status' || !move.hitTargets) return;
+			for (const foe of move.hitTargets) {
+				if (!foe.hp || !foe.isActive || foe.isAlly(source)) continue;
+				const state = foe.volatiles['ssbxraider'] || (foe.addVolatile('ssbxraider') && foe.volatiles['ssbxraider']);
+				if (!state || (state.count || 0) >= 2) continue;
+				// Al azar entre los dos efectos; si el que toca no puede (ya anulado, sin objeto...), el otro.
+				const tries = this.randomChance(1, 2) ? ['disable', 'item'] : ['item', 'disable'];
+				for (const effect of tries) {
+					if (effect === 'disable' ? raiderDisable(this, foe, source) : raiderItem(this, foe, source)) {
+						state.count = (state.count || 0) + 1;
+						break;
+					}
+				}
+			}
+		},
+		flags: {},
+		num: -1028,
 		gen: 9,
 		isNonstandard: "Custom",
 	},
