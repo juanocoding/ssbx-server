@@ -6,10 +6,10 @@ import { ssbxSetOf } from "./rulesets";
  * ataque (tienen onModifyType: Dragonize, Pixilate, Refrigerate, Arctic Resilience...). Si el usuario es el
  * propio dueño, su habilidad ya actúa sola.
  */
-function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon) {
+function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon): AnyObject | null {
 	const owner = (move as any).ssbxOwner as Pokemon | undefined;
 	if (!owner || owner === user) return null;
-	const ability = battle.dex.abilities.get(owner.baseAbility);
+	const ability: AnyObject = battle.dex.abilities.get(owner.baseAbility);
 	return typeof ability.onModifyType === 'function' ? ability : null;
 }
 
