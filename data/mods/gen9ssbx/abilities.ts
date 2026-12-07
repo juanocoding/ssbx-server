@@ -44,6 +44,17 @@ function raiderItem(battle: Battle, target: Pokemon, source: Pokemon) {
 }
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	// La Hemorragia solo se cura con Lum Berry: Natural Cure no la quita (ni lo anuncia).
+	naturalcure: {
+		inherit: true,
+		onSwitchOut(pokemon) {
+			if (!pokemon.status || pokemon.status === 'hem') return;
+			if (pokemon.showCure === undefined) pokemon.showCure = true;
+			if (pokemon.showCure) this.add('-curestatus', pokemon, pokemon.status, '[from] ability: Natural Cure', '[silent]');
+			pokemon.clearStatus();
+			if (!pokemon.showCure) pokemon.showCure = undefined;
+		},
+	},
 	// Ngolatria
 	novemberrain: {
 		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock), insustituible. Los demás pesan el doble.",

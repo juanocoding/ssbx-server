@@ -142,12 +142,16 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 75,
 		category: "Physical",
 		name: "Cuervopunzada",
-		shortDesc: "Siempre es crítico. El usuario cambia a otro miembro del equipo.",
-		pp: 24,
+		shortDesc: "El usuario cambia a otro miembro del equipo. Causa Hemorragia al rival.",
+		desc: "El usuario cambia a otro miembro del equipo. El rival queda con Hemorragia (estado como quemadura o " +
+			"parálisis): por debajo del 50% de PS los ataques que recibe son crítico el 50% de las veces, y siempre si " +
+			"el ataque o el atacante suben el ratio de crítico. Solo se cura con Lum Berry (Psycho Shift y Betrayal " +
+			"la pasan).",
+		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
-		flags: { contact: 1, protect: 1, mirror: 1 },
-		willCrit: true,
+		flags: { contact: 1, protect: 1, mirror: 1, slicing: 1 },
+		secondary: { chance: 100, status: 'hem' },
 		selfSwitch: true,
 		target: "normal",
 		type: "Flying",

@@ -38,8 +38,29 @@ function ssbxBasePowers(pokemon: Pokemon) {
 	return out;
 }
 
+/** Lo único que quita la Hemorragia: Lum Berry, o pasarla al rival con Psycho Shift o Betrayal. */
+const HEM_CURES = ['lumberry', 'psychoshift', 'betrayal'];
+// (La cura de Psycho Shift va en su "self", que no tiene id: por eso también se mira el movimiento en curso.)
+const hemLocked = (pokemon: Pokemon) => pokemon.status === 'hem' &&
+	!HEM_CURES.includes(pokemon.battle.effect?.id) && !HEM_CURES.includes(pokemon.battle.activeMove?.id as string);
+
 /** Añadidos a Pokemon (los tipos de ModdedBattlePokemon no incluyen getSwitchRequestData). */
 const ssbxPokemon: any = {
+	// Hemorragia: ninguna otra cura la quita (Heal Bell, Shed Skin, Rest, Healing Wish...) ni otro estado la sustituye.
+	setStatus(this: Pokemon, status: string | Condition, source?: Pokemon | null, sourceEffect?: Effect | null,
+		ignoreImmunities?: boolean) {
+		const id = typeof status === 'string' ? this.battle.toID(status) : status.id;
+		if (id !== 'hem' && hemLocked(this)) return false;
+		return Object.getPrototypeOf(this).setStatus.call(this, status, source, sourceEffect, ignoreImmunities);
+	},
+	cureStatus(this: Pokemon, silent?: boolean) {
+		if (hemLocked(this)) return false;
+		return Object.getPrototypeOf(this).cureStatus.call(this, silent);
+	},
+	clearStatus(this: Pokemon) {
+		if (hemLocked(this)) return false;
+		return Object.getPrototypeOf(this).clearStatus.call(this);
+	},
 	/** tesis: tras usarlo 3 veces, los movimientos del usuario no gastan PP (Pressure, Spite, etc. tampoco quitan). */
 	deductPP(this: Pokemon, move: string | Move, amount?: number | null, target?: Pokemon | null | false) {
 		if (!this.m.ssbxInfinitePP) return Object.getPrototypeOf(this).deductPP.call(this, move, amount, target);

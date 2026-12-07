@@ -14,6 +14,28 @@ function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon): 
 }
 
 export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true } } = {
+	// Hemorragia (Cuervopunzada, +juano): estado como quemadura o parálisis (uno a la vez). Por debajo del 50% de PS,
+	// los ataques que recibe son crítico la mitad de las veces y, si el ataque o el atacante suben el ratio de
+	// crítico (Focus Energy, Scope Lens, Night Slash, Super Luck...), siempre. Solo la quita Lum Berry (o pasarla
+	// con Psycho Shift o Betrayal): ver ssbxPokemon en scripts.ts.
+	hem: {
+		name: 'hem',
+		effectType: 'Status',
+		onStart(target, source, sourceEffect) {
+			if (sourceEffect?.effectType === 'Ability') {
+				this.add('-status', target, 'hem', '[from] ability: ' + sourceEffect.name, `[of] ${source}`);
+			} else {
+				this.add('-status', target, 'hem');
+			}
+		},
+		// Después de todo lo demás (Focus Energy, Super Luck...), para saber si el ratio ya estaba subido.
+		onSourceModifyCritRatioPriority: -100,
+		onSourceModifyCritRatio(critRatio, attacker, defender) {
+			if (critRatio <= 0 || defender.hp * 2 >= defender.maxhp) return;
+			// Índices de la tabla de críticos de gen 9: 3 = 1/2, 4 = siempre.
+			return critRatio > 1 ? 4 : 3;
+		},
+	} as ModdedConditionData, // (los tipos no conocen onSourceModifyCritRatioPriority, pero el simulador sí lo usa)
 	// Lluvia pesada de November Rain: dura 5 turnos (8 con Damp Rock), funciona como la lluvia
 	// normal (Agua x1.5, Fuego x0.5, y todo lo que mira la lluvia: Thunder, Hurricane, Weather Ball,
 	// Swift Swim...), ningún otro clima la puede sustituir mientras dura y duplica el peso de los
