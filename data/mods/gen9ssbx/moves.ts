@@ -190,14 +190,15 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 85,
 		category: "Physical",
 		name: "Betrayal",
-		shortDesc: "Al golpear pasa al rival las bajadas de stats y el estado del usuario. Si falla por precisión, el usuario cae.",
+		shortDesc: "Al golpear pasa al rival las bajadas de stats, el estado y la confusión del usuario (como Psycho Shift). Si falla por precisión, el usuario cae.",
 		pp: 24,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
 		// Se hace al calcular el daño: ya ha acertado y el Ataque del usuario cuenta sin sus bajadas.
 		onBasePower(basePower, source, target, move) {
-			if ((move as any).ssbxBetrayed) return;
+			// En el cálculo de la potencia del tooltip (scripts.ts) no se pasa nada.
+			if ((move as any).ssbxBetrayed || (this as any).ssbxBPPreview) return;
 			(move as any).ssbxBetrayed = true;
 			const drops: SparseBoostsTable = {};
 			let boost: BoostID;
@@ -211,10 +212,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				this.add('-clearnegativeboost', source, '[from] move: Betrayal');
 				this.boost(drops, target, source, move);
 			}
+			// Estado y confusión, como Psycho Shift: el usuario solo se cura si el rival los recibe.
 			const status = source.status;
-			if (status) {
-				source.cureStatus();
-				target.trySetStatus(status, source, move);
+			if (status && !target.status && target.trySetStatus(status, source, move)) source.cureStatus();
+			if (source.volatiles['confusion'] && !target.volatiles['confusion'] && target.addVolatile('confusion', source, move)) {
+				source.removeVolatile('confusion');
 			}
 		},
 		// Falla por precisión: el usuario se debilita (con Protect, inmunidades, etc. no pasa nada).
@@ -329,20 +331,45 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// +Clorodulce (PENDIENTE: el efecto no está claro, de momento solo daña)
+	// +Clorodulce
 	tesis: {
 		num: -2010,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 100,
 		category: "Special",
 		name: "tesis",
-		shortDesc: "(Efecto pendiente de aclarar: de momento solo hace daño.)",
+		shortDesc: "Supereficaz contra Fantasma, Acero y Roca. A la 3ª vez, PP infinitos. 10% por boost de quitar 25% PS.",
+		desc: "Supereficaz contra los tipos Fantasma, Acero y Roca (a los Fantasma también les da). Cuando el usuario " +
+			"lo ha usado 3 veces, recupera todos sus PP y sus movimientos ya no gastan PP en todo el combate. Al golpear, por cada subida de " +
+			"stats que tenga el usuario hay un 10% de probabilidad de quitarle al rival además un 25% de los PS que le queden.",
 		pp: 32,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, heal: 1 },
+		ignoreImmunity: { Normal: true },
+		onEffectiveness(typeMod, target, type) {
+			if (['Ghost', 'Steel', 'Rock'].includes(type)) return 1;
+		},
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (!target || target === source || !target.hp || !source.hp) return;
+			let stages = 0;
+			let stat: BoostID;
+			for (stat in source.boosts) if (source.boosts[stat] > 0) stages += source.boosts[stat];
+			if (!stages || !this.randomChance(Math.min(stages, 10), 10)) return;
+			this.add('-activate', source, 'move: tesis', `[of] ${target}`, '[ssbxmsg] tesiscut');
+			this.damage(Math.max(1, Math.floor(target.hp / 4)), target, source, move);
+		},
+		onAfterMove(source) {
+			if (source.m.ssbxInfinitePP) return;
+			source.m.ssbxTesisUses = (source.m.ssbxTesisUses || 0) + 1;
+			if (source.m.ssbxTesisUses < 3) return;
+			source.m.ssbxInfinitePP = true;
+			// Recupera los PP gastados: a partir de aquí no se gastan.
+			for (const slot of source.moveSlots) slot.pp = slot.maxpp;
+			this.add('-activate', source, 'move: tesis', '[ssbxmsg] tesispp');
+		},
 		target: "normal",
-		type: "Dark",
+		type: "Normal",
 		gen: 9,
 		isNonstandard: "Custom",
 	},

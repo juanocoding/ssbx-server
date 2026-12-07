@@ -13,6 +13,8 @@ function ssbxBasePowers(pokemon: Pokemon) {
 	const out: { [id: string]: number } = {};
 	const logLength = battle.log.length;
 	const seed = battle.prng.getSeed();
+	// Los efectos que cambian el combate al calcular la potencia (Betrayal) miran esto para no hacer nada.
+	(battle as any).ssbxBPPreview = true;
 	try {
 		for (const slot of pokemon.moveSlots) {
 			if (BP_PREVIEW_SKIP.includes(slot.id)) continue;
@@ -29,6 +31,7 @@ function ssbxBasePowers(pokemon: Pokemon) {
 			} catch {}
 		}
 	} finally {
+		(battle as any).ssbxBPPreview = false;
 		battle.log.length = logLength;
 		battle.prng.setSeed(seed);
 	}
@@ -37,6 +40,15 @@ function ssbxBasePowers(pokemon: Pokemon) {
 
 /** Añadidos a Pokemon (los tipos de ModdedBattlePokemon no incluyen getSwitchRequestData). */
 const ssbxPokemon: any = {
+	/** tesis: tras usarlo 3 veces, los movimientos del usuario no gastan PP (Pressure, Spite, etc. tampoco quitan). */
+	deductPP(this: Pokemon, move: string | Move, amount?: number | null, target?: Pokemon | null | false) {
+		if (!this.m.ssbxInfinitePP) return Object.getPrototypeOf(this).deductPP.call(this, move, amount, target);
+		const ppData = this.getMoveData(move);
+		if (!ppData) return 0;
+		ppData.used = true;
+		// Al usar un movimiento (sin cantidad) cuenta como gastado para que no falle; lo demás no quita nada.
+		return amount ? 0 : 1;
+	},
 	// Potencia real de cada ataque (ver ssbxBasePowers), solo para el Pokémon en el campo y al elegir movimiento.
 	getSwitchRequestData(this: Pokemon, forAlly?: boolean) {
 		const data = Object.getPrototypeOf(this).getSwitchRequestData.call(this, forAlly);

@@ -145,17 +145,10 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 				return null;
 			}
 		},
-		// Los ataques de tipo Agua pasan a ser de tipo Hielo con un 20% más de potencia.
+		// Los ataques de tipo Agua pasan a ser de tipo Hielo (sin cambio de potencia).
 		onModifyTypePriority: -2,
 		onModifyType(move) {
-			if (move.type === 'Water' && move.category !== 'Status') {
-				move.type = 'Ice';
-				(move as any).ssbxIceAge = true;
-			}
-		},
-		onBasePowerPriority: 6,
-		onBasePower(basePower, attacker, defender, move) {
-			if ((move as any).ssbxIceAge) return this.chainModify([4915, 4096]);
+			if (move.type === 'Water' && move.category !== 'Status') move.type = 'Ice';
 		},
 		// Los de tipo Hielo: x1.5 de Defensa (como con nieve).
 		onModifyDefPriority: 10,

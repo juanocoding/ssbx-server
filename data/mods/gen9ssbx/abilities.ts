@@ -361,10 +361,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// +daniel UX mur
 	iceage: {
-		shortDesc: "Al entrar pone Ice Age mientras esté en el campo: sin Fuego, Agua pasa a Hielo x1.2, Hielo x1.5 Def.",
+		shortDesc: "Al entrar pone Ice Age mientras esté en el campo: sin Fuego, Agua pasa a Hielo, Hielo x1.5 Def.",
 		desc: "Al entrar pone el clima Ice Age, que dura mientras este Pokémon siga en el campo (como Desolate Land). " +
 			"Ice Age: no se pueden usar movimientos de tipo Fuego; los movimientos de daño de tipo Agua pasan a ser de " +
-			"tipo Hielo con un 20% más de potencia; los de tipo Hielo tienen x1.5 de Defensa. No hace daño de " +
+			"tipo Hielo (misma potencia); los de tipo Hielo tienen x1.5 de Defensa. No hace daño de " +
 			"granizo. Solo lo pueden sustituir Desolate Land, Primordial Sea (y November Rain) y Delta Stream.",
 		name: "Ice Age",
 		onStart(source) {
@@ -443,7 +443,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Bictero
 	rquiem: {
-		shortDesc: "Unaware. Al recibir un ataque, quita 3 PP al movimiento del atacante (como Eerie Spell).",
+		shortDesc: "Unaware. Al recibir un ataque, quita 2 PP más al movimiento del atacante (3 en total).",
 		name: "Réquiem",
 		onAnyModifyBoost(boosts, pokemon) {
 			const unawareUser = this.effectState.target;
@@ -465,7 +465,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			let lastMove: Move | ActiveMove | null = source.lastMove;
 			if (!lastMove || lastMove.isZ) return;
 			if (lastMove.isMax && lastMove.baseMove) lastMove = this.dex.moves.get(lastMove.baseMove);
-			const deducted = source.deductPP(lastMove.id, 3);
+			const deducted = source.deductPP(lastMove.id, 2);
 			if (!deducted) return;
 			// Primero el aviso de la habilidad y luego el de los PP, con el Pokémon que los pierde.
 			this.add('-activate', target, 'ability: Réquiem');
@@ -602,7 +602,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// DYA
 	uncegarroamego: {
-		shortDesc: "Al entrar roba los cambios de stats del rival (subidas y bajadas) y pasa a ser de su tipo principal.",
+		shortDesc: "Al entrar roba los cambios de stats del rival; si tiene dos tipos, le roba el primario y pasa a ser de ese tipo.",
+		desc: "Al entrar al campo le roba al rival sus cambios de stats (subidas y bajadas). Además, si el rival tiene " +
+			"más de un tipo, le roba el primario: el rival lo pierde y este Pokémon pasa a ser de ese tipo. Si el rival " +
+			"solo tiene un tipo, no hay cambio de tipos.",
 		name: "Un Cegarro Amego",
 		onStart(pokemon) {
 			const foe = pokemon.foes().find(p => p.hp) || null;
@@ -622,13 +625,48 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				this.add('-clearboost', foe, '[silent]');
 				this.boost(stolen, pokemon, pokemon, null, true, true);
 			}
-			const type = foe.getTypes()[0];
-			if (type && type !== '???' && !pokemon.terastallized && pokemon.getTypes().join() !== type && pokemon.setType(type)) {
+			// El tipo primario solo se roba a rivales con más de un tipo (y sin teracristalizar).
+			const foeTypes = foe.getTypes();
+			if (foeTypes.length < 2 || foe.terastallized || pokemon.terastallized) return;
+			const [type, ...rest] = foeTypes;
+			if (type === '???' || !foe.setType(rest)) return;
+			this.add('-start', foe, 'typechange', rest.join('/'), '[from] ability: Un Cegarro Amego', `[of] ${pokemon}`);
+			if (pokemon.getTypes().join() !== type && pokemon.setType(type)) {
 				this.add('-start', pokemon, 'typechange', type, '[from] ability: Un Cegarro Amego');
 			}
 		},
 		flags: {},
 		num: -1025,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Buchi
+	hawai50: {
+		shortDesc: "Recibe todos los ataques con su Defensa (también los especiales). Unaware.",
+		desc: "Al recibir un ataque, el daño se calcula siempre con su Defensa, aunque el ataque sea especial. Además " +
+			"ignora los cambios de stats del rival, como Unaware (Mold Breaker se salta la habilidad).",
+		name: "Hawai 5.0",
+		onTryHitPriority: 1,
+		onTryHit(target, source, move) {
+			if (move.category !== 'Status' && target !== source) move.overrideDefensiveStat = 'def';
+		},
+		onAnyModifyBoost(boosts, pokemon) {
+			const unawareUser = this.effectState.target;
+			if (unawareUser === pokemon) return;
+			if (unawareUser === this.activePokemon && pokemon === this.activeTarget) {
+				boosts['def'] = 0;
+				boosts['spd'] = 0;
+				boosts['evasion'] = 0;
+			}
+			if (pokemon === this.activePokemon && unawareUser === this.activeTarget) {
+				boosts['atk'] = 0;
+				boosts['def'] = 0;
+				boosts['spa'] = 0;
+				boosts['accuracy'] = 0;
+			}
+		},
+		flags: { breakable: 1 },
+		num: -1029,
 		gen: 9,
 		isNonstandard: "Custom",
 	},
