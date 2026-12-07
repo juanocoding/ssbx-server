@@ -19,10 +19,28 @@ function findSet(set: PokemonSet): SSBXSet | string {
 	return `${set.name || set.species} no es un set enviado a La cocina del SSB.`;
 }
 
+const STATS: StatID[] = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const STAT_LABELS: { [k in StatID]: string } = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
+const NEUTRAL_NATURES = ['', 'hardy', 'docile', 'serious', 'bashful', 'quirky'];
+/** "252 Atk / 4 SpD / 252 Spe" (solo las stats distintas de `skip`). */
+function spread(stats: StatsTable, skip: number) {
+	return STATS.filter(st => stats[st] !== skip).map(st => `${stats[st]} ${STAT_LABELS[st]}`).join(' / ') || 'ninguno';
+}
+/** EVs / IVs del set del jugador como tabla completa (sin EVs = 0; IV sin poner = 31, como en Showdown). */
+function fullStats(stats: Partial<StatsTable> | undefined, fill: number): StatsTable {
+	const out = {} as StatsTable;
+	for (const st of STATS) {
+		const v = stats?.[st];
+		out[st] = typeof v === 'number' && !isNaN(v) ? v : fill;
+	}
+	return out;
+}
+const sameStats = (a: StatsTable, b: StatsTable) => STATS.every(st => a[st] === b[st]);
+
 /**
- * Validador de SSB X: cada Pokémon tiene que ser un set aprobado (especie, objeto, habilidad y
- * movimientos; en los huecos "A / B" se elige una opción). Naturaleza, EVs, IVs y mote se
- * copian del set aprobado. maxLetter: solo sets de ese tier o inferiores (S=0 ... D=4).
+ * Validador de SSB X: cada Pokémon tiene que ser exactamente un set de La cocina: especie, objeto, habilidad,
+ * movimientos (en los huecos "A / B" se elige una opción), naturaleza, EVs, IVs, nivel 100 y, si el set lo
+ * fija, el género. El mote puede cambiar. maxLetter: solo sets de ese tier o inferiores (S=0 ... D=4).
  */
 export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] | null {
 	const found = findSet(set);
@@ -51,6 +69,26 @@ export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] |
 		chosen.push(options.find(o => toID(o) === userMoves[i])!);
 	}
 	if (userMoves.length > s.moves.length) problems.push(`${label} solo puede llevar ${s.moves.length} movimientos.`);
+	const nature = toID(set.nature || '');
+	const wantNature = toID(s.nature || '');
+	const bothNeutral = NEUTRAL_NATURES.includes(nature) && NEUTRAL_NATURES.includes(wantNature);
+	if (nature !== wantNature && !bothNeutral) {
+		problems.push(`${label} tiene que ser de naturaleza ${s.nature || 'neutra'} (no ${set.nature || 'sin naturaleza'}).`);
+	}
+	const evs = fullStats(set.evs, 0);
+	if (!sameStats(evs, s.evs)) {
+		problems.push(`${label} tiene que llevar estos EVs: ${spread(s.evs, 0)} (lleva ${spread(evs, 0)}).`);
+	}
+	const ivs = fullStats(set.ivs, 31);
+	if (!sameStats(ivs, s.ivs)) {
+		const want = spread(s.ivs, 31);
+		problems.push(`${label} tiene que llevar estos IVs: ${want === 'ninguno' ? 'todos a 31' : want + ' (el resto, 31)'} ` +
+			`(lleva ${spread(ivs, 31) === 'ninguno' ? 'todos a 31' : spread(ivs, 31)}).`);
+	}
+	if ((set.level || 100) !== 100) problems.push(`${label} tiene que ser nivel 100.`);
+	if (s.gender && set.gender && set.gender !== s.gender) {
+		problems.push(`${label} tiene que ser ${s.gender === 'F' ? 'hembra' : s.gender === 'M' ? 'macho' : 'sin género'}.`);
+	}
 	if (problems.length) return problems;
 	// Normaliza al set aprobado
 	set.name = s.name;
