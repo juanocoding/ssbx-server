@@ -602,37 +602,43 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// DYA
 	uncegarroamego: {
-		shortDesc: "Al entrar roba los cambios de stats del rival; si tiene dos tipos, le roba el primario y pasa a ser de ese tipo.",
-		desc: "Al entrar al campo le roba al rival sus cambios de stats (subidas y bajadas). Además, si el rival tiene " +
-			"más de un tipo, le roba el primario: el rival lo pierde y este Pokémon pasa a ser de ese tipo. Si el rival " +
-			"solo tiene un tipo, no hay cambio de tipos.",
+		shortDesc: "Al entrar roba los cambios de stats y el tipo primario del rival y pasa a ser de ese tipo.",
+		desc: "Al entrar al campo le roba al rival sus cambios de stats (subidas y bajadas) y su tipo primario: el " +
+			"rival lo pierde y este Pokémon pasa a ser de ese tipo. Si el rival solo tiene un tipo, se queda sin tipo " +
+			"(tipo ???). No roba tipos a Pokémon teracristalizados.",
 		name: "Un Cegarro Amego",
 		onStart(pokemon) {
 			const foe = pokemon.foes().find(p => p.hp) || null;
 			if (!foe) return;
 			const stolen: SparseBoostsTable = {};
-			let any = false;
+			let anyBoost = false;
 			let stat: BoostID;
 			for (stat in foe.boosts) {
 				if (!foe.boosts[stat]) continue;
 				stolen[stat] = foe.boosts[stat];
-				any = true;
+				anyBoost = true;
 			}
-			// Saca la navaja (animación en el cliente) y, si el rival tenía cambios de stats, se los roba.
-			this.add('-activate', pokemon, 'ability: Un Cegarro Amego', `[of] ${foe}`, `[ssbxmsg] ${any ? 'cegarro,steal' : 'cegarro'}`);
-			if (any) {
+			// Siempre roba el tipo primario; si el rival solo tenía ese, se queda sin tipo (???).
+			const [type, ...rest] = foe.getTypes();
+			const stealType = !!type && type !== '???' && !foe.terastallized && !pokemon.terastallized;
+			if (!anyBoost && !stealType) return;
+			// Un solo aviso (y una sola animación de la navaja) con todo lo que hace; el resto de líneas van sin "[from]".
+			const msgs = ['cegarro'];
+			if (anyBoost) msgs.push('steal');
+			if (stealType) msgs.push('typesteal');
+			this.add('-activate', pokemon, 'ability: Un Cegarro Amego', `[of] ${foe}`, `[ssbxmsg] ${msgs.join(',')}`,
+				...(stealType ? [`[ssbxeffect] ${type}`] : []));
+			if (anyBoost) {
 				foe.clearBoosts();
 				this.add('-clearboost', foe, '[silent]');
-				this.boost(stolen, pokemon, pokemon, null, true, true);
+				// Efecto que no es la habilidad, para que el sim no vuelva a anunciarla con "-ability ... boost".
+				this.boost(stolen, pokemon, pokemon, this.dex.conditions.get('ssbxcegarrosteal'), true, true);
 			}
-			// El tipo primario solo se roba a rivales con más de un tipo (y sin teracristalizar).
-			const foeTypes = foe.getTypes();
-			if (foeTypes.length < 2 || foe.terastallized || pokemon.terastallized) return;
-			const [type, ...rest] = foeTypes;
-			if (type === '???' || !foe.setType(rest)) return;
-			this.add('-start', foe, 'typechange', rest.join('/'), '[from] ability: Un Cegarro Amego', `[of] ${pokemon}`);
+			if (!stealType) return;
+			const foeTypes = rest.length ? rest : ['???'];
+			if (foe.setType(foeTypes)) this.add('-start', foe, 'typechange', foeTypes.join('/'));
 			if (pokemon.getTypes().join() !== type && pokemon.setType(type)) {
-				this.add('-start', pokemon, 'typechange', type, '[from] ability: Un Cegarro Amego');
+				this.add('-start', pokemon, 'typechange', type);
 			}
 		},
 		flags: {},
