@@ -164,11 +164,21 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// GGius
 	plantera: {
-		shortDesc: "Al final de cada turno usa Leech Seed (sin fallar) sobre un rival al azar que no esté ya plantado.",
+		shortDesc: "Leech Seed sin fallar cada 2 turnos; bajo el 50% de PS, cada turno y Planta neutro a sus resistencias.",
+		desc: "Al final de cada 2 turnos en el campo usa Leech Seed (sin fallar) sobre un rival que no esté ya plantado; " +
+			"si sale del campo, la cuenta empieza de nuevo. Mientras tenga menos del 50% de PS lo usa al final de todos " +
+			"los turnos y sus movimientos de tipo Planta son neutros contra los tipos Volador, Fuego, Dragón, Acero y " +
+			"Bicho. Si vuelve a tener el 50% o más, vuelve al estado inicial (cada 2 turnos, contando desde cero).",
 		name: "Plantera",
 		onResidualOrder: 29,
 		onResidual(pokemon) {
 			if (!pokemon.hp || !pokemon.isActive) return;
+			const low = pokemon.hp * 2 < pokemon.maxhp;
+			// Al recuperar el 50% vuelve al estado inicial: la cuenta de 2 turnos empieza otra vez.
+			if (!low && this.effectState.low) this.effectState.turns = 0;
+			this.effectState.low = low;
+			this.effectState.turns = (this.effectState.turns || 0) + 1;
+			if (!low && this.effectState.turns % 2) return;
 			const target = randomFoe(pokemon, foe => !foe.volatiles['leechseed'] && !foe.hasType('Grass'));
 			if (!target) return;
 			const move = this.dex.getActiveMove('leechseed');
@@ -176,8 +186,15 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			this.actions.useMove(move, pokemon, { target });
 		},
 		// Aviso silencioso al entrar: el cliente le pone detrás la imagen de Plantera, transparente como un aura.
+		// La cuenta de turnos va en el estado de la habilidad, que se crea de nuevo cada vez que entra.
 		onStart(pokemon) {
 			this.add('-activate', pokemon, 'ability: Plantera', '[silent]');
+		},
+		// Bajo el 50% de PS: sus movimientos de Planta no son poco eficaces contra estos tipos (se mira tipo a tipo).
+		onAnyEffectiveness(typeMod, target, type, move) {
+			const user = this.effectState.target as Pokemon;
+			if (this.activePokemon !== user || move.type !== 'Grass' || user.hp * 2 >= user.maxhp) return;
+			if (typeMod < 0 && ['Flying', 'Fire', 'Dragon', 'Steel', 'Bug'].includes(type)) return 0;
 		},
 		flags: {},
 		num: -1006,

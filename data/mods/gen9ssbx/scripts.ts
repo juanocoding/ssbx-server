@@ -61,7 +61,7 @@ const ssbxPokemon: any = {
 		if (hemLocked(this)) return false;
 		return Object.getPrototypeOf(this).clearStatus.call(this);
 	},
-	/** tesis: tras usarlo 3 veces, los movimientos del usuario no gastan PP (Pressure, Spite, etc. tampoco quitan). */
+	/** Thesis: tras usarlo 3 veces, los movimientos del usuario no gastan PP (Pressure, Spite, etc. tampoco quitan). */
 	deductPP(this: Pokemon, move: string | Move, amount?: number | null, target?: Pokemon | null | false) {
 		if (!this.m.ssbxInfinitePP) return Object.getPrototypeOf(this).deductPP.call(this, move, amount, target);
 		const ppData = this.getMoveData(move);

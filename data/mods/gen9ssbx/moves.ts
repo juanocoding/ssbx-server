@@ -335,13 +335,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// +Clorodulce
-	tesis: {
+	// +Clorodulce (antes "tesis"; en La cocina ahora se llama Thesis)
+	thesis: {
 		num: -2010,
 		accuracy: 100,
 		basePower: 100,
 		category: "Special",
-		name: "tesis",
+		name: "Thesis",
 		shortDesc: "Supereficaz contra Fantasma, Acero y Roca. A la 3ª vez, PP infinitos. 10% por boost de quitar 25% PS.",
 		desc: "Supereficaz contra los tipos Fantasma, Acero y Roca (a los Fantasma también les da). Cuando el usuario " +
 			"lo ha usado 3 veces, recupera todos sus PP y sus movimientos ya no gastan PP en todo el combate. Al golpear, por cada subida de " +
@@ -360,7 +360,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			let stat: BoostID;
 			for (stat in source.boosts) if (source.boosts[stat] > 0) stages += source.boosts[stat];
 			if (!stages || !this.randomChance(Math.min(stages, 10), 10)) return;
-			this.add('-activate', source, 'move: tesis', `[of] ${target}`, '[ssbxmsg] tesiscut');
+			this.add('-activate', source, 'move: Thesis', `[of] ${target}`, '[ssbxmsg] tesiscut');
 			this.damage(Math.max(1, Math.floor(target.hp / 4)), target, source, move);
 		},
 		onAfterMove(source) {
@@ -370,10 +370,41 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			source.m.ssbxInfinitePP = true;
 			// Recupera los PP gastados: a partir de aquí no se gastan.
 			for (const slot of source.moveSlots) slot.pp = slot.maxpp;
-			this.add('-activate', source, 'move: tesis', '[ssbxmsg] tesispp');
+			this.add('-activate', source, 'move: Thesis', '[ssbxmsg] tesispp');
 		},
 		target: "normal",
 		type: "Normal",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Tanyapon
+	cantoangelical: {
+		num: -2020,
+		accuracy: 100,
+		basePower: 80,
+		category: "Special",
+		name: "Canto Angelical",
+		shortDesc: "Cura los problemas de estado de todo el equipo del usuario (como Heal Bell).",
+		desc: "Ataque de sonido. Después de golpear, cura los problemas de estado de todo el equipo del usuario, " +
+			"como Heal Bell (los aliados con Soundproof no se curan; la Hemorragia solo se cura con Lum Berry).",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1, metronome: 1 },
+		onAfterMoveSecondarySelf(source) {
+			if (!source.hp) return;
+			this.add('-activate', source, 'move: Canto Angelical', '[ssbxmsg] angelsong');
+			for (const ally of source.side.pokemon) {
+				if (!ally.status || ally.status === 'fnt') continue;
+				if (ally !== source && ally.hasAbility('soundproof') && !this.suppressingAbility(ally)) {
+					this.add('-immune', ally, '[from] ability: Soundproof');
+					continue;
+				}
+				ally.cureStatus();
+			}
+		},
+		target: "normal",
+		type: "Fairy",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
