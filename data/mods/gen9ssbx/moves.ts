@@ -408,6 +408,27 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// #faku
+	chiquitapia: {
+		num: -2021,
+		accuracy: 90,
+		basePower: 90,
+		category: "Special",
+		name: "Chiqui Tapia",
+		shortDesc: "Atrapa al rival y le quita 1/8 de sus PS cada turno durante 4-5 turnos (Magma Storm).",
+		desc: "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos, invade la mente del rival: " +
+			"como Magma Storm, lo atrapa (no puede cambiar) y le quita 1/8 de sus PS máximos al final de cada turno " +
+			"durante 4-5 turnos (7 con Grip Claw; 1/6 con Binding Band).",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, pulse: 1, metronome: 1 },
+		volatileStatus: 'partiallytrapped',
+		target: "normal",
+		type: "Dark",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// StevenCox
 	megashuriken: {
 		num: -2011,
