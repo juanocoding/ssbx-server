@@ -5,8 +5,6 @@ const toID = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g,
 /** Ids de movimientos escritos sin tilde → id real (toID quita las letras con tilde). */
 const MOVE_ALIASES: { [id: string]: string } = { lamaldiciondeahmedadil: 'lamaldicindeahmedadil' };
 export const TIER_ORDER = ['S', 'A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D'];
-/** Índice de la letra del tier (S=0, A=1, B=2, C=3, D=4); los sets sin rankear, 5. */
-export const tierLetter = (tier: string | null) => (tier ? 'SABCD'.indexOf(tier[0]) : 5);
 
 function findSet(set: PokemonSet): SSBXSet | string {
 	const byName = ssbxSets.find(s => toID(s.name) === toID(set.name));
@@ -40,17 +38,14 @@ const sameStats = (a: StatsTable, b: StatsTable) => STATS.every(st => a[st] === 
 /**
  * Validador de SSB X: cada Pokémon tiene que ser exactamente un set de La cocina: especie, objeto, habilidad,
  * movimientos (en los huecos "A / B" se elige una opción), naturaleza, EVs, IVs, nivel 100 y, si el set lo
- * fija, el género. El mote puede cambiar. maxLetter: solo sets de ese tier o inferiores (S=0 ... D=4).
+ * fija, el género. El mote puede cambiar.
  */
-export function validateSSBXSet(set: PokemonSet, maxLetter?: number): string[] | null {
+export function validateSSBXSet(set: PokemonSet): string[] | null {
 	const found = findSet(set);
 	if (typeof found === 'string') return [found];
 	const s = found;
 	const label = `${s.name} (${s.species})`;
 	const problems: string[] = [];
-	if (maxLetter !== undefined && tierLetter(s.tier) < maxLetter) {
-		problems.push(`${label} está en ${s.tier}, por encima del tier de este formato.`);
-	}
 	if (toID(set.species) !== toID(s.species)) problems.push(`${label} tiene que ser ${s.species}.`);
 	if (toID(set.item) !== toID(s.item)) problems.push(`${label} tiene que llevar ${s.item || 'ningún objeto'}.`);
 	const abilities = s.abilities || [s.ability];

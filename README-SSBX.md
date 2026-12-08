@@ -9,6 +9,6 @@ Cambios respecto al original:
   habilidades custom, los cambios de tipo y de stats (regla `SSB X Sets`), el validador y los equipos aleatorios.
 - `tools/ssbx/sync-cocina.js`: trae los sets de `https://la-cocina-del-ssb.vercel.app/api/sets?approved=1`.
   `tools/ssbx/smoke-test.js`: prueba con 60 combates simulados.
-- `config/formats.ts`: sección "SSB X" (Random Battle, equipo libre y formatos por tier del VR).
+- `config/formats.ts`: sección "SSB X" (Random Battle para testear y equipo libre; el tier de cada set se ve en el teambuilder).
 - `sim/teams.ts`: generador de equipos del mod. `server/sockets.ts`: respeta `Config.bindaddress`.
 - `deploy/`: configuración segura y ficheros para la VM (ver `deploy/README-deploy.md`).
