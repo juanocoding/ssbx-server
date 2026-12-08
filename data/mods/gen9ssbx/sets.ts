@@ -2227,64 +2227,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Cuervopunzada"
 	},
 	{
-		"name": "Caspell",
-		"species": "Tyranitar",
-		"item": "Wide Lens",
-		"ability": "Regenerator",
-		"moves": [
-			[
-				"Stone Axe"
-			],
-			[
-				"Ceaseless Edge"
-			],
-			[
-				"Salt Cure"
-			],
-			[
-				"Recover"
-			]
-		],
-		"approved": false,
-		"nature": "Impish",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 8,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "type",
-		"description": "",
-		"types": [
-			"Rock",
-			"Grass"
-		],
-		"card": {
-			"text": "Caspell (Tyranitar) @ Wide Lens\nAbility: Regenerator\nEVs: 248 HP / 252 Def / 8 SpD\nImpish Nature\n- Stone Axe\n- Ceaseless Edge\n- Salt Cure\n- Recover",
-			"approvalNumber": null,
-			"origTypes": [
-				"Rock",
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": null,
-			"customAbilityName": null,
-			"abilityDescription": ""
-		}
-	},
-	{
 		"name": "Tanyapon",
 		"species": "Lucario-Mega-Z",
 		"item": "Lucarionite Z",
@@ -2637,5 +2579,64 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Dragon break"
+	},
+	{
+		"name": "Caspell",
+		"species": "Tyranitar",
+		"item": "Leftovers",
+		"ability": "Antiheroe",
+		"moves": [
+			[
+				"Knock Off"
+			],
+			[
+				"Stone Edge"
+			],
+			[
+				"Fire Blast"
+			],
+			[
+				"Earth Power"
+			]
+		],
+		"approved": false,
+		"nature": "Mild",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 32,
+			"spd": 0,
+			"spe": 224
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
+		"card": {
+			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
+			"approvalNumber": null,
+			"origTypes": [
+				"Rock",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Antiheroe",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Antiheroe"
 	}
 ];

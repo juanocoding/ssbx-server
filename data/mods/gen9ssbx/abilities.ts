@@ -16,6 +16,18 @@ function randomFoe(pokemon: Pokemon, filter?: (foe: Pokemon) => boolean) {
 // Las habilidades que usan un movimiento no añaden su propio "-activate": la línea del movimiento ya lleva
 // "[from] ability: ..." y el cliente enseñaría el aviso dos veces.
 
+/**
+ * Antiheroe (Caspell): Tyranitar megaevoluciona sin megapiedra (se queda con su objeto) y sigue con Antiheroe en
+ * vez de Sand Stream. El "-mega" va sin objeto, y el cliente dice que reacciona a la Key Stone del entrenador.
+ */
+function antiheroeMega(battle: Battle, pokemon: Pokemon) {
+	pokemon.m.ssbxAntiheroeMega = true;
+	if (pokemon.transformed || pokemon.species.isMega || pokemon.baseSpecies.baseSpecies !== 'Tyranitar') return;
+	const species = battle.dex.deepClone(battle.dex.species.get('Tyranitar-Mega')) as Species;
+	(species as any).abilities = { 0: pokemon.getAbility().name };
+	(species as any).requiredItem = '';
+	pokemon.formeChange(species, battle.dex.items.get('tyranitarite'), true);
+}
 /** Quita la carga de los movimientos de dos turnos (como Power Herb, sin gastar objeto). */
 function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: ActiveMove, ability: string) {
 	battle.add('-activate', pokemon, `ability: ${ability}`, '[ssbxmsg] charge');
@@ -876,6 +888,50 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Toma Jeito Vagabunda",
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
 		num: -1030,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Caspell
+	antiheroe: {
+		shortDesc: "1 vez: golpe supereficaz -50%, +1 SpA y Vel y Mega Tyranitar. Ya Mega: los pivoteos rivales no cambian.",
+		desc: "Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, el daño de ese golpe se reduce " +
+			"a la mitad, sube +1 su At. Esp. y su Velocidad y megaevoluciona a Mega Tyranitar (sin megapiedra, conservando " +
+			"esta habilidad) por el resto del combate. Mientras esté en el campo ya megaevolucionado, si un rival usa un " +
+			"movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, " +
+			"Baton Pass...), el movimiento hace todo lo demás pero el rival no cambia. No impide los cambios manuales.",
+		name: "Antiheroe",
+		onSourceModifyDamagePriority: -1,
+		onSourceModifyDamage(damage, source, target, move) {
+			if (target.m.ssbxAntiheroeUsed || target.getMoveHitData(move).typeMod <= 0) return;
+			// El golpe a un sustituto no le llega a él.
+			if (target.volatiles['substitute'] && !move.flags['bypasssub'] && !move.infiltrates && source !== target) return;
+			target.m.ssbxAntiheroeUsed = true;
+			target.m.ssbxAntiheroePending = true;
+			this.add('-activate', target, 'ability: Antiheroe', '[ssbxmsg] antiheroehalve');
+			return this.chainModify(0.5);
+		},
+		onDamagingHitOrder: 1,
+		onDamagingHit(damage, target) {
+			if (!target.m.ssbxAntiheroePending) return;
+			delete target.m.ssbxAntiheroePending;
+			if (!target.hp) return;
+			this.add('-activate', target, 'ability: Antiheroe', '[ssbxmsg] antiheroe');
+			// (Como secundario: el aviso de la habilidad ya ha salido justo antes.)
+			this.boost({ spa: 1, spe: 1 }, target, target, this.effect, true);
+			antiheroeMega(this, target);
+		},
+		// Ya megaevolucionado: el pivoteo de un rival hace todo lo demás, pero el rival se queda en el campo.
+		onFoeAfterMove(source, target, move) {
+			const pokemon = this.effectState.target as Pokemon;
+			if (!pokemon.m.ssbxAntiheroeMega || !pokemon.hp || !pokemon.isActive) return;
+			// switchFlag es el id del movimiento que hace cambiar (Eject Button, Emergency Exit... ponen true).
+			if (typeof source.switchFlag !== 'string' || source.switchFlag === 'revivalblessing' || !source.hp) return;
+			source.switchFlag = false;
+			source.skipPursuit = false;
+			this.add('-activate', pokemon, 'ability: Antiheroe', `[of] ${source}`, '[ssbxmsg] noescape,eddie');
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		num: -1031,
 		gen: 9,
 		isNonstandard: "Custom",
 	},
