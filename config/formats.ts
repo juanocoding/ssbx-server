@@ -29,8 +29,8 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] SSB X Random Battle",
-		desc: "Equipos aleatorios para testear los sets de La cocina del SSB: un S y un A (o dos A), dos B, un aprobado sin tier " +
-			"y uno sin aprobar.",
+		desc: "Equipos aleatorios para testear los sets de La cocina del SSB: un S y un A (o dos A), dos B, uno sin aprobar " +
+			"y otro sin aprobar o aprobado sin tier.",
 		mod: 'gen9ssbx',
 		team: 'randomSSBX',
 		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
