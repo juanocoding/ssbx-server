@@ -227,11 +227,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Lits
 	eclipsesurge: {
-		shortDesc: "Al entrar crea el Campo Eclipse (5 turnos): Siniestro x1.25 y cura 1/16; Hada y Fuego -25% Atk/SpA.",
+		shortDesc: "Al entrar crea el Campo Eclipse (5 turnos): Siniestro x1.25 y cura 1/16; ataques Hada y Fuego x0.75.",
 		desc: "Al entrar al campo crea el Campo Eclipse durante 5 turnos (8 con Terrain Extender). Como cualquier " +
 			"campo, afecta a los Pokémon en el suelo: los de tipo Siniestro recuperan 1/16 de sus PS al final de cada " +
-			"turno, los movimientos de tipo Siniestro tienen un 25% más de potencia y los Pokémon de tipo Hada o Fuego " +
-			"tienen un 25% menos de Ataque y At. Esp.",
+			"turno, los movimientos de tipo Siniestro tienen un 25% más de potencia y los de tipo Hada y Fuego hacen un 25% " +
+			"menos de daño.",
 		name: "Eclipse Surge",
 		onStart(source) {
 			this.field.setTerrain('eclipseterrain');

@@ -119,19 +119,12 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			if (source?.hasItem('terrainextender')) return 8;
 			return 5;
 		},
+		// Ataques de un Pokémon en el suelo: Siniestro +25%, Hada y Fuego -25%.
 		onBasePowerPriority: 6,
 		onBasePower(basePower, attacker, defender, move) {
-			if (move.type === 'Dark' && attacker.isGrounded() && !attacker.isSemiInvulnerable()) {
-				return this.chainModify([5120, 4096]);
-			}
-		},
-		onModifyAtkPriority: 1,
-		onModifyAtk(atk, pokemon) {
-			if ((pokemon.hasType('Fairy') || pokemon.hasType('Fire')) && pokemon.isGrounded()) return this.chainModify(0.75);
-		},
-		onModifySpAPriority: 1,
-		onModifySpA(spa, pokemon) {
-			if ((pokemon.hasType('Fairy') || pokemon.hasType('Fire')) && pokemon.isGrounded()) return this.chainModify(0.75);
+			if (!attacker.isGrounded() || attacker.isSemiInvulnerable()) return;
+			if (move.type === 'Dark') return this.chainModify([5120, 4096]);
+			if (move.type === 'Fairy' || move.type === 'Fire') return this.chainModify(0.75);
 		},
 		onResidualOrder: 5,
 		onResidualSubOrder: 2,
