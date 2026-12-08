@@ -822,4 +822,75 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Kuro
+	weatherblessing: {
+		shortDesc: "Con cualquier clima: recupera 6% de sus PS cada turno, no le daña el clima y Def y SpD x1.2.",
+		desc: "Hace que el usuario recupere 6% de hp cada turno en cualquier clima y lo hace inmune, tambien sus defensas " +
+			"se ven boosteadas en 1.2. Se activa al entrar con un clima puesto o al empezar un clima.",
+		name: "Weather Blessing",
+		onStart(pokemon) {
+			const weather = this.field.effectiveWeather();
+			// (Si el clima lo acaba de poner el rival al entrar a la vez, ya lo ha anunciado onWeatherChange.)
+			if (!weather || pokemon.m.ssbxBlessingWeather === weather) return;
+			pokemon.m.ssbxBlessingWeather = weather;
+			this.add('-activate', pokemon, 'ability: Weather Blessing', '[ssbxmsg] blessing');
+		},
+		onWeatherChange(pokemon) {
+			const weather = this.field.effectiveWeather();
+			if (!weather) delete pokemon.m.ssbxBlessingWeather;
+			if (!weather || pokemon.m.ssbxBlessingWeather === weather) return;
+			pokemon.m.ssbxBlessingWeather = weather;
+			this.add('-activate', pokemon, 'ability: Weather Blessing', '[ssbxmsg] blessing');
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 3,
+		onResidual(pokemon) {
+			if (!this.field.effectiveWeather() || pokemon.hp >= pokemon.maxhp) return;
+			this.heal(pokemon.baseMaxhp * 6 / 100, pokemon, pokemon);
+		},
+		onImmunity(type) {
+			if (type === 'sandstorm' || type === 'hail') return false;
+		},
+		onModifyDefPriority: 6,
+		onModifyDef(def) {
+			if (this.field.effectiveWeather()) return this.chainModify(1.2);
+		},
+		onModifySpDPriority: 6,
+		onModifySpD(spd) {
+			if (this.field.effectiveWeather()) return this.chainModify(1.2);
+		},
+		onSwitchOut(pokemon) {
+			delete pokemon.m.ssbxBlessingWeather;
+		},
+		flags: { breakable: 1 },
+		num: -1029,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Luna. La megaevolución (Mix and Mega con la Sablenite) está en scripts.ts.
+	tomajeitovagabunda: {
+		shortDesc: "Wigglytuff puede megaevolucionar con la Sablenite (Mix and Mega): stats de Mega Sableye y Magic Bounce.",
+		desc: "Permite a Wigglytuff utilizar la Sablenite y megaevolucionar en Mega-Wigglytuff, como en Mix and Mega: " +
+			"gana las diferencias de stats de Sableye a Mega Sableye (+10 Atk, +50 Def, +20 SpA, +50 SpD, -30 Vel) y su " +
+			"habilidad, Magic Bounce. La Sablenite no se le puede quitar.",
+		name: "Toma Jeito Vagabunda",
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		num: -1030,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// StevenCox: en SSB X Battle Bond funciona en Greninja-Mega (además de en Greninja con Battle Bond).
+	battlebond: {
+		inherit: true,
+		shortDesc: "Greninja-Mega: al debilitar a un rival con un ataque, +1 Atk, SpA y Vel (una vez por combate).",
+		onSourceAfterFaint(length, target, source, effect) {
+			if (source.bondTriggered) return;
+			if (effect?.effectType !== 'Move') return;
+			if (!['greninjabond', 'greninjamega'].includes(source.species.id)) return;
+			if (!source.hp || source.transformed || !source.side.foePokemonLeft()) return;
+			this.add('-activate', source, 'ability: Battle Bond');
+			this.boost({ atk: 1, spa: 1, spe: 1 }, source, source, this.effect);
+			source.bondTriggered = true;
+		},
+	},
 };

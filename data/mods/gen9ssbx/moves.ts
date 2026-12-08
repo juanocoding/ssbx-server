@@ -429,6 +429,31 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Dids
+	diddyparty: {
+		num: -2022,
+		accuracy: 100,
+		basePower: 70,
+		category: "Physical",
+		name: "Diddy Party",
+		shortDesc: "Facade de tipo Volador: x2 de potencia si el usuario está quemado, envenenado o paralizado.",
+		desc: "Diddy los viene a tocar a todos. Como Facade pero de tipo Volador: su potencia se duplica (140) si el " +
+			"usuario está quemado, envenenado o paralizado, y la quemadura no le baja el daño.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onBasePower(basePower, pokemon) {
+			if (!pokemon.status || pokemon.status === 'slp') return;
+			// Como Facade, la quemadura no le baja el daño: el simulador solo se lo perdona a Facade, así que se compensa aquí.
+			const burnCut = pokemon.status === 'brn' && !pokemon.hasAbility('guts');
+			return this.chainModify(burnCut ? 4 : 2);
+		},
+		target: "normal",
+		type: "Flying",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// StevenCox
 	megashuriken: {
 		num: -2011,

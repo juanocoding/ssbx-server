@@ -1,3 +1,27 @@
+import { BattleActions } from '../../../sim/battle-actions';
+
+/**
+ * Toma Jeito Vagabunda (Luna): Wigglytuff megaevoluciona con la Sablenite como en Mix and Mega. Sigue siendo
+ * Wigglytuff (mismo sprite y tipos) con las diferencias de stats y peso de Sableye a Mega Sableye y Magic Bounce.
+ */
+const canWigglyMega = (pokemon: Pokemon) => pokemon.baseSpecies.baseSpecies === 'Wigglytuff' &&
+	pokemon.baseAbility === 'tomajeitovagabunda' && pokemon.getItem().id === 'sablenite';
+function wigglyMegaSpecies(battle: Battle, pokemon: Pokemon): Species {
+	const dex = battle.dex;
+	const from = dex.species.get('Sableye');
+	const to = dex.species.get('Sableye-Mega');
+	const species = dex.deepClone(pokemon.baseSpecies) as Species;
+	const stats = species.baseStats as StatsTable;
+	for (const stat of Object.keys(stats) as StatID[]) {
+		stats[stat] = battle.clampIntRange(stats[stat] + to.baseStats[stat] - from.baseStats[stat], 1, 255);
+	}
+	(species as any).abilities = { 0: to.abilities['0'] };
+	(species as any).weighthg = Math.max(1, species.weighthg + to.weighthg - from.weighthg);
+	(species as any).requiredItem = 'Sablenite';
+	(species as any).isMega = true;
+	return species;
+}
+
 /** Movimientos cuyo cálculo de potencia cambia el combate (no se calculan por adelantado). */
 const BP_PREVIEW_SKIP = ['furycutter'];
 
@@ -84,6 +108,21 @@ const ssbxPokemon: any = {
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	inherit: 'gen9',
+	actions: {
+		canMegaEvo(pokemon) {
+			if (canWigglyMega(pokemon)) return pokemon.species.isMega ? null : 'Sableye-Mega';
+			return BattleActions.prototype.canMegaEvo.call(this, pokemon);
+		},
+		runMegaEvo(pokemon) {
+			if (!canWigglyMega(pokemon) || !pokemon.canMegaEvo || pokemon.species.isMega) {
+				return BattleActions.prototype.runMegaEvo.call(this, pokemon);
+			}
+			pokemon.formeChange(wigglyMegaSpecies(this.battle, pokemon), pokemon.getItem(), true);
+			for (const ally of pokemon.side.pokemon) ally.canMegaEvo = false;
+			this.battle.runEvent('AfterMega', pokemon);
+			return true;
+		},
+	},
 	pokemon: {
 		...ssbxPokemon,
 		// Made In Heaven (RalseiDarkPrince) incluye Levitate.
