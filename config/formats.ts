@@ -29,7 +29,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] SSB X Random Battle",
-		desc: "Equipos aleatorios para testear los sets de La cocina del SSB: un S, un A, dos B, un aprobado sin tier " +
+		desc: "Equipos aleatorios para testear los sets de La cocina del SSB: un S y un A (o dos A), dos B, un aprobado sin tier " +
 			"y uno sin aprobar.",
 		mod: 'gen9ssbx',
 		team: 'randomSSBX',
