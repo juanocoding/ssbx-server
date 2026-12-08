@@ -221,7 +221,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Al recibir un ataque resta 2 PP adicionales al movimiento que lo dañó + Unaware",
 		"card": {
 			"text": "Bictero (Skeledirge) @ Heavy-Duty Boots\nAbility: Réquiem\nEVs: 248 HP / 252 Def / 8 SpA\nBold Nature\n- Wish\n- Teleport\n- Protect\n- Infernal Parade",
-			"approvalNumber": 29,
+			"approvalNumber": 28,
 			"origTypes": [
 				"Fire",
 				"Ghost"
@@ -1466,65 +1466,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Switching Jail"
 	},
 	{
-		"name": "&Crocs",
-		"species": "Naganadel",
-		"item": "Draco Plate",
-		"ability": "Corrosion",
-		"moves": [
-			[
-				"Rage Bait"
-			],
-			[
-				"Earth Power"
-			],
-			[
-				"Judgment"
-			],
-			[
-				"Venoshock"
-			]
-		],
-		"approved": true,
-		"nature": "Timid",
-		"evs": {
-			"hp": 0,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Envenena al enemigo, le inflige Taunt y le permite al usuario cambiar a un aliado.",
-		"card": {
-			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Corrosion\nTera Type: Dragon\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Rage Bait\n- Earth Power\n- Judgment\n- Venoshock",
-			"approvalNumber": 25,
-			"origTypes": [
-				"Poison",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Rage Bait",
-				"line": "Poison · Estado · BP - · 32 PP · 100% · Sonido"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Rage Bait"
-	},
-	{
 		"name": "Justfranco",
 		"species": "Pangoro",
 		"item": "Choice Scarf",
@@ -1567,7 +1508,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Antes de empezar el combate, elegir un Pokemon tipo Hada (La Bella) de tu equipo para enlazar con este. Mientas ambos Pokemon estén con vida, ambos ganan +1 Speed cada vez que entran al campo de batalla. Si La Bella es derrotada por un ataque directo del oponente, este Pokemon pasa a ganar +2 Attack cada vez que entra al campo (ya no gana el +1 Speed)",
 		"card": {
 			"text": "Justfranco (Pangoro) (M) @ Choice Scarf\nAbility: La Bella y la Bestia\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Close Combat\n- Knock Off\n- U-turn\n- Noxious Torque",
-			"approvalNumber": 26,
+			"approvalNumber": 25,
 			"origTypes": [
 				"Fighting",
 				"Dark"
@@ -1626,7 +1567,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Wonder Of U: Todas las debilidades pasan a ser resistencias (incluye hazzards), a los 3 ataques recibidos (los multihit cuentan cada golpe, no cuentan status move) se ejecuta Future Sight con daño neutro (recibe stab por ser psychic) a todos los tipos (se reinicia el contador de los 3 ataques cada vez que es cambiado).",
 		"card": {
 			"text": "SoyProYeah (Mr. Rime) @ Leftovers\nAbility: Wonder of U\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Infestation\n- Teleport\n- Recover\n- Stealth Rock",
-			"approvalNumber": 27,
+			"approvalNumber": 26,
 			"origTypes": [
 				"Ice",
 				"Psychic"
@@ -1685,7 +1626,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Al entrar al campo Zeraora le roba los cambios de estadisticas al Pokemon enemigo. Ademas, le cambia al tipo primario del pokemon enemigo y el pokemon enemigo pierde dicho tipo (si hay un pokemon que solo tiene un tipo este pasa al tipo normal, si es tipo normal puro podria quedarse como cuando un pokemon tipo fuego usa el ataque ese que le quita el tipo fuego y se queda sin debilidades)",
 		"card": {
 			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
-			"approvalNumber": 28,
+			"approvalNumber": 27,
 			"origTypes": [
 				"Electric"
 			],
@@ -1743,7 +1684,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Ataque superefectivo a resistencias o inmunidades de Normal-type; a la tercera vez que se utilice este movimiento, los PP de Spinda son infinitos. Por cada boost que acumule a través de contrary, aumentará un 10% la probabilidad de que Spinda disminuya al 25% los HP de todos los Pokémon del equipo rival.",
 		"card": {
 			"text": "+Clorodulce (Spinda) @ Leftovers\nAbility: Contrary\nEVs: 252 HP / 4 SpA / 252 SpD\nCalm Nature\n- Thesis\n- V-create\n- Fleur Cannon\n- Recover",
-			"approvalNumber": 30,
+			"approvalNumber": 29,
 			"origTypes": [
 				"Normal"
 			],
@@ -1801,7 +1742,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Plantera: Cada 2 turnos envia leech seed con 100% de Acc al final del segundo turno (Si cambias después del primer turno, se resetea). \nCuando el Pokémon con esta hab se encuentre a menos de 50% de HP, se enviarán las 100% Acc leech seed al final de todos los turnos y los movimientos tipo planta le pegarán neutro a los tipo volador, fuego, dragon, steel, bug. \nSi se recupera vida sobre el 50% regresa a su estado inicial.",
 		"card": {
 			"text": "GGius (Tsareena) @ Big Root\nAbility: Plantera\nEVs: 252 HP / 64 Def / 192 SpD\nCareful Nature\n- Spiky Shield\n- Mortal Spin\n- Jungle Healing\n- Ivy Cudgel",
-			"approvalNumber": 31,
+			"approvalNumber": 30,
 			"origTypes": [
 				"Grass"
 			],
@@ -2638,5 +2579,359 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Antiheroe"
+	},
+	{
+		"name": "ElTintas",
+		"species": "Shox",
+		"item": "Leftovers",
+		"ability": "Entropia",
+		"moves": [
+			[
+				"Jungle Healing"
+			],
+			[
+				"Spiky Shield"
+			],
+			[
+				"Tri Attack"
+			],
+			[
+				"Volt Switch"
+			]
+		],
+		"approved": false,
+		"nature": "Calm",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 8,
+			"spa": 0,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Entropia: Si tiene 80% de vida o menos Al final de cada turno, se usa metronome",
+		"card": {
+			"text": "ElTintas (Shox) @ Leftovers\nAbility: Entropia\nEVs: 248 HP / 8 Def / 252 SpD\nCalm Nature\nIVs: 0 Atk\n- Jungle Healing\n- Spiky Shield\n- Tri Attack\n- Volt Switch",
+			"approvalNumber": null,
+			"origTypes": [
+				"Normal",
+				"Electric"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Entropia",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Entropia"
+	},
+	{
+		"name": "Low",
+		"species": "Escavalier",
+		"item": "Heavy-Duty Boots",
+		"ability": "Regenerator",
+		"moves": [
+			[
+				"Sweep Up"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Leech Life"
+			],
+			[
+				"Knock Off"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 252,
+			"atk": 128,
+			"def": 64,
+			"spa": 0,
+			"spd": 64,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "El usuario usa sus lanzas y da un fuerte barrido, removiendo los hazards del campo aliado y lanzándolos al rival. Cada capa de hazards removida otorga 20 de BP adicional. El esfuerzo causa que el usuario baje en un nivel su velocidad, el movimiento falla si no hay hazards en el campo aliado.",
+		"card": {
+			"text": "Low (Escavalier) @ Heavy-Duty Boots\nAbility: Regenerator\nTera Type: Bug\nEVs: 252 HP / 128 Atk / 64 Def / 64 SpD\nAdamant Nature\n- Sweep Up\n- U-turn\n- Leech Life\n- Knock Off",
+			"approvalNumber": null,
+			"origTypes": [
+				"Bug",
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Sweep Up",
+				"line": "Steel · Físico · No contacto · Variable BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Sweep Up"
+	},
+	{
+		"name": "&Crocs",
+		"species": "Naganadel",
+		"item": "Draco Plate",
+		"ability": "Queenly Majesty",
+		"moves": [
+			[
+				"ragebait"
+			],
+			[
+				"Earth Power"
+			],
+			[
+				"Judgment"
+			],
+			[
+				"Venoshock"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 0,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "ya se la saben",
+		"card": {
+			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Queenly Majesty\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- ragebait\n- Earth Power\n- Judgment\n- Venoshock",
+			"approvalNumber": null,
+			"origTypes": [
+				"Poison",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "ragebait",
+				"line": "Poison · Estado · BP - · 24 PP · 100% · Sonido"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "ragebait"
+	},
+	{
+		"name": "GhiteOff",
+		"species": "Moltres-Galar",
+		"item": "Heavy-Duty Boots",
+		"ability": "It's Dark and Hell Is Hot",
+		"moves": [
+			[
+				"Fiery Wrath"
+			],
+			[
+				"Fiery Dance"
+			],
+			[
+				"Apple Acid"
+			],
+			[
+				"Oblivion Wing"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "It's Dark and Hell Is Hot: Cuando Moltres-g utilice Fiery Dance, este se volverá Moltres , y cuando moltres utilice Fiery Wrath se volverá Moltres-g. Además, Fiery Wrath tendrá chance del 50% de subir speed",
+		"card": {
+			"text": "GhiteOff (Moltres-Galar) @ Heavy-Duty Boots\nAbility: It's Dark and Hell Is Hot\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fiery Wrath\n- Fiery Dance\n- Apple Acid\n- Oblivion Wing",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "It's Dark and Hell Is Hot",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "It's Dark and Hell Is Hot"
+	},
+	{
+		"name": "JereRetorno",
+		"species": "Scream Tail",
+		"item": "Leftovers",
+		"ability": "Air Lock",
+		"moves": [
+			[
+				"Nuh-Huh"
+			],
+			[
+				"Wish"
+			],
+			[
+				"Spiky Shield"
+			],
+			[
+				"Seismic Toss"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "G-Max Windsurge + Haze\nOsea quita todas las hazards, screens, terrains, y cambios de estadistica",
+		"card": {
+			"text": "JereRetorno (Scream Tail) @ Leftovers\nAbility: Air Lock\nEVs: 252 HP / 4 SpD / 252 Spe\nTimid Nature\n- Nuh-Huh\n- Wish\n- Spiky Shield\n- Seismic Toss",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fairy",
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Nuh-Huh",
+				"line": "Normal · Estado · BP - · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Nuh-Huh"
+	},
+	{
+		"name": "Corazones",
+		"species": "Baxcalibur",
+		"item": "Heavy-Duty Boots",
+		"ability": "Moxie",
+		"moves": [
+			[
+				"Espada del Lago"
+			],
+			[
+				"Behemoth Blade"
+			],
+			[
+				"Glacial Lance"
+			],
+			[
+				"Close Combat"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Espada del Lago causa daño y puede golpear neutralmente a Pokémon tipo Hada.",
+		"card": {
+			"text": "Corazones (Baxcalibur) (M) @ Heavy-Duty Boots\nAbility: Moxie\nTera Type: Dragon\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Espada del Lago\n- Behemoth Blade\n- Glacial Lance\n- Close Combat",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dragon",
+				"Ice"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Espada del Lago",
+				"line": "Dragon · Físico · No contacto · 100 BP · 16 PP · 100% · Viento"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Espada del Lago"
 	}
 ];

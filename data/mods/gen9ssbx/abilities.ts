@@ -299,24 +299,22 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Masterofthemaster
 	glitch: {
-		shortDesc: "Las trampas de daño le curan; Sticky Web no le baja stats; Toxic Spikes no le envenena.",
+		shortDesc: "Las trampas de daño le curan lo que le quitarían; Sticky Web le da +1 Vel; Toxic Spikes no le envenena.",
 		name: "Glitch",
 		onDamage(damage, target, source, effect) {
 			if (!effect || !DAMAGE_HAZARDS.includes(effect.id)) return;
 			this.heal(damage, target, target, this.effect);
 			return false;
 		},
+		// Sticky Web: en vez de -1 de Velocidad, +1.
 		onTryBoost(boost, target, source, effect) {
 			if (effect?.id !== 'stickyweb') return;
-			let showMsg = false;
 			let i: BoostID;
 			for (i in boost) {
-				if (boost[i]! < 0) {
-					delete boost[i];
-					showMsg = true;
-				}
+				if (boost[i]! < 0) delete boost[i];
 			}
-			if (showMsg) this.add('-activate', target, 'ability: Glitch', '[ssbxmsg] stickyweb');
+			boost.spe = 1;
+			this.add('-activate', target, 'ability: Glitch', '[ssbxmsg] stickyweb');
 		},
 		onSetStatus(status, target, source, effect) {
 			if (effect?.id === 'toxicspikes') {
@@ -581,7 +579,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// ElTintas
 	entropia: {
-		shortDesc: "Al final de cada turno usa Metronome.",
+		shortDesc: "Al final de cada turno, si tiene un 80% de PS o menos, usa Metronome.",
 		name: "Entropia",
 		onResidualOrder: 29,
 		// No actúa el turno en que entra a mitad de turno (como Speed Boost). Lo que haga el Metronome es solo para
@@ -589,6 +587,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		// se quitan al acabar, si no durarían todo el turno siguiente.
 		onResidual(pokemon) {
 			if (!pokemon.hp || !pokemon.isActive || !pokemon.activeTurns) return;
+			if (pokemon.hp * 5 > pokemon.maxhp * 4) return;
 			const before = new Map<Pokemon | Side, Set<string>>();
 			for (const p of this.getAllActive()) before.set(p, new Set(Object.keys(p.volatiles)));
 			for (const side of this.sides) before.set(side, new Set(Object.keys(side.sideConditions)));
@@ -932,6 +931,32 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
 		num: -1031,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// GhiteOff. Cambio de forma permanente (se mantiene al cambiar), conservando esta habilidad. El cliente hace la
+	// animación con el "-activate" ([ssbxmsg] tomoltres / tomoltresgalar) y el "detailschange" que le sigue.
+	itsdarkandhellishot: {
+		shortDesc: "Fiery Dance: pasa a Moltres. Fiery Wrath: vuelve a Moltres-Galar (50%: +1 Vel). Se mantiene al cambiar.",
+		desc: "Al usar Fiery Dance siendo Moltres-Galar se convierte en Moltres, y al usar Fiery Wrath siendo Moltres " +
+			"vuelve a ser Moltres-Galar, con un 50% de probabilidad de subir 1 nivel su Velocidad. El cambio es antes " +
+			"del ataque (como Stance Change), conserva esta habilidad y la forma se mantiene al cambiar.",
+		name: "It's Dark and Hell Is Hot",
+		onModifyMovePriority: 1,
+		onModifyMove(move, pokemon) {
+			if (pokemon.transformed || pokemon.baseSpecies.baseSpecies !== 'Moltres') return;
+			const toGalar = move.id === 'fierywrath';
+			if (!toGalar && move.id !== 'fierydance') return;
+			const forme = toGalar ? 'Moltres-Galar' : 'Moltres';
+			if (pokemon.species.name === forme) return;
+			this.add('-activate', pokemon, `ability: ${this.effect.name}`, `[ssbxmsg] ${toGalar ? 'tomoltresgalar' : 'tomoltres'}`);
+			const species = this.dex.deepClone(this.dex.species.get(forme)) as Species;
+			(species as any).abilities = { 0: pokemon.getAbility().name };
+			pokemon.formeChange(species, this.effect, true);
+			if (toGalar && this.randomChance(1, 2)) this.boost({ spe: 1 }, pokemon, pokemon, this.effect, true);
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		num: -1032,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

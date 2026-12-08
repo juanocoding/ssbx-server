@@ -17,6 +17,29 @@ function removeBurningRocks(battle: Battle, side: Side, ...from: string[]) {
 	}
 	return removed;
 }
+/** Todas las trampas, también las custom (las quitan Sweep Up y Nuh-Huh). */
+const SSBX_HAZARDS = ['spikes', 'toxicspikes', 'stealthrock', 'stickyweb', 'gmaxsteelsurge', ...SSBX_ROCKS.map(([id]) => id)];
+/** Capas de trampas de un lado: cada capa de Spikes y de Toxic Spikes cuenta por separado. */
+function hazardLayers(side: Side) {
+	let layers = 0;
+	for (const id of SSBX_HAZARDS) {
+		const state = side.sideConditions[id];
+		if (state) layers += state.layers || 1;
+	}
+	return layers;
+}
+/** Quita esas condiciones de un lado con su "-sideend". Devuelve si ha quitado alguna. */
+function removeSideConditions(battle: Battle, side: Side, ids: string[], ...from: string[]) {
+	let removed = false;
+	for (const id of ids) {
+		if (!side.removeSideCondition(id)) continue;
+		// Las pantallas, Safeguard y Mist ya dicen que se acaban (como con Defog).
+		const condition = battle.dex.conditions.get(id);
+		if (!(condition as AnyObject).onSideEnd) battle.add('-sideend', side, condition.name, ...from);
+		removed = true;
+	}
+	return removed;
+}
 
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
 const DRACONIDS_UPGRADES: { [id: string]: string } = {
@@ -243,19 +266,34 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Rage Bait",
-		shortDesc: "Envenena y provoca (Taunt) al rival. Si hace algo, el usuario cambia a otro miembro del equipo.",
-		pp: 32,
+		shortDesc: "Envenena al rival y, solo si lo envenena, le provoca (Taunt) y el usuario cambia. Si no, falla.",
+		desc: "Envenena al rival. Si lo consigue, además le provoca (Taunt) y el usuario cambia a otro miembro del " +
+			"equipo. Si no puede envenenarlo (tipos Acero y Veneno, rivales que ya tienen un estado, Safeguard, " +
+			"Misty Terrain...), falla y no hace nada más.",
+		pp: 24,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, reflectable: 1, mirror: 1, sound: 1, bypasssub: 1 },
+		// Los casos claros fallan antes de la animación (sin cambiar).
+		onTryHit(target, source, move) {
+			if (target.status) {
+				this.add('-fail', target);
+			} else if (!target.runStatusImmunity('psn') && !source.hasAbility('corrosion')) {
+				this.add('-immune', target);
+			} else {
+				return;
+			}
+			delete move.selfSwitch;
+			this.attrLastMove('[still]');
+			return null;
+		},
 		onHit(target, source, move) {
-			const poisoned = target.trySetStatus('psn', source, move);
-			const taunted = target.addVolatile('taunt', source, move);
-			// Como Parting Shot: si no consigue ni envenenar ni provocar, no cambia.
-			if (!poisoned && !taunted) {
+			// El resto (Safeguard, Misty Terrain, habilidades...) se ve al intentar envenenar.
+			if (!target.trySetStatus('psn', source, move)) {
 				delete move.selfSwitch;
 				return false;
 			}
+			target.addVolatile('taunt', source, move);
 		},
 		selfSwitch: true,
 		target: "normal",
@@ -672,6 +710,93 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Electric",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Low
+	sweepup: {
+		num: -2023,
+		accuracy: 100,
+		basePower: 0,
+		// Se cuenta antes de quitarlas: 20 por capa (1 Spikes = 20, 2 Spikes = 40, Stealth Rock = 20...).
+		basePowerCallback(pokemon) {
+			return 20 * hazardLayers(pokemon.side);
+		},
+		category: "Physical",
+		name: "Sweep Up",
+		shortDesc: "20 BP por cada capa de trampas de su lado y las quita todas. -1 Vel. Falla si no hay ninguna.",
+		desc: "Quita todas las trampas del lado del usuario (también las custom: Rocas Ardientes, Rocas Eléctricas...) " +
+			"y tiene 20 de potencia por cada capa quitada: cada capa de Spikes y de Toxic Spikes cuenta por separado. " +
+			"Después el usuario baja 1 nivel su Velocidad. Falla si no hay trampas en su lado.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onTry(source) {
+			if (!hazardLayers(source.side)) return false;
+		},
+		onAfterHit(target, pokemon) {
+			removeSideConditions(this, pokemon.side, SSBX_HAZARDS, '[from] move: Sweep Up', `[of] ${pokemon}`);
+		},
+		onAfterSubDamage(damage, target, pokemon) {
+			removeSideConditions(this, pokemon.side, SSBX_HAZARDS, '[from] move: Sweep Up', `[of] ${pokemon}`);
+		},
+		self: {
+			boosts: { spe: -1 },
+		},
+		target: "normal",
+		type: "Steel",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// JereRetorno
+	nuhhuh: {
+		num: -2024,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Nuh-Huh",
+		shortDesc: "Quita las trampas, pantallas y campos de los dos lados y los cambios de stats de todos.",
+		desc: "Como G-Max Windsurge y Haze a la vez: quita las trampas (también las custom), Reflect, Light Screen, " +
+			"Aurora Veil, Safeguard y Mist de los dos lados, el campo que haya (Electric, Grassy, Misty, Psychic, " +
+			"Eclipse...) y los cambios de estadísticas de todos los Pokémon en el campo.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { bypasssub: 1, metronome: 1 },
+		onHitField(target, source) {
+			const ids = [...SSBX_HAZARDS, 'reflect', 'lightscreen', 'auroraveil', 'safeguard', 'mist'];
+			for (const side of this.sides) {
+				removeSideConditions(this, side, ids, '[from] move: Nuh-Huh', `[of] ${source}`);
+			}
+			this.field.clearTerrain();
+			this.add('-clearallboost');
+			for (const pokemon of this.getAllActive()) pokemon.clearBoosts();
+		},
+		target: "all",
+		type: "Normal",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Corazones
+	espadadellago: {
+		num: -2025,
+		accuracy: 100,
+		basePower: 100,
+		category: "Physical",
+		name: "Espada del Lago",
+		shortDesc: "Golpea de forma neutra a los de tipo Hada.",
+		desc: "Los de tipo Hada no son inmunes: contra ese tipo es neutro (un Hada/Acero lo resiste por el Acero).",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1, wind: 1 },
+		ignoreImmunity: { Dragon: true },
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Fairy') return 0;
+		},
+		target: "normal",
+		type: "Dragon",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
