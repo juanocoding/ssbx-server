@@ -1817,64 +1817,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Betrayal"
 	},
 	{
-		"name": "Gogods",
-		"species": "Snorlax",
-		"item": "Leftovers",
-		"ability": "Medio tempo",
-		"moves": [
-			[
-				"Curse"
-			],
-			[
-				"Hyper Drill"
-			],
-			[
-				"Psychic Fangs"
-			],
-			[
-				"Drain Punch"
-			]
-		],
-		"approved": false,
-		"nature": "Brave",
-		"evs": {
-			"hp": 252,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "M",
-		"tier": null,
-		"mode": "custom",
-		"description": "Mete trick room al instante",
-		"card": {
-			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio tempo\nTera Type: Normal\nEVs: 252 HP / 252 Atk / 4 SpD\nBrave Nature\nIVs: 0 Spe\n- Curse\n- Hyper Drill\n- Psychic Fangs\n- Drain Punch",
-			"approvalNumber": null,
-			"origTypes": [
-				"Normal"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Medio tempo",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Medio tempo"
-	},
-	{
 		"name": "ahmed adil 🐫",
 		"species": "Saharaja",
 		"item": "Clear Amulet",
@@ -2404,65 +2346,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Weather Blessing"
 	},
 	{
-		"name": "Luna",
-		"species": "Wigglytuff",
-		"item": "Sablenite",
-		"ability": "Toma Jeito Vagabunda",
-		"moves": [
-			[
-				"Moonblast"
-			],
-			[
-				"G-Max Steelsurge"
-			],
-			[
-				"Hyper Voice"
-			],
-			[
-				"Wish"
-			]
-		],
-		"approved": false,
-		"nature": "Calm",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 4,
-			"spd": 252,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Toma Jeito Vagabunda: Permite a Wigglytuff utilizar la sablenite y poder megaevolucionar en Mega-Wigglytuff adquiriendo los buffs que provee la sablenite y su habilidad.",
-		"card": {
-			"text": "Luna (Wigglytuff) @ Sablenite\nAbility: Toma Jeito Vagabunda\nEVs: 252 HP / 4 SpA / 252 SpD\nCalm Nature\n- Moonblast\n- G-Max Steelsurge\n- Hyper Voice\n- Wish",
-			"approvalNumber": null,
-			"origTypes": [
-				"Normal",
-				"Fairy"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Toma Jeito Vagabunda",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Toma Jeito Vagabunda"
-	},
-	{
 		"name": "ROSADITO",
 		"species": "Garchomp-Mega",
 		"item": "Heavy-Duty Boots",
@@ -2933,5 +2816,182 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Espada del Lago"
+	},
+	{
+		"name": "Yui",
+		"species": "Beedrill-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Skill Link",
+		"moves": [
+			[
+				"Fury Stinger"
+			],
+			[
+				"Pin Missile"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Bone Rush"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 76,
+			"atk": 180,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Pega de 2 a 5 veces (como el resto de mov), y cada hit tiene 5% de envenenar",
+		"card": {
+			"text": "Yui (Beedrill-Mega) @ Heavy-Duty Boots\nAbility: Skill Link\nShiny: Yes\nTera Type: Bug\nEVs: 76 HP / 180 Atk / 252 Spe\nJolly Nature\n- Fury Stinger\n- Pin Missile\n- U-turn\n- Bone Rush",
+			"approvalNumber": null,
+			"origTypes": [
+				"Bug",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Fury Stinger",
+				"line": "Poison · Físico · Contacto · 20 BP · 16 PP · 95%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Fury Stinger"
+	},
+	{
+		"name": "TrollYui",
+		"species": "Lunala",
+		"item": "Leftovers",
+		"ability": "Solid Rock",
+		"moves": [
+			[
+				"Moonstare"
+			],
+			[
+				"Moongeist Beam"
+			],
+			[
+				"Moonlight"
+			],
+			[
+				"Moonblast"
+			]
+		],
+		"approved": false,
+		"nature": "Modest",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Basicamente la primera vez al usarse mete un curse custom (pierde 50% de su vida pero el curse solo quita 10% de la vida a un pokemon que no se puede quitar salvo con heal bell y esos) tras lo cual el move se convierte en un movimiento de 80% de potencia special 100% acc.",
+		"card": {
+			"text": "TrollYui (Lunala) @ Leftovers\nAbility: Solid Rock\nEVs: 252 HP / 4 Def / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Moonstare\n- Moongeist Beam\n- Moonlight\n- Moonblast",
+			"approvalNumber": null,
+			"origTypes": [
+				"Psychic",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Moonstare",
+				"line": "Psychic · Especial · Variable BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Moonstare"
+	},
+	{
+		"name": "Pecharunt",
+		"species": "Pecharunt",
+		"item": "Lum Berry",
+		"ability": "Berserk",
+		"moves": [
+			[
+				"Schizophrenic Paranoia"
+			],
+			[
+				"Shadow Ball"
+			],
+			[
+				"Magma Storm"
+			],
+			[
+				"Malignant Chain"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Es un Pecharunt que vivió demasiado tiempo y le tocó vivir mil guerras y la extinción de mil especies. Lo ha llevado a un ciclo de locura y de cordura interminable\n\n-Schizophrenic Paranoia\nCategoría ataque especial\nTipo veneno\n16pps \nNunca falla 101% acc\n- Se ataca a si mismo y se quita 50% de su salud ACTUAL, posteriormente se cura de 50% su salud MÁXIMA \n(Básicamente se pega a si mismo un ruination y después se lanza un pollen puff)\n- Como efecto secundario, si el Pokémon que tiene en frente NO es veneno o steel se le baja -2 de defensa especial al oponente\n(el efecto de fake tears)\n- El movimiento solo funciona si el usuario es un Pecharunt\n\nLa idea es que sea un movimiento que le ayude a activarse el berserk de forma \"consistente\"",
+		"card": {
+			"text": "Pecharunt @ Lum Berry\nAbility: Berserk\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Schizophrenic Paranoia\n- Shadow Ball\n- Magma Storm\n- Malignant Chain",
+			"approvalNumber": null,
+			"origTypes": [
+				"Poison",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Schizophrenic Paranoia",
+				"line": "Poison · Especial · 0 BP · 16 PP · 100% · Curación"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Schizophrenic Paranoia"
 	}
 ];

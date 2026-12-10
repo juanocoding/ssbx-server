@@ -41,6 +41,12 @@ function removeSideConditions(battle: Battle, side: Side, ids: string[], ...from
 	return removed;
 }
 
+/** Movimientos de dos turnos: cargan, obligan a recargar o a repetirlos (Outrage, Rollout, Uproar, Bide...). */
+function ssbxMultiTurn(move: Move) {
+	return !!(move.flags['charge'] || move.flags['recharge'] || move.self?.volatileStatus === 'lockedmove' ||
+		['rollout', 'iceball', 'uproar', 'bide'].includes(move.id));
+}
+
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
 const DRACONIDS_UPGRADES: { [id: string]: string } = {
 	peck: 'dragonascent', flamewheel: 'vcreate', tackle: 'extremespeed', bulldoze: 'earthquake',
@@ -168,8 +174,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "El usuario cambia a otro miembro del equipo. Causa Hemorragia al rival.",
 		desc: "El usuario cambia a otro miembro del equipo. El rival queda con Hemorragia (estado como quemadura o " +
 			"parálisis): por debajo del 50% de PS los ataques que recibe son crítico el 50% de las veces, y siempre si " +
-			"el ataque o el atacante suben el ratio de crítico. Solo se cura con Lum Berry (Psycho Shift y Betrayal " +
-			"la pasan).",
+			"el ataque o el atacante suben el ratio de crítico. Se cura como cualquier otro estado.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -424,7 +429,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		name: "Canto Angelical",
 		shortDesc: "Cura los problemas de estado de todo el equipo del usuario (como Heal Bell).",
 		desc: "Ataque de sonido. Después de golpear, cura los problemas de estado de todo el equipo del usuario, " +
-			"como Heal Bell (los aliados con Soundproof no se curan; la Hemorragia solo se cura con Lum Berry).",
+			"como Heal Bell (los aliados con Soundproof no se curan).",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -623,22 +628,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	// Yui
 	furystinger: {
 		num: -2017,
-		accuracy: 100,
-		basePower: 25,
-		basePowerCallback(pokemon) {
-			return 25 + 5 * pokemon.side.totalFainted;
-		},
+		accuracy: 95,
+		basePower: 20,
 		category: "Physical",
 		name: "Fury Stinger",
-		shortDesc: "2-5 golpes. +5 de potencia por cada aliado debilitado. +1 Atk si debilita al rival.",
+		shortDesc: "Golpea de 2 a 5 veces. Cada golpe tiene un 5% de envenenar.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1 },
 		multihit: [2, 5],
-		onAfterMoveSecondarySelf(pokemon, target, move) {
-			if (!target || target.fainted || target.hp <= 0) this.boost({ atk: 1 }, pokemon, pokemon, move);
-		},
+		secondary: { chance: 5, status: 'psn' },
 		target: "normal",
 		type: "Poison",
 		gen: 9,
@@ -800,6 +800,87 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// TrollYui
+	moonstare: {
+		num: -2026,
+		accuracy: 100,
+		basePower: 80,
+		// Hasta que se usa la primera vez no hace daño (y el tooltip no enseña potencia).
+		basePowerCallback(pokemon, target, move) {
+			return pokemon.m.ssbxMoonstare ? move.basePower : 0;
+		},
+		category: "Special",
+		name: "Moonstare",
+		shortDesc: "1ª vez: pierde 50% PS y deja Maldito al rival. Después: ataque Psíquico de 80 BP.",
+		desc: "La primera vez que el usuario lo usa con éxito no hace daño: el usuario pierde un 50% de sus PS máximos " +
+			"y el rival queda Maldito (estado como el veneno, uno a la vez: pierde un 10% de sus PS máximos al final de " +
+			"cada turno; se cura como cualquier otro estado). Falla si el rival ya tiene un estado. A partir de ahí es " +
+			"un ataque especial de tipo Psíquico de 80 de potencia sin efecto.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onModifyMove(move, pokemon) {
+			if (pokemon.m.ssbxMoonstare) return;
+			move.category = 'Status';
+			move.basePower = 0;
+			(move as any).ssbxCurse = true;
+		},
+		onPrepareHit(target, source, move) {
+			// La animación de la luna solo sale con la maldición; después es un ataque psíquico normal.
+			if (!(move as any).ssbxCurse) this.attrLastMove('[anim] Psychic');
+		},
+		onHit(target, source, move) {
+			if (!(move as any).ssbxCurse) return;
+			if (!target.trySetStatus('mal', source, move)) return false;
+			source.m.ssbxMoonstare = true;
+			this.directDamage(source.maxhp / 2, source, source);
+		},
+		target: "normal",
+		type: "Psychic",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Pecharunt
+	schizophrenicparanoia: {
+		num: -2027,
+		accuracy: true,
+		basePower: 0,
+		category: "Special",
+		name: "Schizophrenic Paranoia",
+		shortDesc: "Solo Pecharunt. Pierde 50% PS actuales y cura 50% PS máx. -2 SpD al rival si no es Veneno/Acero.",
+		desc: "Solo funciona si el usuario es Pecharunt. Nunca falla. El usuario se golpea a sí mismo y pierde la mitad " +
+			"de sus PS actuales (si con eso baja al 50% o menos y tiene Berserk, se activa) y después recupera un 50% de " +
+			"sus PS máximos. Si golpea a un rival que no es de tipo Veneno ni Acero, le baja 2 niveles la Defensa Especial.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, heal: 1 },
+		ignoreImmunity: true,
+		onTry(source) {
+			if (source.species.baseSpecies === 'Pecharunt') return;
+			this.add('-fail', source);
+			this.attrLastMove('[still]');
+			return null;
+		},
+		// Lo que se hace a sí mismo va antes de golpear: pasa aunque el rival se proteja.
+		onPrepareHit(target, source, move) {
+			const lastHP = source.hp;
+			const damage = Math.floor(source.hp / 2);
+			if (damage) this.damage(damage, source, source, move);
+			if (source.hp && source.hp <= source.maxhp / 2 && lastHP > source.maxhp / 2 && source.hasAbility('berserk')) {
+				this.boost({ spa: 1 }, source, source, this.dex.abilities.get('berserk'));
+			}
+			if (source.hp) this.heal(source.baseMaxhp / 2, source, source, move);
+		},
+		onHit(target, source, move) {
+			if (!target.hasType(['Poison', 'Steel'])) this.boost({ spd: -2 }, target, source, move);
+		},
+		target: "normal",
+		type: "Poison",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// Ataque de la habilidad Cucharero (Eternity_Showdown). No lo lleva ningún set.
 	cucharas: {
 		num: -2101,
@@ -864,6 +945,59 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (removeBurningRocks(this, side)) removed = true;
 			}
 			return (BaseMoves.tidyup as any).onHit.call(this, pokemon, target, move) || removed;
+		},
+	},
+	gmaxwindrage: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				let success = (BaseMoves.gmaxwindrage.self as any).onHit.call(this, source);
+				for (const side of [source.side.foe, source.side]) {
+					if (removeBurningRocks(this, side, '[from] move: G-Max Wind Rage', `[of] ${source}`)) success = true;
+				}
+				return success;
+			},
+		},
+	},
+	// Weather Ball y Terrain Pulse también cambian con los climas y campos custom: Ice Age (Hielo) y Eclipse (Siniestro).
+	weatherball: {
+		inherit: true,
+		onModifyType(move, pokemon) {
+			(BaseMoves.weatherball as any).onModifyType.call(this, move, pokemon);
+			if (pokemon.effectiveWeather() === 'iceage') move.type = 'Ice';
+		},
+		onModifyMove(move, pokemon) {
+			(BaseMoves.weatherball as any).onModifyMove.call(this, move, pokemon);
+			if (pokemon.effectiveWeather() === 'iceage') move.basePower *= 2;
+		},
+	},
+	terrainpulse: {
+		inherit: true,
+		onModifyType(move, pokemon) {
+			(BaseMoves.terrainpulse as any).onModifyType.call(this, move, pokemon);
+			if (this.field.isTerrain('eclipseterrain') && pokemon.isGrounded()) move.type = 'Dark';
+		},
+		// (La potencia ya se duplica con cualquier campo en el Terrain Pulse normal.)
+	},
+	// Entropía (ElTintas): si el Metronome de la habilidad saca un movimiento de dos turnos, falla.
+	metronome: {
+		inherit: true,
+		onHit(pokemon) {
+			const moves = this.dex.moves.all().filter(move => (
+				(!move.isNonstandard || move.isNonstandard === 'Unobtainable') &&
+				move.flags['metronome']
+			));
+			let randomMove = '';
+			if (moves.length) {
+				moves.sort((a, b) => a.num - b.num);
+				randomMove = this.sample(moves).id;
+			}
+			if (!randomMove) return false;
+			if (pokemon.m.ssbxEntropiaMetronome && ssbxMultiTurn(this.dex.moves.get(randomMove))) {
+				this.hint(`Entropia: Metronome picked ${this.dex.moves.get(randomMove).name}, a two-turn move, so it fails.`);
+				return false;
+			}
+			this.actions.useMove(randomMove, pokemon);
 		},
 	},
 	// Draconids' Fervent Wish: estas curaciones cuentan (solo si funcionan, es decir, si salen en el registro).

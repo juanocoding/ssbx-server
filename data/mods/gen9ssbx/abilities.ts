@@ -56,17 +56,6 @@ function raiderItem(battle: Battle, target: Pokemon, source: Pokemon) {
 }
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
-	// La Hemorragia solo se cura con Lum Berry: Natural Cure no la quita (ni lo anuncia).
-	naturalcure: {
-		inherit: true,
-		onSwitchOut(pokemon) {
-			if (!pokemon.status || pokemon.status === 'hem') return;
-			if (pokemon.showCure === undefined) pokemon.showCure = true;
-			if (pokemon.showCure) this.add('-curestatus', pokemon, pokemon.status, '[from] ability: Natural Cure', '[silent]');
-			pokemon.clearStatus();
-			if (!pokemon.showCure) pokemon.showCure = undefined;
-		},
-	},
 	// Ngolatria
 	novemberrain: {
 		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock), insustituible. Los demás pesan el doble.",
@@ -579,7 +568,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// ElTintas
 	entropia: {
-		shortDesc: "Al final de cada turno, si tiene un 80% de PS o menos, usa Metronome.",
+		shortDesc: "Al final de cada turno, si tiene un 80% de PS o menos, usa Metronome (falla si sale uno de 2 turnos).",
 		name: "Entropia",
 		onResidualOrder: 29,
 		// No actúa el turno en que entra a mitad de turno (como Speed Boost). Lo que haga el Metronome es solo para
@@ -591,7 +580,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			const before = new Map<Pokemon | Side, Set<string>>();
 			for (const p of this.getAllActive()) before.set(p, new Set(Object.keys(p.volatiles)));
 			for (const side of this.sides) before.set(side, new Set(Object.keys(side.sideConditions)));
-			this.actions.useMove('metronome', pokemon);
+			// Si le toca un movimiento de dos turnos (carga, recarga o que obliga a repetirlo) falla: ver metronome en moves.ts.
+			pokemon.m.ssbxEntropiaMetronome = true;
+			try {
+				this.actions.useMove('metronome', pokemon);
+			} finally {
+				pokemon.m.ssbxEntropiaMetronome = false;
+			}
 			for (const p of this.getAllActive()) {
 				for (const [id, state] of Object.entries(p.volatiles)) {
 					if (before.get(p)?.has(id)) continue;
