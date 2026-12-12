@@ -232,6 +232,17 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
 	},
+	// Transfixión (AuruINK): el daño que sobró al debilitar a un Pokémon espera al siguiente que entre en ese lado.
+	ssbxtransfix: {
+		name: "SSBX Transfix",
+		onSwitchIn(pokemon) {
+			const { damage, source } = this.effectState;
+			pokemon.side.removeSideCondition('ssbxtransfix');
+			if (!damage) return;
+			this.add('-activate', pokemon, 'move: Transfixión', '[ssbxmsg] transfixhit');
+			this.damage(damage, pokemon, source, this.dex.getActiveMove('transfixin'));
+		},
+	},
 	// Raider (Animero): cuántas veces ha actuado ya sobre este Pokémon (máximo 2). Se pierde al cambiar.
 	ssbxraider: {
 		name: "SSBX Raider",

@@ -47,15 +47,38 @@ function raiderDisable(battle: Battle, target: Pokemon, source: Pokemon) {
 	target.lastMove = lastMove;
 	return !!ok;
 }
-/** Raider: le quita el objeto al rival (el efecto de Knock Off, sin el ataque). */
-function raiderItem(battle: Battle, target: Pokemon, source: Pokemon) {
-	const item = target.takeItem(source);
-	if (!item) return false;
-	battle.add('-enditem', target, item.name, '[from] ability: Raider', `[of] ${source}`);
-	return true;
+/** Raider: le pone Embargo al rival (no puede usar su objeto durante 5 turnos). */
+function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
+	if (!target.item || target.volatiles['embargo']) return false;
+	return !!target.addVolatile('embargo', source, battle.dex.abilities.get('raider'));
 }
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	// GabyIsHere2
+	doubletap: {
+		shortDesc: "Sus ataques de su mismo tipo golpean 2 veces seguidas, cada golpe con el 60% de la potencia.",
+		desc: "Los ataques del usuario que sean de uno de sus tipos golpean dos veces seguidas (como Parental Bond), pero " +
+			"cada golpe tiene solo el 60% de la potencia. No afecta a los ataques que ya golpean varias veces, a los de " +
+			"carga ni a los que golpean a varios objetivos.",
+		name: "Double Tap",
+		onPrepareHit(source, target, move) {
+			if (move.category === 'Status' || move.multihit || move.flags['noparentalbond'] || move.flags['charge'] ||
+				move.flags['futuremove'] || move.spreadHit || move.isZ || move.isMax || move.callsMove) return;
+			if (!source.hasType(move.type)) return;
+			move.multihit = 2;
+			(move as any).ssbxDoubleTap = true;
+			// (No se anuncia si el rival es inmune: el ataque no va a golpear.)
+			if (!target || target.runImmunity(move)) this.add('-activate', source, 'ability: Double Tap', '[ssbxmsg] doubletap');
+		},
+		onBasePowerPriority: 7,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((move as any).ssbxDoubleTap) return this.chainModify([2458, 4096]);
+		},
+		flags: {},
+		num: -1033,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// Ngolatria
 	novemberrain: {
 		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock), insustituible. Los demás pesan el doble.",
@@ -805,7 +828,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Animero
 	raider: {
-		shortDesc: "Tras golpear: anula un ataque al azar del rival o le quita el objeto. Máx. 2 veces por rival hasta que cambie.",
+		shortDesc: "Tras golpear: anula un ataque al azar del rival o le pone Embargo. Máx. 2 veces por rival hasta que cambie.",
 		name: "Raider",
 		onAfterMoveSecondarySelf(source, target, move) {
 			if (!move || move.category === 'Status' || !move.hitTargets) return;
@@ -813,10 +836,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				if (!foe.hp || !foe.isActive || foe.isAlly(source)) continue;
 				const state = foe.volatiles['ssbxraider'] || (foe.addVolatile('ssbxraider') && foe.volatiles['ssbxraider']);
 				if (!state || (state.count || 0) >= 2) continue;
-				// Al azar entre los dos efectos; si el que toca no puede (ya anulado, sin objeto...), el otro.
-				const tries = this.randomChance(1, 2) ? ['disable', 'item'] : ['item', 'disable'];
+				// Al azar entre los dos efectos; si el que toca no puede (ya anulado, sin objeto o ya con Embargo...), el otro.
+				const tries = this.randomChance(1, 2) ? ['disable', 'embargo'] : ['embargo', 'disable'];
 				for (const effect of tries) {
-					if (effect === 'disable' ? raiderDisable(this, foe, source) : raiderItem(this, foe, source)) {
+					if (effect === 'disable' ? raiderDisable(this, foe, source) : raiderEmbargo(this, foe, source)) {
 						state.count = (state.count || 0) + 1;
 						break;
 					}
@@ -831,8 +854,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	// Kuro
 	weatherblessing: {
 		shortDesc: "Con cualquier clima: recupera 6% de sus PS cada turno, no le daña el clima y Def y SpD x1.2.",
-		desc: "Hace que el usuario recupere 6% de hp cada turno en cualquier clima y lo hace inmune, tambien sus defensas " +
-			"se ven boosteadas en 1.2. Se activa al entrar con un clima puesto o al empezar un clima.",
+		desc: "Con cualquier clima, el usuario recupera un 6% de sus PS máximos al final de cada turno, su Defensa y su " +
+			"Defensa Especial se multiplican por 1.2 y es inmune al daño residual de los climas (Sandstorm, Hail...). Se " +
+			"activa al entrar con un clima puesto o al empezar un clima.",
 		name: "Weather Blessing",
 		onStart(pokemon) {
 			const weather = this.field.effectiveWeather();

@@ -47,6 +47,33 @@ function ssbxMultiTurn(move: Move) {
 		['rollout', 'iceball', 'uproar', 'bide'].includes(move.id));
 }
 
+/** Switching Jail (ExcaEmeBe): los movimientos que bloquea. */
+const SWITCHING_JAIL_MOVES = ['uturn', 'voltswitch', 'flipturn', 'batonpass', 'partingshot'];
+
+/** Papa Caliente (Platanomajoncho): pasa la patata (con los turnos que le quedaban) de un Pokémon a otro. */
+function passPotato(battle: Battle, from: Pokemon, to: Pokemon, move: ActiveMove) {
+	const state = from.volatiles['papacaliente'];
+	if (!state || (move as any).ssbxPotatoPassed || !to.hp || to === from || to.volatiles['papacaliente']) return;
+	(move as any).ssbxPotatoPassed = true;
+	battle.add('-activate', from, 'move: Papa Caliente', '[ssbxmsg] potatopass', `[of] ${to}`);
+	const { time, source } = state;
+	from.removeVolatile('papacaliente');
+	(battle as any).ssbxPotatoTime = time;
+	to.addVolatile('papacaliente', source);
+	(battle as any).ssbxPotatoTime = 0;
+}
+/** La patata explota: 25% de los PS máximos y 50% de quemar (también a los de tipo Fuego). */
+function potatoBoom(battle: Battle, pokemon: Pokemon) {
+	const state = pokemon.volatiles['papacaliente'];
+	if (!state) return;
+	const source = state.source;
+	pokemon.removeVolatile('papacaliente');
+	battle.add('-activate', pokemon, 'move: Papa Caliente', '[ssbxmsg] potatoboom');
+	const effect = battle.dex.conditions.get('papacaliente');
+	battle.damage(pokemon.baseMaxhp / 4, pokemon, source, effect);
+	if (pokemon.hp && !pokemon.status && battle.randomChance(1, 2)) pokemon.setStatus('brn', source, effect, true);
+}
+
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
 const DRACONIDS_UPGRADES: { [id: string]: string } = {
 	peck: 'dragonascent', flamewheel: 'vcreate', tackle: 'extremespeed', bulldoze: 'earthquake',
@@ -578,33 +605,40 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	// ExcaEmeBe
 	switchingjail: {
 		num: -2015,
-		accuracy: 95,
+		accuracy: 100,
 		basePower: 0,
 		category: "Status",
 		name: "Switching Jail",
-		shortDesc: "En el siguiente turno el rival no puede usar movimientos que cambian (U-turn, Volt Switch...).",
-		pp: 8,
+		shortDesc: "Prioridad +1. Este turno y el siguiente el rival no puede usar U-turn, Volt Switch, Flip Turn, Baton Pass ni Parting Shot.",
+		pp: 16,
 		noPPBoosts: true,
-		priority: 0,
+		priority: 1,
 		flags: { protect: 1, reflectable: 1, mirror: 1 },
 		volatileStatus: 'switchingjail',
 		condition: {
-			// Puesto este turno, dura hasta el final del siguiente (que es cuando el rival elige movimiento).
+			// Puesto este turno (con prioridad, antes de que el rival actúe), dura hasta el final del siguiente.
 			duration: 2,
 			onStart(pokemon) {
 				this.add('-start', pokemon, 'move: Switching Jail');
 			},
 			onDisableMove(pokemon) {
 				for (const slot of pokemon.moveSlots) {
-					if (this.dex.moves.get(slot.id).selfSwitch) pokemon.disableMove(slot.id);
+					if (SWITCHING_JAIL_MOVES.includes(slot.id)) pokemon.disableMove(slot.id);
 				}
+			},
+			// Lo que ya hubiera elegido este turno tampoco sale.
+			onBeforeMovePriority: 7,
+			onBeforeMove(pokemon, target, move) {
+				if (!SWITCHING_JAIL_MOVES.includes(move.id)) return;
+				this.add('cant', pokemon, 'move: Switching Jail', move);
+				return false;
 			},
 			onEnd(pokemon) {
 				this.add('-end', pokemon, 'move: Switching Jail', '[silent]');
 			},
 		},
 		target: "normal",
-		type: "Normal",
+		type: "Steel",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -878,6 +912,133 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Poison",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// lanzallamasmou
+	firegotcha: {
+		num: -2028,
+		accuracy: 90,
+		basePower: 90,
+		category: "Special",
+		name: "Fire Gotcha",
+		shortDesc: "El usuario recupera el 50% del daño que hace. 20% de quemar. Descongela.",
+		pp: 24,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, defrost: 1, heal: 1, metronome: 1 },
+		drain: [1, 2],
+		thawsTarget: true,
+		secondary: { chance: 20, status: 'brn' },
+		target: "allAdjacentFoes",
+		type: "Fire",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// AuruINK
+	transfixin: {
+		num: -2029,
+		accuracy: 100,
+		basePower: 85,
+		category: "Physical",
+		name: "Transfixión",
+		shortDesc: "Si debilita al rival, el daño que sobra se lo lleva el siguiente Pokémon que entre en su lado.",
+		desc: "Si debilita al objetivo, el daño que no ha podido absorber (el que pasa de los PS que le quedaban) se lo " +
+			"lleva directamente el siguiente Pokémon que entre en ese lado del campo.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, pulse: 1, metronome: 1 },
+		// El último en mirar el daño (después de Sturdy, Focus Sash...): lo que pase de los PS que le quedan.
+		onDamagePriority: -200,
+		onDamage(damage, target, source, effect) {
+			if (effect?.id !== 'transfixin' || typeof damage !== 'number') return;
+			(effect as any).ssbxOverflow = damage - target.hp;
+		},
+		onAfterHit(target, source, move) {
+			const overflow = Math.floor((move as any).ssbxOverflow || 0);
+			if (target.hp || overflow <= 0) {
+				// No lo ha debilitado: las jeringuillas vuelven al usuario (solo la animación).
+				this.add('-activate', source, 'move: Transfixión', '[ssbxmsg] transfixreturn');
+				return;
+			}
+			const side = target.side;
+			const state = side.sideConditions['ssbxtransfix'];
+			if (state) {
+				state.damage += overflow;
+			} else {
+				side.addSideCondition('ssbxtransfix', source);
+				side.sideConditions['ssbxtransfix'].damage = overflow;
+			}
+			this.add('-activate', source, 'move: Transfixión', '[ssbxmsg] transfixwait');
+		},
+		target: "normal",
+		type: "Psychic",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Platanomajoncho
+	papacaliente: {
+		num: -2030,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		name: "Papa Caliente",
+		shortDesc: "Patata a uno al azar: explota en 1-3 turnos (25% PS, 50% quemar). Se pasa con contacto.",
+		desc: "Lanza una patata ardiendo que cae al azar en el usuario o en el rival. Explota al final del turno, pasados " +
+			"de 1 a 3 turnos (al azar): quita un 25% de los PS máximos y quema la mitad de las veces, también a los de tipo " +
+			"Fuego. Cuando el que la tiene golpea con contacto, o lo golpean con contacto, la patata pasa al otro con los " +
+			"turnos que le quedaban. Si el que la tiene sale del campo (cambio, U-turn, Roar...), explota antes de salir. " +
+			"Solo puede haber una patata: si ya hay una, falla.",
+		pp: 8,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, bullet: 1 },
+		onTry(source) {
+			if (!this.getAllActive().some(pokemon => pokemon.volatiles['papacaliente'])) return;
+			this.add('-fail', source);
+			this.attrLastMove('[still]');
+			return null;
+		},
+		onHit(target, source) {
+			const holder = this.randomChance(1, 2) ? source : target;
+			if (!holder.addVolatile('papacaliente', source)) return false;
+		},
+		condition: {
+			noCopy: true,
+			onStart(pokemon) {
+				// Al pasarla sigue la cuenta que llevaba; si es nueva, de 1 a 3 turnos.
+				const passed = (this as any).ssbxPotatoTime;
+				this.effectState.time = passed || this.random(1, 4);
+				if (passed) {
+					this.add('-start', pokemon, 'Papa Caliente', '[silent]');
+				} else {
+					this.add('-start', pokemon, 'Papa Caliente');
+				}
+			},
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'Papa Caliente', '[silent]');
+			},
+			// El que la tiene golpea con contacto: pasa al rival.
+			onSourceDamagingHit(damage, target, source, move) {
+				if (this.checkMoveMakesContact(move, source, target)) passPotato(this, source, target, move);
+			},
+			// Al que la tiene lo golpean con contacto: pasa al atacante.
+			onDamagingHit(damage, target, source, move) {
+				if (this.checkMoveMakesContact(move, source, target)) passPotato(this, target, source, move);
+			},
+			onResidualOrder: 24,
+			onResidual(pokemon) {
+				if (--this.effectState.time > 0) return;
+				potatoBoom(this, pokemon);
+			},
+			// Explota al salir del campo, sea como sea (si lo debilita, el cambio se cancela).
+			onSwitchOut(pokemon) {
+				potatoBoom(this, pokemon);
+			},
+		},
+		target: "normal",
+		type: "Ice",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
