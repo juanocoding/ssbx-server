@@ -1,6 +1,7 @@
 // Movimientos custom de SSB X. Uno por set, con el nombre del dueño encima.
 // Tipo, categoría, potencia, PP, precisión y flags salen del formulario de La cocina (los PP ya son los finales).
 import { Moves as BaseMoves } from '../../moves';
+import { ssbxDirectHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
@@ -47,8 +48,11 @@ function ssbxMultiTurn(move: Move) {
 		['rollout', 'iceball', 'uproar', 'bide'].includes(move.id));
 }
 
-/** Switching Jail (ExcaEmeBe): los movimientos que bloquea. */
-const SWITCHING_JAIL_MOVES = ['uturn', 'voltswitch', 'flipturn', 'batonpass', 'partingshot'];
+/**
+ * Switching Jail (ExcaEmeBe): bloquea todos los movimientos de pivote, los que hacen cambiar al usuario (U-turn, Volt
+ * Switch, Flip Turn, Teleport, Baton Pass, Parting Shot, Shed Tail, Chilly Reception y los custom que lo hagan).
+ */
+const isPivotMove = (battle: Battle, id: string) => !!battle.dex.moves.get(id).selfSwitch;
 
 /** Papa Caliente (Platanomajoncho): pasa la patata (con los turnos que le quedaban) de un Pokémon a otro. */
 function passPotato(battle: Battle, from: Pokemon, to: Pokemon, move: ActiveMove) {
@@ -72,6 +76,53 @@ function potatoBoom(battle: Battle, pokemon: Pokemon) {
 	const effect = battle.dex.conditions.get('papacaliente');
 	battle.damage(pokemon.baseMaxhp / 4, pokemon, source, effect);
 	if (pokemon.hp && !pokemon.status && battle.randomChance(1, 2)) pokemon.setStatus('brn', source, effect, true);
+}
+
+/**
+ * The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan, como a un Pokémon volador (Stealth Rock y el
+ * resto de rocas sí). Solo avisa si la trampa le habría hecho algo.
+ */
+function foolAvoids(battle: Battle, pokemon: Pokemon, hazard: 'spikes' | 'toxicspikes' | 'stickyweb') {
+	if (!pokemon.hasAbility('thefool') || !pokemon.isGrounded()) return false;
+	// Un tipo Veneno en el suelo absorbería las Toxic Spikes; flotando, no las toca (sin aviso: no le libra de nada).
+	if (hazard === 'toxicspikes' && pokemon.hasType('Poison')) return true;
+	if (pokemon.hasItem('heavydutyboots') || (hazard === 'toxicspikes' && pokemon.hasType('Steel'))) return false;
+	battle.add('-activate', pokemon, 'ability: The Fool', `[ssbxmsg] fool${hazard}`);
+	return true;
+}
+
+/** 1000 Goles (LunaSnow): como Stored Power (20 + 20 por cada subida), con un máximo de 160. */
+const GOLES_MAX = 160;
+
+/**
+ * Imaginary Technique: Purple (Z de Infinity, Roren): borra todo lo que hay en el campo de los dos lados (climas,
+ * campos, Trick Room y demás, trampas, pantallas, Tailwind...), los objetos y los cambios de stats de los Pokémon en
+ * el campo, y deja el Vacío Púrpura (5 turnos contando este: no se puede poner nada; ver scripts.ts).
+ */
+function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
+	if ((move as any).ssbxVoidDone) return;
+	(move as any).ssbxVoidDone = true;
+	const from = `[from] move: ${move.name}`;
+	battle.add('-activate', source, `move: ${move.name}`, '[ssbxmsg] purplevoid');
+	battle.field.clearWeather();
+	battle.field.clearTerrain();
+	for (const id of Object.keys(battle.field.pseudoWeather)) {
+		// Las reglas del formato (Sleep Clause, SSB X Sets...) también se guardan aquí: esas no se tocan.
+		const effectType = battle.dex.conditions.get(id).effectType;
+		if (effectType !== 'Rule' && effectType !== 'Format') battle.field.removePseudoWeather(id);
+	}
+	for (const side of battle.sides) {
+		// Las condiciones internas de SSB X (daño pendiente de Transfixión...) no son algo puesto en el campo.
+		removeSideConditions(battle, side, Object.keys(side.sideConditions).filter(id => !id.startsWith('ssbx')), from);
+	}
+	for (const pokemon of battle.getAllActive()) {
+		if (!pokemon.item) continue;
+		const item = pokemon.getItem();
+		if (pokemon.setItem('')) battle.add('-enditem', pokemon, item.name, from);
+	}
+	battle.add('-clearallboost');
+	for (const pokemon of battle.getAllActive()) pokemon.clearBoosts();
+	battle.field.addPseudoWeather('purplevoid', source, move);
 }
 
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
@@ -500,19 +551,19 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Custom",
 	},
 	// Dids
-	diddyparty: {
+	didsparty: {
 		num: -2022,
 		accuracy: 100,
-		basePower: 70,
+		basePower: 60,
 		category: "Physical",
-		name: "Diddy Party",
+		name: "Dids Party",
 		shortDesc: "Facade de tipo Volador: x2 de potencia si el usuario está quemado, envenenado o paralizado.",
-		desc: "Diddy los viene a tocar a todos. Como Facade pero de tipo Volador: su potencia se duplica (140) si el " +
-			"usuario está quemado, envenenado o paralizado, y la quemadura no le baja el daño.",
+		desc: "Como Facade pero de tipo Volador y con contacto: su potencia se duplica (120) si el usuario está " +
+			"quemado, envenenado o paralizado, y la quemadura no le baja el daño.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, metronome: 1 },
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		onBasePower(basePower, pokemon) {
 			if (!pokemon.status || pokemon.status === 'slp') return;
 			// Como Facade, la quemadura no le baja el daño: el simulador solo se lo perdona a Facade, así que se compensa aquí.
@@ -609,7 +660,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Switching Jail",
-		shortDesc: "Prioridad +1. Este turno y el siguiente el rival no puede usar U-turn, Volt Switch, Flip Turn, Baton Pass ni Parting Shot.",
+		shortDesc: "Prioridad +1. Este turno y el siguiente el rival no puede usar movimientos de pivote (U-turn, Teleport, Baton Pass...).",
+		desc: "Prioridad +1. Este turno y el siguiente, el rival no puede usar ningún movimiento que le haga cambiar: " +
+			"U-turn, Volt Switch, Flip Turn, Teleport, Baton Pass, Parting Shot, Shed Tail, Chilly Reception y los custom " +
+			"que hagan cambiar al usuario. Si ya había elegido uno de ellos este turno, tampoco le sale.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 1,
@@ -623,13 +677,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 			onDisableMove(pokemon) {
 				for (const slot of pokemon.moveSlots) {
-					if (SWITCHING_JAIL_MOVES.includes(slot.id)) pokemon.disableMove(slot.id);
+					if (isPivotMove(this, slot.id)) pokemon.disableMove(slot.id);
 				}
 			},
 			// Lo que ya hubiera elegido este turno tampoco sale.
 			onBeforeMovePriority: 7,
 			onBeforeMove(pokemon, target, move) {
-				if (!SWITCHING_JAIL_MOVES.includes(move.id)) return;
+				if (!isPivotMove(this, move.id)) return;
 				this.add('cant', pokemon, 'move: Switching Jail', move);
 				return false;
 			},
@@ -1042,6 +1096,88 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// LunaSnow
+	'1000goles': {
+		num: -2031,
+		accuracy: 100,
+		basePower: 20,
+		basePowerCallback(pokemon, target, move) {
+			const bp = Math.min(GOLES_MAX, move.basePower + 20 * pokemon.positiveBoosts());
+			this.debug(`BP: ${bp}`);
+			return bp;
+		},
+		category: "Physical",
+		name: "1000 Goles",
+		shortDesc: "Stored Power de tipo Acero: 20 + 20 por cada subida de stats del usuario (máximo 160).",
+		desc: "Stored Power pero de tipo Acero (y físico): su potencia es 20 más 20 por cada subida de stats que tenga " +
+			"el usuario, con un máximo de 160.",
+		pp: 24,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, bullet: 1, metronome: 1 },
+		target: "normal",
+		type: "Steel",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Roren
+	infinity: {
+		num: -2032,
+		accuracy: 100,
+		basePower: 85,
+		category: "Special",
+		name: "Infinity",
+		shortDesc: "30% de hacer retroceder. Alto ratio de crítico. Con Darkinium Z: Imaginary Technique: Purple.",
+		desc: "30% de probabilidad de hacer retroceder al rival y alto ratio de crítico. Con el Darkinium Z, su " +
+			"movimiento Z es Imaginary Technique: Purple (210 de potencia): borra todo lo del campo de los dos lados " +
+			"(climas, campos, trampas, pantallas...), los objetos y los cambios de stats, y durante los 4 turnos " +
+			"siguientes no se puede poner nada en el campo. Protect solo para el 30% de su daño.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		critRatio: 2,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		secondary: {
+			chance: 30,
+			volatileStatus: 'flinch',
+		},
+		target: "normal",
+		type: "Dark",
+		zMove: { basePower: 210 },
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Movimiento Z de Infinity (Roren, con Darkinium Z): ver getZMove en scripts.ts.
+	imaginarytechniquepurple: {
+		num: -2033,
+		accuracy: true,
+		basePower: 210,
+		category: "Special",
+		name: "Imaginary Technique: Purple",
+		shortDesc: "Borra todo del campo, objetos y stats; 4 turnos sin poder poner nada. Protect solo para el 30%.",
+		desc: "Movimiento Z de Infinity. Al impactar borra los climas, campos, Trick Room y demás, trampas, pantallas " +
+			"y todo lo que haya en los dos lados del campo, los objetos y los cambios de stats de los Pokémon en el campo. " +
+			"Durante los 4 turnos siguientes no se puede poner nada en el campo (ni clima, ni campo, ni trampas, ni " +
+			"pantallas...). Si el rival se protege, solo para el 30% del daño.",
+		pp: 1,
+		priority: 0,
+		flags: {},
+		isZ: "darkiniumz",
+		// El simulador deja pasar el 25% de un movimiento Z a través de Protect: 0.25 x 2.8 = 70%.
+		onBasePower(basePower, source, target, move) {
+			if (target.getMoveHitData(move).bypassProtect) return this.chainModify(2.8);
+		},
+		onAfterHit(target, source, move) {
+			purpleVoid(this, source, move);
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			purpleVoid(this, source, move);
+		},
+		target: "normal",
+		type: "Dark",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// Ataque de la habilidad Cucharero (Eternity_Showdown). No lo lleva ningún set.
 	cucharas: {
 		num: -2101,
@@ -1061,6 +1197,37 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Custom",
 	},
 
+	// The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan.
+	spikes: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.spikes.condition as any),
+			onSwitchIn(pokemon: Pokemon) {
+				if (foolAvoids(this, pokemon, 'spikes')) return;
+				(BaseMoves.spikes.condition as any).onSwitchIn.call(this, pokemon);
+			},
+		},
+	},
+	toxicspikes: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.toxicspikes.condition as any),
+			onSwitchIn(pokemon: Pokemon) {
+				if (foolAvoids(this, pokemon, 'toxicspikes')) return;
+				(BaseMoves.toxicspikes.condition as any).onSwitchIn.call(this, pokemon);
+			},
+		},
+	},
+	stickyweb: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.stickyweb.condition as any),
+			onSwitchIn(pokemon: Pokemon) {
+				if (foolAvoids(this, pokemon, 'stickyweb')) return;
+				(BaseMoves.stickyweb.condition as any).onSwitchIn.call(this, pokemon);
+			},
+		},
+	},
 	// Quitar las rocas custom igual que el resto de trampas.
 	rapidspin: {
 		inherit: true,
@@ -1183,9 +1350,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			...(BaseMoves.healingwish.condition as any),
 			onSwap(target: Pokemon) {
 				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
-					target.heal(target.maxhp);
+					ssbxDirectHeal(this, target, target.maxhp);
 					target.clearStatus();
-					this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
+					// Con Dark Force no cura (hace daño): sin el aviso de curación.
+					if (!this.field.pseudoWeather['darkforce']) this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
 					target.side.removeSlotCondition(target, 'healingwish');
 					ssbxFerventWish(this, target, 'healingwish');
 				}
@@ -1204,12 +1372,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 						target.moveSlots.some(moveSlot => moveSlot.pp < moveSlot.maxpp)
 					)
 				) {
-					target.heal(target.maxhp);
+					ssbxDirectHeal(this, target, target.maxhp);
 					target.clearStatus();
 					for (const moveSlot of target.moveSlots) {
 						moveSlot.pp = moveSlot.maxpp;
 					}
-					this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
+					// Con Dark Force no cura (hace daño): sin el aviso de curación.
+					if (!this.field.pseudoWeather['darkforce']) this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
 					target.side.removeSlotCondition(target, 'lunardance');
 					ssbxFerventWish(this, target, 'healingwish');
 				}

@@ -1,4 +1,5 @@
 // Habilidades custom de SSB X. Una por set, con el nombre del dueño encima.
+import { ssbxDirectHeal } from './conditions';
 const GAMBLER_MOVES = [
 	'quiverdance', 'shellsmash', 'nastyplot', 'disable', 'taunt', 'courtchange', 'lightthatburnsthesky', 'partingshot',
 	'growl', 'harden', 'metronome', 'lunardance', 'attract', 'forestscurse', 'holdhands', 'grudge', 'healingwish',
@@ -51,6 +52,53 @@ function raiderDisable(battle: Battle, target: Pokemon, source: Pokemon) {
 function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
 	if (!target.item || target.volatiles['embargo']) return false;
 	return !!target.addVolatile('embargo', source, battle.dex.abilities.get('raider'));
+}
+
+/** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
+export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
+/** Lo que dura mientras su Pokémon siga en el campo: se acaba al anularle la habilidad (como Desolate Land). */
+const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'darkforce'];
+/** Al entrar con Neutralizing Gas o Chiqui Tapia (como Neutralizing Gas, con sus climas y campos de habilidad). */
+function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
+	battle.add('-ability', pokemon, pokemon.getAbility().name);
+	pokemon.abilityState.ending = false;
+	for (const target of battle.getAllActive()) {
+		if (target.hasItem('Ability Shield')) {
+			battle.add('-block', target, 'item: Ability Shield');
+			continue;
+		}
+		// Can't suppress a Tatsugiri inside of Dondozo already
+		if (target.volatiles['commanding']) continue;
+		if (target.illusion) {
+			battle.singleEvent('End', battle.dex.abilities.get('Illusion'), target.abilityState, target, pokemon, 'neutralizinggas');
+		}
+		if (target.volatiles['slowstart']) {
+			delete target.volatiles['slowstart'];
+			battle.add('-end', target, 'Slow Start', '[silent]');
+		}
+		if (FIELD_LOCK_ABILITIES.includes(target.getAbility().id)) {
+			battle.singleEvent('End', target.getAbility(), target.abilityState, target, pokemon, 'neutralizinggas');
+		}
+	}
+}
+/** Al salir el último Pokémon con Neutralizing Gas o Chiqui Tapia: las demás habilidades vuelven a empezar. */
+function gasEnd(battle: Battle, source: Pokemon) {
+	if (source.transformed) return;
+	for (const pokemon of battle.getAllActive()) {
+		if (pokemon !== source && pokemon.hasAbility(GAS_ABILITIES)) return;
+	}
+	battle.add('-end', source, `ability: ${source.getAbility().name}`);
+	if (source.abilityState.ending) return;
+	source.abilityState.ending = true;
+	const sortedActive = battle.getAllActive();
+	battle.speedSort(sortedActive);
+	for (const pokemon of sortedActive) {
+		if (pokemon === source) continue;
+		if (pokemon.getAbility().flags['cantsuppress']) continue;
+		if (pokemon.hasItem('abilityshield')) continue;
+		battle.singleEvent('Start', pokemon.getAbility(), pokemon.abilityState, pokemon);
+		if (pokemon.ability === "gluttony") pokemon.abilityState.gluttony = false;
+	}
 }
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
@@ -227,10 +275,18 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Gogods
 	mediotempo: {
-		shortDesc: "Al entrar usa Trick Room (si ya estaba, lo quita, como el movimiento).",
+		shortDesc: "Al entrar usa Trick Room si no está puesto. Sus ataques tienen 100% de precisión (le afectan las bajadas).",
+		desc: "Al entrar usa Trick Room, salvo que ya esté puesto (entonces lo deja como está). Todos sus ataques tienen " +
+			"un 100% de precisión, pero siguen afectándoles las bajadas de precisión del usuario y las subidas de evasión " +
+			"del rival. Los que nunca fallan siguen sin fallar.",
 		name: "Medio tempo",
 		onStart(pokemon) {
+			if (this.field.getPseudoWeather('trickroom')) return;
 			this.actions.useMove('trickroom', pokemon);
+		},
+		onModifyMovePriority: -10,
+		onModifyMove(move) {
+			if (typeof move.accuracy === 'number' && move.accuracy < 100) move.accuracy = 100;
 		},
 		flags: {},
 		num: -1007,
@@ -705,10 +761,12 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Buchi
 	hawai50: {
-		shortDesc: "Recibe todos los ataques con su Defensa (también los especiales). Unaware.",
+		shortDesc: "Recibe todos los ataques con su Defensa (también los especiales). Unaware. No recibe críticos.",
 		desc: "Al recibir un ataque, el daño se calcula siempre con su Defensa, aunque el ataque sea especial. Además " +
-			"ignora los cambios de stats del rival, como Unaware (Mold Breaker se salta la habilidad).",
+			"ignora los cambios de stats del rival, como Unaware, y no se le pueden dar golpes críticos (Mold Breaker se " +
+			"salta la habilidad).",
 		name: "Hawai 5.0",
+		onCriticalHit: false,
 		onTryHitPriority: 1,
 		onTryHit(target, source, move) {
 			if (move.category !== 'Status' && target !== source) move.overrideDefensiveStat = 'def';
@@ -978,6 +1036,159 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		num: -1032,
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	// Dorriggy
+	thefool: {
+		shortDesc: "Inmune a los ataques Tierra; Spikes, Toxic Spikes y Sticky Web no le afectan; x2 a los débiles a Tierra.",
+		desc: "Es inmune a todos los movimientos de tipo Tierra (como Earth Eater, pero sin curarse). Para las trampas " +
+			"cuenta como si volara: no le afectan Spikes, Toxic Spikes ni Sticky Web (Stealth Rock y las demás rocas sí). " +
+			"Sus ataques hacen el doble de daño a los Pokémon débiles al tipo Tierra (por sus tipos). La habilidad se " +
+			"anuncia cada vez que hace algo.",
+		name: "The Fool",
+		onTryHitPriority: 1,
+		onTryHit(target, source, move) {
+			if (target !== source && move.type === 'Ground') {
+				this.add('-immune', target, '[from] ability: The Fool');
+				return null;
+			}
+		},
+		onModifyDamage(damage, source, target, move) {
+			if (!target || target === source || move.category === 'Status') return;
+			if (!this.dex.getImmunity('Ground', target) || this.dex.getEffectiveness('Ground', target) <= 0) return;
+			this.add('-activate', source, 'ability: The Fool', '[ssbxmsg] foolhit', `[of] ${target}`);
+			return this.chainModify(2);
+		},
+		// Lo de las trampas está en moves.ts (spikes, toxicspikes, stickyweb).
+		flags: { breakable: 1 },
+		num: -1034,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// joaqo
+	happyday: {
+		shortDesc: "Al entrar pone Desolate Land y Trick Room, que duran mientras este Pokémon siga en el campo.",
+		desc: "Al entrar pone el sol abrasador de Desolate Land y Trick Room. Los dos duran mientras este Pokémon siga " +
+			"en el campo con la habilidad (Trick Room no se acaba a los 5 turnos). Si Trick Room ya estaba puesto, lo deja " +
+			"como está. Un Trick Room usado por otro Pokémon lo quita, como siempre.",
+		name: "Happy Day",
+		onStart(source) {
+			this.field.setWeather('desolateland');
+			if (this.field.getPseudoWeather('trickroom')) return;
+			if (!this.field.addPseudoWeather('trickroom', source, this.effect)) return;
+			const state = this.field.pseudoWeather['trickroom'];
+			// Sin duración: se quita al salir (onEnd).
+			state.duration = 0;
+			state.ssbxHappyDay = true;
+		},
+		onAnySetWeather(target, source, weather) {
+			const strongWeathers = ['desolateland', 'primordialsea', 'deltastream'];
+			if (this.field.getWeather().id === 'desolateland' && !strongWeathers.includes(weather.id)) return false;
+		},
+		onEnd(pokemon) {
+			const others = this.getAllActive().filter(p => p !== pokemon && p.hasAbility('happyday'));
+			if (this.field.weather === 'desolateland' && this.field.weatherState.source === pokemon) {
+				const heir = others[0] || this.getAllActive().find(p => p !== pokemon && p.hasAbility('desolateland'));
+				if (heir) {
+					this.field.weatherState.source = heir;
+				} else {
+					this.field.clearWeather();
+				}
+			}
+			const tr = this.field.pseudoWeather['trickroom'];
+			if (tr?.ssbxHappyDay && !others.length) this.field.removePseudoWeather('trickroom');
+		},
+		flags: {},
+		num: -1035,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// +Kaipro
+	darkforce: {
+		shortDesc: "Mientras esté en el campo: las curaciones hacen daño (la mitad) y el retroceso y el daño residual curan.",
+		desc: "Al entrar cubre el campo de una niebla oscura que dura mientras este Pokémon siga en el campo con la " +
+			"habilidad, y que afecta a todos, también a él. Todos los efectos de curación (movimientos, objetos, climas, " +
+			"habilidades, Regenerator, Poison Heal...) en vez de curar hacen daño: la mitad de lo que habrían curado. El " +
+			"retroceso de los ataques (también Steel Beam o Mind Blown) y el daño residual que dejan los ataques (Salt " +
+			"Cure, Fire Spin y demás atrapes, Leech Seed, Curse...) curan en vez de hacer daño. El veneno, la quemadura, " +
+			"los climas y las trampas siguen haciendo daño.",
+		name: "Dark Force",
+		onStart(pokemon) {
+			this.field.addPseudoWeather('darkforce', pokemon, this.effect);
+		},
+		onEnd(pokemon) {
+			if (!this.field.pseudoWeather['darkforce']) return;
+			for (const target of this.getAllActive()) {
+				if (target !== pokemon && target.hasAbility('darkforce')) return;
+			}
+			this.field.removePseudoWeather('darkforce');
+		},
+		flags: {},
+		num: -1036,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// #faku
+	chiquitapia: {
+		shortDesc: "Neutralizing Gas + Mountaineer.",
+		desc: "Neutralizing Gas: mientras esté en el campo, se anulan las habilidades de todos los demás Pokémon. " +
+			"Mountaineer: Stealth Rock no le hace daño, y el turno en que entra es inmune a los ataques de tipo Roca.",
+		name: "Chiqui Tapia",
+		onSwitchInPriority: 2,
+		onSwitchIn(pokemon) {
+			gasSwitchIn(this, pokemon);
+		},
+		onEnd(source) {
+			gasEnd(this, source);
+		},
+		onDamage(damage, target, source, effect) {
+			if (effect?.id === 'stealthrock') return false;
+		},
+		onTryHit(target, source, move) {
+			if (move.type === 'Rock' && !target.activeTurns) {
+				this.add('-immune', target, '[from] ability: Chiqui Tapia');
+				return null;
+			}
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1, breakable: 1 },
+		num: -1037,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom (y cuenta con Chiqui Tapia).
+	neutralizinggas: {
+		inherit: true,
+		onSwitchIn(pokemon) {
+			gasSwitchIn(this, pokemon);
+		},
+		onEnd(source) {
+			gasEnd(this, source);
+		},
+	},
+	// LongSpirit
+	goldexperience: {
+		shortDesc: "Recupera 1/16 de sus PS al final de cada turno y un 20% al salir del campo.",
+		desc: "Como unos Leftovers incorporados (recupera 1/16 de sus PS máximos al final de cada turno, además de su " +
+			"objeto) y un Regenerator pequeño: al salir del campo recupera un 20% de sus PS máximos.",
+		name: "Gold Experience",
+		onResidualOrder: 5,
+		onResidualSubOrder: 4,
+		onResidual(pokemon) {
+			this.heal(pokemon.baseMaxhp / 16);
+		},
+		onSwitchOut(pokemon) {
+			ssbxDirectHeal(this, pokemon, pokemon.baseMaxhp / 5);
+		},
+		flags: {},
+		num: -1038,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Regenerator con Dark Force hace daño en vez de curar.
+	regenerator: {
+		inherit: true,
+		onSwitchOut(pokemon) {
+			ssbxDirectHeal(this, pokemon, pokemon.baseMaxhp / 3);
+		},
 	},
 	// StevenCox: en SSB X Battle Bond funciona en Greninja-Mega (además de en Greninja con Battle Bond).
 	battlebond: {

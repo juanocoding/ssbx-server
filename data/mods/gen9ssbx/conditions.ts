@@ -13,6 +13,32 @@ function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon): 
 	return typeof ability.onModifyType === 'function' ? ability : null;
 }
 
+/** Dark Force: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
+const DARK_FORCE_HAZARDS = ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
+/**
+ * Dark Force: el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
+ * fallar High Jump Kick...) y el daño residual que dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech
+ * Seed, Curse, Nightmare, Fire Pledge, G-Max Vine Lash...). Los estados (veneno, quemadura...), los climas y las
+ * trampas siguen haciendo daño.
+ */
+function darkForceInverts(battle: Battle, target: Pokemon, source: Pokemon | null, effect: Effect) {
+	if (effect.effectType === 'Move' || effect.effectType === 'Status' || effect.effectType === 'Weather') return false;
+	if (effect.id === 'recoil' || effect.id === 'partiallytrapped') return true;
+	if (!battle.dex.moves.get(effect.id).exists || DARK_FORCE_HAZARDS.includes(effect.id)) return false;
+	if (target === source) return true;
+	return !!(target.volatiles[effect.id] || target.side.sideConditions[effect.id]);
+}
+/**
+ * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con Dark Force
+ * hacen daño, la mitad de lo que habrían curado. Devuelve lo curado (0 si no ha curado).
+ */
+export function ssbxDirectHeal(battle: Battle, pokemon: Pokemon, amount: number) {
+	if (!battle.field.pseudoWeather['darkforce']) return pokemon.heal(amount);
+	const healed = Math.min(battle.trunc(amount), pokemon.maxhp - pokemon.hp);
+	if (healed > 0) battle.damage(Math.max(1, Math.floor(healed / 2)), pokemon, pokemon, battle.dex.conditions.get('darkforce'));
+	return 0;
+}
+
 export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true } } = {
 	// Hemorragia (Cuervopunzada, +juano): estado como quemadura o parálisis (uno a la vez). Por debajo del 50% de PS,
 	// los ataques que recibe son crítico la mitad de las veces y, si el ataque o el atacante suben el ratio de
@@ -230,6 +256,50 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			if (!pokemon.runImmunity(move)) return;
 			const typeMod = this.clampIntRange(pokemon.runEffectiveness(move), -6, 6);
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
+		},
+	},
+	// Dark Force (+Kaipro): niebla oscura mientras haya un Pokémon con la habilidad en el campo (también le afecta a él).
+	// Las curaciones hacen daño (la mitad de lo que habrían curado) y el retroceso y el daño residual de los ataques curan.
+	darkforce: {
+		name: "Dark Force",
+		onFieldStart(field, source, effect) {
+			if (effect?.effectType === 'Ability') {
+				this.add('-fieldstart', 'Dark Force', '[from] ability: ' + effect.name, `[of] ${source}`);
+			} else {
+				this.add('-fieldstart', 'Dark Force');
+			}
+		},
+		// Después de lo que impide curarse (Heal Block...).
+		onTryHealPriority: -100,
+		onTryHeal(damage, target, source, effect) {
+			if (!damage || effect?.id === 'darkforce' || !target?.hp || !target.isActive) return damage;
+			// Lo que habría curado de verdad (a tope de PS no cura nada, así que tampoco hace daño).
+			const healed = Math.min(damage, target.maxhp - target.hp);
+			if (healed > 0) this.damage(Math.max(1, Math.floor(healed / 2)), target, source, this.effect);
+			return 0;
+		},
+		onDamagePriority: -100,
+		onDamage(damage, target, source, effect) {
+			if (!effect || !darkForceInverts(this, target, source, effect)) return;
+			this.heal(damage, target, source, this.effect);
+			return false;
+		},
+		onFieldEnd() {
+			this.add('-fieldend', 'Dark Force');
+		},
+	},
+	// Vacío Púrpura (Imaginary Technique: Purple, de Roren): el turno en que se usa y los 4 siguientes no se puede poner
+	// nada en el campo (ver field y side en scripts.ts).
+	purplevoid: {
+		name: "Purple Void",
+		duration: 5,
+		onFieldStart(field, source) {
+			this.add('-fieldstart', 'Purple Void', `[of] ${source}`);
+		},
+		onFieldResidualOrder: 27,
+		onFieldResidualSubOrder: 9,
+		onFieldEnd() {
+			this.add('-fieldend', 'Purple Void');
 		},
 	},
 	// Transfixión (AuruINK): el daño que sobró al debilitar a un Pokémon espera al siguiente que entre en ese lado.

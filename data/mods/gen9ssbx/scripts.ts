@@ -1,4 +1,5 @@
 import { BattleActions } from '../../../sim/battle-actions';
+import { GAS_ABILITIES } from './abilities';
 
 /**
  * Toma Jeito Vagabunda (Luna): Wigglytuff megaevoluciona con la Sablenite como en Mix and Mega. Sigue siendo
@@ -87,10 +88,38 @@ const ssbxPokemon: any = {
 	},
 };
 
+/**
+ * Vacío Púrpura (Imaginary Technique: Purple, de Roren): mientras dura no se puede poner nada en el campo (climas,
+ * campos, Trick Room y demás, trampas, pantallas, Tailwind...). Las condiciones internas de SSB X (ssbx...) sí.
+ */
+function purpleVoidBlocks(battle: Battle, id: string, sourceEffect?: Effect | null) {
+	if (id === 'purplevoid' || id.startsWith('ssbx') || !battle.field.pseudoWeather['purplevoid']) return false;
+	if (sourceEffect?.effectType === 'Move' || sourceEffect?.effectType === 'Ability') {
+		battle.hint(`The Purple Void swallows everything: nothing can be placed on the field for now.`, true);
+	}
+	return true;
+}
+/** Infinity (Roren): con el Darkinium Z su movimiento Z es Imaginary Technique: Purple (no Black Hole Eclipse). */
+const hasPurple = (move: Move, pokemon: Pokemon) => move.id === 'infinity' && pokemon?.getItem().id === 'darkiniumz';
+
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	inherit: 'gen9',
 	actions: {
+		getZMove(move, pokemon, skipChecks) {
+			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getZMove.call(this, move, pokemon, skipChecks);
+			if (!skipChecks) {
+				if (pokemon.side.zMoveUsed) return;
+				if (!pokemon.getMoveData(move)?.pp) return;
+			}
+			return 'Imaginary Technique: Purple';
+		},
+		getActiveZMove(move, pokemon) {
+			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getActiveZMove.call(this, move, pokemon);
+			const zMove = this.dex.getActiveMove('imaginarytechniquepurple');
+			zMove.isZOrMaxPowered = true;
+			return zMove;
+		},
 		canMegaEvo(pokemon) {
 			if (canWigglyMega(pokemon)) return pokemon.species.isMega ? null : 'Sableye-Mega';
 			return BattleActions.prototype.canMegaEvo.call(this, pokemon);
@@ -105,8 +134,48 @@ export const Scripts: ModdedBattleScriptsData = {
 			return true;
 		},
 	},
+	field: {
+		setWeather(status, source, sourceEffect) {
+			const id = this.battle.dex.conditions.get(status).id;
+			if (purpleVoidBlocks(this.battle, id, sourceEffect || this.battle.effect)) return false;
+			return Object.getPrototypeOf(this).setWeather.call(this, status, source, sourceEffect);
+		},
+		setTerrain(status, source, sourceEffect) {
+			const id = this.battle.dex.conditions.get(status as string).id;
+			if (purpleVoidBlocks(this.battle, id, sourceEffect || this.battle.effect)) return false;
+			return Object.getPrototypeOf(this).setTerrain.call(this, status, source, sourceEffect);
+		},
+		addPseudoWeather(status, source, sourceEffect) {
+			const id = this.battle.dex.conditions.get(status).id;
+			if (purpleVoidBlocks(this.battle, id, sourceEffect || this.battle.effect)) return false;
+			return Object.getPrototypeOf(this).addPseudoWeather.call(this, status, source, sourceEffect);
+		},
+	},
+	side: {
+		addSideCondition(status, source, sourceEffect) {
+			const id = this.battle.dex.conditions.get(status).id;
+			if (purpleVoidBlocks(this.battle, id, sourceEffect || this.battle.effect)) return false;
+			return Object.getPrototypeOf(this).addSideCondition.call(this, status, source, sourceEffect);
+		},
+	},
 	pokemon: {
 		...ssbxPokemon,
+		// Chiqui Tapia (#faku) anula las habilidades como Neutralizing Gas (el simulador solo mira el id de este).
+		ignoringAbility() {
+			if (this.battle.gen >= 5 && !this.isActive) return true;
+			if (this.getAbility().flags['notransform'] && this.transformed) return true;
+			if (this.getAbility().flags['cantsuppress']) return false;
+			if (this.volatiles['gastroacid']) return true;
+			if (this.hasItem('Ability Shield') || GAS_ABILITIES.includes(this.ability)) return false;
+			for (const pokemon of this.battle.getAllActive()) {
+				// can't use hasAbility because it would lead to infinite recursion
+				if (GAS_ABILITIES.includes(pokemon.ability) && !pokemon.volatiles['gastroacid'] &&
+					!pokemon.transformed && !pokemon.abilityState.ending && !this.volatiles['commanding']) {
+					return true;
+				}
+			}
+			return false;
+		},
 		// Made In Heaven (RalseiDarkPrince) incluye Levitate.
 		isGrounded(negateImmunity = false) {
 			if ('gravity' in this.battle.field.pseudoWeather) return true;

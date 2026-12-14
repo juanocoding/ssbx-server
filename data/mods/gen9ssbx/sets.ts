@@ -158,7 +158,7 @@ export const ssbxSets: SSBXSet[] = [
 			"spe": 31
 		},
 		"gender": "",
-		"tier": "A+",
+		"tier": "S",
 		"mode": "custom",
 		"description": "Made In Heaven: Al entrar al campo se activa el movimiento Tailwind (con la duración de siempre) + otorga Levitate al usuario",
 		"card": {
@@ -236,6 +236,183 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Réquiem"
+	},
+	{
+		"name": "Justfranco",
+		"species": "Pangoro",
+		"item": "Choice Scarf",
+		"ability": "La Bella y la Bestia",
+		"moves": [
+			[
+				"Close Combat"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Noxious Torque"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Antes de empezar el combate, elegir un Pokemon tipo Hada (La Bella) de tu equipo para enlazar con este. Mientas ambos Pokemon estén con vida, ambos ganan +1 Speed cada vez que entran al campo de batalla. Si La Bella es derrotada por un ataque directo del oponente, este Pokemon pasa a ganar +2 Attack cada vez que entra al campo (ya no gana el +1 Speed)",
+		"card": {
+			"text": "Justfranco (Pangoro) (M) @ Choice Scarf\nAbility: La Bella y la Bestia\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Close Combat\n- Knock Off\n- U-turn\n- Noxious Torque",
+			"approvalNumber": 24,
+			"origTypes": [
+				"Fighting",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "La Bella y la Bestia",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "La Bella y la Bestia"
+	},
+	{
+		"name": "+juano",
+		"species": "Honchkrow",
+		"item": "Choice Scarf",
+		"ability": "Tough Claws",
+		"moves": [
+			[
+				"Cuervopunzada"
+			],
+			[
+				"Wicked Blow"
+			],
+			[
+				"Leaf Blade"
+			],
+			[
+				"Drain Punch"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Honchkrow ataca y regresa dando paso a otro miembro del equipo. Además, el usuario golpeado pasa a tener el estado \"Hemorragia\" donde la probabilidad de recibir un golpe crítico pasa a ser del 50% si el pokemon está por debajo del 50% de HP.",
+		"card": {
+			"text": "+juano (Honchkrow) @ Choice Scarf\nAbility: Tough Claws\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Cuervopunzada\n- Wicked Blow\n- Leaf Blade\n- Drain Punch",
+			"approvalNumber": 45,
+			"origTypes": [
+				"Dark",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Cuervopunzada",
+				"line": "Flying · Físico · Contacto · 75 BP · 16 PP · 100% · Slicy"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Cuervopunzada"
+	},
+	{
+		"name": "Imperial",
+		"species": "Ninetales-Alola",
+		"item": "Heavy-Duty Boots",
+		"ability": "Arctic Resilience",
+		"moves": [
+			[
+				"Rapid Spin"
+			],
+			[
+				"Recover"
+			],
+			[
+				"Spikes"
+			],
+			[
+				"Boomburst"
+			]
+		],
+		"approved": true,
+		"nature": "Timid",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 0,
+			"spa": 8,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Refrigerate + Ice Scales",
+		"card": {
+			"text": "Imperial (Ninetales-Alola) @ Heavy-Duty Boots\nAbility: Arctic Resilience\nShiny: Yes\nTera Type: Fighting\nEVs: 248 HP / 8 SpA / 252 Spe\nTimid Nature\n- Rapid Spin\n- Recover\n- Spikes\n- Boomburst",
+			"approvalNumber": 19,
+			"origTypes": [
+				"Ice",
+				"Fairy"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Arctic Resilience",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Arctic Resilience"
 	},
 	{
 		"name": "yunino",
@@ -412,31 +589,207 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Divine Providence"
 	},
 	{
-		"name": "Imperial",
-		"species": "Ninetales-Alola",
-		"item": "Heavy-Duty Boots",
-		"ability": "Arctic Resilience",
+		"name": "JereRetorno",
+		"species": "Scream Tail",
+		"item": "Leftovers",
+		"ability": "Air Lock",
 		"moves": [
 			[
-				"Rapid Spin"
+				"Nuh-Huh"
 			],
 			[
-				"Recover"
+				"Wish"
 			],
 			[
-				"Spikes"
+				"Spiky Shield"
 			],
 			[
-				"Boomburst"
+				"Seismic Toss"
 			]
 		],
 		"approved": true,
 		"nature": "Timid",
 		"evs": {
-			"hp": 248,
+			"hp": 252,
 			"atk": 0,
 			"def": 0,
-			"spa": 8,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A",
+		"mode": "custom",
+		"description": "G-Max Windsurge + Haze\nOsea quita todas las hazards, screens, terrains, y cambios de estadistica",
+		"card": {
+			"text": "JereRetorno (Scream Tail) @ Leftovers\nAbility: Air Lock\nEVs: 252 HP / 4 SpD / 252 Spe\nTimid Nature\n- Nuh-Huh\n- Wish\n- Spiky Shield\n- Seismic Toss",
+			"approvalNumber": 31,
+			"origTypes": [
+				"Fairy",
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Nuh-Huh",
+				"line": "Normal · Estado · BP - · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Nuh-Huh"
+	},
+	{
+		"name": "ExcaEmeBe",
+		"species": "Aegislash",
+		"item": "Leftovers",
+		"ability": "Stamina",
+		"moves": [
+			[
+				"Switching Jail"
+			],
+			[
+				"Spirit Shackle"
+			],
+			[
+				"Perish Song"
+			],
+			[
+				"Leech Seed"
+			]
+		],
+		"approved": true,
+		"nature": "Careful",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A",
+		"mode": "custom",
+		"description": "Prioridad +1, Durante este turno y el siguiente todos los moves del rival que fuercen switch (U-Turn, Volt Switch, Flip Turn, Baton Pass y Parting Shot) quedan disable",
+		"card": {
+			"text": "ExcaEmeBe (Aegislash) @ Leftovers\nAbility: Stamina\nShiny: Yes\nEVs: 4 HP / 252 Def / 252 SpD\nCareful Nature\n- Switching Jail\n- Spirit Shackle\n- Perish Song\n- Leech Seed",
+			"approvalNumber": 34,
+			"origTypes": [
+				"Steel",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Switching Jail",
+				"line": "Steel · Estado · BP - · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Switching Jail"
+	},
+	{
+		"name": "GGius",
+		"species": "Tsareena",
+		"item": "Big Root",
+		"ability": "Plantera",
+		"moves": [
+			[
+				"Spiky Shield"
+			],
+			[
+				"Mortal Spin"
+			],
+			[
+				"Jungle Healing"
+			],
+			[
+				"Ivy Cudgel"
+			]
+		],
+		"approved": true,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 64,
+			"spa": 0,
+			"spd": 192,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A-",
+		"mode": "custom",
+		"description": "Plantera: Cada 2 turnos envia leech seed con 100% de Acc al final del segundo turno (Si cambias después del primer turno, se resetea). \nCuando el Pokémon con esta hab se encuentre a menos de 50% de HP, se enviarán las 100% Acc leech seed al final de todos los turnos y los movimientos tipo planta le pegarán neutro a los tipo volador, fuego, dragon, steel, bug. \nSi se recupera vida sobre el 50% regresa a su estado inicial.",
+		"card": {
+			"text": "GGius (Tsareena) @ Big Root\nAbility: Plantera\nEVs: 252 HP / 64 Def / 192 SpD\nCareful Nature\n- Spiky Shield\n- Mortal Spin\n- Jungle Healing\n- Ivy Cudgel",
+			"approvalNumber": 29,
+			"origTypes": [
+				"Grass"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Plantera",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Plantera"
+	},
+	{
+		"name": "Irpachuza",
+		"species": "Absol",
+		"item": "Absolite Z",
+		"ability": "Magic Bounce",
+		"moves": [
+			[
+				"Sharp Tongue"
+			],
+			[
+				"Chilly Reception"
+			],
+			[
+				"Sacred Sword"
+			],
+			[
+				"Ceaseless Edge"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
 			"spd": 0,
 			"spe": 252
 		},
@@ -451,24 +804,23 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Refrigerate + Ice Scales",
+		"description": "The opponent becomes taunted. This move is Slicy and Sound-based",
 		"card": {
-			"text": "Imperial (Ninetales-Alola) @ Heavy-Duty Boots\nAbility: Arctic Resilience\nShiny: Yes\nTera Type: Fighting\nEVs: 248 HP / 8 SpA / 252 Spe\nTimid Nature\n- Rapid Spin\n- Recover\n- Spikes\n- Boomburst",
-			"approvalNumber": 19,
+			"text": "Irpachuza (Absol) @ Absolite Z\nAbility: Magic Bounce\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Sharp Tongue\n- Chilly Reception\n- Sacred Sword\n- Ceaseless Edge",
+			"approvalNumber": 33,
 			"origTypes": [
-				"Ice",
-				"Fairy"
+				"Dark"
 			],
 			"statsLine": null,
 			"custom": {
-				"kind": "ability",
-				"name": "Arctic Resilience",
-				"line": null
+				"kind": "move",
+				"name": "Sharp Tongue",
+				"line": "Ghost · Físico · No contacto · 55 BP · 16 PP · 100% · Slicy"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customAbility": "Arctic Resilience"
+		"customMove": "Sharp Tongue"
 	},
 	{
 		"name": "ZetaAlfa",
@@ -587,6 +939,124 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "burning rock"
+	},
+	{
+		"name": "Low",
+		"species": "Escavalier",
+		"item": "Heavy-Duty Boots",
+		"ability": "Regenerator",
+		"moves": [
+			[
+				"Sweep Up"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Leech Life"
+			],
+			[
+				"Knock Off"
+			]
+		],
+		"approved": true,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 252,
+			"atk": 128,
+			"def": 64,
+			"spa": 0,
+			"spd": 64,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B+",
+		"mode": "custom",
+		"description": "El usuario usa sus lanzas y da un fuerte barrido, removiendo los hazards del campo aliado y lanzándolos al rival. Cada capa de hazards removida otorga 20 de BP adicional. El esfuerzo causa que el usuario baje en un nivel su velocidad, el movimiento falla si no hay hazards en el campo aliado.",
+		"card": {
+			"text": "Low (Escavalier) @ Heavy-Duty Boots\nAbility: Regenerator\nTera Type: Bug\nEVs: 252 HP / 128 Atk / 64 Def / 64 SpD\nAdamant Nature\n- Sweep Up\n- U-turn\n- Leech Life\n- Knock Off",
+			"approvalNumber": 30,
+			"origTypes": [
+				"Bug",
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Sweep Up",
+				"line": "Steel · Físico · No contacto · Variable BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Sweep Up"
+	},
+	{
+		"name": "AuruINK",
+		"species": "Aurumoth",
+		"item": "Heavy-Duty Boots",
+		"ability": "Wind Rider",
+		"moves": [
+			[
+				"Transfixión"
+			],
+			[
+				"Leech Life"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Blazing Torque"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B+",
+		"mode": "custom",
+		"description": "Una estocada psíquica que atraviesa al objetivo de parte a parte. Si Transfixión debilita a un Pokémon, el daño extra que no fue absorbido se traspasa directamente al siguiente Pokémon que entre en combate.",
+		"card": {
+			"text": "AuruINK (Aurumoth) @ Heavy-Duty Boots\nAbility: Wind Rider\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Transfixión\n- Leech Life\n- U-turn\n- Blazing Torque",
+			"approvalNumber": 35,
+			"origTypes": [
+				"Bug",
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Transfixión",
+				"line": "Psychic · Físico · No contacto · 85 BP · 16 PP · 100% · Pulso"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Transfixión"
 	},
 	{
 		"name": "Seven7h",
@@ -709,6 +1179,123 @@ export const ssbxSets: SSBXSet[] = [
 		}
 	},
 	{
+		"name": "DYA",
+		"species": "Zeraora",
+		"item": "Expert Belt",
+		"ability": "Un Cegarro Amego",
+		"moves": [
+			[
+				"Icicle Crash"
+			],
+			[
+				"Baton Pass"
+			],
+			[
+				"Plasma Fists"
+			],
+			[
+				"Stealth Rock"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B",
+		"mode": "custom",
+		"description": "Al entrar al campo Zeraora le roba los cambios de estadisticas al Pokemon enemigo. Ademas, le cambia al tipo primario del pokemon enemigo y el pokemon enemigo pierde dicho tipo (si hay un pokemon que solo tiene un tipo este pasa al tipo normal, si es tipo normal puro podria quedarse como cuando un pokemon tipo fuego usa el ataque ese que le quita el tipo fuego y se queda sin debilidades)",
+		"card": {
+			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
+			"approvalNumber": 26,
+			"origTypes": [
+				"Electric"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Un Cegarro Amego",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Un Cegarro Amego"
+	},
+	{
+		"name": "Caspell",
+		"species": "Tyranitar",
+		"item": "Leftovers",
+		"ability": "Antiheroe",
+		"moves": [
+			[
+				"Knock Off"
+			],
+			[
+				"Stone Edge"
+			],
+			[
+				"Fire Blast"
+			],
+			[
+				"Earth Power"
+			]
+		],
+		"approved": true,
+		"nature": "Mild",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 32,
+			"spd": 0,
+			"spe": 224
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B",
+		"mode": "custom",
+		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
+		"card": {
+			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
+			"approvalNumber": 32,
+			"origTypes": [
+				"Rock",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Antiheroe",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Antiheroe"
+	},
+	{
 		"name": "Masterofthemaster",
 		"species": "Porygon-Z",
 		"item": "Assault Vest",
@@ -806,7 +1393,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Siempre usa la stat de Defensa para el cálculo de daño recibido. Ignora stat changes.",
+		"description": "Siempre usa la stat de Defensa para el cálculo de daño recibido. Ignora stat changes. No se le puede dar golpe crítico",
 		"card": {
 			"text": "Buchi (Ivysaur) (M) @ Eviolite\nAbility: Hawai 5.0\nEVs: 252 HP / 248 Def / 8 Spe\nBold Nature\nIVs: 0 Atk\n- Night Shade\n- Ruination\n- Toxic\n- Recover",
 			"approvalNumber": 22,
@@ -824,6 +1411,65 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Hawai 5.0"
+	},
+	{
+		"name": "SoyProYeah",
+		"species": "Mr. Rime",
+		"item": "Leftovers",
+		"ability": "Wonder of U",
+		"moves": [
+			[
+				"Infestation"
+			],
+			[
+				"Teleport"
+			],
+			[
+				"Recover"
+			],
+			[
+				"Stealth Rock"
+			]
+		],
+		"approved": true,
+		"nature": "Relaxed",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "",
+		"tier": "B-",
+		"mode": "custom",
+		"description": "Wonder Of U: Todas las debilidades pasan a ser resistencias (incluye hazzards), a los 3 ataques recibidos (los multihit cuentan cada golpe, no cuentan status move) se ejecuta Future Sight con daño neutro (recibe stab por ser psychic) a todos los tipos (se reinicia el contador de los 3 ataques cada vez que es cambiado).",
+		"card": {
+			"text": "SoyProYeah (Mr. Rime) @ Leftovers\nAbility: Wonder of U\nShiny: Yes\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Infestation\n- Teleport\n- Recover\n- Stealth Rock",
+			"approvalNumber": 25,
+			"origTypes": [
+				"Ice",
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Wonder of U",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Wonder of U"
 	},
 	{
 		"name": "Jozar",
@@ -1275,7 +1921,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Tras usar Chatter utiliza uno de estos moves al azar: Quiver Dance, Shell Smash, Nasty Plot, Disable, Taunt, Court Change, Light That Burns The Sky, Parting Shot, Growl, Harden, Metronome, Lunar Dance, Attract, Forest's Curse, Hold Hands, Grudge, Healing Wish",
 		"card": {
-			"text": "desi (Chatot) @ Heavy-Duty Boots\nAbility: Gambler's Fallacy\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Boomburst\n- Chatter\n- Moongeist Beam\n- Sticky Web",
+			"text": "desi (Chatot) @ Heavy-Duty Boots\nAbility: Gambler's Fallacy\nShiny: Yes\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Boomburst\n- Chatter\n- Moongeist Beam\n- Sticky Web",
 			"approvalNumber": 16,
 			"origTypes": [
 				"Normal",
@@ -1291,6 +1937,64 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Gambler's Fallacy"
+	},
+	{
+		"name": "+Clorodulce",
+		"species": "Spinda",
+		"item": "Leftovers",
+		"ability": "Contrary",
+		"moves": [
+			[
+				"Thesis"
+			],
+			[
+				"V-create"
+			],
+			[
+				"Fleur Cannon"
+			],
+			[
+				"Recover"
+			]
+		],
+		"approved": true,
+		"nature": "Calm",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 4,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "C",
+		"mode": "custom",
+		"description": "Ataque superefectivo a resistencias o inmunidades de Normal-type; a la tercera vez que se utilice este movimiento, los PP de Spinda son infinitos. Por cada boost que acumule a través de contrary, aumentará un 10% la probabilidad de que Spinda disminuya al 25% los HP de todos los Pokémon del equipo rival.",
+		"card": {
+			"text": "+Clorodulce (Spinda) @ Leftovers\nAbility: Contrary\nEVs: 252 HP / 4 SpA / 252 SpD\nCalm Nature\n- Thesis\n- V-create\n- Fleur Cannon\n- Recover",
+			"approvalNumber": 28,
+			"origTypes": [
+				"Normal"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Thesis",
+				"line": "Normal · Especial · 100 BP · 32 PP · 100% · Curación"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Thesis"
 	},
 	{
 		"name": "Totogito45",
@@ -1407,416 +2111,6 @@ export const ssbxSets: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "Justfranco",
-		"species": "Pangoro",
-		"item": "Choice Scarf",
-		"ability": "La Bella y la Bestia",
-		"moves": [
-			[
-				"Close Combat"
-			],
-			[
-				"Knock Off"
-			],
-			[
-				"U-turn"
-			],
-			[
-				"Noxious Torque"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "M",
-		"tier": null,
-		"mode": "custom",
-		"description": "Antes de empezar el combate, elegir un Pokemon tipo Hada (La Bella) de tu equipo para enlazar con este. Mientas ambos Pokemon estén con vida, ambos ganan +1 Speed cada vez que entran al campo de batalla. Si La Bella es derrotada por un ataque directo del oponente, este Pokemon pasa a ganar +2 Attack cada vez que entra al campo (ya no gana el +1 Speed)",
-		"card": {
-			"text": "Justfranco (Pangoro) (M) @ Choice Scarf\nAbility: La Bella y la Bestia\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Close Combat\n- Knock Off\n- U-turn\n- Noxious Torque",
-			"approvalNumber": 24,
-			"origTypes": [
-				"Fighting",
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "La Bella y la Bestia",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "La Bella y la Bestia"
-	},
-	{
-		"name": "SoyProYeah",
-		"species": "Mr. Rime",
-		"item": "Leftovers",
-		"ability": "Wonder of U",
-		"moves": [
-			[
-				"Infestation"
-			],
-			[
-				"Teleport"
-			],
-			[
-				"Recover"
-			],
-			[
-				"Stealth Rock"
-			]
-		],
-		"approved": true,
-		"nature": "Relaxed",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 4,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Wonder Of U: Todas las debilidades pasan a ser resistencias (incluye hazzards), a los 3 ataques recibidos (los multihit cuentan cada golpe, no cuentan status move) se ejecuta Future Sight con daño neutro (recibe stab por ser psychic) a todos los tipos (se reinicia el contador de los 3 ataques cada vez que es cambiado).",
-		"card": {
-			"text": "SoyProYeah (Mr. Rime) @ Leftovers\nAbility: Wonder of U\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Infestation\n- Teleport\n- Recover\n- Stealth Rock",
-			"approvalNumber": 25,
-			"origTypes": [
-				"Ice",
-				"Psychic"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Wonder of U",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Wonder of U"
-	},
-	{
-		"name": "DYA",
-		"species": "Zeraora",
-		"item": "Expert Belt",
-		"ability": "Un Cegarro Amego",
-		"moves": [
-			[
-				"Icicle Crash"
-			],
-			[
-				"Baton Pass"
-			],
-			[
-				"Plasma Fists"
-			],
-			[
-				"Stealth Rock"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Al entrar al campo Zeraora le roba los cambios de estadisticas al Pokemon enemigo. Ademas, le cambia al tipo primario del pokemon enemigo y el pokemon enemigo pierde dicho tipo (si hay un pokemon que solo tiene un tipo este pasa al tipo normal, si es tipo normal puro podria quedarse como cuando un pokemon tipo fuego usa el ataque ese que le quita el tipo fuego y se queda sin debilidades)",
-		"card": {
-			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
-			"approvalNumber": 26,
-			"origTypes": [
-				"Electric"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Un Cegarro Amego",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Un Cegarro Amego"
-	},
-	{
-		"name": "+Clorodulce",
-		"species": "Spinda",
-		"item": "Leftovers",
-		"ability": "Contrary",
-		"moves": [
-			[
-				"Thesis"
-			],
-			[
-				"V-create"
-			],
-			[
-				"Fleur Cannon"
-			],
-			[
-				"Recover"
-			]
-		],
-		"approved": true,
-		"nature": "Calm",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 4,
-			"spd": 252,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Ataque superefectivo a resistencias o inmunidades de Normal-type; a la tercera vez que se utilice este movimiento, los PP de Spinda son infinitos. Por cada boost que acumule a través de contrary, aumentará un 10% la probabilidad de que Spinda disminuya al 25% los HP de todos los Pokémon del equipo rival.",
-		"card": {
-			"text": "+Clorodulce (Spinda) @ Leftovers\nAbility: Contrary\nEVs: 252 HP / 4 SpA / 252 SpD\nCalm Nature\n- Thesis\n- V-create\n- Fleur Cannon\n- Recover",
-			"approvalNumber": 28,
-			"origTypes": [
-				"Normal"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Thesis",
-				"line": "Normal · Especial · 100 BP · 32 PP · 100% · Curación"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Thesis"
-	},
-	{
-		"name": "GGius",
-		"species": "Tsareena",
-		"item": "Big Root",
-		"ability": "Plantera",
-		"moves": [
-			[
-				"Spiky Shield"
-			],
-			[
-				"Mortal Spin"
-			],
-			[
-				"Jungle Healing"
-			],
-			[
-				"Ivy Cudgel"
-			]
-		],
-		"approved": true,
-		"nature": "Careful",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 64,
-			"spa": 0,
-			"spd": 192,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Plantera: Cada 2 turnos envia leech seed con 100% de Acc al final del segundo turno (Si cambias después del primer turno, se resetea). \nCuando el Pokémon con esta hab se encuentre a menos de 50% de HP, se enviarán las 100% Acc leech seed al final de todos los turnos y los movimientos tipo planta le pegarán neutro a los tipo volador, fuego, dragon, steel, bug. \nSi se recupera vida sobre el 50% regresa a su estado inicial.",
-		"card": {
-			"text": "GGius (Tsareena) @ Big Root\nAbility: Plantera\nEVs: 252 HP / 64 Def / 192 SpD\nCareful Nature\n- Spiky Shield\n- Mortal Spin\n- Jungle Healing\n- Ivy Cudgel",
-			"approvalNumber": 29,
-			"origTypes": [
-				"Grass"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Plantera",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Plantera"
-	},
-	{
-		"name": "Low",
-		"species": "Escavalier",
-		"item": "Heavy-Duty Boots",
-		"ability": "Regenerator",
-		"moves": [
-			[
-				"Sweep Up"
-			],
-			[
-				"U-turn"
-			],
-			[
-				"Leech Life"
-			],
-			[
-				"Knock Off"
-			]
-		],
-		"approved": true,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 252,
-			"atk": 128,
-			"def": 64,
-			"spa": 0,
-			"spd": 64,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "El usuario usa sus lanzas y da un fuerte barrido, removiendo los hazards del campo aliado y lanzándolos al rival. Cada capa de hazards removida otorga 20 de BP adicional. El esfuerzo causa que el usuario baje en un nivel su velocidad, el movimiento falla si no hay hazards en el campo aliado.",
-		"card": {
-			"text": "Low (Escavalier) @ Heavy-Duty Boots\nAbility: Regenerator\nTera Type: Bug\nEVs: 252 HP / 128 Atk / 64 Def / 64 SpD\nAdamant Nature\n- Sweep Up\n- U-turn\n- Leech Life\n- Knock Off",
-			"approvalNumber": 30,
-			"origTypes": [
-				"Bug",
-				"Steel"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Sweep Up",
-				"line": "Steel · Físico · No contacto · Variable BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Sweep Up"
-	},
-	{
-		"name": "JereRetorno",
-		"species": "Scream Tail",
-		"item": "Leftovers",
-		"ability": "Air Lock",
-		"moves": [
-			[
-				"Nuh-Huh"
-			],
-			[
-				"Wish"
-			],
-			[
-				"Spiky Shield"
-			],
-			[
-				"Seismic Toss"
-			]
-		],
-		"approved": true,
-		"nature": "Timid",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "G-Max Windsurge + Haze\nOsea quita todas las hazards, screens, terrains, y cambios de estadistica",
-		"card": {
-			"text": "JereRetorno (Scream Tail) @ Leftovers\nAbility: Air Lock\nEVs: 252 HP / 4 SpD / 252 Spe\nTimid Nature\n- Nuh-Huh\n- Wish\n- Spiky Shield\n- Seismic Toss",
-			"approvalNumber": 31,
-			"origTypes": [
-				"Fairy",
-				"Psychic"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Nuh-Huh",
-				"line": "Normal · Estado · BP - · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Nuh-Huh"
-	},
-	{
 		"name": "ahmed adil 🐫",
 		"species": "Saharaja",
 		"item": "Clear Amulet",
@@ -1835,7 +2129,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Bitter Blade"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Jolly",
 		"evs": {
 			"hp": 24,
@@ -1859,7 +2153,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Summon Lluvia, Sol, Nieve, Arena, Tailwind y +1 atk en ese orden (el movimiento termina\nsiendo sandstorm + tailwind + atk 1)\n24pp, categoria estado TIPO TIERRA\nPriority: 0\nEl atk es individual para el usuario",
 		"card": {
 			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La maldicion de ahmed adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
-			"approvalNumber": null,
+			"approvalNumber": 36,
 			"origTypes": [
 				"Ground"
 			],
@@ -1893,7 +2187,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Earthquake"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Adamant",
 		"evs": {
 			"hp": 252,
@@ -1917,7 +2211,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Genera un clima nevado mientras el usuario esté en el campo que tenga el  aumento de defensa de clima Snow. Además, los movimientos Fuego no tienen efecto, los ataques Agua se convierten en Hielo. Este clima no se puede quitar salvo con climas custom o climas primigenios.",
 		"card": {
 			"text": "daniel UX mur (Abomasnow-Mega) @ Abomasite\nAbility: Ice Age\nEVs: 252 HP / 252 Atk / 4 Def\nAdamant Nature\n- Ice Hammer\n- Horn Leech\n- Jet Punch\n- Earthquake",
-			"approvalNumber": null,
+			"approvalNumber": 37,
 			"origTypes": [
 				"Grass",
 				"Ice"
@@ -1932,65 +2226,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Ice Age"
-	},
-	{
-		"name": "+juano",
-		"species": "Honchkrow",
-		"item": "Choice Scarf",
-		"ability": "Tough Claws",
-		"moves": [
-			[
-				"Cuervopunzada"
-			],
-			[
-				"Wicked Blow"
-			],
-			[
-				"Leaf Blade"
-			],
-			[
-				"Drain Punch"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Honchkrow ataca y regresa dando paso a otro miembro del equipo. Además, el usuario golpeado pasa a tener el estado \"Hemorragia\" donde la probabilidad de recibir un golpe crítico pasa a ser del 50% si el pokemon está por debajo del 50% de HP.",
-		"card": {
-			"text": "+juano (Honchkrow) @ Choice Scarf\nAbility: Tough Claws\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Cuervopunzada\n- Wicked Blow\n- Leaf Blade\n- Drain Punch",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Cuervopunzada",
-				"line": "Flying · Físico · Contacto · 75 BP · 16 PP · 100% · Slicy"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Cuervopunzada"
 	},
 	{
 		"name": "Tanyapon",
@@ -2011,7 +2246,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Flash Cannon"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Modest",
 		"evs": {
 			"hp": 0,
@@ -2035,7 +2270,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Emite una dulce melodía que sana los problemas de estado de todos sus alidos (como Heal Bell)",
 		"card": {
 			"text": "Tanyapon (Lucario-Mega-Z) (F) @ Lucarionite Z\nAbility: Fairy Aura\nEVs: 252 Def / 4 SpA / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Canto Angelical\n- Draining Kiss\n- Aura Sphere\n- Flash Cannon",
-			"approvalNumber": null,
+			"approvalNumber": 38,
 			"origTypes": [
 				"Fighting",
 				"Steel"
@@ -2050,124 +2285,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Canto Angelical"
-	},
-	{
-		"name": "#faku",
-		"species": "Yveltal",
-		"item": "Heavy-Duty Boots",
-		"ability": "Neutralizing Gas",
-		"moves": [
-			[
-				"Chiqui Tapia"
-			],
-			[
-				"Oblivion Wing"
-			],
-			[
-				"Taunt"
-			],
-			[
-				"Roost"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 224,
-			"atk": 0,
-			"def": 0,
-			"spa": 32,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos invade tu mente, te atrapa y quita vida por turno\n(magma storm tipo dark)",
-		"card": {
-			"text": "#faku (Yveltal) @ Heavy-Duty Boots\nAbility: Neutralizing Gas\nTera Type: Dark\nEVs: 224 HP / 32 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Chiqui Tapia\n- Oblivion Wing\n- Taunt\n- Roost",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Chiqui Tapia",
-				"line": "Dark · Especial · 90 BP · 16 PP · 90% · Pulso"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Chiqui Tapia"
-	},
-	{
-		"name": "Dids",
-		"species": "Celesteela",
-		"item": "Flame Orb",
-		"ability": "Guts",
-		"moves": [
-			[
-				"Diddy Party"
-			],
-			[
-				"Fake Out"
-			],
-			[
-				"Heavy Slam"
-			],
-			[
-				"Bitter Blade"
-			]
-		],
-		"approved": false,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 252,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 4
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Diddy los viene a tocar a todos (facade de tipo volador)",
-		"card": {
-			"text": "Dids (Celesteela) @ Flame Orb\nAbility: Guts\nEVs: 252 HP / 252 Atk / 4 Spe\nAdamant Nature\n- Diddy Party\n- Fake Out\n- Heavy Slam\n- Bitter Blade",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Diddy Party",
-				"line": "Flying · Físico · No contacto · 70 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Diddy Party"
 	},
 	{
 		"name": "ROSADITO",
@@ -2188,7 +2305,7 @@ export const ssbxSets: SSBXSet[] = [
 				"U-turn"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Adamant",
 		"evs": {
 			"hp": 0,
@@ -2212,7 +2329,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Lo mismo de antes",
 		"card": {
 			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- DRAGON BREAK\n- Thousand Arrows\n- Recover\n- U-turn",
-			"approvalNumber": null,
+			"approvalNumber": 39,
 			"origTypes": [
 				"Dragon",
 				"Ground"
@@ -2227,65 +2344,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Dragon break"
-	},
-	{
-		"name": "Caspell",
-		"species": "Tyranitar",
-		"item": "Leftovers",
-		"ability": "Antiheroe",
-		"moves": [
-			[
-				"Knock Off"
-			],
-			[
-				"Stone Edge"
-			],
-			[
-				"Fire Blast"
-			],
-			[
-				"Earth Power"
-			]
-		],
-		"approved": false,
-		"nature": "Mild",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 32,
-			"spd": 0,
-			"spe": 224
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
-		"card": {
-			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
-			"approvalNumber": null,
-			"origTypes": [
-				"Rock",
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Antiheroe",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Antiheroe"
 	},
 	{
 		"name": "&Crocs",
@@ -2306,7 +2364,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Venoshock"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Timid",
 		"evs": {
 			"hp": 0,
@@ -2330,7 +2388,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "ya se la saben",
 		"card": {
 			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Queenly Majesty\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- ragebait\n- Earth Power\n- Judgment\n- Venoshock",
-			"approvalNumber": null,
+			"approvalNumber": 40,
 			"origTypes": [
 				"Poison",
 				"Dragon"
@@ -2365,7 +2423,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Oblivion Wing"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Timid",
 		"evs": {
 			"hp": 4,
@@ -2389,7 +2447,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "It's Dark and Hell Is Hot: Cuando Moltres-g utilice Fiery Dance, este se volverá Moltres , y cuando moltres utilice Fiery Wrath se volverá Moltres-g. Además, Fiery Wrath tendrá chance del 50% de subir speed",
 		"card": {
 			"text": "GhiteOff (Moltres-Galar) @ Heavy-Duty Boots\nAbility: It's Dark and Hell Is Hot\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fiery Wrath\n- Fiery Dance\n- Apple Acid\n- Oblivion Wing",
-			"approvalNumber": null,
+			"approvalNumber": 41,
 			"origTypes": [
 				"Dark",
 				"Flying"
@@ -2404,6 +2462,183 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "It's Dark and Hell Is Hot"
+	},
+	{
+		"name": "Kuro",
+		"species": "Drampa-Mega",
+		"item": "Expert Belt",
+		"ability": "Weather Blessing",
+		"moves": [
+			[
+				"Hyper Voice"
+			],
+			[
+				"Weather Ball"
+			],
+			[
+				"Core Enforcer"
+			],
+			[
+				"Life Dew"
+			]
+		],
+		"approved": true,
+		"nature": "Modest",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 8,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Hace que el usuario en cualquiera de los climas recupere en cada turno un 6% de su HP total y ambas defensas se vean mejoradas en 1.2 haciéndolo inmune a cualquier daño residual de los climas (Sandstorm, Hail, etc)",
+		"card": {
+			"text": "Kuro (Drampa-Mega) @ Expert Belt\nAbility: Weather Blessing\nEVs: 248 HP / 252 SpA / 8 SpD\nModest Nature\nIVs: 0 Atk\n- Hyper Voice\n- Weather Ball\n- Core Enforcer\n- Life Dew",
+			"approvalNumber": 42,
+			"origTypes": [
+				"Normal",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Weather Blessing",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Weather Blessing"
+	},
+	{
+		"name": "lanzallamasmou",
+		"species": "Iron Moth",
+		"item": "Booster Energy",
+		"ability": "Quark Drive",
+		"moves": [
+			[
+				"Fire Gotcha"
+			],
+			[
+				"Matcha Gotcha"
+			],
+			[
+				"Sludge Wave"
+			],
+			[
+				"Armor Cannon"
+			]
+		],
+		"approved": true,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Fire Gotcha = mismo efecto q matcha gotcha pero tipo fuego",
+		"card": {
+			"text": "lanzallamasmou (Iron Moth) @ Booster Energy\nAbility: Quark Drive\nShiny: Yes\nTera Type: Fire\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fire Gotcha\n- Matcha Gotcha\n- Sludge Wave\n- Armor Cannon",
+			"approvalNumber": 43,
+			"origTypes": [
+				"Fire",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Fire Gotcha",
+				"line": "Fire · Especial · 90 BP · 24 PP · 90% · Curación"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Fire Gotcha"
+	},
+	{
+		"name": "Platanomajoncho",
+		"species": "Blacephalon",
+		"item": "Red Card",
+		"ability": "Guts",
+		"moves": [
+			[
+				"Papa Caliente"
+			],
+			[
+				"Fire Lash"
+			],
+			[
+				"Land's Wrath"
+			],
+			[
+				"Spirit Shackle"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Otorga el efecto papa caliente por uno a tres turnos a alguien en campo aleatoriamente, la cual puede ser pasada por movimientos de contactos, cuando explota 25% del la vida maxima, y quema en el 50% de las veces (el efecto puede ocurrir en el usuario también, sin importar su tipo (blacephalon)). Explota inmediatamente al cambio. \n\n-condición volatil (como confusión)",
+		"card": {
+			"text": "Platanomajoncho (Blacephalon) @ Red Card\nAbility: Guts\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Papa Caliente\n- Fire Lash\n- Land's Wrath\n- Spirit Shackle",
+			"approvalNumber": 44,
+			"origTypes": [
+				"Fire",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Papa Caliente",
+				"line": "Ice · Estado · BP - · 8 PP · 100% · Bomba / bala"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Papa Caliente"
 	},
 	{
 		"name": "Yui",
@@ -2583,359 +2818,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Schizophrenic Paranoia"
 	},
 	{
-		"name": "Kuro",
-		"species": "Drampa-Mega",
-		"item": "Rocky Helmet",
-		"ability": "Weather Blessing",
-		"moves": [
-			[
-				"Hyper Voice"
-			],
-			[
-				"Weather Ball"
-			],
-			[
-				"Core Enforcer"
-			],
-			[
-				"Life Dew"
-			]
-		],
-		"approved": false,
-		"nature": "Modest",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 8,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Hace que el usuario en cualquiera de los climas recupere en cada turno un 6% de su HP total y ambas defensas se vean mejoradas en 1.2 haciéndolo inmune a cualquier daño residual de los climas (Sandstorm, Hail, etc)",
-		"card": {
-			"text": "Kuro (Drampa-Mega) @ Rocky Helmet\nAbility: Weather Blessing\nEVs: 248 HP / 252 SpA / 8 SpD\nModest Nature\nIVs: 0 Atk\n- Hyper Voice\n- Weather Ball\n- Core Enforcer\n- Life Dew",
-			"approvalNumber": null,
-			"origTypes": [
-				"Normal",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Weather Blessing",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Weather Blessing"
-	},
-	{
-		"name": "GabyIsHere2",
-		"species": "Chandelure",
-		"item": "Colbur Berry",
-		"ability": "Double Tap",
-		"moves": [
-			[
-				"Torch Song"
-			],
-			[
-				"Eruption"
-			],
-			[
-				"Infernal Parade"
-			],
-			[
-				"Giga Drain"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "F",
-		"tier": null,
-		"mode": "custom",
-		"description": "Todos los ataques que sean del mismo tipo del usuario seran utilizados dos veces seguidas pero solo haran el 60% del daño",
-		"card": {
-			"text": "GabyIsHere2 (Chandelure) (F) @ Colbur Berry\nAbility: Double Tap\nShiny: Yes\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Torch Song\n- Eruption\n- Infernal Parade\n- Giga Drain",
-			"approvalNumber": null,
-			"origTypes": [
-				"Ghost",
-				"Fire"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Double Tap",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Double Tap"
-	},
-	{
-		"name": "lanzallamasmou",
-		"species": "Iron Moth",
-		"item": "Booster Energy",
-		"ability": "Quark Drive",
-		"moves": [
-			[
-				"Fire Gotcha"
-			],
-			[
-				"Matcha Gotcha"
-			],
-			[
-				"Sludge Wave"
-			],
-			[
-				"Armor Cannon"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Fire Gotcha = mismo efecto q matcha gotcha pero tipo fuego",
-		"card": {
-			"text": "lanzallamasmou (Iron Moth) @ Booster Energy\nAbility: Quark Drive\nShiny: Yes\nTera Type: Fire\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fire Gotcha\n- Matcha Gotcha\n- Sludge Wave\n- Armor Cannon",
-			"approvalNumber": null,
-			"origTypes": [
-				"Fire",
-				"Poison"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Fire Gotcha",
-				"line": "Fire · Especial · 90 BP · 24 PP · 90% · Curación"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Fire Gotcha"
-	},
-	{
-		"name": "ExcaEmeBe",
-		"species": "Aegislash",
-		"item": "Leftovers",
-		"ability": "Stamina",
-		"moves": [
-			[
-				"Switching Jail"
-			],
-			[
-				"Spirit Shackle"
-			],
-			[
-				"Perish Song"
-			],
-			[
-				"Leech Seed"
-			]
-		],
-		"approved": false,
-		"nature": "Careful",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 252,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Prioridad +1, Durante este turno y el siguiente todos los moves del rival que fuercen switch (U-Turn, Volt Switch, Flip Turn, Baton Pass y Parting Shot) quedan disable",
-		"card": {
-			"text": "ExcaEmeBe (Aegislash) @ Leftovers\nAbility: Stamina\nShiny: Yes\nEVs: 4 HP / 252 Def / 252 SpD\nCareful Nature\n- Switching Jail\n- Spirit Shackle\n- Perish Song\n- Leech Seed",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel",
-				"Ghost"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Switching Jail",
-				"line": "Steel · Estado · BP - · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Switching Jail"
-	},
-	{
-		"name": "AuruINK",
-		"species": "Aurumoth",
-		"item": "Heavy-Duty Boots",
-		"ability": "Wind Rider",
-		"moves": [
-			[
-				"Transfixión"
-			],
-			[
-				"Leech Life"
-			],
-			[
-				"U-turn"
-			],
-			[
-				"Blazing Torque"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 4,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Una estocada psíquica que atraviesa al objetivo de parte a parte. Si Transfixión debilita a un Pokémon, el daño extra que no fue absorbido se traspasa directamente al siguiente Pokémon que entre en combate.",
-		"card": {
-			"text": "AuruINK (Aurumoth) @ Heavy-Duty Boots\nAbility: Wind Rider\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Transfixión\n- Leech Life\n- U-turn\n- Blazing Torque",
-			"approvalNumber": null,
-			"origTypes": [
-				"Bug",
-				"Psychic"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Transfixión",
-				"line": "Psychic · Físico · No contacto · 85 BP · 16 PP · 100% · Pulso"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Transfixión"
-	},
-	{
-		"name": "Irpachuza",
-		"species": "Absol",
-		"item": "Absolite Z",
-		"ability": "Magic Bounce",
-		"moves": [
-			[
-				"Sharp Tongue"
-			],
-			[
-				"Chilly Reception"
-			],
-			[
-				"Sacred Sword"
-			],
-			[
-				"Ceaseless Edge"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "The opponent becomes taunted. This move is Slicy and Sound-based",
-		"card": {
-			"text": "Irpachuza (Absol) @ Absolite Z\nAbility: Magic Bounce\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Sharp Tongue\n- Chilly Reception\n- Sacred Sword\n- Ceaseless Edge",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Sharp Tongue",
-				"line": "Ghost · Físico · No contacto · 55 BP · 16 PP · 100% · Slicy"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Sharp Tongue"
-	},
-	{
 		"name": "Animero",
 		"species": "Gallade-Mega",
 		"item": "Assault Vest",
@@ -2995,33 +2877,33 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Raider"
 	},
 	{
-		"name": "Platanomajoncho",
-		"species": "Blacephalon",
-		"item": "Red Card",
-		"ability": "Guts",
+		"name": "Dorriggy",
+		"species": "Silvally-Steel",
+		"item": "Leftovers",
+		"ability": "The Fool",
 		"moves": [
 			[
-				"Papa Caliente"
+				"G-Max Steelsurge"
 			],
 			[
-				"Fire Lash"
+				"Shore Up"
 			],
 			[
-				"Land's Wrath"
+				"Iron Tail"
 			],
 			[
-				"Spirit Shackle"
+				"Coil"
 			]
 		],
 		"approved": false,
-		"nature": "Jolly",
+		"nature": "Careful",
 		"evs": {
-			"hp": 0,
-			"atk": 252,
+			"hp": 252,
+			"atk": 0,
 			"def": 0,
 			"spa": 0,
-			"spd": 4,
-			"spe": 252
+			"spd": 216,
+			"spe": 40
 		},
 		"ivs": {
 			"hp": 31,
@@ -3034,23 +2916,489 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Otorga el efecto papa caliente por uno a tres turnos a alguien en campo aleatoriamente, la cual puede ser pasada por movimientos de contactos, cuando explota 25% del la vida maxima, y quema en el 50% de las veces (el efecto puede ocurrir en el usuario también, sin importar su tipo (blacephalon)). Explota inmediatamente al cambio. \n\n-condición volatil (como confusión)",
+		"description": "El usuario es inmune a TODOS los movimientos Tierra y no se ve afectado por las hazards que se coloquen en el suelo. Los ataques de este Pokémon hacen daño x2 a Pokémon débiles al tipo Tierra.",
 		"card": {
-			"text": "Platanomajoncho (Blacephalon) @ Red Card\nAbility: Guts\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Papa Caliente\n- Fire Lash\n- Land's Wrath\n- Spirit Shackle",
+			"text": "Dorriggy (Silvally-Steel) @ Leftovers\nAbility: The Fool\nEVs: 252 HP / 216 SpD / 40 Spe\nCareful Nature\n- G-Max Steelsurge\n- Shore Up\n- Iron Tail\n- Coil",
 			"approvalNumber": null,
 			"origTypes": [
-				"Fire",
-				"Ghost"
+				"Steel"
 			],
 			"statsLine": null,
 			"custom": {
-				"kind": "move",
-				"name": "Papa Caliente",
-				"line": "Ice · Estado · BP - · 8 PP · 100% · Bomba / bala"
+				"kind": "ability",
+				"name": "The Fool",
+				"line": null
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "Papa Caliente"
+		"customAbility": "The Fool"
+	},
+	{
+		"name": "joaqo",
+		"species": "Sunflora",
+		"item": "Flower Sweet",
+		"ability": "Happy Day",
+		"moves": [
+			[
+				"Solar Beam"
+			],
+			[
+				"Searing Shot"
+			],
+			[
+				"Luster Purge"
+			],
+			[
+				"Morning Sun"
+			]
+		],
+		"approved": false,
+		"nature": "Quiet",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "On switch-in, the weather becomes Intense Sun and Trick Room is set. This weather and Trick Room remains in effect until this Ability is no longer active for any Pokemon.",
+		"card": {
+			"text": "joaqo (Sunflora) (M) @ Flower Sweet\nAbility: Happy Day\nEVs: 252 HP / 252 SpA / 4 SpD\nQuiet Nature\nIVs: 0 Spe\n- Solar Beam\n- Searing Shot\n- Luster Purge\n- Morning Sun",
+			"approvalNumber": null,
+			"origTypes": [
+				"Grass"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Happy Day",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Happy Day"
+	},
+	{
+		"name": "Gogods",
+		"species": "Snorlax",
+		"item": "Leftovers",
+		"ability": "Medio Tempo",
+		"moves": [
+			[
+				"Will-O-Wisp"
+			],
+			[
+				"Hyper Drill"
+			],
+			[
+				"Psychic Fangs"
+			],
+			[
+				"Leech Seed"
+			]
+		],
+		"approved": false,
+		"nature": "Brave",
+		"evs": {
+			"hp": 252,
+			"atk": 80,
+			"def": 0,
+			"spa": 0,
+			"spd": 176,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Medio tempo: Coloca un Trick room como surge al entrar. Si lax sale y vuelve a entrar no se desactiva el TR, solo se va si otro pokemon activa TR con habilidad o movimiento. Ademas al ir a la mitad del tiempo del resto, todos sus movimientos tienen 100% de precisión, pero se ve afectada si un rival realiza un movimiento de reducción",
+		"card": {
+			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Leech Seed",
+			"approvalNumber": null,
+			"origTypes": [
+				"Normal"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Medio Tempo",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Medio Tempo"
+	},
+	{
+		"name": "+Kaipro",
+		"species": "Umbreon",
+		"item": "Heavy-Duty Boots",
+		"ability": "Dark Force",
+		"moves": [
+			[
+				"Foul Play"
+			],
+			[
+				"Steel Beam"
+			],
+			[
+				"Body Press"
+			],
+			[
+				"Barb Barrage"
+			]
+		],
+		"approved": false,
+		"nature": "Bold",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Habilidad custom: Dark Force\nCuando el Pokémon entra al campo de batalla, todos los efectos de curación se invierten. Esto incluye movimientos, objetos equipados, efectos climáticos y habilidades.\n\nEn lugar de recuperar PS, estos efectos causarán daño equivalente al 50% de los PS que normalmente habrían recuperado.\n\nSi Regenerator se activa durante este periodo, su efecto de curación se invertirá y causará daño equivalente al 50% de los PS que normalmente habría recuperado.\n\nSi un move hace daño de retroceso este curara, si un move deja un daño como salt cure o fire spin, entre otros, este curara.\n\nEl veneno no curara pero si restara hp en casos como poison heal.\n\nel usuario no es ajeno al efecto",
+		"card": {
+			"text": "+Kaipro (Umbreon) @ Heavy-Duty Boots\nAbility: Dark Force\nTera Type: Fairy\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\n- Foul Play\n- Steel Beam\n- Body Press\n- Barb Barrage",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Dark Force",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Dark Force"
+	},
+	{
+		"name": "Dids",
+		"species": "Celesteela",
+		"item": "Flame Orb",
+		"ability": "Guts",
+		"moves": [
+			[
+				"Dids Party"
+			],
+			[
+				"Fake Out"
+			],
+			[
+				"Heavy Slam"
+			],
+			[
+				"Blazing Torque"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 252,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 4
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Facade de tipo volador :D",
+		"card": {
+			"text": "Dids (Celesteela) @ Flame Orb\nAbility: Guts\nEVs: 252 HP / 252 Atk / 4 Spe\nAdamant Nature\n- Dids Party\n- Fake Out\n- Heavy Slam\n- Blazing Torque",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Dids Party",
+				"line": "Flying · Físico · Contacto · 60 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Dids Party"
+	},
+	{
+		"name": "LunaSnow",
+		"species": "Orthworm",
+		"item": "Leftovers",
+		"ability": "Speed Boost",
+		"moves": [
+			[
+				"1000 Goles"
+			],
+			[
+				"Amnesia"
+			],
+			[
+				"Bulk Up"
+			],
+			[
+				"Recover"
+			]
+		],
+		"approved": false,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 0,
+			"spd": 252,
+			"spe": 4
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Stored Power pero de tipo Acero.",
+		"card": {
+			"text": "LunaSnow (Orthworm) @ Leftovers\nAbility: Speed Boost\nEVs: 252 HP / 252 SpD / 4 Spe\nCareful Nature\n- 1000 Goles\n- Amnesia\n- Bulk Up\n- Recover",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "1000 Goles",
+				"line": "Steel · Físico · Contacto · Variable BP · 24 PP · 100% · Bomba / bala"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "1000 Goles"
+	},
+	{
+		"name": "#faku",
+		"species": "Zapdos",
+		"item": "Leftovers",
+		"ability": "Chiqui Tapia",
+		"moves": [
+			[
+				"Thunder Cage"
+			],
+			[
+				"Oblivion Wing"
+			],
+			[
+				"Taunt"
+			],
+			[
+				"Roost"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 8,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos hace que el equipo rival este en desventaja deportiva en todo momento al inutilizarle las habilidades. Pero eso no es todo, ya que además de tal ventaja, Zapdos podrá entrar tranquilamente sin miedo al daño de hazards. (Neutralizing Gas + Mountaineer)",
+		"card": {
+			"text": "#faku (Zapdos) @ Leftovers\nAbility: Chiqui Tapia\nTera Type: Electric\nEVs: 248 HP / 8 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Cage\n- Oblivion Wing\n- Taunt\n- Roost",
+			"approvalNumber": null,
+			"origTypes": [
+				"Electric",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Chiqui Tapia",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Chiqui Tapia"
+	},
+	{
+		"name": "LongSpirit",
+		"species": "Gholdengo",
+		"item": "Air Balloon",
+		"ability": "Gold Experience",
+		"moves": [
+			[
+				"Doom Desire"
+			],
+			[
+				"Volt Switch"
+			],
+			[
+				"Leech Seed"
+			],
+			[
+				"Infernal Parade"
+			]
+		],
+		"approved": false,
+		"nature": "Serious",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 4
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Gold Experience: El usuario recupera 1/16 de vida por cada turno que esté en el campo y un 20% de vida al salir del mismo",
+		"card": {
+			"text": "LongSpirit (Gholdengo) @ Air Balloon\nAbility: Gold Experience\nEVs: 252 HP / 252 SpA / 4 Spe\nSerious Nature\nIVs: 0 Atk\n- Doom Desire\n- Volt Switch\n- Leech Seed\n- Infernal Parade",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Gold Experience",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Gold Experience"
+	},
+	{
+		"name": "Roren",
+		"species": "Darkrai",
+		"item": "Darkinium Z",
+		"ability": "Dark Aura",
+		"moves": [
+			[
+				"Infinity"
+			],
+			[
+				"Malignant Chain"
+			],
+			[
+				"Will-O-Wisp"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Infinity: 85 BP - 30% de Flinch - High critical ratio \nEl movimiento Z convierte Infinity en Imaginary Technique: Purple\n\nImaginary Technique: Purple:  BP 210 \n\nAl impactar el ataque borra todos los Climas, Hazards, Campos, objetos, buffs, screens de ambos campos (Absolutamente todo). Por los siguientes cuatro turnos después de lanzar el movimiento no se podrá colocar nada en el campo (Ni clima, Ni Hazards, ni terrain, ni algún elemento que afecte al campo). La protección solo lo cubre del 30% del daño.",
+		"card": {
+			"text": "Roren (Darkrai) @ Darkinium Z\nAbility: Dark Aura\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Infinity\n- Malignant Chain\n- Will-O-Wisp\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Infinity",
+				"line": "Dark · Especial · 85 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Infinity"
 	}
 ];
