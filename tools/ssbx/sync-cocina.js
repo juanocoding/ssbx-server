@@ -132,11 +132,13 @@ async function main() {
 	// Aviso de customs sin programar
 	const moves = fs.readFileSync(path.join(MOD, 'moves.ts'), 'utf8');
 	const abilities = fs.readFileSync(path.join(MOD, 'abilities.ts'), 'utf8');
+	// La clave puede ir entre comillas (ids que empiezan por número, como '1000goles').
+	const coded = (file, id) => [`\t${id}: {`, `\t'${id}': {`, `\t"${id}": {`].some(k => file.includes(k));
 	for (const s of sets) {
-		if (s.customMove && !moves.includes(`\t${toID(s.customMove)}: {`)) {
+		if (s.customMove && !coded(moves, toID(s.customMove))) {
 			console.log(`FALTA programar el movimiento "${s.customMove}" (${s.name}) en moves.ts: ${s.description}`);
 		}
-		if (s.customAbility && !abilities.includes(`\t${toID(s.customAbility)}: {`)) {
+		if (s.customAbility && !coded(abilities, toID(s.customAbility))) {
 			console.log(`FALTA programar la habilidad "${s.customAbility}" (${s.name}) en abilities.ts: ${s.description}`);
 		}
 	}
