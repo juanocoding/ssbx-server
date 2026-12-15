@@ -54,6 +54,17 @@ function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
 	return !!target.addVolatile('embargo', source, battle.dex.abilities.get('raider'));
 }
 
+/**
+ * Soul Linker (~lmena): `victim` (el atacante) pierde los mismos PS que ha quitado con el golpe. Daño directo: ni Magic
+ * Guard ni Dark Force lo tratan como daño por efecto.
+ */
+function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokemon, damage: number, move: ActiveMove) {
+	if (!damage || move.category === 'Status' || holder === other) return;
+	if (!holder.hp || !other.hp || !holder.isActive || !other.isActive) return;
+	battle.add('-activate', holder, 'ability: Soul Linker', `[ssbxmsg] ${victim === holder ? 'soulself' : 'soulfoe'}`, `[of] ${other}`);
+	battle.directDamage(damage, victim, holder, battle.dex.abilities.get('soullinker'));
+}
+
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
 /** Lo que dura mientras su Pokémon siga en el campo: se acaba al anularle la habilidad (como Desolate Land). */
@@ -1151,6 +1162,54 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1, breakable: 1 },
 		num: -1037,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Rayitto
+	vaporizacion: {
+		shortDesc: "Al entrar pone Extreme Humidity 5 turnos: Fuego y Agua x1.3, quemar y congelar x0.5, peso x1.2...",
+		desc: "Al entrar invoca durante 5 turnos un clima de humedad extrema (Extreme Humidity): los ataques de tipo Fuego y " +
+			"Agua x1.3; todos los Pokémon pesan x1.2; la probabilidad de quemar y de congelar se reduce a la mitad; Thunder y " +
+			"Hurricane tienen 90% de precisión; Hydro Steam recibe un x1.2 extra; Solar Beam pega un 40% menos; Life Dew cura " +
+			"1/3 de los PS.",
+		name: "Vaporizacion",
+		onStart(source) {
+			this.field.setWeather('extremehumidity');
+		},
+		flags: {},
+		num: -1039,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// ~lmena
+	soullinker: {
+		shortDesc: "El rival recibe el mismo daño que le hace con sus ataques, y el usuario el que le hace a él.",
+		desc: "Encadena su alma a la del rival. Cada golpe de un ataque físico o especial que reciba le hace al atacante el " +
+			"mismo daño que le ha hecho, y cada golpe que dé el usuario le quita a él los mismos PS que al rival. Es daño " +
+			"reflejado: Magic Guard no lo evita. No actúa si uno de los dos se debilita con el golpe.",
+		name: "Soul Linker",
+		// Al entrar y cada vez que cambia el rival (la marca se quita sola, ver ssbxsoullink).
+		onUpdate(pokemon) {
+			if (!pokemon.hp || pokemon.abilityState.ending) return;
+			for (const foe of pokemon.foes()) {
+				if (foe.hp && !foe.volatiles['ssbxsoullink']) foe.addVolatile('ssbxsoullink', pokemon, this.effect);
+			}
+		},
+		onDamagingHit(damage, target, source, move) {
+			soulLink(this, target, source, source, damage, move);
+		},
+		onSourceDamagingHit(damage, target, source, move) {
+			// Con Soul Linker en los dos, cada golpe se refleja una sola vez.
+			if (target.hasAbility('soullinker')) return;
+			soulLink(this, source, target, source, damage, move);
+		},
+		onEnd(pokemon) {
+			for (const foe of pokemon.foes(true)) {
+				if (foe.volatiles['ssbxsoullink']?.source === pokemon) foe.removeVolatile('ssbxsoullink');
+			}
+		},
+		flags: {},
+		num: -1040,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

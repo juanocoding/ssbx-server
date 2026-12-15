@@ -228,6 +228,69 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-weather', 'none');
 		},
 	},
+	// Humedad extrema (Vaporizacion, de Rayitto): 5 turnos.
+	extremehumidity: {
+		name: "Extreme Humidity",
+		effectType: 'Weather',
+		duration: 5,
+		// Fuego y Agua x1.3.
+		onWeatherModifyDamage(damage, attacker, defender, move) {
+			if (move.type === 'Fire' || move.type === 'Water') return this.chainModify(1.3);
+		},
+		// Hydro Steam x1.2 extra y Solar Beam un 40% menos.
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.id === 'hydrosteam') return this.chainModify(1.2);
+			if (move.id === 'solarbeam') return this.chainModify(0.6);
+		},
+		// Todos pesan x1.2.
+		onModifyWeight(weighthg) {
+			return this.trunc(weighthg * 1.2);
+		},
+		onModifyMove(move) {
+			if (move.id === 'thunder' || move.id === 'hurricane') move.accuracy = 90;
+			if (move.id === 'lifedew') move.heal = [1, 3];
+		},
+		// La probabilidad de quemar y congelar se reduce a la mitad: la de los ataques y la de las habilidades (Flame Body...)
+		// y la de Papa Caliente. Lo que quema siempre (Will-O-Wisp, Flame Orb, Synchronize) no es una probabilidad.
+		onSetStatus(status, target, source, effect) {
+			if (status.id !== 'brn' && status.id !== 'frz') return;
+			const isChance = effect && (
+				(effect.effectType === 'Move' && (effect as Move).category !== 'Status') ||
+				(effect.effectType === 'Ability' && effect.id !== 'synchronize') || effect.id === 'papacaliente'
+			);
+			if (isChance && this.randomChance(1, 2)) return null;
+		},
+		onFieldStart(field, source, effect) {
+			if (effect?.effectType === 'Ability') {
+				this.add('-weather', 'Extreme Humidity', '[from] ability: ' + effect.name, `[of] ${source}`);
+			} else {
+				this.add('-weather', 'Extreme Humidity');
+			}
+		},
+		onFieldResidualOrder: 1,
+		onFieldResidual() {
+			this.add('-weather', 'Extreme Humidity', '[upkeep]');
+			this.eachEvent('Weather');
+		},
+		onFieldEnd() {
+			this.add('-weather', 'none');
+		},
+	},
+	// Soul Linker (~lmena): marca al rival encadenado (solo para enseñar las cadenas). Se va con él o con el de la habilidad.
+	ssbxsoullink: {
+		name: "SSBX Soul Link",
+		noCopy: true,
+		onStart(pokemon, source) {
+			this.add('-start', pokemon, 'Soul Link', '[from] ability: Soul Linker', `[of] ${source}`);
+		},
+		onUpdate(pokemon) {
+			const source = this.effectState.source as Pokemon;
+			if (!source.isActive || !source.hp || !source.hasAbility('soullinker')) pokemon.removeVolatile('ssbxsoullink');
+		},
+		onEnd(pokemon) {
+			this.add('-end', pokemon, 'Soul Link', '[silent]');
+		},
+	},
 	// Rocas Ardientes (burning rock, de Flamita): Stealth Rock de tipo Fuego.
 	burningrocks: {
 		name: "Burning Rocks",

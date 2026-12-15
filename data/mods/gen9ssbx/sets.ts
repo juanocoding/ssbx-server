@@ -2659,7 +2659,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Bone Rush"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Jolly",
 		"evs": {
 			"hp": 76,
@@ -2683,7 +2683,7 @@ export const ssbxSets: SSBXSet[] = [
 		"description": "Pega de 2 a 5 veces (como el resto de mov), y cada hit tiene 5% de envenenar",
 		"card": {
 			"text": "Yui (Beedrill-Mega) @ Heavy-Duty Boots\nAbility: Skill Link\nShiny: Yes\nTera Type: Bug\nEVs: 76 HP / 180 Atk / 252 Spe\nJolly Nature\n- Fury Stinger\n- Pin Missile\n- U-turn\n- Bone Rush",
-			"approvalNumber": null,
+			"approvalNumber": 46,
 			"origTypes": [
 				"Bug",
 				"Poison"
@@ -2993,64 +2993,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Happy Day"
 	},
 	{
-		"name": "Gogods",
-		"species": "Snorlax",
-		"item": "Leftovers",
-		"ability": "Medio Tempo",
-		"moves": [
-			[
-				"Will-O-Wisp"
-			],
-			[
-				"Hyper Drill"
-			],
-			[
-				"Psychic Fangs"
-			],
-			[
-				"Leech Seed"
-			]
-		],
-		"approved": false,
-		"nature": "Brave",
-		"evs": {
-			"hp": 252,
-			"atk": 80,
-			"def": 0,
-			"spa": 0,
-			"spd": 176,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "M",
-		"tier": null,
-		"mode": "custom",
-		"description": "Medio tempo: Coloca un Trick room como surge al entrar. Si lax sale y vuelve a entrar no se desactiva el TR, solo se va si otro pokemon activa TR con habilidad o movimiento. Ademas al ir a la mitad del tiempo del resto, todos sus movimientos tienen 100% de precisión, pero se ve afectada si un rival realiza un movimiento de reducción",
-		"card": {
-			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Leech Seed",
-			"approvalNumber": null,
-			"origTypes": [
-				"Normal"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Medio Tempo",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Medio Tempo"
-	},
-	{
 		"name": "+Kaipro",
 		"species": "Umbreon",
 		"item": "Heavy-Duty Boots",
@@ -3107,123 +3049,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Dark Force"
-	},
-	{
-		"name": "Dids",
-		"species": "Celesteela",
-		"item": "Flame Orb",
-		"ability": "Guts",
-		"moves": [
-			[
-				"Dids Party"
-			],
-			[
-				"Fake Out"
-			],
-			[
-				"Heavy Slam"
-			],
-			[
-				"Blazing Torque"
-			]
-		],
-		"approved": false,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 252,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 4
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Facade de tipo volador :D",
-		"card": {
-			"text": "Dids (Celesteela) @ Flame Orb\nAbility: Guts\nEVs: 252 HP / 252 Atk / 4 Spe\nAdamant Nature\n- Dids Party\n- Fake Out\n- Heavy Slam\n- Blazing Torque",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Dids Party",
-				"line": "Flying · Físico · Contacto · 60 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Dids Party"
-	},
-	{
-		"name": "LunaSnow",
-		"species": "Orthworm",
-		"item": "Leftovers",
-		"ability": "Speed Boost",
-		"moves": [
-			[
-				"1000 Goles"
-			],
-			[
-				"Amnesia"
-			],
-			[
-				"Bulk Up"
-			],
-			[
-				"Recover"
-			]
-		],
-		"approved": false,
-		"nature": "Careful",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 0,
-			"spd": 252,
-			"spe": 4
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Stored Power pero de tipo Acero.",
-		"card": {
-			"text": "LunaSnow (Orthworm) @ Leftovers\nAbility: Speed Boost\nEVs: 252 HP / 252 SpD / 4 Spe\nCareful Nature\n- 1000 Goles\n- Amnesia\n- Bulk Up\n- Recover",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "1000 Goles",
-				"line": "Steel · Físico · Contacto · Variable BP · 24 PP · 100% · Bomba / bala"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "1000 Goles"
 	},
 	{
 		"name": "#faku",
@@ -3344,33 +3169,150 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Gold Experience"
 	},
 	{
-		"name": "Roren",
-		"species": "Darkrai",
-		"item": "Darkinium Z",
-		"ability": "Dark Aura",
+		"name": "Gogods",
+		"species": "Snorlax",
+		"item": "Leftovers",
+		"ability": "Medio Tempo",
 		"moves": [
-			[
-				"Infinity"
-			],
-			[
-				"Malignant Chain"
-			],
 			[
 				"Will-O-Wisp"
 			],
 			[
-				"U-turn"
+				"Hyper Drill"
+			],
+			[
+				"Psychic Fangs"
+			],
+			[
+				"Rock Slide"
 			]
 		],
 		"approved": false,
-		"nature": "Timid",
+		"nature": "Brave",
 		"evs": {
-			"hp": 4,
-			"atk": 0,
+			"hp": 252,
+			"atk": 80,
 			"def": 0,
-			"spa": 252,
+			"spa": 0,
+			"spd": 176,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Medio tempo: Coloca un Trick room como surge al entrar. Si lax sale y vuelve a entrar no se desactiva el TR, solo se va si otro pokemon activa TR con habilidad o movimiento. Ademas al ir a la mitad del tiempo del resto, todos sus movimientos tienen 100% de precisión, pero se ve afectada si un rival realiza un movimiento de reducción",
+		"card": {
+			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Rock Slide",
+			"approvalNumber": null,
+			"origTypes": [
+				"Normal"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Medio Tempo",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Medio Tempo"
+	},
+	{
+		"name": "Dids",
+		"species": "Cawmodore",
+		"item": "Flame Orb",
+		"ability": "Guts",
+		"moves": [
+			[
+				"Dids Party"
+			],
+			[
+				"Fake Out"
+			],
+			[
+				"Behemoth Bash"
+			],
+			[
+				"Blazing Torque"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
 			"spd": 0,
 			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Facade tipo volador aceptenlo carajo",
+		"card": {
+			"text": "Dids (Cawmodore) @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Dids Party\n- Fake Out\n- Behemoth Bash\n- Blazing Torque",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Dids Party",
+				"line": "Flying · Físico · Contacto · 60 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Dids Party"
+	},
+	{
+		"name": "Rayitto",
+		"species": "Milotic",
+		"item": "Leftovers",
+		"ability": "Vaporizacion",
+		"moves": [
+			[
+				"Hydro Steam"
+			],
+			[
+				"Volt Switch"
+			],
+			[
+				"Defog"
+			],
+			[
+				"Life Dew"
+			]
+		],
+		"approved": false,
+		"nature": "Bold",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 4,
+			"spa": 252,
+			"spd": 0,
+			"spe": 0
 		},
 		"ivs": {
 			"hp": 31,
@@ -3383,22 +3325,81 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Infinity: 85 BP - 30% de Flinch - High critical ratio \nEl movimiento Z convierte Infinity en Imaginary Technique: Purple\n\nImaginary Technique: Purple:  BP 210 \n\nAl impactar el ataque borra todos los Climas, Hazards, Campos, objetos, buffs, screens de ambos campos (Absolutamente todo). Por los siguientes cuatro turnos después de lanzar el movimiento no se podrá colocar nada en el campo (Ni clima, Ni Hazards, ni terrain, ni algún elemento que afecte al campo). La protección solo lo cubre del 30% del daño.",
+		"description": "Vaporizacion: Al entrar invoca un clima nuevo de humedad extrema. Efectos del clima:\nMovimientos de tipo fuego y agua reciben un x1.3. | Todos los pokemon son x1.2 mas pesados | La probabilidad de quemar y congelar recibe un x0.5 | Los movimientos Thunder y Hurricane pasan a tener 90% de precision, el movimiento Hydro Steam, recibe un x1.2 extra, el movimiento Solar Beam pega un x0.4 menos, el movimiento Life Dew pasa a curar 1/3 de vida.",
 		"card": {
-			"text": "Roren (Darkrai) @ Darkinium Z\nAbility: Dark Aura\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Infinity\n- Malignant Chain\n- Will-O-Wisp\n- U-turn",
+			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporizacion\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
 			"approvalNumber": null,
 			"origTypes": [
-				"Dark"
+				"Water"
 			],
 			"statsLine": null,
 			"custom": {
-				"kind": "move",
-				"name": "Infinity",
-				"line": "Dark · Especial · 85 BP · 16 PP · 100%"
+				"kind": "ability",
+				"name": "Vaporizacion",
+				"line": null
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "Infinity"
+		"customAbility": "Vaporizacion"
+	},
+	{
+		"name": "~lmena",
+		"species": "Spiritomb",
+		"item": "Leftovers",
+		"ability": "Soul Linker",
+		"moves": [
+			[
+				"Pain Split"
+			],
+			[
+				"Sucker Punch"
+			],
+			[
+				"Obstruct"
+			],
+			[
+				"Shadow Strike"
+			]
+		],
+		"approved": false,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 84,
+			"spa": 0,
+			"spd": 172,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Si un Pokémon hace daño al con un move de categoría físico o especial al poseedor de esta habilidad (después del cálculo de daño) el recibe la misma cantidad de daño que causó, misma interacción si el poseedor de la hab golpea a otro Pokémon (el daño se trata como daño reflejado no daño por efecto así que Magic guard no lo cubre)(la hab no actúa si uno de los pokemons muere durante el cálculo de daño)",
+		"card": {
+			"text": "~lmena (Spiritomb) @ Leftovers\nAbility: Soul Linker\nShiny: Yes\nTera Type: Ghost\nEVs: 252 HP / 84 Def / 172 SpD\nCareful Nature\n- Pain Split\n- Sucker Punch\n- Obstruct\n- Shadow Strike",
+			"approvalNumber": null,
+			"origTypes": [
+				"Ghost",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Soul Linker",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Soul Linker"
 	}
 ];

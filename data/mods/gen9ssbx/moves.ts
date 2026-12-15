@@ -108,7 +108,7 @@ function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
 	battle.field.clearTerrain();
 	for (const id of Object.keys(battle.field.pseudoWeather)) {
 		// Las reglas del formato (Sleep Clause, SSB X Sets...) también se guardan aquí: esas no se tocan.
-		const effectType = battle.dex.conditions.get(id).effectType;
+		const effectType = battle.dex.conditions.get(id).effectType as string;
 		if (effectType !== 'Rule' && effectType !== 'Format') battle.field.removePseudoWeather(id);
 	}
 	for (const side of battle.sides) {
@@ -1287,16 +1287,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 		},
 	},
-	// Weather Ball y Terrain Pulse también cambian con los climas y campos custom: Ice Age (Hielo) y Eclipse (Siniestro).
+	// Weather Ball y Terrain Pulse también cambian con los climas y campos custom: Ice Age (Hielo), Extreme Humidity (Agua) y
+	// Eclipse (Siniestro).
 	weatherball: {
 		inherit: true,
 		onModifyType(move, pokemon) {
 			(BaseMoves.weatherball as any).onModifyType.call(this, move, pokemon);
 			if (pokemon.effectiveWeather() === 'iceage') move.type = 'Ice';
+			if (pokemon.effectiveWeather() === 'extremehumidity') move.type = 'Water';
 		},
 		onModifyMove(move, pokemon) {
 			(BaseMoves.weatherball as any).onModifyMove.call(this, move, pokemon);
-			if (pokemon.effectiveWeather() === 'iceage') move.basePower *= 2;
+			if (['iceage', 'extremehumidity'].includes(pokemon.effectiveWeather())) move.basePower *= 2;
 		},
 	},
 	terrainpulse: {
