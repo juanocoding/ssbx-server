@@ -451,8 +451,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		name: "Mayonaka Heart Tune",
 		shortDesc: "Neutro contra Fantasma y Acero. Cura 50% del daño. Campo al azar. No se puede usar 2 turnos seguidos.",
 		desc: "Ataque de sonido que hace daño neutro a los tipos Fantasma y Acero y cura al usuario un 50% del daño hecho. " +
-			"Si golpea, invoca al azar un campo distinto del que haya puesto: Electric, Grassy, Misty, Psychic o Eclipse " +
-			"Terrain. El usuario no puede volver a usarlo al turno siguiente, salvo que haya fallado.",
+			"Si golpea, invoca un campo al azar: Electric, Grassy, Misty, Psychic o Eclipse Terrain (si toca el que ya está " +
+			"puesto, renueva sus turnos). El usuario no puede volver a usarlo al turno siguiente, salvo que haya fallado.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -465,7 +465,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onAfterMoveSecondarySelf(source, target, move) {
 			if (!source.hp) return;
 			source.addVolatile('ssbxhearttune', source, move);
-			this.field.setTerrain(this.sample(HEART_TUNE_TERRAINS.filter(id => !this.field.isTerrain(id))), source, move);
+			const terrain = this.sample(HEART_TUNE_TERRAINS);
+			// También puede tocar el que ya está puesto: vuelve a empezar con todos sus turnos.
+			if (this.field.terrain === terrain) this.field.terrain = '';
+			this.field.setTerrain(terrain, source, move);
 		},
 		target: "normal",
 		type: "Normal",
