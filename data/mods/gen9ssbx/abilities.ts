@@ -68,8 +68,8 @@ function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokem
 
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
-/** Lo que dura mientras su Pokémon siga en el campo: se acaba al anularle la habilidad (como Desolate Land). */
-const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'darkforce'];
+/** Lo que se acaba en cuanto le anulan la habilidad a su Pokémon (como Desolate Land, o el tipo Agua de Power of the Tide). */
+const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'darkforce', 'powerofthetide'];
 /** Al entrar con Neutralizing Gas o Chiqui Tapia (como Neutralizing Gas, con sus climas y campos de habilidad). */
 function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
 	battle.add('-ability', pokemon, pokemon.getAbility().name);
@@ -1216,27 +1216,42 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Desi Chiquito
 	powerofthetide: {
-		shortDesc: "Se convierte en tipo Agua. Poison Heal. No se puede copiar, cambiar, robar ni anular.",
+		shortDesc: "Se convierte en tipo Agua. Poison Heal. Las trampas no le hacen daño.",
 		desc: "Al entrar, antes que las trampas, el usuario pasa a ser de tipo Agua puro. Si está envenenado recupera 1/8 de " +
-			"sus PS máximos cada turno en vez de perderlos (Poison Heal). Esta habilidad no se puede copiar, robar, " +
-			"cambiar ni anular.",
+			"sus PS máximos cada turno en vez de perderlos (Poison Heal). Las trampas no le hacen daño. Si pierde la " +
+			"habilidad o se la anulan, vuelve a su tipo original (y si es Acero, se le va el veneno).",
 		name: "Power of the Tide",
 		onSwitchInPriority: 2,
 		onStart(pokemon) {
 			if (pokemon.getTypes().join() === 'Water' || !pokemon.setType('Water')) return;
 			this.add('-activate', pokemon, 'ability: Power of the Tide', '[ssbxmsg] tide');
 			this.add('-start', pokemon, 'typechange', 'Water');
+			this.effectState.tide = true;
+		},
+		// Al salir del campo también salta onEnd, pero ahí el tipo ya se restaura solo.
+		onSwitchOut() {
+			this.effectState.tide = false;
+		},
+		// Se la quitan, cambian o anulan: vuelve a su tipo (si otra cosa no se lo ha cambiado después).
+		onEnd(pokemon) {
+			if (!this.effectState.tide) return;
+			this.effectState.tide = false;
+			if (!pokemon.hp || pokemon.getTypes().join() !== 'Water') return;
+			const types = pokemon.species.types;
+			if (!pokemon.setType(types)) return;
+			this.add('-start', pokemon, 'typechange', types.join('/'));
+			// Al ser otra vez Acero, el veneno que tuviera deja de afectarle.
+			if (['psn', 'tox'].includes(pokemon.status) && !this.dex.getImmunity('psn', types)) pokemon.cureStatus();
 		},
 		onDamagePriority: 1,
 		onDamage(damage, target, source, effect) {
-			if (effect.id === 'psn' || effect.id === 'tox') {
+			if (DAMAGE_HAZARDS.includes(effect?.id)) return false;
+			if (effect?.id === 'psn' || effect?.id === 'tox') {
 				this.heal(target.baseMaxhp / 8);
 				return false;
 			}
 		},
-		flags: {
-			failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1, notransform: 1,
-		},
+		flags: {},
 		num: -1041,
 		gen: 9,
 		isNonstandard: "Custom",

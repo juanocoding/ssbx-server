@@ -3344,64 +3344,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Soul Linker"
 	},
 	{
-		"name": "Desi Chiquito",
-		"species": "Meltan",
-		"item": "Toxic Orb",
-		"ability": "Power of the Tide",
-		"moves": [
-			[
-				"Flip Turn"
-			],
-			[
-				"Silk Trap"
-			],
-			[
-				"Psycho Shift"
-			],
-			[
-				"Court Change"
-			]
-		],
-		"approved": false,
-		"nature": "Relaxed",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 4,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "El Pokémon se convierte en tipo agua, se cura como Poison Heal si esta envenenado (que haga algun efecto lindo con olas al curarse o algo, tu cocina juano) y su habilidad no puede ser copiada ni robada por nada",
-		"card": {
-			"text": "Desi Chiquito (Meltan) @ Toxic Orb\nAbility: Power of the Tide\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Spe\n- Flip Turn\n- Silk Trap\n- Psycho Shift\n- Court Change",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Power of the Tide",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Power of the Tide"
-	},
-	{
 		"name": "Wamr",
 		"species": "Meloetta",
 		"item": "Assault Vest",
@@ -3639,5 +3581,63 @@ export const ssbxSets: SSBXSet[] = [
 			"customAbilityName": null,
 			"abilityDescription": ""
 		}
+	},
+	{
+		"name": "DESI CHIQUITO",
+		"species": "Meltan",
+		"item": "Toxic Orb",
+		"ability": "Power of the Tide",
+		"moves": [
+			[
+				"Flip Turn"
+			],
+			[
+				"Silk Trap"
+			],
+			[
+				"Psycho Shift"
+			],
+			[
+				"Court Change"
+			]
+		],
+		"approved": false,
+		"nature": "Relaxed",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Se convierte en tipo Agua. Poison Heal. Inmune a daño de hazards.",
+		"card": {
+			"text": "DESI CHIQUITO (Meltan) @ Toxic Orb\nAbility: Power of the Tide\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Spe\n- Flip Turn\n- Silk Trap\n- Psycho Shift\n- Court Change",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Power of the Tide",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Power of the Tide"
 	}
 ];
