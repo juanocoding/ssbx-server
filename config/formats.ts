@@ -51,6 +51,13 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		team: 'randomTimeMachine',
 		ruleset: ['Team Preview', 'Picked Team Size = 1', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause'],
 	},
+	{
+		name: "[Gen 9] SSB X: Time Machine Random Battle",
+		desc: "Combate normal de 6 contra 6, sin vista previa, con equipos al azar de los sets de SSB anteriores (sin customs).",
+		mod: 'gen9',
+		team: 'randomTimeMachine',
+		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause'],
+	},
 
 
 	// Featured Tiers

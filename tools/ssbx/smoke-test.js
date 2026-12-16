@@ -55,7 +55,7 @@ async function play(format, p1team, p2team) {
 }
 (async () => {
 	let all = '';
-	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxtimemachine');
+	for (let i = 0; i < N / 2; i++) all += await play(i % 2 ? 'gen9ssbxtimemachine' : 'gen9ssbxtimemachinerandombattle');
 	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxrandombattle');
 	for (let i = 0; i < N / 2; i++) {
 		all += await play('gen9ssbx', Teams.pack(Teams.import(paste(randomSets()))), Teams.pack(Teams.import(paste(randomSets()))));
