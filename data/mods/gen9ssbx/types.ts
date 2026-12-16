@@ -28,6 +28,24 @@ export interface SSBXSet {
 	card?: SSBXCard;
 }
 
+/** Un set de SSB anteriores (Time Machine, generado en timemachine-sets.ts): cada lista son opciones, se elige una al azar. */
+export interface TimeMachineSet {
+	name: string;
+	species: string;
+	items: string[];
+	abilities: string[];
+	moves: string[][];
+	natures: string[];
+	evs: StatsTable[];
+	ivs: StatsTable;
+	gender: string;
+	level?: number;
+	happiness?: number;
+	shiny?: boolean;
+	teraTypes?: string[];
+	hpType?: string;
+}
+
 export interface SSBXCard {
 	/** El paste tal cual está en La cocina. */
 	text: string;

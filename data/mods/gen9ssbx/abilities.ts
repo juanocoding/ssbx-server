@@ -1,4 +1,5 @@
 // Habilidades custom de SSB X. Una por set, con el nombre del dueño encima.
+import { Abilities as BaseAbilities } from '../../abilities';
 import { ssbxDirectHeal } from './conditions';
 const GAMBLER_MOVES = [
 	'quiverdance', 'shellsmash', 'nastyplot', 'disable', 'taunt', 'courtchange', 'lightthatburnsthesky', 'partingshot',
@@ -1212,6 +1213,71 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		num: -1040,
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	// Desi Chiquito
+	powerofthetide: {
+		shortDesc: "Se convierte en tipo Agua. Poison Heal. No se puede copiar, cambiar, robar ni anular.",
+		desc: "Al entrar, antes que las trampas, el usuario pasa a ser de tipo Agua puro. Si está envenenado recupera 1/8 de " +
+			"sus PS máximos cada turno en vez de perderlos (Poison Heal). Esta habilidad no se puede copiar, robar, " +
+			"cambiar ni anular.",
+		name: "Power of the Tide",
+		onSwitchInPriority: 2,
+		onStart(pokemon) {
+			if (pokemon.getTypes().join() === 'Water' || !pokemon.setType('Water')) return;
+			this.add('-activate', pokemon, 'ability: Power of the Tide', '[ssbxmsg] tide');
+			this.add('-start', pokemon, 'typechange', 'Water');
+		},
+		onDamagePriority: 1,
+		onDamage(damage, target, source, effect) {
+			if (effect.id === 'psn' || effect.id === 'tox') {
+				this.heal(target.baseMaxhp / 8);
+				return false;
+			}
+		},
+		flags: {
+			failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1, notransform: 1,
+		},
+		num: -1041,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Luna Snow
+	snowball: {
+		shortDesc: "Al final de cada turno en el campo, +10 a todas sus stats base (PS incluidos). Se mantiene al cambiar.",
+		desc: "Al final de cada turno que el usuario está en el campo, todas sus stats base (PS incluidos) suben 10 puntos. Si " +
+			"sale, conserva lo que ha subido y sigue sumando cuando vuelve a entrar.",
+		name: "Snowball",
+		onResidualOrder: 29,
+		onResidual(pokemon) {
+			if (!pokemon.hp || pokemon.transformed) return;
+			pokemon.m.ssbxSnowball = (pokemon.m.ssbxSnowball || 0) + 1;
+			this.add('-activate', pokemon, 'ability: Snowball', '[ssbxmsg] snowball', `[ssbxlevel] ${pokemon.m.ssbxSnowball}`);
+			// Las stats base nuevas las da la regla "SSB X Sets" (rulesets.ts). Aquí se suma la diferencia, sin tocar el tipo ni
+			// otros cambios del combate.
+			const raw = this.dex.species.get(pokemon.species.id);
+			pokemon.species = this.runEvent('ModifySpecies', pokemon, null, this.effect, raw) || pokemon.species;
+			const stats = this.spreadModify(pokemon.species.baseStats, pokemon.set);
+			let stat: StatIDExceptHP;
+			for (stat in pokemon.storedStats) pokemon.storedStats[stat] += stats[stat] - pokemon.baseStoredStats[stat];
+			pokemon.baseStoredStats = stats;
+			pokemon.updateMaxHp();
+		},
+		flags: { notransform: 1 },
+		num: -1042,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Mimicry (Wamr) también cambia con el Campo Eclipse, como Terrain Pulse: tipo Siniestro.
+	mimicry: {
+		inherit: true,
+		onTerrainChange(pokemon) {
+			if (!this.field.isTerrain('eclipseterrain')) {
+				(BaseAbilities.mimicry as any).onTerrainChange.call(this, pokemon);
+				return;
+			}
+			if (pokemon.getTypes().join() === 'Dark' || !pokemon.setType('Dark')) return;
+			this.add('-start', pokemon, 'typechange', 'Dark', '[from] ability: Mimicry');
+		},
 	},
 	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom (y cuenta con Chiqui Tapia).
 	neutralizinggas: {

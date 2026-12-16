@@ -277,6 +277,14 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		},
 	},
 	// Soul Linker (~lmena): marca al rival encadenado (solo para enseñar las cadenas). Se va con él o con el de la habilidad.
+	ssbxhearttune: {
+		// Mayonaka Heart Tune (Wamr): si ha funcionado, no se puede usar al turno siguiente.
+		name: 'ssbxhearttune',
+		duration: 2,
+		onDisableMove(pokemon) {
+			pokemon.disableMove('mayonakahearttune');
+		},
+	},
 	ssbxsoullink: {
 		name: "SSBX Soul Link",
 		noCopy: true,

@@ -1,6 +1,6 @@
 'use strict';
 // Prueba rápida del mod ssbx: comprueba que todos los customs existen, valida pastes de La cocina y juega
-// combates aleatorios (Random Battle y equipos de 6 sets al azar). Uso: node tools/ssbx/smoke-test.js [combates]
+// combates aleatorios (Random Battle, Time Machine y equipos de 6 sets al azar). Uso: node tools/ssbx/smoke-test.js [combates]
 const { Dex, TeamValidator, Teams, BattleStream, getPlayerStreams, PRNG } = require('../../dist/sim');
 const { RandomPlayerAI } = require('../../dist/sim/tools/random-player-ai');
 const { ssbxSets } = require('../../dist/data/mods/gen9ssbx/sets');
@@ -55,12 +55,13 @@ async function play(format, p1team, p2team) {
 }
 (async () => {
 	let all = '';
+	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxtimemachine');
 	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxrandombattle');
 	for (let i = 0; i < N / 2; i++) {
 		all += await play('gen9ssbx', Teams.pack(Teams.import(paste(randomSets()))), Teams.pack(Teams.import(paste(randomSets()))));
 	}
 	const count = re => (all.match(re) || []).length;
-	console.log('combates terminados:', count(/\|win\||\|tie/g), 'de', N, '· errores del simulador:', count(/\|error\|/g),
+	console.log('combates terminados:', count(/^\|(win\||tie$)/gm), 'de', N / 2 * 3, '· errores del simulador:', count(/\|error\|/g),
 		'· problemas:', problems.length);
 	const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	const used = [];

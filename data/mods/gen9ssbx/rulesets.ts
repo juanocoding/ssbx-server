@@ -30,6 +30,15 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		desc: "Aplica los cambios de tipo y de stats de los sets aprobados de La cocina del SSB.",
 		onModifySpecies(species, pokemon) {
 			if (!pokemon || pokemon.transformed) return;
+			// Snowball (Luna Snow): +10 a todas las stats base por cada turno que ha terminado en el campo.
+			const grown = 10 * (pokemon.m?.ssbxSnowball || 0);
+			if (grown) {
+				const bigger = Object.assign(Object.create(Object.getPrototypeOf(species)), species) as Species;
+				const stats = { ...species.baseStats };
+				for (const stat in stats) stats[stat as StatID] += grown;
+				(bigger as any).baseStats = stats;
+				return bigger;
+			}
 			const set = ssbxSetOf(pokemon);
 			// Training Arc (Izuri): stats base de Scalemons.
 			const scalemons = toID(pokemon.set.ability) === 'trainingarc';

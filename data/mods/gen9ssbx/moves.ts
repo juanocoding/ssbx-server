@@ -5,6 +5,8 @@ import { ssbxDirectHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
+/** Mayonaka Heart Tune (Wamr): los 4 campos normales y el Campo Eclipse (Eclipse Surge, de Lits). */
+const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain'];
 
 /** Trampas de rocas custom: Rocas Ardientes (burning rock) y Rocas Eléctricas (Electrodynamics). */
 const SSBX_ROCKS: [string, string][] = [['burningrocks', 'Burning Rocks'], ['electricrocks', 'Electric Rocks']];
@@ -40,6 +42,13 @@ function removeSideConditions(battle: Battle, side: Side, ids: string[], ...from
 		removed = true;
 	}
 	return removed;
+}
+
+/** Pressurized Steam (Fran): al golpear, limpia las trampas del lado del usuario y las pantallas del rival. */
+function steamClean(battle: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) {
+	const from = [`[from] move: ${move.name}`, `[of] ${source}`];
+	removeSideConditions(battle, source.side, SSBX_HAZARDS, ...from);
+	if (target.side !== source.side) removeSideConditions(battle, target.side, ['reflect', 'lightscreen', 'auroraveil'], ...from);
 }
 
 /** Movimientos de dos turnos: cargan, obligan a recargar o a repetirlos (Outrage, Rollout, Uproar, Bide...). */
@@ -412,19 +421,54 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	pressurizedsteam: {
 		num: -2008,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 60,
 		category: "Special",
 		name: "Pressurized Steam",
-		shortDesc: "Supereficaz contra Planta, Dragón y Volador.",
+		shortDesc: "Al golpear quita las trampas de su lado y las pantallas del rival.",
+		desc: "Si golpea, quita todas las trampas del lado del usuario (también las custom) y Reflect, Light Screen y " +
+			"Aurora Veil del lado del rival.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
-		onEffectiveness(typeMod, target, type) {
-			if (['Grass', 'Dragon', 'Flying'].includes(type)) return 1;
+		onAfterHit(target, source, move) {
+			steamClean(this, target, source, move);
+		},
+		onAfterSubDamage(damage, target, source, move) {
+			steamClean(this, target, source, move);
 		},
 		target: "normal",
 		type: "Water",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Wamr
+	mayonakahearttune: {
+		num: -2034,
+		accuracy: 100,
+		basePower: 95,
+		category: "Special",
+		name: "Mayonaka Heart Tune",
+		shortDesc: "Neutro contra Fantasma y Acero. Cura 50% del daño. Campo al azar. No se puede usar 2 turnos seguidos.",
+		desc: "Ataque de sonido que hace daño neutro a los tipos Fantasma y Acero y cura al usuario un 50% del daño hecho. " +
+			"Si golpea, invoca al azar un campo distinto del que haya puesto: Electric, Grassy, Misty, Psychic o Eclipse " +
+			"Terrain. El usuario no puede volver a usarlo al turno siguiente, salvo que haya fallado.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1, heal: 1, metronome: 1 },
+		ignoreImmunity: { 'Normal': true },
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Ghost' || type === 'Steel') return 0;
+		},
+		drain: [1, 2],
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (!source.hp) return;
+			source.addVolatile('ssbxhearttune', source, move);
+			this.field.setTerrain(this.sample(HEART_TUNE_TERRAINS.filter(id => !this.field.isTerrain(id))), source, move);
+		},
+		target: "normal",
+		type: "Normal",
 		gen: 9,
 		isNonstandard: "Custom",
 	},

@@ -43,6 +43,14 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		validateSet(set) { return validateSSBXSet(set); },
 		onValidateTeam(team) { return validateSSBXTeam(team); },
 	},
+	{
+		name: "[Gen 9] SSB X: Time Machine",
+		desc: "Viaje a los SSB anteriores: 6 Pokémon al azar con sus sets de entonces (sin customs). En la vista previa " +
+			"cada uno elige 1 y gana el que venza en el 1 contra 1.",
+		mod: 'gen9',
+		team: 'randomTimeMachine',
+		ruleset: ['Team Preview', 'Picked Team Size = 1', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause'],
+	},
 
 
 	// Featured Tiers

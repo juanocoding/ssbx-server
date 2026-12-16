@@ -631,7 +631,8 @@ export const Teams = new class Teams {
 		let mod = format.mod;
 		if (format.mod === 'monkeyspaw') mod = 'gen9';
 		const formatID = toID(format);
-		if (mod === 'gen9ssbx') {
+		// (Time Machine se juega con las reglas normales de gen 9, pero sus equipos los hace el mismo generador.)
+		if (mod === 'gen9ssbx' || formatID === 'gen9ssbxtimemachine') {
 			TeamGenerator = require(`../data/mods/gen9ssbx/random-teams`).default;
 		} else if (mod === 'gen9ssb') {
 			TeamGenerator = require(`../data/mods/gen9ssb/random-teams`).default;

@@ -1,6 +1,7 @@
 import RandomTeams from '../../random-battles/gen9/teams';
 import { ssbxSets } from './sets';
-import type { SSBXSet } from './types';
+import { timeMachineSets } from './timemachine-sets';
+import type { SSBXSet, TimeMachineSet } from './types';
 
 /**
  * Random Battle de SSB X, para testear los sets: la estructura de la restricción clásica de La cocina con los
@@ -29,6 +30,48 @@ export class RandomSSBXTeams extends RandomTeams {
 		return team.map(s => this.toPokemonSet(s));
 	}
 
+	/** SSB X: Time Machine: 6 sets al azar de SSB anteriores, sin repetir especie. */
+	randomTimeMachineTeam() {
+		const pool = timeMachineSets.slice();
+		this.prng.shuffle(pool);
+		const bases = new Set<string>();
+		const team: TimeMachineSet[] = [];
+		for (const s of pool) {
+			if (bases.has(this.baseOf(s))) continue;
+			bases.add(this.baseOf(s));
+			team.push(s);
+			if (team.length === 6) break;
+		}
+		return team.map(s => this.resolveSet(s));
+	}
+
+	/** Elige una opción de cada "/" del set (y un reparto de EVs, si tiene varios). Los movimientos no se repiten. */
+	resolveSet(s: TimeMachineSet): PokemonSet {
+		const fixed = s.moves.filter(options => options.length === 1).map(options => options[0]);
+		const moves: string[] = [];
+		for (const options of s.moves) {
+			const free = options.filter(move => options.length === 1 || (!fixed.includes(move) && !moves.includes(move)));
+			moves.push(this.sample(free.length ? free : options));
+		}
+		const set: PokemonSet = {
+			name: s.name,
+			species: s.species,
+			item: this.sample(s.items),
+			ability: this.sample(s.abilities),
+			moves,
+			nature: this.sample(s.natures),
+			evs: { ...this.sample(s.evs) },
+			ivs: { ...s.ivs },
+			gender: s.gender,
+			level: s.level || 100,
+		};
+		if (s.happiness !== undefined) set.happiness = s.happiness;
+		if (s.shiny) set.shiny = true;
+		if (s.teraTypes) set.teraType = this.sample(s.teraTypes);
+		if (s.hpType) set.hpType = s.hpType;
+		return set;
+	}
+
 	toPokemonSet(s: SSBXSet): PokemonSet {
 		return {
 			name: s.name,
@@ -49,7 +92,7 @@ export class RandomSSBXTeams extends RandomTeams {
 		return [...this.sample(TOP), ranked('B'), ranked('B'), pending, this.randomChance(1, 2) ? pending : unranked];
 	}
 
-	baseOf(s: SSBXSet) {
+	baseOf(s: { species: string }) {
 		return this.dex.species.get(s.species).baseSpecies;
 	}
 
