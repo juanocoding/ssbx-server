@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { Dex } = require('../../dist/sim');
 
-const PASTE = 'https://pokepast.es/a61d72a48776c91f';
+const PASTE = 'https://pokepast.es/cc33ae37f9601a2a';
 const OUT = path.resolve(__dirname, '../../data/mods/gen9ssbx/timemachine-sets.ts');
 /** Líneas del paste mal escritas → lo que quieren decir. */
 const TYPOS = { '- junglehealingwish': '- Jungle Healing / Wish' };

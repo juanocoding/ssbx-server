@@ -81,8 +81,8 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 	},
 	// Lluvia pesada de November Rain: dura 5 turnos (8 con Damp Rock), funciona como la lluvia
 	// normal (Agua x1.5, Fuego x0.5, y todo lo que mira la lluvia: Thunder, Hurricane, Weather Ball,
-	// Swift Swim...), ningún otro clima la puede sustituir mientras dura y duplica el peso de los
-	// Pokémon sin November Rain.
+	// Swift Swim...), ningún otro clima la puede sustituir mientras dura, duplica el peso de todos
+	// los Pokémon y hace que ninguno flote (esto último, en isGrounded de scripts.ts).
 	primordialsea: {
 		inherit: true,
 		duration: 5,
@@ -102,8 +102,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			if (weather.id !== 'primordialsea') return false;
 		},
 		onModifyWeightPriority: 1,
-		onModifyWeight(weighthg, pokemon) {
-			if (pokemon.hasAbility('novemberrain')) return;
+		onModifyWeight(weighthg) {
 			return weighthg * 2;
 		},
 		onFieldResidualOrder: 1,

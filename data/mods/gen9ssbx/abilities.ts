@@ -7,6 +7,9 @@ const GAMBLER_MOVES = [
 ];
 /** Trampas que hacen daño al entrar (Glitch cura en vez de dañar). */
 const DAMAGE_HAZARDS = ['stealthrock', 'spikes', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
+/** Si el daño es el de una trampa al entrar (no el golpe del ataque que la pone: G-Max Steelsurge se llama igual). */
+const isHazardDamage = (effect?: Effect | null) =>
+	!!effect && effect.effectType !== 'Move' && DAMAGE_HAZARDS.includes(effect.id);
 /** Climas que pueden sustituir a Ice Age. */
 const ICE_AGE_BREAKERS = ['desolateland', 'primordialsea', 'deltastream'];
 
@@ -141,13 +144,21 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Ngolatria
 	novemberrain: {
-		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock), insustituible. Los demás pesan el doble.",
+		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock): nadie flota y pesan el doble. Pega según el peso rival.",
 		desc: "Al entrar al campo invoca lluvia pesada durante 5 turnos (8 con Damp Rock). La lluvia pesada tiene los " +
 			"mismos efectos que la lluvia normal (Agua x1.5, Fuego x0.5), ningún otro clima la puede sustituir mientras " +
-			"dura y duplica el peso de todos los Pokémon que no tengan November Rain.",
+			"dura, hace que todos los Pokémon toquen el suelo (como Gravity, pero sin cambiar la precisión) y duplica el " +
+			"peso de todos. Mientras dura, la potencia de los ataques del usuario depende del peso del rival, como Grass " +
+			"Knot (los que golpean varias veces no cambian).",
 		name: "November Rain",
 		onStart(source) {
 			this.field.setWeather('primordialsea', source);
+		},
+		// Potencia de Grass Knot (por el peso del rival) antes que cualquier potenciador, que se aplican después.
+		onBasePowerPriority: 100,
+		onBasePower(basePower, attacker, defender, move) {
+			if (move.multihit || !this.field.isWeather('primordialsea')) return;
+			return this.dex.moves.get('grassknot').basePowerCallback!.call(this, attacker, defender, move) as number;
 		},
 		flags: {},
 		num: -1001,
@@ -382,7 +393,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Las trampas de daño le curan lo que le quitarían; Sticky Web le da +1 Vel; Toxic Spikes no le envenena.",
 		name: "Glitch",
 		onDamage(damage, target, source, effect) {
-			if (!effect || !DAMAGE_HAZARDS.includes(effect.id)) return;
+			if (!isHazardDamage(effect)) return;
 			this.heal(damage, target, target, this.effect);
 			return false;
 		},
@@ -1245,7 +1256,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		onDamagePriority: 1,
 		onDamage(damage, target, source, effect) {
-			if (DAMAGE_HAZARDS.includes(effect?.id)) return false;
+			if (isHazardDamage(effect)) return false;
 			if (effect?.id === 'psn' || effect?.id === 'tox') {
 				this.heal(target.baseMaxhp / 8);
 				return false;
@@ -1256,15 +1267,15 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Luna Snow
+	// CANCILLER DEL MAL
 	snowball: {
-		shortDesc: "Al final de cada turno en el campo, +10 a todas sus stats base (PS incluidos). Se mantiene al cambiar.",
-		desc: "Al final de cada turno que el usuario está en el campo, todas sus stats base (PS incluidos) suben 10 puntos. Si " +
-			"sale, conserva lo que ha subido y sigue sumando cuando vuelve a entrar.",
+		shortDesc: "Al final de cada turno en el campo, +10 a todas sus stats base (máximo 4 veces). Se mantiene al cambiar.",
+		desc: "Al final de cada turno que el usuario está en el campo, todas sus stats base (PS incluidos) suben 10 puntos, " +
+			"como mucho 4 veces (+40). Si sale, conserva lo que ha subido y sigue sumando cuando vuelve a entrar.",
 		name: "Snowball",
 		onResidualOrder: 29,
 		onResidual(pokemon) {
-			if (!pokemon.hp || pokemon.transformed) return;
+			if (!pokemon.hp || pokemon.transformed || pokemon.m.ssbxSnowball >= 4) return;
 			pokemon.m.ssbxSnowball = (pokemon.m.ssbxSnowball || 0) + 1;
 			this.add('-activate', pokemon, 'ability: Snowball', '[ssbxmsg] snowball', `[ssbxlevel] ${pokemon.m.ssbxSnowball}`);
 			// Las stats base nuevas las da la regla "SSB X Sets" (rulesets.ts). Aquí se suma la diferencia, sin tocar el tipo ni
