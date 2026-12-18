@@ -73,6 +73,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (!bestia || effect?.effectType !== 'Move' || !source || source.side === target.side) return;
 			bestia.m.ssbxBellaKilled = true;
 		},
+		// Volcanic Power (Volcan): una vez usado, el Agua le hace la mitad (se resta una vez, en el primer tipo).
+		onEffectiveness(typeMod, target, type, move) {
+			if (!target?.m.ssbxVolcanic || move?.type !== 'Water' || type !== target.getTypes()[0]) return;
+			return typeMod - 1;
+		},
 		onSwitchInPriority: 101,
 		onSwitchIn(pokemon) {
 			// La Bella gana +1 de Velocidad al entrar mientras La Bestia siga con vida.

@@ -60,7 +60,7 @@ function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
 
 /**
  * Soul Linker (~lmena): `victim` (el atacante) pierde los mismos PS que ha quitado con el golpe. Daño directo: ni Magic
- * Guard ni Dark Force lo tratan como daño por efecto.
+ * Guard ni Dark Surge lo tratan como daño por efecto.
  */
 function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokemon, damage: number, move: ActiveMove) {
 	if (!damage || move.category === 'Status' || holder === other) return;
@@ -72,7 +72,7 @@ function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokem
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
 /** Lo que se acaba en cuanto le anulan la habilidad a su Pokémon (como Desolate Land, o el tipo Agua de Power of the Tide). */
-const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'darkforce', 'powerofthetide'];
+const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'powerofthetide'];
 /** Al entrar con Neutralizing Gas o Chiqui Tapia (como Neutralizing Gas, con sus climas y campos de habilidad). */
 function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
 	battle.add('-ability', pokemon, pokemon.getAbility().name);
@@ -1126,24 +1126,17 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		isNonstandard: "Custom",
 	},
 	// +Kaipro
-	darkforce: {
-		shortDesc: "Mientras esté en el campo: las curaciones hacen daño (la mitad) y el retroceso y el daño residual curan.",
-		desc: "Al entrar cubre el campo de una niebla oscura que dura mientras este Pokémon siga en el campo con la " +
-			"habilidad, y que afecta a todos, también a él. Todos los efectos de curación (movimientos, objetos, climas, " +
+	darksurge: {
+		shortDesc: "Al entrar, Campo Oscuro (5 turnos): curar hace daño (la mitad); retroceso y daño residual curan.",
+		desc: "Al entrar crea el Campo Oscuro durante 5 turnos (8 con Terrain Extender). Afecta a todos los Pokémon " +
+			"(también a los que no tocan el suelo y al usuario). Todos los efectos de curación (movimientos, objetos, climas, " +
 			"habilidades, Regenerator, Poison Heal...) en vez de curar hacen daño: la mitad de lo que habrían curado. El " +
 			"retroceso de los ataques (también Steel Beam o Mind Blown) y el daño residual que dejan los ataques (Salt " +
 			"Cure, Fire Spin y demás atrapes, Leech Seed, Curse...) curan en vez de hacer daño. El veneno, la quemadura, " +
-			"los climas y las trampas siguen haciendo daño.",
-		name: "Dark Force",
-		onStart(pokemon) {
-			this.field.addPseudoWeather('darkforce', pokemon, this.effect);
-		},
-		onEnd(pokemon) {
-			if (!this.field.pseudoWeather['darkforce']) return;
-			for (const target of this.getAllActive()) {
-				if (target !== pokemon && target.hasAbility('darkforce')) return;
-			}
-			this.field.removePseudoWeather('darkforce');
+			"los climas y las trampas siguen haciendo daño. Terrain Pulse es de tipo Fantasma.",
+		name: "Dark Surge",
+		onStart(source) {
+			this.field.setTerrain('darkterrain');
 		},
 		flags: {},
 		num: -1036,
@@ -1267,6 +1260,21 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Pavo
+	predator: {
+		shortDesc: "Al entrar, si un rival puede evolucionar o mide 1 m o menos: +1 Atk y +1 Def.",
+		desc: "Al entrar al campo, si alguno de los rivales que hay en el campo puede evolucionar o mide 1 metro o menos, " +
+			"el usuario sube 1 nivel su Ataque y su Defensa (una sola vez, aunque haya varios).",
+		name: "Predator",
+		onStart(pokemon) {
+			const prey = pokemon.foes().some(foe => foe.hp && (foe.species.nfe || foe.species.heightm <= 1));
+			if (prey) this.boost({ atk: 1, def: 1 }, pokemon);
+		},
+		flags: {},
+		num: -1043,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// CANCILLER DEL MAL
 	snowball: {
 		shortDesc: "Al final de cada turno en el campo, +10 a todas sus stats base (máximo 4 veces). Se mantiene al cambiar.",
@@ -1293,16 +1301,17 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Mimicry (Wamr) también cambia con el Campo Eclipse, como Terrain Pulse: tipo Siniestro.
+	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Oscuro Fantasma.
 	mimicry: {
 		inherit: true,
 		onTerrainChange(pokemon) {
-			if (!this.field.isTerrain('eclipseterrain')) {
+			const type = this.field.isTerrain('eclipseterrain') ? 'Dark' : this.field.isTerrain('darkterrain') ? 'Ghost' : '';
+			if (!type) {
 				(BaseAbilities.mimicry as any).onTerrainChange.call(this, pokemon);
 				return;
 			}
-			if (pokemon.getTypes().join() === 'Dark' || !pokemon.setType('Dark')) return;
-			this.add('-start', pokemon, 'typechange', 'Dark', '[from] ability: Mimicry');
+			if (pokemon.getTypes().join() === type || !pokemon.setType(type)) return;
+			this.add('-start', pokemon, 'typechange', type, '[from] ability: Mimicry');
 		},
 	},
 	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom (y cuenta con Chiqui Tapia).
@@ -1334,7 +1343,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Regenerator con Dark Force hace daño en vez de curar.
+	// Regenerator con el Campo Oscuro (Dark Surge) hace daño en vez de curar.
 	regenerator: {
 		inherit: true,
 		onSwitchOut(pokemon) {

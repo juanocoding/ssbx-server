@@ -13,10 +13,10 @@ function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon): 
 	return typeof ability.onModifyType === 'function' ? ability : null;
 }
 
-/** Dark Force: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
+/** Campo Oscuro: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
 const DARK_FORCE_HAZARDS = ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
 /**
- * Dark Force: el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
+ * Campo Oscuro (Dark Surge): el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
  * fallar High Jump Kick...) y el daño residual que dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech
  * Seed, Curse, Nightmare, Fire Pledge, G-Max Vine Lash...). Los estados (veneno, quemadura...), los climas y las
  * trampas siguen haciendo daño.
@@ -29,13 +29,13 @@ function darkForceInverts(battle: Battle, target: Pokemon, source: Pokemon | nul
 	return !!(target.volatiles[effect.id] || target.side.sideConditions[effect.id]);
 }
 /**
- * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con Dark Force
+ * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con el Campo Oscuro
  * hacen daño, la mitad de lo que habrían curado. Devuelve lo curado (0 si no ha curado).
  */
 export function ssbxDirectHeal(battle: Battle, pokemon: Pokemon, amount: number) {
-	if (!battle.field.pseudoWeather['darkforce']) return pokemon.heal(amount);
+	if (!battle.field.isTerrain('darkterrain')) return pokemon.heal(amount);
 	const healed = Math.min(battle.trunc(amount), pokemon.maxhp - pokemon.hp);
-	if (healed > 0) battle.damage(Math.max(1, Math.floor(healed / 2)), pokemon, pokemon, battle.dex.conditions.get('darkforce'));
+	if (healed > 0) battle.damage(Math.max(1, Math.floor(healed / 2)), pokemon, pokemon, battle.dex.conditions.get('darkterrain'));
 	return 0;
 }
 
@@ -328,21 +328,28 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
 	},
-	// Dark Force (+Kaipro): niebla oscura mientras haya un Pokémon con la habilidad en el campo (también le afecta a él).
-	// Las curaciones hacen daño (la mitad de lo que habrían curado) y el retroceso y el daño residual de los ataques curan.
-	darkforce: {
-		name: "Dark Force",
+	// Campo Oscuro (Dark Surge, de +Kaipro): un campo de 5 turnos (8 con Terrain Extender) que afecta a todos, también a
+	// los que no tocan el suelo y al usuario. Las curaciones hacen daño (la mitad de lo que habrían curado) y el retroceso
+	// y el daño residual de los ataques curan.
+	darkterrain: {
+		name: "Dark Terrain",
+		effectType: 'Terrain',
+		duration: 5,
+		durationCallback(source) {
+			if (source?.hasItem('terrainextender')) return 8;
+			return 5;
+		},
 		onFieldStart(field, source, effect) {
 			if (effect?.effectType === 'Ability') {
-				this.add('-fieldstart', 'Dark Force', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-fieldstart', 'Dark Terrain', '[from] ability: ' + effect.name, `[of] ${source}`);
 			} else {
-				this.add('-fieldstart', 'Dark Force');
+				this.add('-fieldstart', 'Dark Terrain');
 			}
 		},
 		// Después de lo que impide curarse (Heal Block...).
 		onTryHealPriority: -100,
 		onTryHeal(damage, target, source, effect) {
-			if (!damage || effect?.id === 'darkforce' || !target?.hp || !target.isActive) return damage;
+			if (!damage || effect?.id === 'darkterrain' || !target?.hp || !target.isActive) return damage;
 			// Lo que habría curado de verdad (a tope de PS no cura nada, así que tampoco hace daño).
 			const healed = Math.min(damage, target.maxhp - target.hp);
 			if (healed > 0) this.damage(Math.max(1, Math.floor(healed / 2)), target, source, this.effect);
@@ -354,8 +361,10 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.heal(damage, target, source, this.effect);
 			return false;
 		},
+		onFieldResidualOrder: 27,
+		onFieldResidualSubOrder: 7,
 		onFieldEnd() {
-			this.add('-fieldend', 'Dark Force');
+			this.add('-fieldend', 'Dark Terrain');
 		},
 	},
 	// Vacío Púrpura (Imaginary Technique: Purple, de Roren): el turno en que se usa y los 4 siguientes no se puede poner

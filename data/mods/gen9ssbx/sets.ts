@@ -3404,5 +3404,180 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Snowball"
+	},
+	{
+		"name": "Pavo",
+		"species": "Muk-Alola",
+		"item": "Leftovers",
+		"ability": "Predator",
+		"moves": [
+			[
+				"Recover"
+			],
+			[
+				"Gunk Shot"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"Mortal Spin"
+			]
+		],
+		"approved": false,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 4,
+			"def": 0,
+			"spa": 0,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Si al entrar al campo hay un pokemon que puede evolucionar o mide 1 metro o menos, Muk recibe +1 en Ataque y +1 en Defensa",
+		"card": {
+			"text": "Pavo (Muk-Alola) @ Leftovers\nAbility: Predator\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Recover\n- Gunk Shot\n- Knock Off\n- Mortal Spin",
+			"approvalNumber": null,
+			"origTypes": [
+				"Poison",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Predator",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Predator"
+	},
+	{
+		"name": "+Kaipro",
+		"species": "Umbreon",
+		"item": "Heavy-Duty Boots",
+		"ability": "Dark Surge",
+		"moves": [
+			[
+				"Foul Play"
+			],
+			[
+				"Belly Drum"
+			],
+			[
+				"Body Press"
+			],
+			[
+				"Poison Sting"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Cuando el Pokémon entra al campo de batalla activa su propio \"terrain\" de 5 turnos en este caso uno oscuro, en donde todos los efectos de curación se invierten. Esto incluye movimientos, objetos equipados, efectos climáticos y habilidades.\n\nEn lugar de recuperar PS, estos efectos causarán daño equivalente al 50% de los PS que normalmente habrían recuperado.\n\nSi Regenerator se activa durante este periodo, su efecto de curación se invertirá y causará daño equivalente al 50% de los PS que normalmente habría recuperado.\n\nSi un move hace daño de retroceso este curara, si un move deja un daño como salt cure o fire spin, entre otros, este curara, si un move te quita vida a cambio de boost, este curara.\n\nEl veneno y quemaduras no curaran pero si restaran hp en casos como poison heal.\n\nel usuario no es ajeno al efecto",
+		"card": {
+			"text": "+Kaipro (Umbreon) @ Heavy-Duty Boots\nAbility: Dark Surge\nTera Type: Fairy\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- Foul Play\n- Belly Drum\n- Body Press\n- Poison Sting",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Dark Surge",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Dark Surge"
+	},
+	{
+		"name": "Volcan",
+		"species": "Typhlosion",
+		"item": "Heavy-Duty Boots",
+		"ability": "Steam Engine",
+		"moves": [
+			[
+				"Volcanic Power"
+			],
+			[
+				"Eruption"
+			],
+			[
+				"Paleo Wave"
+			],
+			[
+				"Energy Ball"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "tras causar daño, reemplaza el segundo tipo del usuario por el tipo Tierra (o lo añade como segundo tipo si el usuario es de un solo tipo) y le otorga resistencia (x0.5) a los movimientos de tipo Agua mientras permanezca en el campo",
+		"card": {
+			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Paleo Wave\n- Energy Ball",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fire"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Volcanic Power",
+				"line": "Ground · Especial · 80 BP · 16 PP · 100% · Pulso"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Volcanic Power"
 	}
 ];

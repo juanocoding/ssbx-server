@@ -188,6 +188,20 @@ function electrodynamicsType(battle: Battle, source: Pokemon) {
 	battle.add('-start', source, 'typechange', next.join('/'), '[from] move: Electrodynamics');
 }
 
+/** Volcanic Power (Volcan): pasa a ser [su primer tipo]/Tierra y resiste el Agua, para todo el combate. */
+function volcanicPower(battle: Battle, source: Pokemon) {
+	if (!source.hp) return;
+	// La resistencia al Agua la da la regla "SSB X Sets" (rulesets.ts), también si está teracristalizado.
+	source.m.ssbxVolcanic = true;
+	if (source.terastallized) return;
+	const types = source.getTypes(true);
+	const next = types[0] === 'Ground' || types[0] === '???' ? ['Ground'] : [types[0], 'Ground'];
+	if (next.join('/') === types.join('/') || !source.setType(next)) return;
+	// Lo aplica de nuevo la regla "SSB X Sets" cada vez que vuelve a entrar.
+	source.m.ssbxTypes = next;
+	battle.add('-start', source, 'typechange', next.join('/'), '[from] move: Volcanic Power');
+}
+
 export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	// Totogito45
 	newworld: {
@@ -848,6 +862,32 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Volcan
+	volcanicpower: {
+		num: -2035,
+		accuracy: 100,
+		basePower: 80,
+		category: "Special",
+		name: "Volcanic Power",
+		shortDesc: "Tras golpear, su 2º tipo pasa a ser Tierra y resiste el Agua (x0.5), el resto del combate.",
+		desc: "Si hace daño, el segundo tipo del usuario pasa a ser Tierra (o se le añade si solo tiene uno: Typhlosion " +
+			"queda Fuego/Tierra) y los ataques de tipo Agua le hacen la mitad de daño. Las dos cosas le duran el resto " +
+			"del combate, aunque cambie.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1, pulse: 1 },
+		onAfterHit(target, source) {
+			volcanicPower(this, source);
+		},
+		onAfterSubDamage(damage, target, source) {
+			volcanicPower(this, source);
+		},
+		target: "normal",
+		type: "Ground",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// Low
 	sweepup: {
 		num: -2023,
@@ -1352,7 +1392,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		onModifyType(move, pokemon) {
 			(BaseMoves.terrainpulse as any).onModifyType.call(this, move, pokemon);
-			if (this.field.isTerrain('eclipseterrain') && pokemon.isGrounded()) move.type = 'Dark';
+			if (!pokemon.isGrounded()) return;
+			if (this.field.isTerrain('eclipseterrain')) move.type = 'Dark';
+			if (this.field.isTerrain('darkterrain')) move.type = 'Ghost';
 		},
 		// (La potencia ya se duplica con cualquier campo en el Terrain Pulse normal.)
 	},
@@ -1401,8 +1443,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
 					ssbxDirectHeal(this, target, target.maxhp);
 					target.clearStatus();
-					// Con Dark Force no cura (hace daño): sin el aviso de curación.
-					if (!this.field.pseudoWeather['darkforce']) this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
+					// Con el Campo Oscuro no cura (hace daño): sin el aviso de curación.
+					if (!this.field.isTerrain('darkterrain')) this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
 					target.side.removeSlotCondition(target, 'healingwish');
 					ssbxFerventWish(this, target, 'healingwish');
 				}
@@ -1426,8 +1468,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 					for (const moveSlot of target.moveSlots) {
 						moveSlot.pp = moveSlot.maxpp;
 					}
-					// Con Dark Force no cura (hace daño): sin el aviso de curación.
-					if (!this.field.pseudoWeather['darkforce']) this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
+					// Con el Campo Oscuro no cura (hace daño): sin el aviso de curación.
+					if (!this.field.isTerrain('darkterrain')) this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
 					target.side.removeSlotCondition(target, 'lunardance');
 					ssbxFerventWish(this, target, 'healingwish');
 				}
