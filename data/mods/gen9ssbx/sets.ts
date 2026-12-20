@@ -3050,6 +3050,240 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Pressurized Steam"
 	},
 	{
+		"name": "Moki",
+		"species": "Dustox",
+		"item": "Heavy-Duty Boots",
+		"ability": "Toxic Debris",
+		"moves": [
+			[
+				"G-Max Meltdown"
+			],
+			[
+				"Mortal Spin"
+			],
+			[
+				"Strength Sap"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": true,
+		"nature": "Bold",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "type",
+		"description": "",
+		"types": [
+			"Steel",
+			"Poison"
+		],
+		"card": {
+			"text": "Moki (Dustox) @ Heavy-Duty Boots\nAbility: Toxic Debris\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\n- G-Max Meltdown\n- Mortal Spin\n- Strength Sap\n- U-turn",
+			"approvalNumber": 53,
+			"origTypes": [
+				"Bug",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "Dids",
+		"species": "Cawmodore",
+		"item": "Flame Orb",
+		"ability": "Guts",
+		"moves": [
+			[
+				"Dids Party"
+			],
+			[
+				"Fake Out"
+			],
+			[
+				"Behemoth Bash"
+			],
+			[
+				"Blazing Torque"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Facade tipo volador aceptenlo carajo",
+		"card": {
+			"text": "Dids (Cawmodore) @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Dids Party\n- Fake Out\n- Behemoth Bash\n- Blazing Torque",
+			"approvalNumber": 54,
+			"origTypes": [
+				"Steel",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Dids Party",
+				"line": "Flying · Físico · Contacto · 60 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Dids Party"
+	},
+	{
+		"name": "Ngolatria",
+		"species": "Lilligant",
+		"item": "Damp Rock",
+		"ability": "November Rain",
+		"moves": [
+			[
+				"Syrup Bomb"
+			],
+			[
+				"Chilling Water"
+			],
+			[
+				"Roost"
+			],
+			[
+				"Flip Turn"
+			]
+		],
+		"approved": true,
+		"nature": "Calm",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 76,
+			"spd": 180,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "F",
+		"tier": null,
+		"mode": "custom",
+		"description": "November Rain: Invoca lluvia pesada al entrar al campo, la lluvia pesada  obtiene todos los efectos de la lluvia normal, duplica el peso de todos los Pokémon que no posean la habilidad November Rain, aplica el efecto de gravity (sin cambiar la precisión), es decir los pokémon que floten ya no son inmunes a spikes ni mov tierra. En este clima todos los movimientos ofensivos pasan a calcular el daño usando la fórmula de Grass knot / Low Kick (Los movimientos de Multihit no reciben cambios en su BP). Todos los movimientos que reciba el usuario de November Rain conservarán su BP original.",
+		"card": {
+			"text": "Ngolatria (Lilligant) (F) @ Damp Rock\nAbility: November Rain\nEVs: 252 HP / 76 SpA / 180 SpD\nCalm Nature\n- Syrup Bomb\n- Chilling Water\n- Roost\n- Flip Turn",
+			"approvalNumber": 55,
+			"origTypes": [
+				"Grass"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "November Rain",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "November Rain"
+	},
+	{
+		"name": "Pavo",
+		"species": "Muk-Alola",
+		"item": "Leftovers",
+		"ability": "Predator",
+		"moves": [
+			[
+				"Recover"
+			],
+			[
+				"Gunk Shot"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"Mortal Spin"
+			]
+		],
+		"approved": true,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 4,
+			"def": 0,
+			"spa": 0,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Si al entrar al campo hay un pokemon que puede evolucionar o mide 1 metro o menos, Muk recibe +1 en Ataque y +1 en Defensa",
+		"card": {
+			"text": "Pavo (Muk-Alola) @ Leftovers\nAbility: Predator\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Recover\n- Gunk Shot\n- Knock Off\n- Mortal Spin",
+			"approvalNumber": 56,
+			"origTypes": [
+				"Poison",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Predator",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Predator"
+	},
+	{
 		"name": "TrollYui",
 		"species": "Lunala",
 		"item": "Leftovers",
@@ -3107,65 +3341,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Moonstare"
-	},
-	{
-		"name": "Dids",
-		"species": "Cawmodore",
-		"item": "Flame Orb",
-		"ability": "Guts",
-		"moves": [
-			[
-				"Dids Party"
-			],
-			[
-				"Fake Out"
-			],
-			[
-				"Behemoth Bash"
-			],
-			[
-				"Blazing Torque"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Facade tipo volador aceptenlo carajo",
-		"card": {
-			"text": "Dids (Cawmodore) @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Dids Party\n- Fake Out\n- Behemoth Bash\n- Blazing Torque",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Dids Party",
-				"line": "Flying · Físico · Contacto · 60 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Dids Party"
 	},
 	{
 		"name": "Wamr",
@@ -3289,64 +3464,6 @@ export const ssbxSets: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "Ngolatria",
-		"species": "Lilligant",
-		"item": "Damp Rock",
-		"ability": "November Rain",
-		"moves": [
-			[
-				"Syrup Bomb"
-			],
-			[
-				"Chilling Water"
-			],
-			[
-				"Roost"
-			],
-			[
-				"Flip Turn"
-			]
-		],
-		"approved": false,
-		"nature": "Calm",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 76,
-			"spd": 180,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "F",
-		"tier": null,
-		"mode": "custom",
-		"description": "November Rain: Invoca lluvia pesada al entrar al campo, la lluvia pesada  obtiene todos los efectos de la lluvia normal, duplica el peso de todos los Pokémon que no posean la habilidad November Rain, aplica el efecto de gravity (sin cambiar la precisión), es decir los pokémon que floten ya no son inmunes a spikes ni mov tierra. En este clima todos los movimientos ofensivos pasan a calcular el daño usando la fórmula de Grass knot / Low Kick (Los movimientos de Multihit no reciben cambios en su BP). Todos los movimientos que reciba el usuario de November Rain conservarán su BP original.",
-		"card": {
-			"text": "Ngolatria (Lilligant) (F) @ Damp Rock\nAbility: November Rain\nEVs: 252 HP / 76 SpA / 180 SpD\nCalm Nature\n- Syrup Bomb\n- Chilling Water\n- Roost\n- Flip Turn",
-			"approvalNumber": null,
-			"origTypes": [
-				"Grass"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "November Rain",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "November Rain"
-	},
-	{
 		"name": "CANCILLER DEL MAL",
 		"species": "Igglybuff",
 		"item": "Eviolite",
@@ -3404,65 +3521,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Snowball"
-	},
-	{
-		"name": "Pavo",
-		"species": "Muk-Alola",
-		"item": "Leftovers",
-		"ability": "Predator",
-		"moves": [
-			[
-				"Recover"
-			],
-			[
-				"Gunk Shot"
-			],
-			[
-				"Knock Off"
-			],
-			[
-				"Mortal Spin"
-			]
-		],
-		"approved": false,
-		"nature": "Careful",
-		"evs": {
-			"hp": 252,
-			"atk": 4,
-			"def": 0,
-			"spa": 0,
-			"spd": 252,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Si al entrar al campo hay un pokemon que puede evolucionar o mide 1 metro o menos, Muk recibe +1 en Ataque y +1 en Defensa",
-		"card": {
-			"text": "Pavo (Muk-Alola) @ Leftovers\nAbility: Predator\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Recover\n- Gunk Shot\n- Knock Off\n- Mortal Spin",
-			"approvalNumber": null,
-			"origTypes": [
-				"Poison",
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Predator",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Predator"
 	},
 	{
 		"name": "+Kaipro",
@@ -3757,64 +3815,6 @@ export const ssbxSets: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "Moki",
-		"species": "Dustox",
-		"item": "Heavy-Duty Boots",
-		"ability": "Toxic Debris",
-		"moves": [
-			[
-				"G-Max Meltdown"
-			],
-			[
-				"Mortal Spin"
-			],
-			[
-				"Strength Sap"
-			],
-			[
-				"U-turn"
-			]
-		],
-		"approved": false,
-		"nature": "Bold",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 4,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "type",
-		"description": "",
-		"types": [
-			"Steel",
-			"Poison"
-		],
-		"card": {
-			"text": "Moki (Dustox) @ Heavy-Duty Boots\nAbility: Toxic Debris\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\n- G-Max Meltdown\n- Mortal Spin\n- Strength Sap\n- U-turn",
-			"approvalNumber": null,
-			"origTypes": [
-				"Bug",
-				"Poison"
-			],
-			"statsLine": null,
-			"custom": null,
-			"customAbilityName": null,
-			"abilityDescription": ""
-		}
-	},
-	{
 		"name": "PandaG",
 		"species": "Sliggoo-Hisui",
 		"item": "Eviolite",
@@ -3993,5 +3993,123 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Escama Elemental"
+	},
+	{
+		"name": "King",
+		"species": "Sableye-Mega",
+		"item": "Rocky Helmet",
+		"ability": "Vessel of Ruin",
+		"moves": [
+			[
+				"Perla Negra"
+			],
+			[
+				"Ceaseless Edge"
+			],
+			[
+				"Slack Off"
+			],
+			[
+				"Baneful Bunker"
+			]
+		],
+		"approved": false,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Perla Negra: 70 BP, físico. Al efectuarse con éxito invierte las subidas de estadísticas del rival, si el rival no tenía ninguna estadística subida le bajara en un nivel una al azar",
+		"card": {
+			"text": "King (Sableye-Mega) @ Rocky Helmet\nAbility: Vessel of Ruin\nEVs: 252 HP / 252 Def / 4 SpD\nCareful Nature\n- Perla Negra\n- Ceaseless Edge\n- Slack Off\n- Baneful Bunker",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Perla Negra",
+				"line": "Dark · Físico · No contacto · 70 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Perla Negra"
+	},
+	{
+		"name": "Atoq",
+		"species": "Tinkaton",
+		"item": "Air Balloon",
+		"ability": "Anger Point",
+		"moves": [
+			[
+				"Poñoñoin"
+			],
+			[
+				"Precipice Blades"
+			],
+			[
+				"Gigaton Hammer"
+			],
+			[
+				"Baneful Bunker"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Poñoñoin, ataque físico tipo hada, 70 de BP con chances de 50% de paralizar, si el pokemon rival switchea, se multiplica el daño por 1.5.",
+		"card": {
+			"text": "Atoq (Tinkaton) @ Air Balloon\nAbility: Anger Point\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Poñoñoin\n- Precipice Blades\n- Gigaton Hammer\n- Baneful Bunker",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fairy",
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Poñoñoin",
+				"line": "Fairy · Físico · Contacto · Variable BP · 32 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Poñoñoin"
 	}
 ];

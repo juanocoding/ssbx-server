@@ -909,6 +909,66 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 		},
 	},
+	// King
+	perlanegra: {
+		num: -2037,
+		accuracy: 100,
+		basePower: 70,
+		category: "Physical",
+		name: "Perla Negra",
+		shortDesc: "Invierte las subidas de stats del rival. Si no tenía ninguna, le baja 1 nivel una al azar.",
+		desc: "Si golpea, las subidas de estadísticas del rival pasan a ser bajadas (+2 se queda en -2); las que ya " +
+			"estaban bajadas no cambian. Si no tenía ninguna subida, le baja un nivel una estadística al azar (Ataque, " +
+			"Defensa, At. Esp., Def. Esp. o Velocidad).",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		onHit(target, source, move) {
+			if (!target.hp) return;
+			const raised = (Object.keys(target.boosts) as BoostID[]).filter(stat => target.boosts[stat] > 0);
+			if (raised.length) {
+				for (const stat of raised) {
+					target.boosts[stat] = -target.boosts[stat];
+					this.add('-setboost', target, stat, target.boosts[stat], '[from] move: Perla Negra', '[silent]');
+				}
+				this.add('-activate', source, 'move: Perla Negra', '[ssbxmsg] perlanegra', `[of] ${target}`);
+				return;
+			}
+			const stats = (['atk', 'def', 'spa', 'spd', 'spe'] as const).filter(stat => target.boosts[stat] > -6);
+			if (stats.length) this.boost({ [this.sample(stats)]: -1 }, target, source, move);
+		},
+		target: "normal",
+		type: "Dark",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Atoq (el id pierde las eñes: "Poñoñoin" -> "poooin")
+	poooin: {
+		num: -2038,
+		accuracy: 100,
+		basePower: 70,
+		category: "Physical",
+		name: "Poñoñoin",
+		shortDesc: "50% de paralizar. Hace x1.5 de daño si el rival ha entrado este turno.",
+		desc: "Tiene un 50% de probabilidad de paralizar. Como Stakeout, pero con x1.5: pega más fuerte si el rival ha " +
+			"entrado al campo en este mismo turno.",
+		pp: 32,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
+		onBasePower(basePower, source, target) {
+			if (!target.activeTurns) return this.chainModify(1.5);
+		},
+		secondary: {
+			chance: 50,
+			status: 'par',
+		},
+		target: "normal",
+		type: "Fairy",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// Volcan
 	volcanicpower: {
 		num: -2035,
