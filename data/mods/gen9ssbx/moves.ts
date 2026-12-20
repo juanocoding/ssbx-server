@@ -188,17 +188,14 @@ function electrodynamicsType(battle: Battle, source: Pokemon) {
 	battle.add('-start', source, 'typechange', next.join('/'), '[from] move: Electrodynamics');
 }
 
-/** Volcanic Power (Volcan): pasa a ser [su primer tipo]/Tierra y resiste el Agua, para todo el combate. */
+/** Volcanic Power (Volcan): pasa a ser [su primer tipo]/Tierra y resiste el Agua mientras siga en el campo. */
 function volcanicPower(battle: Battle, source: Pokemon) {
-	if (!source.hp) return;
-	// La resistencia al Agua la da la regla "SSB X Sets" (rulesets.ts), también si está teracristalizado.
-	source.m.ssbxVolcanic = true;
+	if (!source.hp || source.volatiles['ssbxvolcanic']) return;
+	source.addVolatile('ssbxvolcanic');
 	if (source.terastallized) return;
 	const types = source.getTypes(true);
 	const next = types[0] === 'Ground' || types[0] === '???' ? ['Ground'] : [types[0], 'Ground'];
 	if (next.join('/') === types.join('/') || !source.setType(next)) return;
-	// Lo aplica de nuevo la regla "SSB X Sets" cada vez que vuelve a entrar.
-	source.m.ssbxTypes = next;
 	battle.add('-start', source, 'typechange', next.join('/'), '[from] move: Volcanic Power');
 }
 
@@ -862,6 +859,56 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Michexlr9
+	doblevoto: {
+		num: -2036,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		name: "Doble Voto",
+		shortDesc: "Al azar, 5 turnos: Pantano (Vel. rival x0.25) o Arcoíris (x2 efectos secundarios). Falla si hay uno.",
+		desc: "Al azar, uno de los dos durante 5 turnos (contando este). Pantano: la Velocidad de los rivales baja a un " +
+			"cuarto. Arcoíris: los ataques de tu equipo tienen el doble de probabilidad de causar efectos secundarios, y " +
+			"se acumula con Serene Grace. Falla si ya hay un pantano en el campo rival o un arcoíris en el tuyo.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { metronome: 1 },
+		onTry(source) {
+			return !source.side.sideConditions['waterpledge'] &&
+				!source.side.foeSidesWithConditions().some(side => side.sideConditions['grasspledge']);
+		},
+		onHitSide(side, source, move) {
+			const swamp = this.randomChance(1, 2);
+			const sides = swamp ? source.side.foeSidesWithConditions() : [source.side];
+			const id = swamp ? 'grasspledge' : 'waterpledge';
+			// Con el Vacío Púrpura no se puede poner nada: sin animación.
+			if (this.field.pseudoWeather['purplevoid']) return false;
+			this.add('-activate', source, 'move: Doble Voto', `[ssbxmsg] ${swamp ? 'votoswamp' : 'votorainbow'}`);
+			for (const s of sides) {
+				// (Los Votos normales duran 4; este, 5.)
+				if (s.addSideCondition(id, source, move)) s.sideConditions[id].duration = 5;
+			}
+		},
+		target: "foeSide",
+		type: "Dragon",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Arcoíris: se acumula del todo con Serene Grace (en el juego, el retroceso no).
+	waterpledge: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.waterpledge.condition as any),
+			onModifyMove(move: ActiveMove) {
+				if (move.id === 'secretpower') return;
+				for (const secondary of move.secondaries || []) {
+					if (secondary.chance) secondary.chance *= 2;
+				}
+				if (move.self?.chance) move.self.chance *= 2;
+			},
+		},
+	},
 	// Volcan
 	volcanicpower: {
 		num: -2035,
@@ -869,10 +916,10 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 80,
 		category: "Special",
 		name: "Volcanic Power",
-		shortDesc: "Tras golpear, su 2º tipo pasa a ser Tierra y resiste el Agua (x0.5), el resto del combate.",
-		desc: "Si hace daño, el segundo tipo del usuario pasa a ser Tierra (o se le añade si solo tiene uno: Typhlosion " +
-			"queda Fuego/Tierra) y los ataques de tipo Agua le hacen la mitad de daño. Las dos cosas le duran el resto " +
-			"del combate, aunque cambie.",
+		shortDesc: "A todos los rivales. Tras golpear, su 2º tipo pasa a ser Tierra y resiste el Agua (x0.5).",
+		desc: "Golpea a todos los rivales. Si hace daño, el segundo tipo del usuario pasa a ser Tierra (o se le añade si " +
+			"solo tiene uno: Typhlosion queda Fuego/Tierra) y los ataques de tipo Agua le resultan poco eficaces (x0.5 " +
+			"en total, en vez de x4). Las dos cosas se van cuando sale del campo.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -883,7 +930,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		onAfterSubDamage(damage, target, source) {
 			volcanicPower(this, source);
 		},
-		target: "normal",
+		target: "allAdjacentFoes",
 		type: "Ground",
 		gen: 9,
 		isNonstandard: "Custom",

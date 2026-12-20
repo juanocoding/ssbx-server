@@ -10,6 +10,8 @@ const DAMAGE_HAZARDS = ['stealthrock', 'spikes', 'gmaxsteelsurge', 'burningrocks
 /** Si el daño es el de una trampa al entrar (no el golpe del ataque que la pone: G-Max Steelsurge se llama igual). */
 const isHazardDamage = (effect?: Effect | null) =>
 	!!effect && effect.effectType !== 'Move' && DAMAGE_HAZARDS.includes(effect.id);
+/** Tipos a los que Escama Elemental da STAB. */
+const ELEMENTAL_TYPES = ['Electric', 'Fire', 'Water'];
 /** Climas que pueden sustituir a Ice Age. */
 const ICE_AGE_BREAKERS = ['desolateland', 'primordialsea', 'deltastream'];
 
@@ -1257,6 +1259,52 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: {},
 		num: -1041,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// PandaG
+	valardohaeris: {
+		shortDesc: "Al debilitarse, el siguiente en entrar: cura 25% de PS y su estado, y hereda sus subidas de stats.",
+		desc: "Cuando se debilita (no al cambiar), el Pokémon que entra en su lugar recupera un 25% de sus PS máximos, se " +
+			"cura de cualquier problema de estado y hereda los aumentos de características que tuviera el usuario (las " +
+			"bajadas no).",
+		name: "Valar Dohaeris",
+		onFaint(pokemon) {
+			const boosts: SparseBoostsTable = {};
+			let i: BoostID;
+			for (i in pokemon.boosts) {
+				if (pokemon.boosts[i] > 0) boosts[i] = pokemon.boosts[i];
+			}
+			pokemon.side.addSlotCondition(pokemon, 'ssbxvalar', pokemon, this.effect);
+			const state = pokemon.side.slotConditions[pokemon.position]['ssbxvalar'];
+			if (state) state.boosts = boosts;
+		},
+		flags: {},
+		num: -1044,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// MaxiHuenu
+	escamaelemental: {
+		shortDesc: "Sus ataques de tipo Eléctrico, Fuego y Agua tienen STAB (x1.5).",
+		desc: "Los ataques de tipo Eléctrico, Fuego y Agua del usuario hacen un 50% más de daño, como si fueran de su " +
+			"mismo tipo.",
+		name: "Escama Elemental",
+		// La primera vez que la aprovecha en el combate se le pintan las alas (antes de que salga el ataque).
+		onBeforeMovePriority: -100,
+		onBeforeMove(source, target, move) {
+			if (source.m.ssbxScale || move.category === 'Status' || !ELEMENTAL_TYPES.includes(move.type)) return;
+			source.m.ssbxScale = true;
+			this.add('-activate', source, 'ability: Escama Elemental', '[ssbxmsg] scale');
+		},
+		onModifySTAB(stab, source, target, move) {
+			if (!ELEMENTAL_TYPES.includes(move.type)) return;
+			// Si se teracristaliza en uno de los tres, es como teracristalizarse en un tipo propio.
+			if (source.terastallized === move.type) return 2;
+			if (stab === 1) return 1.5;
+		},
+		flags: {},
+		num: -1045,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

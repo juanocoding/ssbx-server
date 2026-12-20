@@ -381,6 +381,40 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-fieldend', 'Purple Void');
 		},
 	},
+	// Volcanic Power (Volcan): el Agua es poco eficaz (x0.5 en total) mientras siga en el campo.
+	ssbxvolcanic: {
+		name: "SSBX Volcanic",
+		noCopy: true,
+		onStart(pokemon) {
+			this.add('-start', pokemon, 'SSBX Volcanic', '[silent]');
+		},
+		onEffectiveness(typeMod, target, type, move) {
+			if (!target || move?.type !== 'Water') return;
+			// Se cuenta la eficacia de todos sus tipos en el primero (los demás, 0), y como mucho es x0.5.
+			const types = target.getTypes();
+			if (type !== types[0]) return 0;
+			let total = 0;
+			for (const t of types) {
+				total += this.singleEvent('Effectiveness', move, null, target, t, move, this.dex.getEffectiveness(move, t));
+			}
+			return Math.min(total, -1);
+		},
+	},
+	// Valar Dohaeris (PandaG): lo que deja al debilitarse espera al siguiente que entre en su hueco.
+	ssbxvalar: {
+		name: "SSBX Valar",
+		onSwitchIn(target) {
+			if (target.fainted) return;
+			const boosts = { ...this.effectState.boosts } as SparseBoostsTable;
+			const source = this.effectState.source as Pokemon;
+			target.side.removeSlotCondition(target, 'ssbxvalar');
+			this.add('-activate', target, 'move: Valar Dohaeris', '[ssbxmsg] valar', `[of] ${source}`);
+			const healed = ssbxDirectHeal(this, target, target.maxhp / 4);
+			if (healed) this.add('-heal', target, target.getHealth, '[silent]');
+			target.cureStatus();
+			if (Object.keys(boosts).length) this.boost(boosts, target, target, this.effect);
+		},
+	},
 	// Transfixión (AuruINK): el daño que sobró al debilitar a un Pokémon espera al siguiente que entre en ese lado.
 	ssbxtransfix: {
 		name: "SSBX Transfix",

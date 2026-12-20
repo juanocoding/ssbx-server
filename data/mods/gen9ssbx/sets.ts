@@ -3003,7 +3003,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Tachyon Cutter"
 			],
 			[
-				"Max Steelspike"
+				"G-Max Steelsurge"
 			],
 			[
 				"Flip Turn"
@@ -3032,7 +3032,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "When this move hits remove hazards on your side of the field and screens on the opp side",
 		"card": {
-			"text": "Fran (Empoleon) @ Rocky Helmet\nAbility: Regenerator\nEVs: 252 HP / 200 Def / 56 SpA\nBold Nature\n- Pressurized Steam\n- Tachyon Cutter\n- Max Steelspike\n- Flip Turn",
+			"text": "Fran (Empoleon) @ Rocky Helmet\nAbility: Regenerator\nEVs: 252 HP / 200 Def / 56 SpA\nBold Nature\n- Pressurized Steam\n- Tachyon Cutter\n- G-Max Steelsurge\n- Flip Turn",
 			"approvalNumber": 52,
 			"origTypes": [
 				"Water",
@@ -3523,6 +3523,124 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Dark Surge"
 	},
 	{
+		"name": "Michexlr9",
+		"species": "Miraidon",
+		"item": "Ability Shield",
+		"ability": "Slow Start",
+		"moves": [
+			[
+				"Doble Voto"
+			],
+			[
+				"Breaking Swipe"
+			],
+			[
+				"Meteor Mash"
+			],
+			[
+				"Spark"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 8,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 248
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Activa por 5 turnos los campos Pledge Arcoiris o Pantano. Falla si ya tiene uno activo",
+		"card": {
+			"text": "Michexlr9 (Miraidon) @ Ability Shield\nAbility: Slow Start\nEVs: 8 HP / 252 Atk / 248 Spe\nAdamant Nature\n- Doble Voto\n- Breaking Swipe\n- Meteor Mash\n- Spark",
+			"approvalNumber": null,
+			"origTypes": [
+				"Electric",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Doble Voto",
+				"line": "Dragon · Estado · BP - · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Doble Voto"
+	},
+	{
+		"name": "#faku",
+		"species": "Zapdos",
+		"item": "Leftovers",
+		"ability": "Chiqui Tapia",
+		"moves": [
+			[
+				"Thunder Cage"
+			],
+			[
+				"Hurricane"
+			],
+			[
+				"Taunt"
+			],
+			[
+				"Roost"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 8,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos hace que el equipo rival este en desventaja deportiva en todo momento al inutilizarle las habilidades. Pero eso no es todo, ya que además de tal ventaja, Zapdos podrá entrar tranquilamente sin miedo al daño de hazards. (Neutralizing Gas + Mountaineer). Y NO TIENE OBLIVION >:(",
+		"card": {
+			"text": "#faku (Zapdos) @ Leftovers\nAbility: Chiqui Tapia\nTera Type: Electric\nEVs: 248 HP / 8 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Cage\n- Hurricane\n- Taunt\n- Roost",
+			"approvalNumber": null,
+			"origTypes": [
+				"Electric",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Chiqui Tapia",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Chiqui Tapia"
+	},
+	{
 		"name": "Volcan",
 		"species": "Typhlosion",
 		"item": "Heavy-Duty Boots",
@@ -3535,7 +3653,7 @@ export const ssbxSets: SSBXSet[] = [
 				"Eruption"
 			],
 			[
-				"Paleo Wave"
+				"Blue Flare"
 			],
 			[
 				"Energy Ball"
@@ -3562,9 +3680,9 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "tras causar daño, reemplaza el segundo tipo del usuario por el tipo Tierra (o lo añade como segundo tipo si el usuario es de un solo tipo) y le otorga resistencia (x0.5) a los movimientos de tipo Agua mientras permanezca en el campo",
+		"description": "Causa daño a todos los enemigos, reemplaza el segundo tipo del usuario por el tipo Tierra (o lo añade como segundo tipo si el usuario es de un solo tipo) y le otorga resistencia (x0.5) a los movimientos de tipo Agua mientras permanezca en el campo.",
 		"card": {
-			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Paleo Wave\n- Energy Ball",
+			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Blue Flare\n- Energy Ball",
 			"approvalNumber": null,
 			"origTypes": [
 				"Fire"
@@ -3579,5 +3697,301 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Volcanic Power"
+	},
+	{
+		"name": "ericmont",
+		"species": "Steelix",
+		"item": "Assault Vest",
+		"ability": "Heavy Metal",
+		"moves": [
+			[
+				"Body Press"
+			],
+			[
+				"Wicked Blow"
+			],
+			[
+				"Bullet Punch"
+			],
+			[
+				"Heavy Slam"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "type",
+		"description": "",
+		"types": [
+			"Steel",
+			"Fighting"
+		],
+		"card": {
+			"text": "ericmont (Steelix) @ Assault Vest\nAbility: Heavy Metal\nEVs: 252 Atk / 252 Def / 4 SpD\nImpish Nature\n- Body Press\n- Wicked Blow\n- Bullet Punch\n- Heavy Slam",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "Moki",
+		"species": "Dustox",
+		"item": "Heavy-Duty Boots",
+		"ability": "Toxic Debris",
+		"moves": [
+			[
+				"G-Max Meltdown"
+			],
+			[
+				"Mortal Spin"
+			],
+			[
+				"Strength Sap"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Bold",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "type",
+		"description": "",
+		"types": [
+			"Steel",
+			"Poison"
+		],
+		"card": {
+			"text": "Moki (Dustox) @ Heavy-Duty Boots\nAbility: Toxic Debris\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\n- G-Max Meltdown\n- Mortal Spin\n- Strength Sap\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Bug",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "PandaG",
+		"species": "Sliggoo-Hisui",
+		"item": "Eviolite",
+		"ability": "Valar Dohaeris",
+		"moves": [
+			[
+				"Scald"
+			],
+			[
+				"Acupressure"
+			],
+			[
+				"Core Enforcer"
+			],
+			[
+				"Rapid Spin"
+			]
+		],
+		"approved": false,
+		"nature": "Calm",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 160,
+			"spa": 0,
+			"spd": 100,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Al debilitarse o ser retirado, transfiere su fuerza vital y mejoras de características al siguiente Pokémon que entre al combate.\nEl Pokémon aliado que entra a reemplazarlo recupera un 25 % de sus PS máximos, cura cualquier problema de estado alterado (quemadura, parálisis, envenenamiento, etc.) y hereda los aumentos de estadísticas positivos que tuviera el usuario.",
+		"card": {
+			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- Acupressure\n- Core Enforcer\n- Rapid Spin",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Valar Dohaeris",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Valar Dohaeris"
+	},
+	{
+		"name": "luciela",
+		"species": "Brute Bonnet",
+		"item": "Assault Vest",
+		"ability": "Grassy Surge",
+		"moves": [
+			[
+				"Grassy Glide"
+			],
+			[
+				"Ceaseless Edge"
+			],
+			[
+				"Flower Trick"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "stats",
+		"description": "",
+		"baseStats": {
+			"hp": 111,
+			"atk": 127,
+			"def": 99,
+			"spa": 55,
+			"spd": 99,
+			"spe": 79
+		},
+		"card": {
+			"text": "luciela (Brute Bonnet) @ Assault Vest\nAbility: Grassy Surge\nTera Type: Grass\nEVs: 252 Atk / 4 Def / 252 Spe\nAdamant Nature\n- Grassy Glide\n- Ceaseless Edge\n- Flower Trick\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Grass",
+				"Dark"
+			],
+			"statsLine": "HP 111 / Atk 127 / Def 99 / SpA 55 (era Spe) / SpD 99 / Spe 79 (era SpA)",
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "MaxiHuenu",
+		"species": "Dragonite-Mega",
+		"item": "Dragoninite",
+		"ability": "Escama Elemental",
+		"moves": [
+			[
+				"Flamethrower"
+			],
+			[
+				"Thunderbolt"
+			],
+			[
+				"Outrage"
+			],
+			[
+				"Aqua Jet"
+			]
+		],
+		"approved": false,
+		"nature": "Serious",
+		"evs": {
+			"hp": 0,
+			"atk": 128,
+			"def": 0,
+			"spa": 128,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Los movimientos ofensivos del usuario de tipo Eléctrico, Fuego y Agua ocasionan 50% de daño adicional",
+		"card": {
+			"text": "MaxiHuenu (Dragonite-Mega) @ Dragoninite\nAbility: Escama Elemental\nTera Type: Water\nEVs: 128 Atk / 128 SpA / 252 Spe\n- Flamethrower\n- Thunderbolt\n- Outrage\n- Aqua Jet",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dragon",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Escama Elemental",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Escama Elemental"
 	}
 ];
