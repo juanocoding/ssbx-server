@@ -280,12 +280,27 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (!target) return;
 			const move = this.dex.getActiveMove('leechseed');
 			move.accuracy = true;
-			this.actions.useMove(move, pokemon, { target });
+			// "[from] ability: Plantera": el cliente enseña las raíces en vez de la animación de Leech Seed.
+			this.actions.useMove(move, pokemon, { target, sourceEffect: this.effect });
 		},
-		// Aviso silencioso al entrar: el cliente le pone detrás la imagen de Plantera, transparente como un aura.
+		// Al entrar se activa (sin Leech Seed): le salen raíces alrededor de los pies y Plantera crece detrás.
 		// La cuenta de turnos va en el estado de la habilidad, que se crea de nuevo cada vez que entra.
 		onStart(pokemon) {
-			this.add('-activate', pokemon, 'ability: Plantera', '[silent]');
+			const low = pokemon.hp * 2 < pokemon.maxhp;
+			this.effectState.shownLow = low;
+			this.add('-activate', pokemon, 'ability: Plantera', '[ssbxmsg] planteraroots', `[ssbxplantera] ${low ? 'low' : 'high'}`);
+		},
+		// Por debajo del 50%: ojos rojos y raíces más grandes (el cliente lo dibuja); al recuperarse, vuelve a lo normal.
+		onUpdate(pokemon) {
+			if (!pokemon.hp || !pokemon.isActive || this.effectState.shownLow === undefined) return;
+			const low = pokemon.hp * 2 < pokemon.maxhp;
+			if (low === this.effectState.shownLow) return;
+			this.effectState.shownLow = low;
+			if (low) {
+				this.add('-activate', pokemon, 'ability: Plantera', '[ssbxmsg] planterarage', '[ssbxplantera] low');
+			} else {
+				this.add('-activate', pokemon, 'ability: Plantera', '[silent]', '[ssbxplantera] high');
+			}
 		},
 		// Bajo el 50% de PS: sus movimientos de Planta no son poco eficaces contra estos tipos (se mira tipo a tipo).
 		onAnyEffectiveness(typeMod, target, type, move) {
