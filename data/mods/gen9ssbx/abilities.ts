@@ -1133,8 +1133,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		desc: "Al entrar crea el Campo Oscuro durante 5 turnos (8 con Terrain Extender). Afecta a todos los Pokémon " +
 			"(también a los que no tocan el suelo y al usuario). Todos los efectos de curación (movimientos, objetos, climas, " +
 			"habilidades, Regenerator, Poison Heal...) en vez de curar hacen daño: la mitad de lo que habrían curado. El " +
-			"retroceso de los ataques (también Steel Beam o Mind Blown) y el daño residual que dejan los ataques (Salt " +
-			"Cure, Fire Spin y demás atrapes, Leech Seed, Curse...) curan en vez de hacer daño. El veneno, la quemadura, " +
+			"retroceso de los ataques (también Steel Beam o Mind Blown), lo que cuesta Belly Drum y el daño residual que " +
+			"dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech Seed, Curse...) curan en vez de hacer daño. El veneno, la quemadura, " +
 			"los climas y las trampas siguen haciendo daño. Terrain Pulse es de tipo Fantasma.",
 		name: "Dark Surge",
 		onStart(source) {

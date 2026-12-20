@@ -1331,6 +1331,26 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		isNonstandard: "Custom",
 	},
 
+	// Belly Drum (Umbreon, +Kaipro): Umbreon lo puede usar siempre, también con +6 de Ataque o con la mitad de los PS o
+	// menos (si no le llegan los PS para pagarlo, se debilita). Con el Campo Oscuro, lo que cuesta cura en vez de hacer daño.
+	bellydrum: {
+		inherit: true,
+		onHit(target) {
+			const always = target.baseSpecies.baseSpecies === 'Umbreon';
+			if (!always && (target.hp <= target.maxhp / 2 || target.boosts.atk >= 6 || target.maxhp === 1)) return false;
+			if (this.field.isTerrain('darkterrain')) {
+				this.heal(Math.floor(target.maxhp / 2), target, target, this.dex.conditions.get('darkterrain'));
+			} else {
+				this.directDamage(target.maxhp / 2);
+			}
+			this.boost({ atk: 12 }, target);
+		},
+		shortDesc: "Pierde el 50% de los PS. Ataque al máximo. Umbreon lo puede usar siempre. Campo Oscuro: cura el 50%.",
+		desc: "El usuario pierde la mitad de sus PS máximos y su Ataque sube al máximo. Falla si no le quedan PS para pagarlo " +
+			"o si ya tiene el Ataque al máximo, menos con Umbreon, que lo puede usar siempre (si no le llegan los PS, se " +
+			"debilita). Con el Campo Oscuro, en vez de perder la mitad de los PS, los recupera.",
+	},
+
 	// The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan.
 	spikes: {
 		inherit: true,
