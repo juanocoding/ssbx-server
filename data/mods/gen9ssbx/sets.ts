@@ -421,7 +421,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Prism Armor",
 		"moves": [
 			[
-				"Dragon break"
+				"Dragon Break"
 			],
 			[
 				"Thousand Arrows"
@@ -454,9 +454,9 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Lo mismo de antes",
+		"description": "Cambia el tipo del usuario de dragon/tierra a fairy/tierra y viceversa. Es del tipo principal del pokemon. Se mantiene al switchear.",
 		"card": {
-			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- DRAGON BREAK\n- Thousand Arrows\n- Recover\n- U-turn",
+			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- Dragon Break\n- Thousand Arrows\n- Recover\n- U-turn",
 			"approvalNumber": 37,
 			"origTypes": [
 				"Dragon",
@@ -465,13 +465,13 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "move",
-				"name": "DRAGON BREAK",
+				"name": "Dragon Break",
 				"line": "Dragon · Físico · No contacto · 80 BP · 24 PP · 100%"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "Dragon break"
+		"customMove": "Dragon Break"
 	},
 	{
 		"name": "&Crocs",
@@ -480,7 +480,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Queenly Majesty",
 		"moves": [
 			[
-				"ragebait"
+				"Rage Bait"
 			],
 			[
 				"Earth Power"
@@ -515,7 +515,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "ya se la saben",
 		"card": {
-			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Queenly Majesty\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- ragebait\n- Earth Power\n- Judgment\n- Venoshock",
+			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Queenly Majesty\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Rage Bait\n- Earth Power\n- Judgment\n- Venoshock",
 			"approvalNumber": 38,
 			"origTypes": [
 				"Poison",
@@ -524,13 +524,13 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "move",
-				"name": "ragebait",
+				"name": "Rage Bait",
 				"line": "Poison · Estado · BP - · 24 PP · 100% · Sonido"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "ragebait"
+		"customMove": "Rage Bait"
 	},
 	{
 		"name": "yunino",
@@ -1124,7 +1124,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Sand Force",
 		"moves": [
 			[
-				"La maldición de ahmed adil"
+				"La Maldición de Ahmed Adil"
 			],
 			[
 				"Diamond Storm"
@@ -1159,7 +1159,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Summon Lluvia, Sol, Nieve, Arena, Tailwind y +1 atk en ese orden (el movimiento termina\nsiendo sandstorm + tailwind + atk 1)\n24pp, categoria estado TIPO TIERRA\nPriority: 0\nEl atk es individual para el usuario",
 		"card": {
-			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La maldicion de ahmed adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
+			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La Maldición de Ahmed Adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
 			"approvalNumber": 34,
 			"origTypes": [
 				"Ground"
@@ -1167,13 +1167,13 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "move",
-				"name": "La maldicion de ahmed adil",
+				"name": "La Maldición de Ahmed Adil",
 				"line": "Ground · Estado · BP - · 24 PP · 100% · Viento"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "La maldición de ahmed adil"
+		"customMove": "La Maldición de Ahmed Adil"
 	},
 	{
 		"name": "GhiteOff",
@@ -1300,7 +1300,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Victory Star",
 		"moves": [
 			[
-				"burning rock"
+				"Burning Rock"
 			],
 			[
 				"V-create"
@@ -1335,7 +1335,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Es un ataque de tipo fuego que al hacer contacto con éxito deja un campo de rocas ardientes en el campo rival, hace 25% de daño a pokemon tipo Acero, hielo, bicho y planta al entrar al campo, 6.25% a Agua, roca y dragon y neutro al resto de tipos",
 		"card": {
-			"text": "Flamita (Victini) @ Choice Scarf\nAbility: Victory Star\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- burning rock\n- V-create\n- Supercell Slam\n- Flip Turn",
+			"text": "Flamita (Victini) @ Choice Scarf\nAbility: Victory Star\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Burning Rock\n- V-create\n- Supercell Slam\n- Flip Turn",
 			"approvalNumber": 16,
 			"origTypes": [
 				"Psychic",
@@ -1344,13 +1344,13 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "move",
-				"name": "burning rock",
+				"name": "Burning Rock",
 				"line": "Fire · Físico · No contacto · 80 BP · 24 PP · 100% · Bomba / bala"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "burning rock"
+		"customMove": "Burning Rock"
 	},
 	{
 		"name": "Low",
@@ -1808,7 +1808,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
 		"card": {
-			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
+			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antihéroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
 			"approvalNumber": 30,
 			"origTypes": [
 				"Rock",
@@ -1817,7 +1817,7 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Antiheroe",
+				"name": "Antihéroe",
 				"line": null
 			},
 			"customAbilityName": null,
@@ -2857,7 +2857,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Vaporizacion: Al entrar invoca un clima nuevo de humedad extrema. Efectos del clima:\nMovimientos de tipo fuego y agua reciben un x1.3. | Todos los pokemon son x1.2 mas pesados | La probabilidad de quemar y congelar recibe un x0.5 | Los movimientos Thunder y Hurricane pasan a tener 90% de precision, el movimiento Hydro Steam, recibe un x1.2 extra, el movimiento Solar Beam pega un x0.4 menos, el movimiento Life Dew pasa a curar 1/3 de vida.",
 		"card": {
-			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporizacion\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
+			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporización\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
 			"approvalNumber": 49,
 			"origTypes": [
 				"Water"
@@ -2865,7 +2865,7 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Vaporizacion",
+				"name": "Vaporización",
 				"line": null
 			},
 			"customAbilityName": null,

@@ -304,7 +304,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		desc: "Al entrar usa Trick Room, salvo que ya esté puesto (entonces lo deja como está). Todos sus ataques tienen " +
 			"un 100% de precisión, pero siguen afectándoles las bajadas de precisión del usuario y las subidas de evasión " +
 			"del rival. Los que nunca fallan siguen sin fallar.",
-		name: "Medio tempo",
+		name: "Medio Tempo",
 		onStart(pokemon) {
 			if (this.field.getPseudoWeather('trickroom')) return;
 			this.actions.useMove('trickroom', pokemon);

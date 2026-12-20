@@ -8,7 +8,7 @@ const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicte
 /** Mayonaka Heart Tune (Wamr): los 4 campos normales y el Campo Eclipse (Eclipse Surge, de Lits). */
 const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain'];
 
-/** Trampas de rocas custom: Rocas Ardientes (burning rock) y Rocas Eléctricas (Electrodynamics). */
+/** Trampas de rocas custom: Rocas Ardientes (Burning Rock) y Rocas Eléctricas (Electrodynamics). */
 const SSBX_ROCKS: [string, string][] = [['burningrocks', 'Burning Rocks'], ['electricrocks', 'Electric Rocks']];
 /** Las rocas custom también se quitan con Rapid Spin, Mortal Spin, Defog y Tidy Up. */
 function removeBurningRocks(battle: Battle, side: Side, ...from: string[]) {
@@ -290,7 +290,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		category: "Physical",
-		name: "Dragon break",
+		name: "Dragon Break",
 		shortDesc: "Es del tipo principal del usuario. Luego cambia Dragón <-> Hada (se mantiene al cambiar).",
 		pp: 24,
 		noPPBoosts: true,
@@ -306,7 +306,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (next.join('/') === current.join('/') || !source.setType(next)) return;
 			// Lo aplica de nuevo la regla "SSB X Sets" cada vez que vuelve a entrar.
 			source.m.ssbxTypes = next;
-			this.add('-start', source, 'typechange', next.join('/'), '[from] move: Dragon break');
+			this.add('-start', source, 'typechange', next.join('/'), '[from] move: Dragon Break');
 		},
 		target: "normal",
 		type: "Dragon",
@@ -410,7 +410,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: true,
 		basePower: 0,
 		category: "Status",
-		name: "La maldición de ahmed adil",
+		name: "La Maldición de Ahmed Adil",
 		shortDesc: "Pone lluvia, sol, nieve y arena (en ese orden: acaba en arena), Tailwind y +1 Atk al usuario.",
 		pp: 24,
 		noPPBoosts: true,
@@ -676,7 +676,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		accuracy: 100,
 		basePower: 80,
 		category: "Physical",
-		name: "burning rock",
+		name: "Burning Rock",
 		shortDesc: "Si golpea, deja Rocas Ardientes en el campo rival (Stealth Rock de tipo Fuego).",
 		pp: 24,
 		noPPBoosts: true,

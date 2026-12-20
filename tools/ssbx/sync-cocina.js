@@ -19,10 +19,11 @@ const API = 'https://la-cocina-del-ssb.vercel.app/api/sets?approved=1';
 const MOD = path.resolve(__dirname, '../../data/mods/gen9ssbx');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
-/** Nombres oficiales de customs que en La cocina están escritos de otra forma (mismo id sin tildes). */
+/** Customs que en La cocina llevan (o no) tilde y aquí al revés: la tilde cambia el id. */
 const RENAMES = {
-	dragonbreak: 'Dragon break',
-	lamaldiciondeahmedadil: 'La maldición de ahmed adil',
+	lamaldiciondeahmedadil: 'La Maldición de Ahmed Adil',
+	antihroe: 'Antiheroe',
+	vaporizacin: 'Vaporizacion',
 };
 const rename = name => RENAMES[toID(name)] || name;
 const STAT_NAMES = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe', spatk: 'spa', spdef: 'spd' };
@@ -75,7 +76,7 @@ function convert(s) {
 		name: s.name,
 		species: s.species || p.species,
 		item: p.item || '',
-		ability: p.ability || '',
+		ability: rename(p.ability || ''),
 		moves: p.moves.map(options => options.map(rename)),
 		approved: !!s.approved,
 		nature: p.nature || 'Serious',
@@ -86,7 +87,7 @@ function convert(s) {
 		mode: s.mode,
 		description: s.description || '',
 	};
-	if (p.abilities && p.abilities.length > 1) out.abilities = p.abilities;
+	if (p.abilities && p.abilities.length > 1) out.abilities = p.abilities.map(rename);
 	if (s.types && s.origTypes && s.types.join('/') !== s.origTypes.join('/')) out.types = s.types;
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
 		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
@@ -102,8 +103,8 @@ function convert(s) {
 		abilityDescription: s.abilityDescription || '',
 	};
 	if (custom?.kind === 'move') out.customMove = rename(custom.name);
-	if (custom?.kind === 'ability') out.customAbility = custom.name;
-	if (s.customAbility?.name) out.customAbility = s.customAbility.name;
+	if (custom?.kind === 'ability') out.customAbility = rename(custom.name);
+	if (s.customAbility?.name) out.customAbility = rename(s.customAbility.name);
 	return out;
 }
 
@@ -140,6 +141,17 @@ async function main() {
 		}
 		if (s.customAbility && !coded(abilities, toID(s.customAbility))) {
 			console.log(`FALTA programar la habilidad "${s.customAbility}" (${s.name}) en abilities.ts: ${s.description}`);
+		}
+	}
+	// Y los que no tienen su efecto en la calculadora de la web.
+	const calc = path.resolve(__dirname, '../../../../SSB testing/calc/js/ssbx_engine.js');
+	if (!fs.existsSync(calc)) return;
+	const engine = fs.readFileSync(calc, 'utf8');
+	const plain = name => toID(String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+	for (const s of sets) {
+		for (const name of [s.customMove, s.customAbility]) {
+			if (!name || engine.includes(`\t\t${plain(name)}: {`)) continue;
+			console.log(`FALTA el efecto de "${name}" (${s.name}) en la calculadora: calc/js/ssbx_engine.js`);
 		}
 	}
 }
