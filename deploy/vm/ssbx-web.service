@@ -47,6 +47,8 @@ AmbientCapabilities=
 SystemCallArchitectures=native
 SystemCallFilter=@system-service
 SystemCallFilter=~@privileged @mount @debug @obsolete @cpu-emulation
+# Node usa fchown al escribir ficheros (sin capacidades no puede cambiar el dueño de nada ajeno).
+SystemCallFilter=@chown
 UMask=0077
 
 [Install]
