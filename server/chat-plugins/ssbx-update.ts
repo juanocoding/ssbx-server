@@ -63,6 +63,16 @@ function readStatus(): UpdateStatus | null {
 	}
 }
 
+/** Aviso en todas las salas de chat: el cliente nuevo solo se carga al recargar la página. */
+function announceReload() {
+	for (const room of Rooms.rooms.values()) {
+		if (room.type !== 'chat') continue;
+		room.add(`|html|<div class="broadcast-blue"><strong>SSB X actualizado.</strong> Recargad la página (F5) para ver ` +
+			`los cambios nuevos (animaciones, textos, sprites...). Si estáis en un combate, podéis recargar sin miedo: ` +
+			`volveréis a entrar.</div>`).update();
+	}
+}
+
 function finish(msg: string) {
 	if (!pending) return;
 	clearInterval(pending.timer);
@@ -94,6 +104,7 @@ function check() {
 		}
 	}
 	if (status.state === 'done') {
+		announceReload();
 		return finish(`Cliente compilado: recargad la página para ver los cambios del cliente (sprites, textos...).`);
 	}
 	if (waited > GIVE_UP) finish(`Lleva demasiado (${Math.round(waited / 60000)} min). Mira logs/ssbx-update-*.log en la VM.`);
