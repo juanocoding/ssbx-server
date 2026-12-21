@@ -1,6 +1,6 @@
 'use strict';
 // Prueba rápida del mod ssbx: comprueba que todos los customs existen, valida pastes de La cocina y juega
-// combates aleatorios (Random Battle, Time Machine y equipos de 6 sets al azar). Uso: node tools/ssbx/smoke-test.js [combates]
+// combates aleatorios (Random Battle individual y dobles, Time Machine y equipos de 6 sets al azar). Uso: node tools/ssbx/smoke-test.js [combates]
 const { Dex, TeamValidator, Teams, BattleStream, getPlayerStreams, PRNG } = require('../../dist/sim');
 const { RandomPlayerAI } = require('../../dist/sim/tools/random-player-ai');
 const { ssbxSets } = require('../../dist/data/mods/gen9ssbx/sets');
@@ -18,8 +18,11 @@ console.log(`${ssbxSets.length} sets.`, missing.length ? 'FALTAN: ' + missing.jo
 
 const prng = new PRNG([7, 7, 7, 7]);
 const randomSets = () => { const pool = ssbxSets.slice(); prng.shuffle(pool); return pool.slice(0, 6); };
-const paste = sets => sets.map(s => `${s.name} (${s.species}) @ ${s.item}\nAbility: ${s.ability}\n${s.nature} Nature\n` +
-	s.moves.map(o => `- ${o[0]}`).join('\n')).join('\n\n');
+const spread = (stats, skip) => Object.entries(stats || {}).filter(([, v]) => v !== skip)
+	.map(([k, v]) => `${v} ${{ hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }[k]}`).join(' / ');
+const paste = sets => sets.map(s => `${s.name} (${s.species}) @ ${s.item}\nAbility: ${s.ability}\n` +
+	(spread(s.evs, 0) ? `EVs: ${spread(s.evs, 0)}\n` : '') + (spread(s.ivs, 31) ? `IVs: ${spread(s.ivs, 31)}\n` : '') +
+	(s.nature ? `${s.nature} Nature\n` : '') + s.moves.map(o => `- ${o[0]}`).join('\n')).join('\n\n');
 const v = TeamValidator.get('gen9ssbx');
 let invalid = 0;
 for (let i = 0; i < 20; i++) {
@@ -57,11 +60,12 @@ async function play(format, p1team, p2team) {
 	let all = '';
 	for (let i = 0; i < N / 2; i++) all += await play(i % 2 ? 'gen9ssbxtimemachine' : 'gen9ssbxtimemachinerandombattle');
 	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxrandombattle');
+	for (let i = 0; i < N / 2; i++) all += await play('gen9ssbxdoublesrandombattle');
 	for (let i = 0; i < N / 2; i++) {
 		all += await play('gen9ssbx', Teams.pack(Teams.import(paste(randomSets()))), Teams.pack(Teams.import(paste(randomSets()))));
 	}
 	const count = re => (all.match(re) || []).length;
-	console.log('combates terminados:', count(/^\|(win\||tie$)/gm), 'de', N / 2 * 3, '· errores del simulador:', count(/\|error\|/g),
+	console.log('combates terminados:', count(/^\|(win\||tie$)/gm), 'de', N / 2 * 4, '· errores del simulador:', count(/\|error\|/g),
 		'· problemas:', problems.length);
 	const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	const used = [];

@@ -34,7 +34,7 @@ const WEATHERS = {
 };
 const TERRAINS = {
 	electricterrain: 'Electric', grassyterrain: 'Grassy', mistyterrain: 'Misty', psychicterrain: 'Psychic',
-	eclipseterrain: 'Eclipse', darkterrain: 'Dark',
+	eclipseterrain: 'Eclipse', darkterrain: 'Dark', downburstterrain: 'Downburst',
 };
 
 (async () => {
@@ -49,7 +49,7 @@ const TERRAINS = {
 	const abilities = index(calc.ABILITIES[9], X.cid);
 	const items = index(calc.ITEMS[9], calc.toID);
 
-	const toCalc = (set, hp) => {
+	const toCalc = (set, hp, simSpecies) => {
 		const name = species[calc.toID(set.species)] || (calc.toID(set.species) === 'aegislash' ? 'Aegislash-Shield' : null);
 		if (!name) throw new Error(`especie desconocida: ${set.species}`);
 		const data = calc.SPECIES[9][name];
@@ -64,11 +64,14 @@ const TERRAINS = {
 		for (const c of X.controlsOf(ability, names)) values[c.id] = c.def;
 		// Equipos de uno y sin clima: ni La Bella ni Weather Blessing están activas.
 		Object.assign(values, { bella: 'none', blessing: false });
+		// Astral Conversion: la forma que tiene en el simulador (se transforma al entrar si hay clima).
+		if (X.cid(ability) === 'astralconversion') values.astral = ['Solgaleo', 'Lunala'].includes(simSpecies) ? simSpecies : 'Cosmoem';
 		const form = X.formOf(state, ability, names, values);
 		const [bhp, atk, def, spa, spd, spe] = form.base;
 		return new calc.Pokemon(gen, name, {
 			level: 100, ability, item: set.item ? items[calc.toID(set.item)] : '', gender: set.gender || undefined, nature: set.nature,
-			abilityOn: ['Slow Start', 'Intimidate', 'Intrepid Sword', 'Dauntless Shield'].includes(ability),
+			abilityOn: ['Slow Start', 'Intimidate', 'Intrepid Sword', 'Dauntless Shield'].includes(ability) ||
+				(X.aliasOf(ability) || []).includes('Intimidate'),
 			boostedStat: /Protosynthesis|Quark Drive/.test(ability) && set.item === 'Booster Energy' ? 'auto' : undefined,
 			evs: set.evs, ivs: set.ivs, curHP: hp,
 			overrides: { types: [form.types[0], form.types[1] || ''], baseStats: { hp: bhp, atk, def, spa, spd, spe } },
@@ -99,7 +102,7 @@ const TERRAINS = {
 		};
 		const hp = [a.hp, b.hp];
 		battle.actions.useMove(moveName, a, { target: b });
-		return { damage: hits[0] || 0, field, hp };
+		return { damage: hits[0] || 0, field, hp, species: [a.species.name, b.species.name] };
 	};
 
 	const [onlyA, onlyB] = process.argv.slice(2).map(X.cid);
@@ -115,7 +118,7 @@ const TERRAINS = {
 				// Doom Desire pega más tarde y Sucker Punch necesita que el rival vaya a atacar.
 				if (!data || !data.category || data.category === 'Status' || !data.bp || ['Doom Desire', 'Sucker Punch'].includes(name)) continue;
 				const sim = inSim(A, B, moveName);
-				const a = toCalc(A, sim.hp[0]), b = toCalc(B, sim.hp[1]);
+				const a = toCalc(A, sim.hp[0], sim.species[0]), b = toCalc(B, sim.hp[1], sim.species[1]);
 				const result = calc.calculate(gen, a, b, new calc.Move(gen, name, { ability: a.ability, item: a.item }), new calc.Field(sim.field));
 				const damage = [result.damage].flat(1);
 				const max = Array.isArray(damage[0]) ? damage[0][damage[0].length - 1] : Array.isArray(result.damage[0]) ? result.damage[0].slice(-1)[0] : damage[damage.length - 1];

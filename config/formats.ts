@@ -36,6 +36,14 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
 	},
 	{
+		name: "[Gen 9] SSB X Doubles Random Battle",
+		desc: "Como SSB X Random Battle (mismos equipos y restricciones), pero en combate doble.",
+		mod: 'gen9ssbx',
+		gameType: 'doubles',
+		team: 'randomSSBX',
+		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+	},
+	{
 		name: "[Gen 9] SSB X",
 		desc: "Hazte el equipo con cualquier set aprobado de La cocina del SSB (importa el paste de la web).",
 		mod: 'gen9ssbx',

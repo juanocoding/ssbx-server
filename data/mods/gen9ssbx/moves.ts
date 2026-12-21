@@ -5,8 +5,8 @@ import { ssbxDirectHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
-/** Mayonaka Heart Tune (Wamr): los 4 campos normales y el Campo Eclipse (Eclipse Surge, de Lits). */
-const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain'];
+/** Mayonaka Heart Tune (Wamr): los 4 campos normales y los de SSB X (Eclipse, Oscuro y de Vientos). */
+const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain', 'darkterrain', 'downburstterrain'];
 
 /** Trampas de rocas custom: Rocas Ardientes (Burning Rock) y Rocas Eléctricas (Electrodynamics). */
 const SSBX_ROCKS: [string, string][] = [['burningrocks', 'Burning Rocks'], ['electricrocks', 'Electric Rocks']];
@@ -462,7 +462,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		name: "Mayonaka Heart Tune",
 		shortDesc: "Neutro contra Fantasma y Acero. Cura 50% del daño. Campo al azar. No se puede usar 2 turnos seguidos.",
 		desc: "Ataque de sonido que hace daño neutro a los tipos Fantasma y Acero y cura al usuario un 50% del daño hecho. " +
-			"Si golpea, invoca un campo al azar: Electric, Grassy, Misty, Psychic o Eclipse Terrain (si toca el que ya está " +
+			"Si golpea, invoca un campo al azar: Electric, Grassy, Misty, Psychic, Eclipse, Dark o Downburst Terrain (si toca el que ya está " +
 			"puesto, renueva sus turnos). El usuario no puede volver a usarlo al turno siguiente, salvo que haya fallado.",
 		pp: 16,
 		noPPBoosts: true,
@@ -1522,6 +1522,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (!pokemon.isGrounded()) return;
 			if (this.field.isTerrain('eclipseterrain')) move.type = 'Dark';
 			if (this.field.isTerrain('darkterrain')) move.type = 'Ghost';
+			if (this.field.isTerrain('downburstterrain')) move.type = 'Flying';
 		},
 		// (La potencia ya se duplica con cualquier campo en el Terrain Pulse normal.)
 	},

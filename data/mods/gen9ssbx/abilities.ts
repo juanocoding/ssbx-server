@@ -35,6 +35,23 @@ function antiheroeMega(battle: Battle, pokemon: Pokemon) {
 	(species as any).requiredItem = '';
 	pokemon.formeChange(species, battle.dex.items.get('tyranitarite'), true);
 }
+/** Astral Conversion (TrollYui): climas que convierten a Cosmoem en Solgaleo y en Lunala. */
+const ASTRAL_SUN = ['sunnyday', 'desolateland', 'sandstorm', 'extremehumidity'];
+const ASTRAL_MOON = ['raindance', 'primordialsea', 'hail', 'snowscape', 'snow', 'iceage', 'deltastream'];
+function astralForme(battle: Battle, pokemon: Pokemon) {
+	const weather = battle.field.effectiveWeather();
+	if (ASTRAL_SUN.includes(weather)) return 'Solgaleo';
+	if (ASTRAL_MOON.includes(weather)) return 'Lunala';
+	return null;
+}
+/** Para siempre, conservando la habilidad. Los PS máximos pasan a los de la nueva forma (el daño se queda). */
+function astralConvert(battle: Battle, pokemon: Pokemon, forme: string) {
+	pokemon.m.ssbxAstralDone = true;
+	battle.add('-activate', pokemon, 'ability: Astral Conversion', `[ssbxmsg] astral${forme.toLowerCase()}`);
+	const species = battle.dex.deepClone(battle.dex.species.get(forme)) as Species;
+	(species as any).abilities = { 0: pokemon.getAbility().name };
+	pokemon.formeChange(species, battle.dex.abilities.get('astralconversion'), true);
+}
 /** Quita la carga de los movimientos de dos turnos (como Power Herb, sin gastar objeto). */
 function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: ActiveMove, ability: string) {
 	battle.add('-activate', pokemon, `ability: ${ability}`, '[ssbxmsg] charge');
@@ -1364,11 +1381,89 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Oscuro Fantasma.
+	// Abraham
+	downburstsurge: {
+		shortDesc: "Al entrar, Campo de Vientos (5 turnos): Volador Def/DefEsp x1.2 y sus ataques Volador no fallan; resto -1/12.",
+		desc: "Al entrar crea el Campo de Vientos (vientos extremadamente fuertes) durante 5 turnos (8 con Terrain " +
+			"Extender). Es un campo, así que quita el que hubiera, pero afecta a todos (también a los que no tocan el suelo): " +
+			"los Pokémon de tipo Volador tienen x1.2 en Defensa y en Defensa Especial, los ataques de tipo Volador no " +
+			"fallan, y los Pokémon que no son de tipo Volador pierden 1/12 de sus PS al final de cada turno.",
+		name: "Downburst Surge",
+		onStart(source) {
+			this.field.setTerrain('downburstterrain');
+		},
+		flags: {},
+		num: -1044,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// TrollYui. Solo funciona en Cosmoem. La transformación es permanente (se mantiene al cambiar) y conserva esta habilidad.
+	astralconversion: {
+		shortDesc: "Cosmoem, 1 vez: Solgaleo (sol/arena/humedad) o Lunala (lluvia/nieve/viento); ataca con su mejor stat.",
+		desc: "Solo funciona si el Pokémon es Cosmoem. Una vez por combate, si al entrar al campo o mientras está en él hay " +
+			"un clima, se transforma para siempre (conservando esta habilidad): en Solgaleo con sol, Sol abrasador, Tormenta " +
+			"de arena o Humedad Extrema, y en Lunala con lluvia, Diluvio, November Rain, Granizo/Nieve, Ice Age o Delta " +
+			"Stream. Si no hay clima, la segunda vez que entra al campo se transforma igualmente en uno de los dos al azar. " +
+			"Ya transformado, sus ataques usan la mayor de sus stats ofensivas (Ataque o Ataque Especial, con sus cambios).",
+		name: "Astral Conversion",
+		onStart(pokemon) {
+			if (pokemon.species.id !== 'cosmoem' || pokemon.m.ssbxAstralDone) return;
+			pokemon.m.ssbxAstralEntries = (pokemon.m.ssbxAstralEntries || 0) + 1;
+			const forme = astralForme(this, pokemon);
+			if (forme) return astralConvert(this, pokemon, forme);
+			if (pokemon.m.ssbxAstralEntries >= 2) astralConvert(this, pokemon, this.sample(['Solgaleo', 'Lunala']));
+		},
+		onWeatherChange(pokemon) {
+			if (pokemon.species.id !== 'cosmoem' || pokemon.m.ssbxAstralDone || !pokemon.hp || !pokemon.isActive) return;
+			const forme = astralForme(this, pokemon);
+			if (forme) astralConvert(this, pokemon, forme);
+		},
+		onModifyMovePriority: -5,
+		onModifyMove(move, pokemon) {
+			if (!pokemon.m.ssbxAstralDone || move.category === 'Status') return;
+			const atk = pokemon.getStat('atk', false, true);
+			const spa = pokemon.getStat('spa', false, true);
+			move.overrideOffensiveStat = atk > spa ? 'atk' : 'spa';
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1 },
+		num: -1045,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// LOLO. Levitate (en isGrounded, scripts.ts) + Intimidate.
+	baensesucios: {
+		shortDesc: "Levitate + Intimidate.",
+		desc: "Tiene a la vez Levitate (inmune a los ataques de tipo Tierra, no toca el suelo) e Intimidate (al entrar baja " +
+			"1 nivel el Ataque de los rivales que tiene al lado).",
+		name: "Bañense Sucios",
+		onStart(pokemon) {
+			// Con el efecto de Intimidate, para que Guard Dog, Rattled, Oblivious... reaccionen igual que con Intimidate.
+			const intimidate = this.dex.abilities.get('intimidate');
+			let activated = false;
+			for (const target of pokemon.adjacentFoes()) {
+				if (!activated) {
+					this.add('-ability', pokemon, 'Bañense Sucios', 'boost');
+					activated = true;
+				}
+				if (target.volatiles['substitute']) {
+					this.add('-immune', target);
+				} else {
+					this.boost({ atk: -1 }, target, pokemon, intimidate, true);
+				}
+			}
+		},
+		flags: { breakable: 1 },
+		num: -1046,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Oscuro Fantasma,
+	// de Vientos Volador.
 	mimicry: {
 		inherit: true,
 		onTerrainChange(pokemon) {
-			const type = this.field.isTerrain('eclipseterrain') ? 'Dark' : this.field.isTerrain('darkterrain') ? 'Ghost' : '';
+			const type = this.field.isTerrain('eclipseterrain') ? 'Dark' : this.field.isTerrain('darkterrain') ? 'Ghost' :
+				this.field.isTerrain('downburstterrain') ? 'Flying' : '';
 			if (!type) {
 				(BaseAbilities.mimicry as any).onTerrainChange.call(this, pokemon);
 				return;

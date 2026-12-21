@@ -176,7 +176,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			}
 			return false;
 		},
-		// Made In Heaven (RalseiDarkPrince) incluye Levitate.
+		// Made In Heaven (RalseiDarkPrince) y Bañense Sucios (LOLO) incluyen Levitate.
 		isGrounded(negateImmunity = false) {
 			if ('gravity' in this.battle.field.pseudoWeather) return true;
 			// La lluvia pesada de November Rain (Ngolatria) tampoco deja flotar a nadie.
@@ -187,7 +187,7 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (item === 'ironball') return true;
 			// If a Fire/Flying type uses Burn Up and Roost, it becomes ???/Flying-type, but it's still grounded.
 			if (!negateImmunity && this.hasType('Flying') && !(this.hasType('???') && 'roost' in this.volatiles)) return false;
-			if (this.hasAbility(['levitate', 'madeinheaven']) && !this.battle.suppressingAbility(this)) return null;
+			if (this.hasAbility(['levitate', 'madeinheaven', 'baensesucios']) && !this.battle.suppressingAbility(this)) return null;
 			if ('magnetrise' in this.volatiles) return false;
 			if ('telekinesis' in this.volatiles) return false;
 			return item !== 'airballoon';

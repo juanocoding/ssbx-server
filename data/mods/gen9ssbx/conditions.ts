@@ -188,6 +188,47 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-fieldend', 'Eclipse Terrain');
 		},
 	},
+	// Campo de Vientos (Downburst Surge, de Abraham): un campo que afecta a todos, también a los que no tocan el suelo.
+	// Volador: Def y DefEsp x1.2. Los ataques Volador no fallan. Los que no son Volador pierden 1/12 cada turno.
+	downburstterrain: {
+		name: "Downburst Terrain",
+		effectType: 'Terrain',
+		duration: 5,
+		durationCallback(source) {
+			if (source?.hasItem('terrainextender')) return 8;
+			return 5;
+		},
+		onModifyDefPriority: 6,
+		onModifyDef(def, pokemon) {
+			if (pokemon.hasType('Flying')) return this.chainModify(1.2);
+		},
+		onModifySpDPriority: 6,
+		onModifySpD(spd, pokemon) {
+			if (pokemon.hasType('Flying')) return this.chainModify(1.2);
+		},
+		onModifyMovePriority: -2,
+		onModifyMove(move) {
+			if (move.type === 'Flying' && move.category !== 'Status') move.accuracy = true;
+		},
+		onFieldStart(field, source, effect) {
+			if (effect?.effectType === 'Ability') {
+				this.add('-fieldstart', 'Downburst Terrain', '[from] ability: ' + effect.name, `[of] ${source}`);
+			} else {
+				this.add('-fieldstart', 'Downburst Terrain');
+			}
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 3,
+		onResidual(pokemon) {
+			if (!pokemon.hp || pokemon.hasType('Flying')) return;
+			this.damage(pokemon.baseMaxhp / 12, pokemon, null, this.effect);
+		},
+		onFieldResidualOrder: 27,
+		onFieldResidualSubOrder: 7,
+		onFieldEnd() {
+			this.add('-fieldend', 'Downburst Terrain');
+		},
+	},
 	// Ice Age (habilidad de +daniel UX mur): granizo fuerte que dura mientras el Pokémon siga en el campo.
 	iceage: {
 		name: "Ice Age",
