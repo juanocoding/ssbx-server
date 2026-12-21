@@ -1,0 +1,10 @@
+# SSB X: cuando un administrador usa /ssbxupdate, el servidor escribe este fichero y se lanza ssbx-update.service.
+[Unit]
+Description=SSB X - esperar peticiones de /ssbxupdate
+
+[Path]
+PathModified=/opt/ssbx/server/logs/ssbx-update-request
+Unit=ssbx-update.service
+
+[Install]
+WantedBy=multi-user.target

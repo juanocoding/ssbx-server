@@ -1,0 +1,30 @@
+# SSB X: descarga de GitHub y compila (lo pide /ssbxupdate a través de ssbx-update.path).
+# Fuera del proceso del servidor y con su propio límite de memoria: una compilación nunca lo tumba.
+[Unit]
+Description=SSB X - descargar y compilar la última versión
+
+[Service]
+Type=oneshot
+User=ssbx
+Group=ssbx
+Environment=HOME=/opt/ssbx
+ExecStart=/opt/ssbx/bin/ssbx-update.sh
+TimeoutStartSec=40min
+Nice=10
+CPUWeight=20
+MemoryHigh=2G
+MemoryMax=2560M
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/ssbx
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+UMask=0027

@@ -1,0 +1,59 @@
+# SSB X: servidor de combates (solo en 127.0.0.1:8000; a Internet sale por ssbx-web y Tailscale Funnel).
+# vm-install.sh lo copia a /etc/systemd/system/.
+[Unit]
+Description=SSB X - Pokemon Showdown (La cocina del SSB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ssbx
+Group=ssbx
+WorkingDirectory=/opt/ssbx/server
+# Compila ssbx-update.sh (como ssbx), no al arrancar.
+ExecStart=/usr/bin/node /opt/ssbx/server/pokemon-showdown start --skip-build
+Environment=NODE_ENV=production
+Environment=HOME=/opt/ssbx
+# Enlaces de las replays (https://<este host>/replay/<id>).
+Environment=SSBX_PUBLIC_HOST=ssbx.tailbf3eb2.ts.net
+# Se apaga solo tras un reinicio seguro (cuando acaba el último combate): vuelve a arrancar siempre.
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+
+# Recursos: la VM tiene 6 GB; sobra para el servidor, la web y una compilación a la vez.
+MemoryHigh=1536M
+MemoryMax=2G
+TasksMax=256
+LimitNOFILE=65536
+
+# Endurecimiento: el código es de solo lectura para el servidor (lo actualiza ssbx-update.service).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/ssbx/server/logs /opt/ssbx/server/config /opt/ssbx/server/databases
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @mount @debug @obsolete @cpu-emulation
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
