@@ -25,7 +25,7 @@ interface RoomFAQ {
 	html?: boolean;
 }
 
-function saveRoomFaqs(table?: { [k: string]: { [k: string]: RoomFAQ } }) {
+export function saveRoomFaqs(table?: { [k: string]: { [k: string]: RoomFAQ } }) {
 	FS(ROOMFAQ_FILE).writeUpdate(() => JSON.stringify(table || roomFaqs));
 }
 
@@ -192,7 +192,8 @@ export const commands: Chat.ChatCommands = {
 		if (!this.runBroadcast()) return;
 		const rfaq = roomFaqs[room.roomid][topic];
 		this.sendReplyBox(visualizeFaq(rfaq));
-		if (!this.broadcasting && user.can('ban', null, room, 'addfaq')) {
+		// SSB X: el calendario lo rehace Juanobot; su código no se edita a mano.
+		if (!this.broadcasting && topic !== 'calendario' && user.can('ban', null, room, 'addfaq')) {
 			const code = Utils.escapeHTML(rfaq.source).replace(/\n/g, '<br />');
 			const command = rfaq.html ? 'addhtmlfaq' : 'addfaq';
 			this.sendReplyBox(`<details><summary>Source</summary><code style="white-space: pre-wrap; display: table; tab-size: 3">/${command} ${topic}, ${code}</code></details>`);

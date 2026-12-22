@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { analizar } from './analisis.js';
 import { CALENDARIO, SISTEMAS, TIERS, fechaCorta, leerPedido } from './calendario.js';
+import { calendarioHTML } from './calendario-html.js';
 import { clasificar } from './cuadro.js';
 import { esc, sleep, toID } from './util.js';
 
@@ -19,13 +20,20 @@ const plano = s => String(s).replace(/[*_~`|\\<>@#:[\]()]/g, c => (c === '@' ? '
 /** Texto en el chat de Showdown: sin su formato (**, __, ``, [[ ]]). */
 const chat = s => String(s).replace(/[*_~`[\]\\^]/g, '');
 
+/** [comando, para qué sirve, ejemplo, quién puede] */
 export const AYUDA = [
-	'.torneo TIER, SISTEMA — crea el torneo oficial que toca en el calendario (rango #). Sin nada, dice cuál toca.',
-	'.torneotest TIER, SISTEMA — torneo de prueba de cualquier tier; no cuenta para la tabla (rango #).',
-	'.empezarssb — empieza el SSB: desde entonces se pueden crear oficiales (solo juano).',
-	'.forcetorneo TIER, SISTEMA — oficial con otra tier en lugar de la que toca (solo juano).',
-	`SISTEMA: ${LISTA_SISTEMAS}.`,
+	['.torneo TIER, SISTEMA', 'Crea el torneo oficial que toca en el calendario. Cuenta para la tabla.', '.torneo SSB Random Battle, elimination', '#'],
+	['.torneo', 'Dice qué torneo oficial toca ahora.', '', '#'],
+	['.torneotest TIER, SISTEMA', 'Torneo de prueba de cualquier tier. No cuenta para la tabla.', '.torneotest SSB UU, round robin', '#'],
+	['.empezarssb', 'Empieza el SSB: desde entonces se pueden crear torneos oficiales.', '', 'juano'],
+	['.forcetorneo TIER, SISTEMA', 'Torneo oficial con otra tier en lugar de la que toca ese día.', '.forcetorneo No Pivot, double elimination', 'juano'],
+	['!rfaq calendario', 'Enseña el calendario con los ganadores. Con /rfaq calendario lo ves solo tú.', '', '+ (con /, todos)'],
+	['.ayuda', 'Enseña esta lista.', '', 'Todos'],
 ];
+const AYUDA_HTML = `<b>Comandos de Juanobot</b><table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;margin:4px 0">` +
+	`<tr><th>Comando</th><th>Para qué sirve</th><th>Quién</th></tr>${AYUDA.map(([c, que, ej, quien]) =>
+		`<tr><td><b>${esc(c)}</b></td><td>${esc(que)}${ej ? `<br /><small>Ejemplo: <code>${esc(ej)}</code></small>` : ''}</td><td>${esc(quien)}</td></tr>`).join('')}</table>` +
+	`<b>SISTEMA:</b> ${LISTA_SISTEMAS}.<br /><b>TIER:</b> ${Object.values(TIERS).map(t => esc(t.nombre)).join(', ')}.`;
 
 export class Juanobot {
 	constructor({ cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala = 'lobby', admin = 'juano', esperas = {} }) {
@@ -33,13 +41,14 @@ export class Juanobot {
 		this.esperas = { crear: 10_000, comprobar: 10_000, cierre: 4_000, partidas: 2_000, reintento: 30_000, ...esperas };
 		this.pendiente = null; // torneo pedido con /tour create que aún no ha salido en la sala
 		this.vivo = false; // el torneo activo se ha visto en la sala desde la última conexión
+		this.calendario = null; // el último mandado al servidor (null: aún no está en la sala)
 		this.sucio = true; // hay cambios sin subir a la web
 		this.subidos = new Map(); // bloque → texto ya subido
 		this.fallos = 0;
 		cliente.on('chat', m => this.alChat(m));
 		cliente.on('linea', l => this.alLinea(l));
 		cliente.on('entrado', s => s === this.sala && this.alEntrar());
-		cliente.on('desconectado', () => { this.vivo = false; this.pendiente = null; });
+		cliente.on('desconectado', () => { this.calendario = null; this.vivo = false; this.pendiente = null; });
 	}
 	get e() { return this.datos.estado; }
 	get activo() { return this.e.torneos[this.e.activo] ?? null; }
@@ -70,9 +79,8 @@ export class Juanobot {
 		const quien = { nombre, esAdmin, esDueno: esAdmin || DUENOS.has(rango) };
 		const comandos = { torneo: 'cmdTorneo', forcetorneo: 'cmdForce', torneotest: 'cmdTest', empezarssb: 'cmdEmpezar' };
 		if (comandos[cmd]) return this[comandos[cmd]](quien, resto);
-		if (cmd === 'comandos' && quien.esDueno) {
-			this.decir(`/addhtmlbox <b>Comandos de Juanobot</b><br />${AYUDA.map(a => esc(a)).join('<br />')}`);
-		}
+		// Un # la enseña a toda la sala; a los demás se les contesta solo a ellos, para no llenar el chat.
+		if (cmd === 'ayuda' || cmd === 'comandos') this.decir(`${quien.esDueno ? '/addhtmlbox ' : `/sendprivatehtmlbox ${id}, `}${AYUDA_HTML}`);
 	}
 	cmdEmpezar({ esAdmin }) {
 		if (!esAdmin) return this.decir('Solo juano puede empezar el SSB.');
@@ -199,6 +207,7 @@ export class Juanobot {
 	}
 	/** Tras entrar en la sala: si el torneo que había ya no está, es que el servidor se reinició. */
 	alEntrar() {
+		this.calendario = ''; // se vuelve a mandar, por si el servidor no lo tiene
 		if (!this.activo) return;
 		const t = this.activo;
 		setTimeout(() => {
@@ -270,7 +279,7 @@ export class Juanobot {
 		};
 		if (!this.datos.anadirPartida(partida)) return;
 		for (const j of partida.j) this.e.personas[j.p].nicks[toID(j.n)].c++;
-		this.e.tareas.push({ que: 'replay', id });
+		if (!cruda.importada) this.e.tareas.push({ que: 'replay', id }); // las de antes del bot, solo a las stats
 		this.cambio();
 	}
 
@@ -278,8 +287,21 @@ export class Juanobot {
 
 	cambio() { this.sucio = true; this.datos.guardar(); }
 
+	/** Deja en el servidor el calendario con los ganadores (!rfaq calendario), si ha cambiado. */
+	ponerCalendario() {
+		if (this.calendario === null || !this.cliente.listo) return;
+		const html = calendarioHTML({
+			torneos: Object.values(this.e.torneos), siguiente: this.e.siguiente,
+			persona: p => ({ nombre: this.datos.nombre(p), pokemon: this.e.personas[p]?.set?.e ?? null }),
+		});
+		if (html === this.calendario) return;
+		this.calendario = html;
+		this.decir(`/ssbxcalendario ${html}`);
+	}
+
 	/** Sube lo que haya cambiado y hace las tareas pendientes en orden. Si falla, lo reintenta; nada se pierde. */
 	async trabajar() {
+		this.ponerCalendario();
 		if (Date.now() < (this.hasta ?? 0) || !Object.keys(this.cliente.cuentas).length) return;
 		try {
 			if (this.sucio) await this.publicar();

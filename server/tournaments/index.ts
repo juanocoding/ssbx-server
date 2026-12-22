@@ -1282,6 +1282,10 @@ const commands: Chat.ChatCommands = {
 		new: 'create',
 		create(target, room, user, connection, cmd) {
 			room = this.requireRoom();
+			// SSB X: los torneos los crea Juanobot; a mano, solo el rango ~.
+			if (user.id !== 'juanobot' && user.tempGroup !== '~') {
+				throw new Chat.ErrorMessage(`Permiso denegado: Los torneos se hacen con los comandos del bot .torneo (oficiales) o .torneotest (testeos)`);
+			}
 			this.checkCan('tournaments', null, room);
 			const [format, generator, cap, mod, name] = target.split(',').map(item => item.trim());
 			if (!target || !format || !generator) {

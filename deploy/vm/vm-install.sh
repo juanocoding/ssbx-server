@@ -65,8 +65,8 @@ install -o root -g ssbxbot -m 0440 "$APP/private/ssbx-login/bot-token.txt" /etc/
 [[ -s /etc/ssbx-bot/web.key ]] || echo "AVISO: falta /etc/ssbx-bot/web.key (SSB_EVENT_KEY de Vercel): el bot no podrá publicar."
 install -d -m 0755 /opt/ssbx-bot /opt/ssbx-bot-navegador
 bot_lock=$(sha256sum /opt/ssbx-bot/package-lock.json 2>/dev/null | cut -d' ' -f1 || true)
-rm -rf /opt/ssbx-bot/src
-cp -r "$APP/server/juanobot/src" "$APP/server/juanobot/package.json" "$APP/server/juanobot/package-lock.json" /opt/ssbx-bot/
+rm -rf /opt/ssbx-bot/src /opt/ssbx-bot/tools
+cp -r "$APP/server/juanobot/src" "$APP/server/juanobot/tools" "$APP/server/juanobot/package.json" "$APP/server/juanobot/package-lock.json" /opt/ssbx-bot/
 chown -R root:root /opt/ssbx-bot; chmod -R u=rwX,go=rX /opt/ssbx-bot
 if [[ "$bot_lock" != "$(sha256sum /opt/ssbx-bot/package-lock.json | cut -d' ' -f1)" || ! -d /opt/ssbx-bot/node_modules ]]; then
 	(cd /opt/ssbx-bot && npm ci --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error)

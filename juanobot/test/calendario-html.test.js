@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calendarioHTML } from '../src/calendario-html.js';
+import { CALENDARIO, TIERS } from '../src/calendario.js';
+
+const persona = p => ({ nombre: { p1: 'Ana', p2: '<b>Beto</b>' }[p], pokemon: p === 'p1' ? 'Aurumoth' : null });
+const t = (fecha, tierNombre, ganadores, mas = {}) => ({ tipo: 'oficial', estado: 'fin', fecha, tierNombre, puestos: ganadores.map(p => ({ p, puesto: 1 })), ...mas });
+const cuenta = (s, x) => s.split(x).length - 1;
+
+test('están todas las tiers, los descansos y los x2, y marca la que toca', () => {
+	const h = calendarioHTML({ torneos: [], siguiente: 0, persona });
+	for (const d of CALENDARIO) assert.ok(h.includes(TIERS[d.tier].nombre.toUpperCase()), d.tier);
+	assert.deepEqual([cuenta(h, 'DESCANSO'), cuenta(h, 'PUNTOS X2'), cuenta(h, 'SIGUIENTE'), cuenta(h, '🏆'), cuenta(h, '\n')], [2, 4, 1, 0, 0]);
+});
+test('pone al ganador en su día, la tier sustituta y los empates, sin colar HTML', () => {
+	const h = calendarioHTML({ torneos: [t('2027-01-02', 'SSB Random Battle', ['p1']), t('2027-01-03', 'Gen Par', ['p1', 'p2'])], siguiente: 2, persona });
+	assert.equal(cuenta(h, '🏆'), 3);
+	assert.ok(h.includes('GEN PAR') && !h.includes('NO RECOVERY') && !h.includes('<b>Beto'));
+});
+test('no cuentan los de test ni los anulados; al acabar no hay siguiente', () => {
+	const h = calendarioHTML({ torneos: [t('2027-01-02', 'X', ['p1'], { tipo: 'test' }), t('2027-01-02', 'X', ['p1'], { estado: 'anulado' })], siguiente: CALENDARIO.length, persona });
+	assert.deepEqual([cuenta(h, '🏆'), cuenta(h, 'SIGUIENTE')], [0, 0]);
+});
