@@ -4522,5 +4522,64 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Tarjeta Roja"
+	},
+	{
+		"name": "PandaG",
+		"species": "Sliggoo-Hisui",
+		"item": "Eviolite",
+		"ability": "Valar Dohaeris",
+		"moves": [
+			[
+				"Scald"
+			],
+			[
+				"G-Max Resonance"
+			],
+			[
+				"Core Enforcer"
+			],
+			[
+				"Rapid Spin"
+			]
+		],
+		"approved": false,
+		"nature": "Calm",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 160,
+			"spa": 0,
+			"spd": 100,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Al debilitarse, transfiere su fuerza vital y sube en un nivel la estadística mas alta del siguiente Pokémon que entre al combate. El Pokémon aliado que entra a reemplazarlo recupera un 25 % de sus PS máximos, cura cualquier problema de estado alterado (quemadura, parálisis, envenenamiento, etc.)",
+		"card": {
+			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- G-Max Resonance\n- Core Enforcer\n- Rapid Spin",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Valar Dohaeris",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Valar Dohaeris"
 	}
 ];

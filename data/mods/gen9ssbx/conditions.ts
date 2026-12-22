@@ -452,14 +452,13 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		name: "SSBX Valar",
 		onSwitchIn(target) {
 			if (target.fainted) return;
-			const boosts = { ...this.effectState.boosts } as SparseBoostsTable;
 			const source = this.effectState.source as Pokemon;
 			target.side.removeSlotCondition(target, 'ssbxvalar');
 			this.add('-activate', target, 'move: Valar Dohaeris', '[ssbxmsg] valar', `[of] ${source}`);
 			const healed = ssbxDirectHeal(this, target, target.maxhp / 4);
 			if (healed) this.add('-heal', target, target.getHealth, '[silent]');
 			target.cureStatus();
-			if (Object.keys(boosts).length) this.boost(boosts, target, target, this.effect);
+			this.boost({ [target.getBestStat(true, true)]: 1 }, target, target, this.effect);
 		},
 	},
 	// Transfixión (AuruINK): el daño que sobró al debilitar a un Pokémon espera al siguiente que entre en ese lado.

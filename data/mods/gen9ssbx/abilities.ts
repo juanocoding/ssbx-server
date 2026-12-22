@@ -1294,20 +1294,12 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// PandaG
 	valardohaeris: {
-		shortDesc: "Al debilitarse, el siguiente en entrar: cura 25% de PS y su estado, y hereda sus subidas de stats.",
+		shortDesc: "Al debilitarse, el siguiente en entrar: cura 25% de PS y su estado, y +1 en su mejor stat.",
 		desc: "Cuando se debilita (no al cambiar), el Pokémon que entra en su lugar recupera un 25% de sus PS máximos, se " +
-			"cura de cualquier problema de estado y hereda los aumentos de características que tuviera el usuario (las " +
-			"bajadas no).",
+			"cura de cualquier problema de estado y sube 1 nivel su característica más alta (sin contar los PS).",
 		name: "Valar Dohaeris",
 		onFaint(pokemon) {
-			const boosts: SparseBoostsTable = {};
-			let i: BoostID;
-			for (i in pokemon.boosts) {
-				if (pokemon.boosts[i] > 0) boosts[i] = pokemon.boosts[i];
-			}
 			pokemon.side.addSlotCondition(pokemon, 'ssbxvalar', pokemon, this.effect);
-			const state = pokemon.side.slotConditions[pokemon.position]['ssbxvalar'];
-			if (state) state.boosts = boosts;
 		},
 		flags: {},
 		num: -1044,

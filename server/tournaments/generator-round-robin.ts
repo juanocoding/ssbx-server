@@ -156,6 +156,22 @@ export class RoundRobin {
 		}
 		return matches;
 	}
+	/**
+	 * SSB X: ¿es la final? En una liguilla, el último combate en empezar: los demás ya han acabado o se están jugando.
+	 * (Se pregunta justo al crear el combate, así que él mismo aún cuenta como sin empezar.)
+	 */
+	isFinal(p1: TournamentPlayer, p2: TournamentPlayer) {
+		let sinEmpezar = 0;
+		for (const [row, challenges] of this.matches.entries()) {
+			for (const [col, match] of challenges.entries()) {
+				if (match?.state !== 'available') continue;
+				// (el combate en marcha se apunta en el jugador de la fila)
+				if (this.players[row].inProgressMatch?.to === this.players[col]) continue;
+				sinEmpezar++;
+			}
+		}
+		return sinEmpezar === 1;
+	}
 	setMatchResult([p1, p2]: [TournamentPlayer, TournamentPlayer], result: string, score: number[]) {
 		if (!this.isBracketFrozen) return 'BracketNotFrozen';
 
