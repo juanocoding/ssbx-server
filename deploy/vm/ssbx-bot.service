@@ -1,0 +1,52 @@
+# SSB X: Juanobot, el bot del evento (juanobot/): torneos del calendario, replays, stats y tabla.
+# Va con su propio usuario: no puede leer las cuentas, las claves de login ni los datos del servidor.
+# vm-install.sh lo copia a /etc/systemd/system/.
+[Unit]
+Description=SSB X - Juanobot (torneos, replays y stats)
+After=network-online.target ssbx.service ssbx-web.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ssbxbot
+Group=ssbxbot
+WorkingDirectory=/opt/ssbx-bot
+ExecStart=/usr/bin/node /opt/ssbx-bot/src/index.js
+Environment=NODE_ENV=production
+Environment=HOME=/var/lib/ssbx-bot
+Environment=JUANOBOT_DATOS=/var/lib/ssbx-bot
+Environment=JUANOBOT_CLAVE_LOGIN=/etc/ssbx-bot/login.key
+Environment=JUANOBOT_CLAVE_WEB=/etc/ssbx-bot/web.key
+Environment=SSBX_PARTIDAS_DIR=/var/lib/ssbx-partidas
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/ssbx-bot-navegador
+Restart=always
+RestartSec=5
+
+# El bot gasta poco; el tope es por el navegador, que solo se abre para hacer una captura.
+MemoryHigh=768M
+MemoryMax=1G
+TasksMax=300
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ssbx-bot /var/lib/ssbx-partidas
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RemoveIPC=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

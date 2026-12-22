@@ -16,12 +16,14 @@ Environment=NODE_ENV=production
 Environment=HOME=/opt/ssbx
 # Enlaces de las replays (https://<este host>/replay/<id>).
 Environment=SSBX_PUBLIC_HOST=ssbx.tailbf3eb2.ts.net
+# Aquí deja cada combate acabado para Juanobot (ssbx-bot.service).
+Environment=SSBX_PARTIDAS_DIR=/var/lib/ssbx-partidas
 # Se apaga solo tras un reinicio seguro (cuando acaba el último combate): vuelve a arrancar siempre.
 Restart=always
 RestartSec=3
 TimeoutStopSec=20
 
-# Recursos: la VM tiene 6 GB; sobra para el servidor, la web y una compilación a la vez.
+# Recursos: la VM tiene 4 GB; sobra para el servidor, la web y una compilación a la vez.
 MemoryHigh=1536M
 MemoryMax=2G
 TasksMax=256
@@ -30,7 +32,7 @@ LimitNOFILE=65536
 # Endurecimiento: el código es de solo lectura para el servidor (lo actualiza ssbx-update.service).
 NoNewPrivileges=yes
 ProtectSystem=strict
-ReadWritePaths=/opt/ssbx/server/logs /opt/ssbx/server/config /opt/ssbx/server/databases
+ReadWritePaths=/opt/ssbx/server/logs /opt/ssbx/server/config /opt/ssbx/server/databases /var/lib/ssbx-partidas
 ProtectHome=yes
 PrivateTmp=yes
 PrivateDevices=yes

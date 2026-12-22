@@ -1,0 +1,91 @@
+/**
+ * SSB X: lo que el servidor le da a Juanobot (el bot del evento, carpeta juanobot/).
+ *
+ * - Le da su rango de Bot (*): el nombre "juanobot" está reservado en el login y solo lo puede usar el bot.
+ * - Al acabar cada combate deja un JSON en SSBX_PARTIDAS_DIR (o logs/ssbx-partidas) con los equipos, el
+ *   registro (el que ve un espectador), el ganador, el torneo y el id de su replay. El bot lo lee, saca las stats y lo
+ *   borra. Así no se pierde ningún combate aunque el bot esté apagado o el combate sea privado.
+ *
+ * Todas las replays se guardan solas (Config.autosavereplays en deploy/config.js).
+ */
+import * as fs from 'fs';
+import * as path from 'path';
+import type { RoomBattle } from '../room-battle';
+
+const BOT = 'juanobot' as ID;
+/** Si el bot lleva mucho apagado, no se acumulan ficheros sin fin. */
+const MAX_FILES = 3000;
+
+const folder = () => process.env.SSBX_PARTIDAS_DIR || Monitor.logPath('ssbx-partidas').path;
+
+interface TeamMember { species: string; name: string }
+
+/** Lo que hace falta de cada Pokémon del equipo (nunca los movimientos ni los EVs). */
+function publicTeam(team: unknown): TeamMember[] {
+	if (!Array.isArray(team)) return [];
+	return team.slice(0, 24).map(set => ({
+		species: String(set?.species || set?.name || ''), name: String(set?.name || ''),
+	}));
+}
+
+function record(battle: RoomBattle, winner: ID) {
+	const room = battle.room;
+	const data = battle.logData as AnyObject | null;
+	const tour = room.tour;
+	const parent = room.parent?.game?.constructor.name === 'BestOfGame' ? room.parent : null;
+	const format = Dex.formats.get(room.format, true);
+	return {
+		version: 1,
+		roomid: room.roomid,
+		time: Date.now(),
+		format: { id: format.id, name: format.name, picked: Dex.formats.getRuleTable(format).pickedTeamSize || 0 },
+		players: battle.players.map(p => ({
+			slot: p.slot, id: toID(p.name), name: p.name, team: publicTeam(data?.[`${p.slot}team`]),
+		})),
+		winner,
+		endType: battle.endType,
+		turns: battle.turn,
+		// Un combate de un Bo3 de torneo cuelga de la sala del Bo3, y esta del torneo.
+		tour: tour || (parent as GameRoom | null)?.tour ? {
+			name: (tour || (parent as GameRoom).tour!).name,
+			room: (tour || (parent as GameRoom).tour!).roomid,
+		} : null,
+		bestOf: parent?.roomid || null,
+		log: room.getLog(0),
+		replay: '',
+	};
+}
+
+export const handlers: Chat.Handlers = {
+	onBattleEnd(battle, winner) {
+		if (Config.nofswriting) return;
+		try {
+			const data = record(battle, winner);
+			// La contraseña de las privadas se decide al subir la replay, justo después de este aviso.
+			setTimeout(() => {
+				try {
+					const replay = battle.room.getReplayData();
+					const password = battle.password || replay.password;
+					data.replay = password ? `${replay.id}-${password}pw` : replay.id;
+					const dir = folder();
+					fs.mkdirSync(dir, { recursive: true });
+					if (fs.readdirSync(dir).length >= MAX_FILES) return;
+					const file = path.join(dir, `${data.time}-${toID(replay.id)}`);
+					fs.writeFileSync(`${file}.tmp`, JSON.stringify(data));
+					fs.renameSync(`${file}.tmp`, `${file}.json`);
+				} catch (e: any) {
+					Monitor.warn(`SSB X Juanobot: no se pudo guardar la partida ${data.roomid}: ${e.message}`);
+				}
+			}, 500);
+		} catch (e: any) {
+			Monitor.warn(`SSB X Juanobot: ${e.message}`);
+		}
+	},
+};
+
+function giveRank() {
+	if (Users.globalAuth.get(BOT) !== '*') Users.globalAuth.set(BOT, '*' as GroupSymbol);
+}
+setTimeout(giveRank, 3000).unref?.();
+
+export const commands: Chat.ChatCommands = {};

@@ -1,0 +1,398 @@
+// Juanobot en SSB X: crea los torneos del calendario, apunta todos los combates y publica las stats, la tabla y las replays.
+import fs from 'node:fs';
+import path from 'node:path';
+import { analizar } from './analisis.js';
+import { CALENDARIO, SISTEMAS, TIERS, fechaCorta, leerPedido } from './calendario.js';
+import { clasificar } from './cuadro.js';
+import { esc, sleep, toID } from './util.js';
+
+const DUENOS = new Set(['#', '&', '~']);
+const BLOQUE = 200; // combates por bloque en la web: solo se vuelven a subir los bloques que cambian
+const TIPOS = {
+	oficial: { texto: '🏆 Torneo oficial', color: 0xe0a43c },
+	test: { texto: '🧪 Torneo de test', color: 0x6e8bff },
+	amistosa: { texto: '🤝 Amistosa', color: 0x8b8b93 },
+};
+const LISTA_SISTEMAS = 'round robin, elimination o double elimination';
+/** Texto de un jugador en Discord: sin formato ni menciones. */
+const plano = s => String(s).replace(/[*_~`|\\<>@#:[\]()]/g, c => (c === '@' ? '@\u200b' : `\\${c}`));
+/** Texto en el chat de Showdown: sin su formato (**, __, ``, [[ ]]). */
+const chat = s => String(s).replace(/[*_~`[\]\\^]/g, '');
+
+export const AYUDA = [
+	'.torneo TIER, SISTEMA — crea el torneo oficial que toca en el calendario (rango #). Sin nada, dice cuál toca.',
+	'.torneotest TIER, SISTEMA — torneo de prueba de cualquier tier; no cuenta para la tabla (rango #).',
+	'.empezarssb — empieza el SSB: desde entonces se pueden crear oficiales (solo juano).',
+	'.forcetorneo TIER, SISTEMA — oficial con otra tier en lugar de la que toca (solo juano).',
+	`SISTEMA: ${LISTA_SISTEMAS}.`,
+];
+
+export class Juanobot {
+	constructor({ cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala = 'lobby', admin = 'juano', esperas = {} }) {
+		Object.assign(this, { cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala, admin });
+		this.esperas = { crear: 10_000, comprobar: 10_000, cierre: 4_000, partidas: 2_000, reintento: 30_000, ...esperas };
+		this.pendiente = null; // torneo pedido con /tour create que aún no ha salido en la sala
+		this.vivo = false; // el torneo activo se ha visto en la sala desde la última conexión
+		this.sucio = true; // hay cambios sin subir a la web
+		this.subidos = new Map(); // bloque → texto ya subido
+		this.fallos = 0;
+		cliente.on('chat', m => this.alChat(m));
+		cliente.on('linea', l => this.alLinea(l));
+		cliente.on('entrado', s => s === this.sala && this.alEntrar());
+		cliente.on('desconectado', () => { this.vivo = false; this.pendiente = null; });
+	}
+	get e() { return this.datos.estado; }
+	get activo() { return this.e.torneos[this.e.activo] ?? null; }
+
+	iniciar() {
+		this.cliente.entrar(this.sala);
+		this.cliente.conectar();
+		this.bucle(() => this.recogerPartidas(), this.esperas.partidas);
+		this.bucle(() => this.trabajar(), 1_000);
+	}
+	async bucle(fn, pausa) {
+		while (!this.parado) {
+			try { await fn(); } catch (err) { console.error('[bot]', err); }
+			await sleep(pausa);
+		}
+	}
+	parar() { this.parado = true; this.cliente.cerrar(); }
+	decir(texto) { this.cliente.decir(this.sala, texto); }
+
+	// ─────────────── Comandos ───────────────
+
+	alChat({ sala, rango, nombre, id, texto }) {
+		if (sala !== this.sala) return;
+		const m = /^\.([a-z]+)(?:\s+(.*))?$/i.exec(texto.trim());
+		if (!m) return;
+		const cmd = m[1].toLowerCase(), resto = (m[2] ?? '').trim();
+		const esAdmin = id === this.admin && rango === '~';
+		const quien = { nombre, esAdmin, esDueno: esAdmin || DUENOS.has(rango) };
+		const comandos = { torneo: 'cmdTorneo', forcetorneo: 'cmdForce', torneotest: 'cmdTest', empezarssb: 'cmdEmpezar' };
+		if (comandos[cmd]) return this[comandos[cmd]](quien, resto);
+		if (cmd === 'comandos' && quien.esDueno) {
+			this.decir(`/addhtmlbox <b>Comandos de Juanobot</b><br />${AYUDA.map(a => esc(a)).join('<br />')}`);
+		}
+	}
+	cmdEmpezar({ esAdmin }) {
+		if (!esAdmin) return this.decir('Solo juano puede empezar el SSB.');
+		if (this.e.empezado) return this.decir(`El SSB ya ha empezado. ${this.textoSiguiente()}`);
+		this.e.empezado = new Date().toISOString();
+		this.cambio();
+		this.decir(`**¡Empieza el Super Sala Bros!** ${this.textoSiguiente()}`);
+	}
+	textoSiguiente() {
+		const d = CALENDARIO[this.e.siguiente];
+		if (!d) return 'El calendario de la temporada ya está completo.';
+		return `Toca ${TIERS[d.tier].nombre} (${fechaCorta(d.fecha)}${d.x > 1 ? `, puntos x${d.x}` : ''}): .torneo ${TIERS[d.tier].nombre}, sistema`;
+	}
+	/** Lo común a los tres comandos. Devuelve el pedido o null (ya ha contestado). */
+	leer(resto, cmd) {
+		if (this.activo || this.pendiente) {
+			this.decir(`Ya hay un torneo en marcha (${(this.activo ?? this.pendiente).tierNombre}). Cuando acabe, se puede crear otro.`);
+			return null;
+		}
+		const p = leerPedido(resto);
+		if (!p.tier) {
+			this.decir(p.textoTier ? `No conozco la tier "${chat(p.textoTier).slice(0, 40)}". Son: ${Object.values(TIERS).map(t => t.nombre).join(', ')}.` : `Escribe .${cmd} TIER, SISTEMA (${LISTA_SISTEMAS}).`);
+			return null;
+		}
+		return p;
+	}
+	cmdTorneo({ esDueno, nombre }, resto) {
+		if (!esDueno) return this.decir('Los torneos los crean los # de la sala.');
+		if (!this.e.empezado) return this.decir('Todavía no ha empezado el SSB: juano tiene que usar .empezarssb. Para probar, .torneotest TIER, SISTEMA.');
+		const toca = CALENDARIO[this.e.siguiente];
+		if (this.activo && !resto) return this.decir(`Ahora mismo se juega ${this.activo.tierNombre}.`);
+		if (!toca || !resto) return this.decir(this.textoSiguiente());
+		const p = this.leer(resto, 'torneo');
+		if (!p) return;
+		if (p.tier !== toca.tier) return this.decir(`${TIERS[p.tier].nombre} no es la que toca. ${this.textoSiguiente()}`);
+		this.crear({ tipo: 'oficial', p, x: toca.x, fecha: toca.fecha, nombre });
+	}
+	cmdForce({ esAdmin, nombre }, resto) {
+		if (!esAdmin) return this.decir('.forcetorneo solo lo puede usar juano.');
+		if (!this.e.empezado) return this.decir('Primero empieza el SSB con .empezarssb.');
+		const p = this.leer(resto, 'forcetorneo');
+		if (!p) return;
+		const toca = CALENDARIO[this.e.siguiente];
+		if (!toca) return this.decir('El calendario de la temporada ya está completo: no hay día que sustituir.');
+		this.crear({ tipo: 'oficial', p, x: toca.x, fecha: toca.fecha, sustituye: p.tier === toca.tier ? null : toca.tier, nombre });
+	}
+	cmdTest({ esDueno, nombre }, resto) {
+		if (!esDueno) return this.decir('Los torneos los crean los # de la sala.');
+		const p = this.leer(resto, 'torneotest');
+		if (p) this.crear({ tipo: 'test', p, x: 1, nombre });
+	}
+
+	crear({ tipo, p, x, fecha = null, sustituye = null, nombre }) {
+		const tier = TIERS[p.tier];
+		if (!p.sistema) return this.decir(`Falta el sistema: ${LISTA_SISTEMAS}. Por ejemplo: .${tipo === 'test' ? 'torneotest' : sustituye ? 'forcetorneo' : 'torneo'} ${tier.nombre}, elimination`);
+		if (tipo === 'oficial' && !tier.formato) return this.decir(`${tier.nombre} todavía no tiene sus reglas en el servidor, así que no puede ser oficial. Se puede probar con .torneotest.`);
+		const numero = (tipo === 'oficial' ? this.e.oficiales : this.e.tests) + 1;
+		const formato = tier.formato ?? tier.provisional;
+		this.pendiente = {
+			id: `${tipo === 'oficial' ? 'o' : 't'}${Date.now().toString(36)}`, tipo, numero, tier: p.tier, tierNombre: tier.nombre, sistema: p.sistema, formato, x, fecha, sustituye,
+			nombre: `SSB X ${tipo === 'oficial' ? `nº ${numero}` : `Test ${numero}`}: ${tier.nombre}`,
+			creadoPor: nombre, creado: Date.now(), inicio: null, fin: null, estado: 'abierto', puestos: [], salas: [],
+		};
+		this.decir(`/tour create ${formato}, ${SISTEMAS[p.sistema].orden}, ${this.pendiente.nombre}`);
+		const este = this.pendiente;
+		setTimeout(() => {
+			if (this.pendiente !== este) return;
+			this.pendiente = null;
+			this.decir('No he podido crear el torneo (¿hay otro juego en la sala o el servidor se va a reiniciar?).');
+		}, this.esperas.crear).unref?.();
+	}
+
+	// ─────────────── Torneos ───────────────
+
+	alLinea({ sala, cmd, p, historial }) {
+		if (sala !== this.sala || cmd !== 'tournament') return;
+		const [, que, ...r] = p;
+		// Al (re)entrar, la sala repite lo último que pasó: de ahí solo interesa si acabó el torneo que había en marcha.
+		if (historial) {
+			if (que === 'end' && this.activo) this.alAcabar(JSON.parse(r.join('|')), true);
+			return;
+		}
+		if (que === 'create') this.alCrear({ formato: r[0], sistema: r[1], nombre: r[3] || r[0] });
+		else if (que === 'update') {
+			const d = JSON.parse(r.join('|') || '{}');
+			if (d.format && d.generator && d.format === this.activo?.nombre) this.vivo = true;
+			else if (d.format && d.generator && !this.activo && !this.pendiente) this.alCrear({ formato: d.teambuilderFormat ?? d.format, sistema: d.generator, nombre: d.format });
+		} else if (que === 'start' && this.activo) {
+			Object.assign(this.activo, { estado: 'jugando', inicio: Date.now() });
+			this.cambio();
+		} else if (que === 'battlestart' && this.activo) {
+			this.activo.salas.push(r[2]);
+			this.datos.guardar();
+		} else if (que === 'forceend' && this.activo) this.anular('El torneo se ha cancelado');
+		else if (que === 'end') this.alAcabar(JSON.parse(r.join('|')), false);
+	}
+	alCrear({ formato, sistema, nombre }) {
+		let t = this.pendiente?.nombre === nombre ? this.pendiente : null;
+		if (t) this.pendiente = null;
+		else {
+			if (this.activo?.nombre === nombre) return;
+			// Creado a mano con /tour: se apunta como torneo de test.
+			const numero = this.e.tests + 1;
+			const tier = Object.keys(TIERS).find(k => TIERS[k].formato === toID(formato)) ?? null;
+			t = {
+				id: `t${Date.now().toString(36)}`, tipo: 'test', numero, tier, tierNombre: tier ? TIERS[tier].nombre : nombre, sistema: toID(sistema).replace(/^single/, ''),
+				formato: toID(formato), x: 1, fecha: null, sustituye: null, nombre, creadoPor: '', creado: Date.now(), inicio: null, fin: null, estado: 'abierto', puestos: [], salas: [],
+				aMano: true,
+			};
+		}
+		if (t.tipo === 'oficial') this.e.oficiales = t.numero;
+		else this.e.tests = t.numero;
+		this.e.torneos[t.id] = t;
+		this.e.activo = t.id;
+		this.vivo = true;
+		this.cambio();
+		if (t.aMano) return;
+		const partes = [t.tipo === 'oficial' ? `**Torneo oficial nº ${t.numero}: ${t.tierNombre}**` : `**Torneo de test: ${t.tierNombre}** (no cuenta para la tabla)`];
+		if (t.x > 1) partes.push(`¡Puntos x${t.x}!`);
+		if (t.sustituye) partes.push(`Sustituye a ${TIERS[t.sustituye].nombre}.`);
+		if (!TIERS[t.tier].formato) partes.push('Las reglas de esta tier aún no están: se juega con las normales de SSB X.');
+		partes.push('Un # lo empieza con el botón Start o /tour start.');
+		this.decir(partes.join(' '));
+	}
+	/** Tras entrar en la sala: si el torneo que había ya no está, es que el servidor se reinició. */
+	alEntrar() {
+		if (!this.activo) return;
+		const t = this.activo;
+		setTimeout(() => {
+			if (this.activo === t && !this.vivo && this.cliente.listo) this.anular('El servidor se ha reiniciado y el torneo se ha perdido');
+		}, this.esperas.comprobar).unref?.();
+	}
+	anular(motivo) {
+		const t = this.activo;
+		Object.assign(t, { estado: 'anulado', fin: Date.now() });
+		if (t.tipo === 'oficial') this.e.oficiales = t.numero - 1; // no gasta ni su número ni su día
+		this.e.activo = null;
+		this.cambio();
+		if (!t.aMano) this.decir(`${motivo}: no cuenta.${t.tipo === 'oficial' ? ` ${this.textoSiguiente()}` : ''}`);
+	}
+	alAcabar(fin, historial) {
+		const t = this.activo;
+		if (!t || fin.format !== t.nombre) return;
+		const { puestos } = clasificar(fin, t.tipo === 'oficial' ? t.x : 0);
+		t.puestos = puestos.map(j => ({ p: this.datos.persona(j.nick, this.cliente.cuentas), nick: j.nick, puesto: j.puesto, puntos: j.puntos, v: j.v, d: j.d, e: j.e }));
+		Object.assign(t, { estado: 'fin', fin: Date.now() });
+		this.e.activo = null;
+		if (t.tipo === 'oficial') this.e.siguiente++;
+		const para = Date.now() + this.esperas.cierre; // el último combate llega un poco después
+		this.e.tareas.push({ que: 'resumen', id: t.id, para });
+		if (t.tipo === 'oficial') this.e.tareas.push({ que: 'tabla', para });
+		this.cambio();
+		if (historial) return;
+		const de = n => t.puestos.filter(j => j.puesto === n).map(j => `${chat(j.nick)}${j.puntos ? ` (+${j.puntos})` : ''}`).join(' y ');
+		this.decir(`🏆 **${de(1)}** gana ${t.tipo === 'oficial' ? `el torneo oficial nº ${t.numero}` : 'el torneo'} de ${t.tierNombre}.` +
+			`${de(2) ? ` Finalista: ${de(2)}.` : ''}${de(3) ? ` ${t.sistema === 'elimination' ? 'Semis' : '3.º y 4.º'}: ${de(3)}.` : ''}`);
+		if (t.tipo === 'oficial') this.decir(this.textoSiguiente());
+	}
+
+	// ─────────────── Combates ───────────────
+
+	/** Lee los combates que ha dejado el servidor, los apunta y borra el fichero. */
+	async recogerPartidas() {
+		let ficheros;
+		try { ficheros = fs.readdirSync(this.carpetaPartidas).filter(f => f.endsWith('.json')).sort(); } catch { return; }
+		if (ficheros.length && !Object.keys(this.cliente.cuentas).length) return; // sin las cuentas no se sabe de quién es cada nick
+		for (const f of ficheros) {
+			const ruta = path.join(this.carpetaPartidas, f);
+			try {
+				const cruda = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+				if (cruda.players.some(j => !this.cliente.cuentas[j.id])) await this.cliente.pedirLogin().catch(() => {});
+				this.apuntar(cruda);
+			} catch (err) {
+				console.error(`[bot] No he podido leer la partida ${f}:`, err);
+				try { fs.renameSync(ruta, `${ruta}.mala`); } catch {}
+				continue;
+			}
+			fs.unlinkSync(ruta);
+		}
+	}
+	apuntar(cruda) {
+		const a = analizar(cruda);
+		// Su torneo: el que anunció ese combate en la sala; si el bot no lo vio, el último con ese nombre.
+		const conNombre = cruda.tour ? Object.values(this.e.torneos).filter(t => t.nombre === cruda.tour.name && t.creado <= cruda.time) : [];
+		const torneo = conNombre.find(t => t.salas.includes(cruda.bestOf ?? cruda.roomid)) ?? conNombre.sort((x, y) => y.creado - x.creado)[0];
+		const id = cruda.roomid.replace(/^battle-/, '').replace(/-[a-z0-9]+pw$/, '');
+		const partida = {
+			id, r: cruda.replay, t: cruda.time, f: cruda.format.name, n: a.turnos, g: a.ganador,
+			...(cruda.tour ? { tour: cruda.tour.name, to: torneo?.id ?? null } : {}),
+			...(cruda.bestOf ? { bo: cruda.bestOf } : {}),
+			j: a.jugadores.map(j => ({
+				p: this.datos.persona(j.nick, this.cliente.cuentas), n: j.nick,
+				m: j.mons.map(({ e, a: mote, k, x, u }) => ({ e, ...(mote !== e ? { a: mote } : {}), k, x, u })),
+			})),
+		};
+		if (!this.datos.anadirPartida(partida)) return;
+		for (const j of partida.j) this.e.personas[j.p].nicks[toID(j.n)].c++;
+		this.e.tareas.push({ que: 'replay', id });
+		this.cambio();
+	}
+
+	// ─────────────── Web y Discord ───────────────
+
+	cambio() { this.sucio = true; this.datos.guardar(); }
+
+	/** Sube lo que haya cambiado y hace las tareas pendientes en orden. Si falla, lo reintenta; nada se pierde. */
+	async trabajar() {
+		if (Date.now() < (this.hasta ?? 0) || !Object.keys(this.cliente.cuentas).length) return;
+		try {
+			if (this.sucio) await this.publicar();
+			const tarea = this.e.tareas[0];
+			if (!tarea || Date.now() < (tarea.para ?? 0)) return;
+			if (tarea.para) {
+				await this.recogerPartidas();
+				if (this.sucio) await this.publicar();
+			}
+			await this[{ replay: 'mandarReplay', resumen: 'mandarResumen', tabla: 'mandarTabla' }[tarea.que]](tarea);
+			this.e.tareas.splice(this.e.tareas.indexOf(tarea), 1);
+			this.datos.guardar();
+			this.fallos = 0;
+		} catch (err) {
+			this.fallos++;
+			console.error(`[bot] No he podido publicar (intento ${this.fallos}):`, err.message);
+			// Un mensaje que Discord o la web rechazan siempre no puede atascar los siguientes.
+			const tarea = this.e.tareas[0];
+			if (this.fallos >= 5 && [400, 413, 422].includes(err.estado) && tarea) {
+				console.error('[bot] Descarto la tarea', JSON.stringify(tarea));
+				this.e.tareas.shift();
+				this.datos.guardar();
+				this.fallos = 0;
+			}
+			this.hasta = Date.now() + Math.min(this.esperas.reintento * Math.max(1, this.fallos), 5 * 60_000);
+		}
+	}
+
+	async publicar() {
+		this.sucio = false;
+		try {
+			await this.ponerSets();
+			const { datos } = this;
+			const bloques = {};
+			const lista = datos.partidas.map(({ tour, ...p }) => (void tour, { ...p, k: datos.tipo({ ...p, tour }) }));
+			for (let i = 0; i * BLOQUE < lista.length; i++) {
+				const b = lista.slice(i * BLOQUE, (i + 1) * BLOQUE);
+				if (this.subidos.get(i) !== JSON.stringify(b)) bloques[i] = b;
+			}
+			const d = CALENDARIO[this.e.siguiente];
+			const meta = {
+				actualizado: Date.now(),
+				personas: Object.fromEntries(Object.entries(this.e.personas).map(([k, p]) => [k, { n: datos.nombre(k), nicks: Object.values(p.nicks).map(x => x.n), set: p.set }])),
+				torneos: Object.values(this.e.torneos).filter(t => t.estado !== 'anulado').map(({ creadoPor, nombre, aMano, salas, sustituye, ...t }) => ({ ...t, sustituye: sustituye ? TIERS[sustituye].nombre : null })),
+				tabla: datos.tabla(),
+				temporada: { empezado: this.e.empezado, jugados: this.e.siguiente, total: CALENDARIO.length, siguiente: d ? { tier: TIERS[d.tier].nombre, fecha: d.fecha, x: d.x } : null },
+			};
+			// De pocos en pocos, para no pasar del límite de tamaño de la web. La portada va la última.
+			const nuevos = Object.entries(bloques);
+			for (let i = 0; i < nuevos.length; i += 5) await this.web.pedir({ accion: 'bloques', bloques: Object.fromEntries(nuevos.slice(i, i + 5)) });
+			await this.web.pedir({ accion: 'meta', meta });
+			for (const [i, b] of nuevos) this.subidos.set(Number(i), JSON.stringify(b));
+		} catch (err) {
+			this.sucio = true;
+			throw err;
+		}
+	}
+	/** El Pokémon que mandó cada uno al SSB (lo sabe la web), para su icono en la tabla. Se mira cada 10 minutos. */
+	async ponerSets() {
+		const { personas } = this.e;
+		const claves = Object.keys(personas);
+		if (!claves.length || (this.setsVistos?.n === claves.length && Date.now() - this.setsVistos.en < 10 * 60_000)) return;
+		const { sets } = await this.web.pedir({ accion: 'sets', personas: Object.fromEntries(claves.map(k => [k, { discord: personas[k].discord, nicks: Object.keys(personas[k].nicks) }])) });
+		for (const k of claves) personas[k].set = sets[k] ?? null;
+		this.setsVistos = { n: claves.length, en: Date.now() };
+		this.datos.guardar();
+	}
+
+	async mandarReplay({ id }) {
+		const p = this.datos.partidas.find(x => x.id === id);
+		if (p) await this.web.discord('replays', this.mensajeReplay(p));
+	}
+	mensajeReplay(p) {
+		const tipo = TIPOS[this.datos.tipo(p)];
+		const t = this.e.torneos[p.to];
+		const vivos = j => j.m.filter(m => !m.x).length;
+		const linea = m => `${m.x ? '💀' : '🟢'} ${plano(m.e)}${m.a ? ` · ${plano(m.a)}` : ''}${m.k ? ` — **${m.k} KO**` : ''}`;
+		const oficial = t && t.tipo === 'oficial' && t.estado !== 'anulado';
+		const nombre = t ? `${tipo.texto}${oficial ? ` nº ${t.numero}` : ''}` : tipo.texto;
+		return {
+			embeds: [{
+				title: p.j.map(j => plano(j.n)).join(' vs ').slice(0, 250),
+				url: this.enlaceReplay + p.r,
+				color: tipo.color,
+				description: [
+					`**${nombre}**`,
+					`Tier: **${plano(t && t.tierNombre !== t.nombre ? t.tierNombre : p.f.replace(/^\[Gen \d+\] /, ''))}**`,
+					p.g < 0 ? 'Resultado: **empate**' : `Gana **${plano(p.j[p.g].n)}**${p.j.length === 2 && p.n ? ` (${vivos(p.j[p.g])}-${vivos(p.j[1 - p.g])})` : ''}`,
+					`${p.n} ${p.n === 1 ? 'turno' : 'turnos'} · [Ver la replay](${this.enlaceReplay + p.r})`,
+				].join('\n'),
+				fields: p.j.map((j, i) => ({
+					name: `${i === p.g ? '👑 ' : ''}${plano(j.n)}`.slice(0, 250),
+					value: j.m.map(linea).join('\n').slice(0, 1000) || '—',
+					inline: true,
+				})),
+				footer: { text: 'KO: solo daño directo' },
+				timestamp: new Date(p.t).toISOString(),
+			}],
+		};
+	}
+	async mandarResumen({ id }) {
+		const t = this.e.torneos[id];
+		if (!t || t.estado !== 'fin') return;
+		const imagen = await this.capturas.hacer({ captura: 'resumen', torneo: id });
+		await this.web.discord('resumen', {
+			content: `**${TIPOS[t.tipo].texto}${t.tipo === 'oficial' ? ` nº ${t.numero}` : ''} · ${plano(t.tierNombre)}** — stats completas: <${this.web.url}/stats/#${t.tipo === 'oficial' ? 'oficiales' : 'test'}>`,
+		}, { imagen });
+	}
+	async mandarTabla() {
+		const imagen = await this.capturas.hacer({ captura: 'tabla' });
+		const mensaje = { content: `**Tabla del SSB** · ${this.e.siguiente} de ${CALENDARIO.length} torneos · <${this.web.url}/stats/#oficiales>` };
+		const r = await this.web.discord('tabla', mensaje, { imagen, editar: this.e.mensajeTabla });
+		this.e.mensajeTabla = r.id;
+		this.datos.guardar();
+	}
+}

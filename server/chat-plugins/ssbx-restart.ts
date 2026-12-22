@@ -4,7 +4,9 @@
  * El script crea logs/ssbx-restart-request (solo se puede desde el propio PC: no hay consola ni nada abierto a
  * Internet). Entonces el servidor avisa a todos de que se va a reiniciar, deja terminar los combates que hay pero
  * no deja empezar otros (el "lockdown" de Showdown, sin acelerar los combates) y, cuando acaba el último, se
- * apaga solo (autolockdown). Mientras, deja en logs/ssbx-restart-status.json cuántos combates quedan, para que
+ * apaga solo (autolockdown). Si hay un torneo en marcha, primero espera a que termine: los torneos solo están en
+ * memoria y el "lockdown" no deja empezar sus combates. Mientras, deja en logs/ssbx-restart-status.json cuántos
+ * combates quedan, para que
  * el script lo enseñe.
  */
 import { FS } from '../../lib';
@@ -18,6 +20,16 @@ const requestFile = () => FS(Monitor.logPath('ssbx-restart-request').path);
 const statusFile = () => FS(Monitor.logPath('ssbx-restart-status.json').path);
 
 let requested = false;
+let waitingTours = false;
+
+/** Torneos en marcha o con la inscripción abierta. */
+function runningTours() {
+	let count = 0;
+	for (const room of Rooms.rooms.values()) {
+		if (room.type === 'chat' && (room.game as any)?.isTournament) count++;
+	}
+	return count;
+}
 
 function startSafeRestart() {
 	requested = true;
@@ -39,10 +51,12 @@ function check() {
 	try {
 		if (!requested && requestFile().existsSync()) {
 			requestFile().unlinkIfExistsSync();
-			startSafeRestart();
+			waitingTours = true;
 		}
-		if (requested) {
-			statusFile().writeSync(JSON.stringify({ battles: Rooms.global.battleCount, time: Date.now() }));
+		const tours = waitingTours && !requested ? runningTours() : 0;
+		if (waitingTours && !requested && !tours) startSafeRestart();
+		if (waitingTours) {
+			statusFile().writeSync(JSON.stringify({ battles: Rooms.global.battleCount, tours, time: Date.now() }));
 		}
 	} catch (e: any) {
 		Monitor.warn(`SSB X reinicio seguro: ${e.message}`);

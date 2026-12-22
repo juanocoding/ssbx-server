@@ -43,3 +43,6 @@ exports.subprocesses = {
 	exports.servertoken = fs.existsSync(token) ? fs.readFileSync(token, 'utf8').trim() : '';
 	exports.routes = { ...exports.routes, replays: `${process.env.SSBX_PUBLIC_HOST || '127.0.0.1:8080'}/replay` };
 }
+
+// Todas las replays se guardan solas al acabar el combate (las publica Juanobot, carpeta juanobot/).
+exports.autosavereplays = true;
