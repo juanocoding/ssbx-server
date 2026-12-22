@@ -650,6 +650,11 @@ export const Rulesets: import('../sim/dex-formats').FormatDataTable = {
 					details = details
 						.replace(/(Greninja|Gourgeist|Pumpkaboo|Xerneas|Silvally|Urshifu|Dudunsparce)(-[a-zA-Z?-]+)?/g, '$1-*');
 				}
+				// SSB X: en los torneos van también el mote y los tipos, para la presentación antes de la vista previa.
+				if (typeof this.rated === 'string' && this.rated.startsWith('Tournament battle')) {
+					this.add('poke', pokemon.side.id, details, '', pokemon.name, pokemon.getTypes(true).join('/'));
+					continue;
+				}
 				this.add('poke', pokemon.side.id, details, '');
 			}
 			if (this.ruleTable.has(`teratypepreview`)) {

@@ -8,6 +8,8 @@ Object.assign(exports, require('./config-example.js'));
 // Escucha solo en local: desde fuera se entra por Caddy (HTTPS/wss) en la VM.
 exports.port = 8000;
 exports.bindaddress = '127.0.0.1';
+// Solo en el PC con start-local.ps1: deja jugar a varios usuarios desde la misma IP (los rivales automáticos).
+if (process.env.SSBX_LOCAL === '1') exports.noipchecks = exports.nothrottle = true;
 // Solo se fía de la cabecera X-Forwarded-For que pone Caddy (en la misma máquina).
 exports.proxyip = ['127.0.0.1'];
 
