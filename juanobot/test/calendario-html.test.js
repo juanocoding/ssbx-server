@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calendarioHTML } from '../src/calendario-html.js';
 import { CALENDARIO, TIERS } from '../src/calendario.js';
+import { RESTRICCIONES } from '../src/restricciones.js';
+import { normalizar } from '../src/util.js';
 
 const persona = p => ({ nombre: { p1: 'Ana', p2: '<b>Beto</b>' }[p], pokemon: p === 'p1' ? 'Aurumoth' : null });
 const t = (fecha, tierNombre, ganadores, mas = {}) => ({ tipo: 'oficial', estado: 'fin', fecha, tierNombre, puestos: ganadores.map(p => ({ p, puesto: 1 })), ...mas });
@@ -20,4 +22,11 @@ test('pone al ganador en su día, la tier sustituta y los empates, sin colar HTM
 test('no cuentan los de test ni los anulados; al acabar no hay siguiente', () => {
 	const h = calendarioHTML({ torneos: [t('2027-01-02', 'X', ['p1'], { tipo: 'test' }), t('2027-01-02', 'X', ['p1'], { estado: 'anulado' })], siguiente: CALENDARIO.length, persona });
 	assert.deepEqual([cuenta(h, '🏆'), cuenta(h, 'SIGUIENTE')], [0, 0]);
+});
+test('debajo va el desplegable con la guía, y toda tier del calendario tiene su regla', () => {
+	const h = calendarioHTML({ torneos: [], siguiente: 0, persona });
+	assert.ok(h.indexOf('<details') > h.indexOf('</table>') && h.endsWith('</details>'));
+	const guia = normalizar(RESTRICCIONES.map(r => r[0]).join('|'));
+	const otros = { genpar: 'genpar', genimpar: 'impar', uu: 'ssbuu', doublesuu: 'duu', ou: 'ssbou', doublesou: 'dou', randombattle: 'randombattle', doublesrandombattle: 'randombattle', timemachinecc1v1: 'timemachine' };
+	for (const d of CALENDARIO) assert.ok(guia.includes(otros[d.tier] ?? normalizar(TIERS[d.tier].nombre)), d.tier);
 });

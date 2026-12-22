@@ -13,6 +13,7 @@ const TIPOS = {
 	oficial: { texto: '🏆 Torneo oficial', color: 0xe0a43c },
 	test: { texto: '🧪 Torneo de test', color: 0x6e8bff },
 	amistosa: { texto: '🤝 Amistosa', color: 0x8b8b93 },
+	antes: { texto: '🤝 Amistosa', color: 0x8b8b93 },
 };
 const LISTA_SISTEMAS = 'round robin, elimination o double elimination';
 /** Texto de un jugador en Discord: sin formato ni menciones. */
@@ -182,17 +183,16 @@ export class Juanobot {
 		if (t) this.pendiente = null;
 		else {
 			if (this.activo?.nombre === nombre) return;
-			// Creado a mano con /tour: se apunta como torneo de test.
-			const numero = this.e.tests + 1;
+			// Creado a mano con /tour (solo puede un ~): no es de los del bot, así que sus combates van al resto de partidas.
 			const tier = Object.keys(TIERS).find(k => TIERS[k].formato === toID(formato)) ?? null;
 			t = {
-				id: `t${Date.now().toString(36)}`, tipo: 'test', numero, tier, tierNombre: tier ? TIERS[tier].nombre : nombre, sistema: toID(sistema).replace(/^single/, ''),
+				id: `t${Date.now().toString(36)}`, tipo: 'amistosa', numero: 0, tier, tierNombre: tier ? TIERS[tier].nombre : nombre, sistema: toID(sistema).replace(/^single/, ''),
 				formato: toID(formato), x: 1, fecha: null, sustituye: null, nombre, creadoPor: '', creado: Date.now(), inicio: null, fin: null, estado: 'abierto', puestos: [], salas: [],
 				aMano: true,
 			};
 		}
 		if (t.tipo === 'oficial') this.e.oficiales = t.numero;
-		else this.e.tests = t.numero;
+		else if (t.tipo === 'test') this.e.tests = t.numero;
 		this.e.torneos[t.id] = t;
 		this.e.activo = t.id;
 		this.vivo = true;
@@ -231,7 +231,7 @@ export class Juanobot {
 		this.e.activo = null;
 		if (t.tipo === 'oficial') this.e.siguiente++;
 		const para = Date.now() + this.esperas.cierre; // el último combate llega un poco después
-		this.e.tareas.push({ que: 'resumen', id: t.id, para });
+		if (t.tipo !== 'amistosa') this.e.tareas.push({ que: 'resumen', id: t.id, para });
 		if (t.tipo === 'oficial') this.e.tareas.push({ que: 'tabla', para });
 		this.cambio();
 		if (historial) return;
@@ -345,7 +345,7 @@ export class Juanobot {
 			const meta = {
 				actualizado: Date.now(),
 				personas: Object.fromEntries(Object.entries(this.e.personas).map(([k, p]) => [k, { n: datos.nombre(k), nicks: Object.values(p.nicks).map(x => x.n), set: p.set }])),
-				torneos: Object.values(this.e.torneos).filter(t => t.estado !== 'anulado').map(({ creadoPor, nombre, aMano, salas, sustituye, ...t }) => ({ ...t, sustituye: sustituye ? TIERS[sustituye].nombre : null })),
+				torneos: Object.values(this.e.torneos).filter(t => t.estado !== 'anulado' && t.tipo !== 'amistosa').map(({ creadoPor, nombre, aMano, salas, sustituye, ...t }) => ({ ...t, sustituye: sustituye ? TIERS[sustituye].nombre : null })),
 				tabla: datos.tabla(),
 				temporada: { empezado: this.e.empezado, jugados: this.e.siguiente, total: CALENDARIO.length, siguiente: d ? { tier: TIERS[d.tier].nombre, fecha: d.fecha, x: d.x } : null },
 			};
@@ -378,7 +378,6 @@ export class Juanobot {
 		const tipo = TIPOS[this.datos.tipo(p)];
 		const t = this.e.torneos[p.to];
 		const vivos = j => j.m.filter(m => !m.x).length;
-		const linea = m => `${m.x ? '💀' : '🟢'} ${plano(m.e)}${m.a ? ` · ${plano(m.a)}` : ''}${m.k ? ` — **${m.k} KO**` : ''}`;
 		const oficial = t && t.tipo === 'oficial' && t.estado !== 'anulado';
 		const nombre = t ? `${tipo.texto}${oficial ? ` nº ${t.numero}` : ''}` : tipo.texto;
 		return {
@@ -392,12 +391,11 @@ export class Juanobot {
 					p.g < 0 ? 'Resultado: **empate**' : `Gana **${plano(p.j[p.g].n)}**${p.j.length === 2 && p.n ? ` (${vivos(p.j[p.g])}-${vivos(p.j[1 - p.g])})` : ''}`,
 					`${p.n} ${p.n === 1 ? 'turno' : 'turnos'} · [Ver la replay](${this.enlaceReplay + p.r})`,
 				].join('\n'),
-				fields: p.j.map((j, i) => ({
-					name: `${i === p.g ? '👑 ' : ''}${plano(j.n)}`.slice(0, 250),
-					value: j.m.map(linea).join('\n').slice(0, 1000) || '—',
-					inline: true,
+				// El equipo de cada uno como lo escribe Showdown al empezar un combate: "Arceus / Aurumoth / ...".
+				fields: p.j.map(j => ({
+					name: `Equipo de ${plano(j.n)}`.slice(0, 250),
+					value: j.m.map(m => plano(m.e)).join(' / ').slice(0, 1000) || '—',
 				})),
-				footer: { text: 'KO: solo daño directo' },
 				timestamp: new Date(p.t).toISOString(),
 			}],
 		};

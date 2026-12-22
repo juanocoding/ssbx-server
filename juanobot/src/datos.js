@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toID } from './util.js';
 
+/** El bot empezó a apuntar combates el 22 de diciembre de 2026; los anteriores se importaron de las replays. */
+export const BOT_DESDE = Date.UTC(2026, 11, 22);
+
 const VACIO = {
 	empezado: null, siguiente: 0, oficiales: 0, tests: 0, activo: null, torneos: {}, personas: {}, tareas: [], mensajeTabla: null,
 };
@@ -64,11 +67,14 @@ export class Datos {
 		return n[0]?.n ?? '?';
 	}
 
-	/** oficial, test o amistosa. Los combates de un torneo anulado cuentan como amistosos. */
+	/**
+	 * oficial o test (torneos creados con los comandos del bot), amistosa (todo lo demás, también los torneos anulados o
+	 * hechos a mano) o antes (los combates de antes de que existiera el bot, torneos incluidos).
+	 */
 	tipo(partida) {
 		const t = this.estado.torneos[partida.to];
 		if (t) return t.estado === 'anulado' ? 'amistosa' : t.tipo;
-		return partida.tour ? 'test' : 'amistosa';
+		return partida.t < BOT_DESDE ? 'antes' : 'amistosa';
 	}
 	/** La tabla de los oficiales, hecha de cero con los torneos acabados. */
 	tabla() {
