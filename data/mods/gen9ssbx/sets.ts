@@ -3992,64 +3992,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Downburst Surge"
 	},
 	{
-		"name": "Moreno",
-		"species": "Sceptile-Mega",
-		"item": "Magnet",
-		"ability": "Electromorphosis",
-		"moves": [
-			[
-				"Thunderbolt"
-			],
-			[
-				"Volt Switch"
-			],
-			[
-				"Dragon Pulse"
-			],
-			[
-				"Taunt"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 0,
-			"atk": 0,
-			"def": 4,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "type",
-		"description": "",
-		"types": [
-			"Electric",
-			"Dragon"
-		],
-		"card": {
-			"text": "Moreno (Sceptile-Mega) @ Magnet\nAbility: Electromorphosis\nEVs: 4 Def / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunderbolt\n- Volt Switch\n- Dragon Pulse\n- Taunt",
-			"approvalNumber": null,
-			"origTypes": [
-				"Grass",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": null,
-			"customAbilityName": null,
-			"abilityDescription": ""
-		}
-	},
-	{
 		"name": "TrollYui",
 		"species": "Cosmoem",
 		"item": "Leftovers",
