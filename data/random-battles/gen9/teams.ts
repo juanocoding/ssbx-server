@@ -137,7 +137,7 @@ const PRIORITY_POKEMON = [
 ];
 
 /** Pokemon who should never be in the lead slot */
-const NO_LEAD_POKEMON = [
+export const NO_LEAD_POKEMON = [
 	'dugtrio', 'gothitelle', 'ironthorns', 'kingambit', 'zacian', 'zaciancrowned', 'zamazenta', 'zamazentacrowned',
 ];
 const DOUBLES_NO_LEAD_POKEMON = [
@@ -1476,6 +1476,7 @@ export class RandomTeams {
 	}
 
 	getForme(species: Species): string {
+		if (species.baseSpecies === 'Tatsugiri') return 'Tatsugiri' + this.sample(['', '-Droopy', '-Stretchy']);
 		if (typeof species.battleOnly === 'string') {
 			// Only change the forme. The species has custom moves, and may have different typing and requirements.
 			return species.battleOnly;
@@ -1489,9 +1490,7 @@ export class RandomTeams {
 		}
 		if (species.baseSpecies === 'Basculin') return 'Basculin' + this.sample(['', '-Blue-Striped']);
 		if (species.baseSpecies === 'Magearna') return 'Magearna' + this.sample(['', '-Original']);
-		if (
-			species.baseSpecies === 'Squawkabilly' &&
-			(this.format.mod.startsWith('champions') || this.format.gameType !== 'singles')) {
+		if (species.baseSpecies === 'Squawkabilly' && this.format.gameType !== 'singles') {
 			return 'Squawkabilly' + this.sample(['', '-Blue', '-White', '-Yellow']);
 		}
 		if (species.baseSpecies === 'Keldeo' && this.gen <= 7) return 'Keldeo' + this.sample(['', '-Resolute']);
@@ -1698,9 +1697,6 @@ export class RandomTeams {
 		const doublesScreenSetters = ['meowstic', 'klefki', 'grimmsnarl', 'ninetalesalola', 'abomasnow'];
 
 		const sunSetters = ['ninetales', 'torkoal', 'groudon', 'koraidon'];
-		const rainSetters = ['politoed', 'pelipper', 'kyogre'];
-		const sandSetters = ['tyranitar', 'hippowdon'];
-		const snowSetters = ['ninetalesalola', 'abomasnow'];
 
 		const incompatiblePokemon = [
 			// These Pokemon with support roles are considered too similar to each other.
@@ -1728,15 +1724,6 @@ export class RandomTeams {
 			// These Pokemon are incompatible because the presence of one actively harms the other.
 			// Prevent Dry Skin + sun setting ability
 			['toxicroak', sunSetters],
-
-			// Prevent conflicting weather abilities from generating together
-			[sunSetters, [...rainSetters, ...sandSetters, ...snowSetters]],
-			[rainSetters, [...sandSetters, ...snowSetters]],
-			[sandSetters, snowSetters],
-
-			// Prevent conflicting terrain abilities from generating together
-			[['pincurchin', 'miraidon'], ['indeedee', 'indeedeef', 'rillaboom', 'arboliva']],
-			[['rillaboom', 'arboliva'], ['indeedee', 'indeedeef']],
 		];
 
 		const incompatibilityList = isDoubles ? doublesIncompatiblePokemon : incompatiblePokemon;
