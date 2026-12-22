@@ -1524,7 +1524,8 @@ export class Pokemon {
 		const newMaxHP = this.volatiles['dynamax'] ? (2 * this.baseMaxhp) : this.baseMaxhp;
 		this.hp = this.hp <= 0 ? 0 : Math.max(1, newMaxHP - (this.maxhp - this.hp));
 		this.maxhp = newMaxHP;
-		if (this.hp) this.battle.add('-heal', this, this.getHealth, '[silent]');
+		// SSB X: [maxhp] avisa al cliente de que no es una cura: han cambiado los PS máximos
+		if (this.hp) this.battle.add('-heal', this, this.getHealth, '[silent]', '[maxhp]');
 	}
 
 	clearVolatile(includeSwitchFlags = true) {
