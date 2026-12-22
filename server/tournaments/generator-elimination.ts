@@ -356,6 +356,12 @@ export class Elimination {
 		});
 		return matches;
 	}
+	/** SSB X: ¿es la final? (la raíz del cuadro; con doble eliminación, también el desempate) */
+	isFinal(p1: TournamentPlayer, p2: TournamentPlayer) {
+		const root = this.treeRoot;
+		if (root?.state !== 'available' || !root.children) return false;
+		return root.children[0].user === p1 && root.children[1].user === p2;
+	}
 	setMatchResult([p1, p2]: [TournamentPlayer, TournamentPlayer], result: 'win' | 'loss', score: number[]) {
 		if (!this.isBracketFrozen) return 'BracketNotFrozen';
 

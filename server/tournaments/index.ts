@@ -939,6 +939,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 				rated: !Ladders.disabled && this.isRated,
 				challengeType: 'tour',
 				tour: this,
+				tourFinal: 'isFinal' in this.generator && this.generator.isFinal(p1, p2),
 				parentid: this.roomid,
 			});
 			// server lockdown can prevent battles from being created

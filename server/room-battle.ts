@@ -489,6 +489,8 @@ export interface RoomBattleOptions {
 	allowRenames?: boolean;
 	rated?: number | boolean | null;
 	tour?: Tournament | null;
+	/** SSB X: el que gane este combate gana el torneo */
+	tourFinal?: boolean;
 	inputLog?: string;
 	ratedMessage?: string;
 	seed?: PRNGSeed;
@@ -564,10 +566,11 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		this.stream = PM.createStream();
 
 		let ratedMessage = options.ratedMessage || '';
-		if (this.rated) {
+		// SSB X: el torneo va primero (también si puntúa): el cliente saca de aquí la presentación y la música de la final.
+		if (this.room.tour) {
+			ratedMessage = options.tourFinal ? 'Tournament battle (Final)' : 'Tournament battle';
+		} else if (this.rated) {
 			ratedMessage = 'Rated battle';
-		} else if (this.room.tour) {
-			ratedMessage = 'Tournament battle';
 		}
 
 		this.room.battle = this;
