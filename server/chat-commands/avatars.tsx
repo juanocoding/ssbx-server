@@ -40,6 +40,16 @@ interface AvatarEntry {
 
 const customAvatars: { [userid: string]: AvatarEntry } = Object.create(null);
 
+/**
+ * SSB X: avatares fijos (no se pueden cambiar). Las imágenes las sirve el cliente: play.pokemonshowdown.com/avatars/.
+ */
+const AVATARES_FIJOS = new Map<string, AvatarID>([
+	['juano', 'ssbx-juano.png'],
+	['crocs', 'ssbx-crocs.png'],
+	['rosadito', 'ssbx-rosadito.png'],
+	['desi', 'ssbx-desi.png'],
+]);
+
 try {
 	const configAvatars = JSON.parse(FS(AVATARS_FILE).readSync());
 	Object.assign(customAvatars, configAvatars);
@@ -69,6 +79,8 @@ function saveCustomAvatars(instant?: boolean) {
 export const Avatars = new class {
 	avatars = customAvatars;
 	userCanUse(user: User, avatar: string): AvatarID | null {
+		const fijo = AVATARES_FIJOS.get(user.id);
+		if (fijo) return fijo;
 		let validatedAvatar = null;
 		for (const id of [user.id, ...user.previousIDs]) {
 			validatedAvatar = Avatars.canUse(id, avatar);
@@ -130,6 +142,8 @@ export const Avatars = new class {
 		/>;
 	}
 	getDefault(userid: ID) {
+		const fijo = AVATARES_FIJOS.get(userid);
+		if (fijo) return fijo;
 		const entry = customAvatars[userid];
 		if (!entry) return null;
 		const DECEMBER = 11; // famous JavaScript issue
@@ -713,6 +727,11 @@ export const commands: Chat.ChatCommands = {
 	avatar(target, room, user) {
 		if (!target) return this.parse(`${this.cmdToken}avatars`);
 		const [maybeAvatar, silent] = target.split(',');
+		if (AVATARES_FIJOS.has(user.id) && !this.broadcasting) {
+			user.avatar = AVATARES_FIJOS.get(user.id)!;
+			if (silent) return false;
+			return this.sendReply("Tu avatar del SSB es fijo: no se puede cambiar.");
+		}
 		const avatar = Avatars.userCanUse(user, maybeAvatar);
 
 		if (!avatar) {
