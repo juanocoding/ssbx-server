@@ -642,7 +642,7 @@ export class User extends Chat.MessageContext {
 	async validateToken(token: string, name: string, userid: ID, connection: Connection) {
 		if (!token && Config.noguestsecurity) {
 			// SSB X: SSBX_LOCAL solo lo pone start-local.ps1 (servidor de pruebas en 127.0.0.1): ahí se puede entrar como staff.
-			if (process.env.SSBX_LOCAL === '1') return '2';
+			if (process.env.SSBX_LOCAL === '1') return '4'; // 4 = autoconfirmado, para poder hablar
 			if (Users.isTrusted(userid)) {
 				this.send(`|nametaken|${name}|You need an authentication token to log in as a trusted user.`);
 				return null;
