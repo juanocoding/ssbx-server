@@ -28,7 +28,7 @@ export const AYUDA = [
 	['.torneotest TIER, SISTEMA', 'Torneo de prueba de cualquier tier. No cuenta para la tabla.', '.torneotest SSB UU, round robin', '#'],
 	['.empezarssb', 'Empieza el SSB: desde entonces se pueden crear torneos oficiales.', '', 'juano'],
 	['.forcetorneo TIER, SISTEMA', 'Torneo oficial con otra tier en lugar de la que toca ese día.', '.forcetorneo No Pivot, double elimination', 'juano'],
-	['!rfaq calendario', 'Enseña el calendario con los ganadores. Con /rfaq calendario lo ves solo tú.', '', '+ (con /, todos)'],
+	['/calendario', 'Enseña el calendario con los ganadores y la guía de restricciones. Con !calendario lo ve toda la sala.', '', 'Todos (con !, +)'],
 	['.ayuda', 'Enseña esta lista.', '', 'Todos'],
 ];
 const AYUDA_HTML = `<b>Comandos de Juanobot</b><table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;margin:4px 0">` +
@@ -287,7 +287,7 @@ export class Juanobot {
 
 	cambio() { this.sucio = true; this.datos.guardar(); }
 
-	/** Deja en el servidor el calendario con los ganadores (!rfaq calendario), si ha cambiado. */
+	/** Deja en el servidor el calendario con los ganadores (/calendario), si ha cambiado. */
 	ponerCalendario() {
 		if (this.calendario === null || !this.cliente.listo) return;
 		const html = calendarioHTML({

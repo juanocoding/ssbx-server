@@ -81,7 +81,8 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 			`(lleva ${spread(ivs, 31) === 'ninguno' ? 'todos a 31' : spread(ivs, 31)}).`);
 	}
 	const level = s.level || 100;
-	if ((set.level || 100) !== level) problems.push(`${label} tiene que ser nivel ${level}.`);
+	// Sin nivel o con el 100 de siempre, se pone solo el del set (Gallade-Mega, 86).
+	if (![100, level].includes(set.level || 100)) problems.push(`${label} tiene que ser nivel ${level}.`);
 	if (s.gender && set.gender && set.gender !== s.gender) {
 		problems.push(`${label} tiene que ser ${s.gender === 'F' ? 'hembra' : s.gender === 'M' ? 'macho' : 'sin género'}.`);
 	}

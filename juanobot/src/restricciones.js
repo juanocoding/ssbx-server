@@ -1,4 +1,4 @@
-// La guía de cada restricción del evento, que sale en el desplegable de debajo del calendario (!rfaq calendario).
+// La guía de cada restricción del evento, que sale en el desplegable de debajo del calendario (/calendario).
 // Es solo texto: las reglas de verdad están en config/formats.ts del servidor.
 const C = 'Restricción clásica.';
 

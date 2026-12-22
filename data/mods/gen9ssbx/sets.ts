@@ -3815,65 +3815,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Mayonaka Heart Tune"
 	},
 	{
-		"name": "PandaG",
-		"species": "Sliggoo-Hisui",
-		"item": "Eviolite",
-		"ability": "Valar Dohaeris",
-		"moves": [
-			[
-				"Scald"
-			],
-			[
-				"Acupressure"
-			],
-			[
-				"Core Enforcer"
-			],
-			[
-				"Rapid Spin"
-			]
-		],
-		"approved": false,
-		"nature": "Calm",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 160,
-			"spa": 0,
-			"spd": 100,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Al debilitarse o ser retirado, transfiere su fuerza vital y mejoras de características al siguiente Pokémon que entre al combate.\nEl Pokémon aliado que entra a reemplazarlo recupera un 25 % de sus PS máximos, cura cualquier problema de estado alterado (quemadura, parálisis, envenenamiento, etc.) y hereda los aumentos de estadísticas positivos que tuviera el usuario.",
-		"card": {
-			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- Acupressure\n- Core Enforcer\n- Rapid Spin",
-			"approvalNumber": null,
-			"origTypes": [
-				"Steel",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Valar Dohaeris",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Valar Dohaeris"
-	},
-	{
 		"name": "King",
 		"species": "Sableye-Mega",
 		"item": "Rocky Helmet",
@@ -4404,5 +4345,182 @@ export const ssbxSets: SSBXSet[] = [
 			"customAbilityName": null,
 			"abilityDescription": ""
 		}
+	},
+	{
+		"name": "francofrancofranco",
+		"species": "Annihilape",
+		"item": "Assault Vest",
+		"ability": "Chilling Neigh",
+		"moves": [
+			[
+				"Furioso"
+			],
+			[
+				"Drain Punch"
+			],
+			[
+				"Aqua Step"
+			],
+			[
+				"Spectral Thief"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 116,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 140
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Solo se puede usar una vez Annihilape haya usado todos sus otros movimientos al menos una vez. Si debilita al pokémon rival con el movimiento, se vuelve a usar automáticamente el siguiente turno, repitiendose hasta que no debilite al oponente. Despues de este uso el movimiento no se puede volver a seleccionar bajo ninguna circunstancia.",
+		"card": {
+			"text": "francofrancofranco (Annihilape) @ Assault Vest\nAbility: Chilling Neigh\nEVs: 116 HP / 252 Atk / 140 Spe\nAdamant Nature\n- Furioso\n- Drain Punch\n- Aqua Step\n- Spectral Thief",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fighting",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Furioso",
+				"line": "Ghost · Físico · Contacto · 150 BP · 1 PP · 100% · Puños"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Furioso"
+	},
+	{
+		"name": "MrBanana45",
+		"species": "Pecharunt",
+		"item": "Air Balloon",
+		"ability": "Berserk",
+		"moves": [
+			[
+				"Schizophrenic Paranoia"
+			],
+			[
+				"Shadow Ball"
+			],
+			[
+				"Magma Storm"
+			],
+			[
+				"Malignant Chain"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Es un pecharunt que vivió demasiado tiempo y le tocó vivir mil guerras y la extinción de mil especies. Lo ha llevado a un ciclo de locura y de cordura \n\n-Schizophrenic Paranoia\nCategoría ataque especial\nTipo veneno\n16pps \n- Se ataca a si mismo y se quita 50% de su salud ACTUAL, posteriormente se cura de 50% su salud MÁXIMA \n- Como efecto secundario, si el Pokémon que tiene en frente NO es veneno o steel, le aplica Torment y le reduce su evasión dos niveles\n- Si el usuario de este movimiento no es un Pecharunt, se debilita a su mismo\n\nLa idea es que sea un movimiento que le ayude a activarse el berserk de forma \"consistente\"",
+		"card": {
+			"text": "MrBanana45 (Pecharunt) @ Air Balloon\nAbility: Berserk\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Schizophrenic Paranoia\n- Shadow Ball\n- Magma Storm\n- Malignant Chain",
+			"approvalNumber": null,
+			"origTypes": [
+				"Poison",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Schizophrenic Paranoia",
+				"line": "Poison · Especial · Variable BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Schizophrenic Paranoia"
+	},
+	{
+		"name": "JuanoBot",
+		"species": "Skarmory-Mega",
+		"item": "Iapapa Berry",
+		"ability": "Tarjeta Roja",
+		"moves": [
+			[
+				"Steel Roller"
+			],
+			[
+				"Acrobatics"
+			],
+			[
+				"Endure"
+			],
+			[
+				"Teleport"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 252,
+			"atk": 4,
+			"def": 252,
+			"spa": 0,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Skarmory saca una roja al rival cada vez que recibe un golpe y lo expulsa del campo.",
+		"card": {
+			"text": "JuanoBot (Skarmory-Mega) @ Iapapa Berry\nAbility: Tarjeta Roja\nEVs: 252 HP / 4 Atk / 252 Def\nImpish Nature\n- Steel Roller\n- Acrobatics\n- Endure\n- Teleport",
+			"approvalNumber": null,
+			"origTypes": [
+				"Steel",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Tarjeta Roja",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Tarjeta Roja"
 	}
 ];

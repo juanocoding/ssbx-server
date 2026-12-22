@@ -134,6 +134,16 @@ function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
 	battle.field.addPseudoWeather('purplevoid', source, move);
 }
 
+/**
+ * Furioso (francofrancofranco): una vez por combate, y solo con el resto de movimientos ya usados desde que entró (la
+ * misma cuenta que Last Resort).
+ */
+function canFurioso(pokemon: Pokemon) {
+	if (pokemon.m.ssbxFuriosoDone || !pokemon.moveSlots.some(slot => slot.id === 'furioso')) return false;
+	const others = pokemon.moveSlots.filter(slot => slot.id !== 'furioso');
+	return !!others.length && others.every(slot => slot.used);
+}
+
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
 const DRACONIDS_UPGRADES: { [id: string]: string } = {
 	peck: 'dragonascent', flamewheel: 'vcreate', tackle: 'extremespeed', bulldoze: 'earthquake',
@@ -1130,10 +1140,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Special",
 		name: "Schizophrenic Paranoia",
-		shortDesc: "Solo Pecharunt. Pierde 50% PS actuales y cura 50% PS máx. -2 SpD al rival si no es Veneno/Acero.",
+		shortDesc: "Solo Pecharunt. Pierde 50% PS actuales y cura 50% máx. Si no es Veneno/Acero: -2 Evasión y Torment.",
 		desc: "Solo funciona si el usuario es Pecharunt. Nunca falla. El usuario se golpea a sí mismo y pierde la mitad " +
 			"de sus PS actuales (si con eso baja al 50% o menos y tiene Berserk, se activa) y después recupera un 50% de " +
-			"sus PS máximos. Si golpea a un rival que no es de tipo Veneno ni Acero, le baja 2 niveles la Defensa Especial.",
+			"sus PS máximos. Si golpea a un rival que no es de tipo Veneno ni Acero, le baja 2 niveles la Evasión y le " +
+			"aplica Torment (no puede usar el mismo movimiento dos veces seguidas).",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -1156,10 +1167,61 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (source.hp) this.heal(source.baseMaxhp / 2, source, source, move);
 		},
 		onHit(target, source, move) {
-			if (!target.hasType(['Poison', 'Steel'])) this.boost({ spd: -2 }, target, source, move);
+			if (target.hasType(['Poison', 'Steel'])) return;
+			this.boost({ evasion: -2 }, target, source, move);
+			target.addVolatile('torment', source, move);
 		},
 		target: "normal",
 		type: "Poison",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// francofrancofranco (Annihilape). Como Last Resort, y mientras debilite al rival se repite solo (como Outrage, sin
+	// confusión). Con 1 PP y sin poder volver a elegirlo después.
+	furioso: {
+		num: -2039,
+		accuracy: 100,
+		basePower: 150,
+		category: "Physical",
+		name: "Furioso",
+		shortDesc: "Falla si no ha usado antes el resto. Si debilita al rival, se repite al turno siguiente. 1 vez.",
+		desc: "Como Last Resort: solo se puede usar si el usuario ya ha usado todos sus otros movimientos desde que " +
+			"entró al campo. Si debilita al rival, al turno siguiente se vuelve a usar solo (como Outrage: ni cambia ni elige " +
+			"otro movimiento), y así hasta que un golpe no debilite al rival. No confunde al acabar. Después no se puede " +
+			"volver a elegir en todo el combate.",
+		pp: 1,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, punch: 1, failcopycat: 1, failmefirst: 1, noassist: 1, nosleeptalk: 1 },
+		onDisableMove(pokemon) {
+			if (!pokemon.volatiles['furioso'] && !canFurioso(pokemon)) pokemon.disableMove('furioso');
+		},
+		onTry(source) {
+			return !!source.volatiles['furioso'] || canFurioso(source);
+		},
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (!target || target.isAlly(pokemon) || (!target.fainted && target.hp > 0)) return;
+			(move as any).ssbxFuriosoKO = true;
+		},
+		onAfterMove(pokemon, target, move) {
+			pokemon.m.ssbxFuriosoDone = true;
+			if ((move as any).ssbxFuriosoKO && pokemon.hp) {
+				pokemon.addVolatile('furioso', pokemon, move);
+			} else {
+				pokemon.removeVolatile('furioso');
+			}
+		},
+		condition: {
+			// Este turno y el siguiente; cada KO lo alarga. Si no llega a atacar (dormido, paralizado...), se acaba solo.
+			duration: 2,
+			noCopy: true,
+			onRestart() {
+				this.effectState.duration = 2;
+			},
+			onLockMove: 'furioso',
+		},
+		target: "normal",
+		type: "Ghost",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -1519,12 +1581,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		onModifyType(move, pokemon) {
 			(BaseMoves.terrainpulse as any).onModifyType.call(this, move, pokemon);
+			// El Campo de Vientos afecta a todos, también a los que no tocan el suelo.
+			if (this.field.isTerrain('downburstterrain')) move.type = 'Flying';
 			if (!pokemon.isGrounded()) return;
 			if (this.field.isTerrain('eclipseterrain')) move.type = 'Dark';
 			if (this.field.isTerrain('darkterrain')) move.type = 'Ghost';
-			if (this.field.isTerrain('downburstterrain')) move.type = 'Flying';
 		},
-		// (La potencia ya se duplica con cualquier campo en el Terrain Pulse normal.)
+		// La potencia ya se duplica con cualquier campo en el Terrain Pulse normal, pero solo si toca el suelo.
+		onModifyMove(move, pokemon) {
+			(BaseMoves.terrainpulse as any).onModifyMove.call(this, move, pokemon);
+			if (this.field.isTerrain('downburstterrain') && !pokemon.isGrounded()) move.basePower *= 2;
+		},
 	},
 	// Entropía (ElTintas): si el Metronome de la habilidad saca un movimiento de dos turnos, falla.
 	metronome: {

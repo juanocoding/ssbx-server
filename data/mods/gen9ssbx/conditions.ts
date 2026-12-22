@@ -13,6 +13,11 @@ function ssbxOwnerTypeAbility(battle: Battle, move: ActiveMove, user: Pokemon): 
 	return typeof ability.onModifyType === 'function' ? ability : null;
 }
 
+/** Campo de Vientos: los que cuentan como Volador, también el turno en que usan Roost (que les quita ese tipo). */
+function ssbxWindFlyer(pokemon: Pokemon) {
+	return pokemon.hasType('Flying') || (!!pokemon.volatiles['roost'] && pokemon.types.includes('Flying'));
+}
+
 /** Campo Oscuro: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
 const DARK_FORCE_HAZARDS = ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
 /**
@@ -188,7 +193,8 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-fieldend', 'Eclipse Terrain');
 		},
 	},
-	// Campo de Vientos (Downburst Surge, de Abraham): un campo que afecta a todos, también a los que no tocan el suelo.
+	// Campo de Vientos (Downburst Surge, de Abraham): un campo que afecta a todos, también a los que no tocan el suelo
+	// (nunca mira isGrounded; con Roost, un Volador sigue contando como Volador).
 	// Volador: Def y DefEsp x1.2. Los ataques Volador no fallan. Los que no son Volador pierden 1/12 cada turno.
 	downburstterrain: {
 		name: "Downburst Terrain",
@@ -200,11 +206,11 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		},
 		onModifyDefPriority: 6,
 		onModifyDef(def, pokemon) {
-			if (pokemon.hasType('Flying')) return this.chainModify(1.2);
+			if (ssbxWindFlyer(pokemon)) return this.chainModify(1.2);
 		},
 		onModifySpDPriority: 6,
 		onModifySpD(spd, pokemon) {
-			if (pokemon.hasType('Flying')) return this.chainModify(1.2);
+			if (ssbxWindFlyer(pokemon)) return this.chainModify(1.2);
 		},
 		onModifyMovePriority: -2,
 		onModifyMove(move) {
@@ -220,7 +226,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onResidualOrder: 5,
 		onResidualSubOrder: 3,
 		onResidual(pokemon) {
-			if (!pokemon.hp || pokemon.hasType('Flying')) return;
+			if (!pokemon.hp || ssbxWindFlyer(pokemon)) return;
 			this.damage(pokemon.baseMaxhp / 12, pokemon, null, this.effect);
 		},
 		onFieldResidualOrder: 27,

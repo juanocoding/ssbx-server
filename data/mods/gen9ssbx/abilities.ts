@@ -775,12 +775,16 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	// DYA
 	uncegarroamego: {
 		shortDesc: "Al entrar roba los cambios de stats y el tipo primario del rival y pasa a ser de ese tipo.",
-		desc: "Al entrar al campo le roba al rival sus cambios de stats (subidas y bajadas) y su tipo primario: el " +
+		desc: "Al entrar al campo le roba al rival que tiene enfrente sus cambios de stats (subidas y bajadas) y su tipo primario: el " +
 			"rival lo pierde y este Pokémon pasa a ser de ese tipo. Si el rival solo tiene un tipo, se queda sin tipo " +
 			"(tipo ???). No roba tipos a Pokémon teracristalizados.",
 		name: "Un Cegarro Amego",
 		onStart(pokemon) {
-			const foe = pokemon.foes().find(p => p.hp) || null;
+			// En dobles, al que tiene justo enfrente (los huecos van cruzados: su izquierda es la derecha del rival); si ese
+			// hueco está vacío, al otro.
+			const { active } = pokemon.side.foe;
+			const front = active[active.length - 1 - pokemon.position];
+			const foe = front?.hp ? front : pokemon.foes().find(p => p.hp);
 			if (!foe) return;
 			const stolen: SparseBoostsTable = {};
 			let anyBoost = false;
@@ -1450,6 +1454,25 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: { breakable: 1 },
 		num: -1046,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// JuanoBot (Skarmory-Mega). Una Red Card en cada golpe, sin gastarse.
+	tarjetaroja: {
+		shortDesc: "Cada vez que le golpea un ataque, expulsa al atacante: entra otro Pokémon rival al azar.",
+		desc: "Cada vez que recibe el golpe de un ataque y sigue en pie, saca la tarjeta roja: el atacante sale del campo y " +
+			"entra otro Pokémon de su equipo al azar, como con Roar. No funciona si al rival no le quedan más Pokémon, contra " +
+			"los que no se pueden sacar del campo (Ingrain, Suction Cups, Guard Dog) ni con golpes al sustituto.",
+		name: "Tarjeta Roja",
+		onAfterMoveSecondary(target, source, move) {
+			if (!source || source === target || source.isAlly(target) || !source.hp || !target.hp) return;
+			if (!move || move.category === 'Status' || !source.isActive || !this.canSwitch(source.side)) return;
+			if (source.forceSwitchFlag || target.forceSwitchFlag || !this.runEvent('DragOut', source, target, move)) return;
+			this.add('-activate', target, 'ability: Tarjeta Roja', `[of] ${source}`, '[ssbxmsg] tarjetaroja');
+			source.forceSwitchFlag = true;
+		},
+		flags: {},
+		num: -1047,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

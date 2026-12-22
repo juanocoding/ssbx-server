@@ -86,6 +86,8 @@ const TERRAINS = {
 		if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
 		const a = battle.p1.active[0], b = battle.p2.active[0];
 		if (moveName === 'Moonstare') a.m.ssbxMoonstare = true;
+		// Furioso solo sale cuando ya se han usado los demás.
+		if (moveName === 'Furioso') for (const slot of a.moveSlots) slot.used = true;
 		if (moveName === 'Sweep Up') battle.p1.addSideCondition('stealthrock', b);
 		battle.randomizer = damage => Math.trunc(damage);
 		battle.randomChance = (n, d) => d === 100;

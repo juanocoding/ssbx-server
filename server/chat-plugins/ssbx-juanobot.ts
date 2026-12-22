@@ -6,7 +6,8 @@
  *   registro (el que ve un espectador), el ganador, el torneo y el id de su replay. El bot lo lee, saca las stats y lo
  *   borra. Así no se pierde ningún combate aunque el bot esté apagado o el combate sea privado.
  *
- * - /ssbxcalendario: el bot deja aquí el calendario con los ganadores, que se ve con !rfaq calendario.
+ * - /ssbxcalendario: el bot deja aquí el calendario con los ganadores. Se ve con /calendario (solo tú) o !calendario
+ *   (toda la sala), en cualquier sala o por privado.
  * - Los torneos a mano (/tour create) son solo para el rango ~: ver server/tournaments/index.ts.
  *
  * Todas las replays se guardan solas (Config.autosavereplays en deploy/config.js).
@@ -14,6 +15,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import type { RoomBattle } from '../room-battle';
+import { FS } from '../../lib';
 import { roomFaqs, saveRoomFaqs } from './room-faqs';
 
 const BOT = 'juanobot' as ID;
@@ -92,15 +94,37 @@ function giveRank() {
 }
 setTimeout(giveRank, 3000).unref?.();
 
+const CALENDARIO_FILE = 'config/chat-plugins/ssbx-calendario.html';
+let calendario = FS(CALENDARIO_FILE).readIfExistsSync();
+// Antes era una FAQ de la sala (!rfaq calendario): se pasa aquí y se quita de allí.
+for (const roomid in roomFaqs) {
+	const old = roomFaqs[roomid].calendario;
+	if (!old?.html) continue;
+	if (!calendario) {
+		calendario = old.source;
+		FS(CALENDARIO_FILE).writeUpdate(() => calendario);
+	}
+	delete roomFaqs[roomid].calendario;
+	saveRoomFaqs();
+}
+
 export const commands: Chat.ChatCommands = {
+	calendario(target, room, user) {
+		if (!this.runBroadcast()) return;
+		if (!calendario) throw new Chat.ErrorMessage('El calendario todavía no está: lo pone Juanobot al entrar en el servidor.');
+		this.sendReplyBox(calendario);
+	},
+	calendariohelp: [
+		`/calendario - Enseña el calendario del Super Sala Bros con los ganadores y la guía de restricciones.`,
+		`!calendario - Se lo enseña a toda la sala. Requires: + % @ # ~`,
+	],
+
 	ssbxcalendario(target, room, user) {
-		if (user.id !== BOT) throw new Chat.ErrorMessage('Es solo para Juanobot. El calendario se ve con !rfaq calendario');
-		room = this.requireRoom();
+		if (user.id !== BOT) throw new Chat.ErrorMessage('Es solo para Juanobot. El calendario se ve con /calendario');
 		const source = this.checkHTML(target);
 		if (!source) return false;
-		if (roomFaqs[room.roomid]?.calendario?.source === source) return;
-		if (!roomFaqs[room.roomid]) roomFaqs[room.roomid] = {};
-		roomFaqs[room.roomid].calendario = { source, html: true };
-		saveRoomFaqs();
+		if (calendario === source) return;
+		calendario = source;
+		FS(CALENDARIO_FILE).writeUpdate(() => calendario);
 	},
 };

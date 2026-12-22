@@ -1,4 +1,4 @@
-// El calendario del evento para el chat (!rfaq calendario): una tabla como la de la hoja, con el ganador de cada
+// El calendario del evento para el chat (/calendario): una tabla como la de la hoja, con el ganador de cada
 // torneo oficial debajo de su día y, debajo de la tabla, un desplegable con la guía de cada restricción. El bot la rehace y se la manda al servidor cada vez que cambia.
 import { CALENDARIO, TIERS } from './calendario.js';
 import { RESTRICCIONES } from './restricciones.js';

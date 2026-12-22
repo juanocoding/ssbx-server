@@ -27,7 +27,7 @@ const bot = new Juanobot({
 	}),
 	datos: new Datos(obligatoria('JUANOBOT_DATOS')),
 	web: new Web({ url, clave: deFichero(obligatoria('JUANOBOT_CLAVE_WEB')) }),
-	capturas: new Capturas({ url, navegador: env.JUANOBOT_NAVEGADOR || '' }),
+	capturas: new Capturas({ url, navegador: env.JUANOBOT_NAVEGADOR || '', clave: deFichero(env.JUANOBOT_CLAVE_WEB) }),
 	carpetaPartidas: env.SSBX_PARTIDAS_DIR || path.join(servidor, 'logs/ssbx-partidas'),
 	enlaceReplay: env.JUANOBOT_REPLAYS || 'https://ssbx.tailbf3eb2.ts.net/replay/',
 	sala: env.JUANOBOT_SALA || 'lobby',
