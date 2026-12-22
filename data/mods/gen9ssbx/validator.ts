@@ -37,8 +37,8 @@ const sameStats = (a: StatsTable, b: StatsTable) => STATS.every(st => a[st] === 
 
 /**
  * Validador de SSB X: cada Pokémon tiene que ser exactamente un set de La cocina: especie, objeto, habilidad,
- * movimientos (en los huecos "A / B" se elige una opción), naturaleza, EVs, IVs, nivel 100 y, si el set lo
- * fija, el género. El mote puede cambiar.
+ * movimientos (en los huecos "A / B" se elige una opción), naturaleza, EVs, IVs, nivel (100 si no dice otro) y, si
+ * el set lo fija, el género. El mote puede cambiar.
  */
 export function validateSSBXSet(set: PokemonSet): string[] | null {
 	const found = findSet(set);
@@ -80,7 +80,8 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 		problems.push(`${label} tiene que llevar estos IVs: ${want === 'ninguno' ? 'todos a 31' : want + ' (el resto, 31)'} ` +
 			`(lleva ${spread(ivs, 31) === 'ninguno' ? 'todos a 31' : spread(ivs, 31)}).`);
 	}
-	if ((set.level || 100) !== 100) problems.push(`${label} tiene que ser nivel 100.`);
+	const level = s.level || 100;
+	if ((set.level || 100) !== level) problems.push(`${label} tiene que ser nivel ${level}.`);
 	if (s.gender && set.gender && set.gender !== s.gender) {
 		problems.push(`${label} tiene que ser ${s.gender === 'F' ? 'hembra' : s.gender === 'M' ? 'macho' : 'sin género'}.`);
 	}
@@ -95,7 +96,7 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 	set.evs = { ...s.evs };
 	set.ivs = { ...s.ivs };
 	set.gender = s.gender;
-	set.level = 100;
+	set.level = level;
 	return null;
 }
 

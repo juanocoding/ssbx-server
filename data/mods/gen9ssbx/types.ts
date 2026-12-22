@@ -12,6 +12,8 @@ export interface SSBXSet {
 	evs: StatsTable;
 	ivs: StatsTable;
 	gender: string;
+	/** Nivel del set (sin poner = 100). */
+	level?: number;
 	/** false = enviado a La cocina pero aún sin aprobar. */
 	approved: boolean;
 	/** Tier del VR (S, A+, ..., D) o null si aún no está rankeado. */

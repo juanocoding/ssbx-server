@@ -102,9 +102,40 @@ function purpleVoidBlocks(battle: Battle, id: string, sourceEffect?: Effect | nu
 /** Infinity (Roren): con el Darkinium Z su movimiento Z es Imaginary Technique: Purple (no Black Hole Eclipse). */
 const hasPurple = (move: Move, pokemon: Pokemon) => move.id === 'infinity' && pokemon?.getItem().id === 'darkiniumz';
 
+/**
+ * Las habilidades que reaccionan al clima (Astral Conversion, Weather Blessing, Forecast, Protosynthesis...) lo hacen
+ * con el último que queda, no con cada uno que pasa: el aviso de cambio de clima se guarda y se da al acabar la acción
+ * (justo antes del siguiente "Update"). Así, con La Maldición de Ahmed Adil solo cuenta la arena del final, y si varios
+ * ponen clima al entrar a la vez, el que se queda.
+ */
+const ssbxWeatherLast: any = {
+	eachEvent(
+		this: Battle & { ssbxWeatherChanged?: { effect: Effect | null } | null },
+		eventid: string, effect?: Effect | null, relayVar?: boolean
+	) {
+		const run = (id: string, eff?: Effect | null, relay?: boolean) => {
+			Object.getPrototypeOf(this).eachEvent.call(this, id, eff, relay);
+		};
+		if (eventid === 'WeatherChange') {
+			this.ssbxWeatherChanged = { effect: effect || this.effect || null };
+			return;
+		}
+		// (Repite por si una de esas habilidades cambia otra vez el clima; el límite es por seguridad.)
+		if (eventid === 'Update') {
+			for (let i = 0; this.ssbxWeatherChanged && i < 5; i++) {
+				const changed = this.ssbxWeatherChanged;
+				this.ssbxWeatherChanged = null;
+				run('WeatherChange', changed.effect);
+			}
+		}
+		run(eventid, effect, relayVar);
+	},
+};
+
 export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	inherit: 'gen9',
+	...ssbxWeatherLast,
 	actions: {
 		getZMove(move, pokemon, skipChecks) {
 			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getZMove.call(this, move, pokemon, skipChecks);

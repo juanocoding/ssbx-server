@@ -69,7 +69,7 @@ const TERRAINS = {
 		const form = X.formOf(state, ability, names, values);
 		const [bhp, atk, def, spa, spd, spe] = form.base;
 		return new calc.Pokemon(gen, name, {
-			level: 100, ability, item: set.item ? items[calc.toID(set.item)] : '', gender: set.gender || undefined, nature: set.nature,
+			level: set.level || 100, ability, item: set.item ? items[calc.toID(set.item)] : '', gender: set.gender || undefined, nature: set.nature,
 			abilityOn: ['Slow Start', 'Intimidate', 'Intrepid Sword', 'Dauntless Shield'].includes(ability) ||
 				(X.aliasOf(ability) || []).includes('Intimidate'),
 			boostedStat: /Protosynthesis|Quark Drive/.test(ability) && set.item === 'Booster Energy' ? 'auto' : undefined,
@@ -78,7 +78,7 @@ const TERRAINS = {
 			ssbx: { values, tideTypes: X.cid(ability) === 'powerofthetide' ? state.types : undefined },
 		});
 	};
-	const team = set => [{ ...set, moves: set.moves.map(m => m[0]), evs: { ...set.evs }, ivs: { ...set.ivs }, level: 100 }];
+	const team = set => [{ ...set, moves: set.moves.map(m => m[0]), evs: { ...set.evs }, ivs: { ...set.ivs }, level: set.level || 100 }];
 	const inSim = (A, B, moveName) => {
 		const battle = new Battle({ formatid: 'gen9ssbx', seed: 'gen5,0001000200030004' });
 		battle.setPlayer('p1', { name: 'A', team: team(A) });

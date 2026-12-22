@@ -62,18 +62,20 @@ function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: Act
 /** Raider: anula (Disable) un ataque al azar del rival que tenga PP. */
 function raiderDisable(battle: Battle, target: Pokemon, source: Pokemon) {
 	if (target.volatiles['disable']) return false;
-	const slots = target.moveSlots.filter(slot => slot.pp > 0 && slot.id !== 'struggle');
-	if (!slots.length) return false;
+	if (!target.moveSlots.length) return false;
+	// Los 4 con la misma probabilidad (si sale uno sin PP, no pasa nada).
+	const slot = battle.sample(target.moveSlots);
+	if (slot.pp <= 0) return false;
 	// Disable anula el último movimiento usado: se le hace creer que el último es el elegido al azar.
 	const lastMove = target.lastMove;
-	target.lastMove = battle.dex.getActiveMove(battle.sample(slots).id);
+	target.lastMove = battle.dex.getActiveMove(slot.id);
 	const ok = target.addVolatile('disable', source, battle.dex.abilities.get('raider'));
 	target.lastMove = lastMove;
 	return !!ok;
 }
 /** Raider: le pone Embargo al rival (no puede usar su objeto durante 5 turnos). */
 function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
-	if (!target.item || target.volatiles['embargo']) return false;
+	if (target.volatiles['embargo']) return false;
 	return !!target.addVolatile('embargo', source, battle.dex.abilities.get('raider'));
 }
 
@@ -943,7 +945,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Animero
 	raider: {
-		shortDesc: "Tras golpear: anula un ataque al azar del rival o le pone Embargo. Máx. 2 veces por rival hasta que cambie.",
+		shortDesc: "Tras golpear, 50%: Embargo; 50%: anula uno de los 4 ataques del rival. Máx. 2 veces por rival hasta que cambie.",
+		desc: "Después de golpear a un rival, al azar (50% cada uno) le pone Embargo o le anula (Disable) uno de sus 4 " +
+			"movimientos, todos con la misma probabilidad. Puede tocar un efecto que ya tenía: entonces no pasa nada, ni se " +
+			"alarga ni se acumula. Hace efecto como mucho 2 veces por rival, hasta que ese rival cambie o se debilite.",
 		name: "Raider",
 		onAfterMoveSecondarySelf(source, target, move) {
 			if (!move || move.category === 'Status' || !move.hitTargets) return;
@@ -951,14 +956,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				if (!foe.hp || !foe.isActive || foe.isAlly(source)) continue;
 				const state = foe.volatiles['ssbxraider'] || (foe.addVolatile('ssbxraider') && foe.volatiles['ssbxraider']);
 				if (!state || (state.count || 0) >= 2) continue;
-				// Al azar entre los dos efectos; si el que toca no puede (ya anulado, sin objeto o ya con Embargo...), el otro.
-				const tries = this.randomChance(1, 2) ? ['disable', 'embargo'] : ['embargo', 'disable'];
-				for (const effect of tries) {
-					if (effect === 'disable' ? raiderDisable(this, foe, source) : raiderEmbargo(this, foe, source)) {
-						state.count = (state.count || 0) + 1;
-						break;
-					}
-				}
+				// Si sale algo que ya tenía, la tirada se pierde (no cuenta para el máximo de 2).
+				const worked = this.randomChance(1, 2) ? raiderEmbargo(this, foe, source) : raiderDisable(this, foe, source);
+				if (worked) state.count = (state.count || 0) + 1;
 			}
 		},
 		flags: {},
@@ -973,17 +973,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"Defensa Especial se multiplican por 1.2 y es inmune al daño residual de los climas (Sandstorm, Hail...). Se " +
 			"activa al entrar con un clima puesto o al empezar un clima.",
 		name: "Weather Blessing",
-		onStart(pokemon) {
-			const weather = this.field.effectiveWeather();
-			// (Si el clima lo acaba de poner el rival al entrar a la vez, ya lo ha anunciado onWeatherChange.)
-			if (!weather || pokemon.m.ssbxBlessingWeather === weather) return;
-			pokemon.m.ssbxBlessingWeather = weather;
-			this.add('-activate', pokemon, 'ability: Weather Blessing', '[ssbxmsg] blessing');
-		},
-		onWeatherChange(pokemon) {
+		// Al acabar la acción, con el clima que haya quedado (no con cada uno que pase).
+		onUpdate(pokemon) {
 			const weather = this.field.effectiveWeather();
 			if (!weather) delete pokemon.m.ssbxBlessingWeather;
-			if (!weather || pokemon.m.ssbxBlessingWeather === weather) return;
+			if (!weather || !pokemon.hp || pokemon.m.ssbxBlessingWeather === weather) return;
 			pokemon.m.ssbxBlessingWeather = weather;
 			this.add('-activate', pokemon, 'ability: Weather Blessing', '[ssbxmsg] blessing');
 		},
@@ -1409,14 +1403,16 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onStart(pokemon) {
 			if (pokemon.species.id !== 'cosmoem' || pokemon.m.ssbxAstralDone) return;
 			pokemon.m.ssbxAstralEntries = (pokemon.m.ssbxAstralEntries || 0) + 1;
+			pokemon.abilityState.ssbxEntering = true;
+		},
+		// Al acabar la acción (cuando ya han entrado todos o ha terminado el movimiento), con el último clima que haya quedado.
+		onUpdate(pokemon) {
+			if (pokemon.species.id !== 'cosmoem' || pokemon.m.ssbxAstralDone || !pokemon.hp || !pokemon.isActive) return;
+			const entering = pokemon.abilityState.ssbxEntering;
+			delete pokemon.abilityState.ssbxEntering;
 			const forme = astralForme(this, pokemon);
 			if (forme) return astralConvert(this, pokemon, forme);
-			if (pokemon.m.ssbxAstralEntries >= 2) astralConvert(this, pokemon, this.sample(['Solgaleo', 'Lunala']));
-		},
-		onWeatherChange(pokemon) {
-			if (pokemon.species.id !== 'cosmoem' || pokemon.m.ssbxAstralDone || !pokemon.hp || !pokemon.isActive) return;
-			const forme = astralForme(this, pokemon);
-			if (forme) astralConvert(this, pokemon, forme);
+			if (entering && pokemon.m.ssbxAstralEntries >= 2) astralConvert(this, pokemon, this.sample(['Solgaleo', 'Lunala']));
 		},
 		onModifyMovePriority: -5,
 		onModifyMove(move, pokemon) {
@@ -1456,6 +1452,24 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		num: -1046,
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	// El Campo de Vientos (Downburst Surge) también activa Wind Rider, como Tailwind: al ponerse y al entrar con él puesto.
+	windrider: {
+		inherit: true,
+		shortDesc: "+1 Atk si le da un ataque de viento o empieza Tailwind o el Campo de Vientos. Inmune al viento.",
+		desc: "Sube 1 nivel su Ataque al recibir un ataque de viento (es inmune a ellos), al empezar Tailwind en su lado, al " +
+			"ponerse el Campo de Vientos (Downburst Surge) y al entrar con cualquiera de los dos puesto.",
+		onStart(pokemon) {
+			const wind = this.field.isTerrain('downburstterrain') && !pokemon.abilityState.ssbxWindField;
+			if (wind) pokemon.abilityState.ssbxWindField = true;
+			if (wind || pokemon.side.sideConditions['tailwind']) this.boost({ atk: 1 }, pokemon, pokemon);
+		},
+		onTerrainChange(pokemon) {
+			const wind = this.field.isTerrain('downburstterrain');
+			// (Si el campo se pone al entrar a la vez que él, no lo activa otra vez en onStart.)
+			pokemon.abilityState.ssbxWindField = wind;
+			if (wind) this.boost({ atk: 1 }, pokemon, pokemon);
+		},
 	},
 	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Oscuro Fantasma,
 	// de Vientos Volador.

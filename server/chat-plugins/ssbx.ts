@@ -4,10 +4,17 @@
  * /calc enlaza a su calculadora de SSB X y la sala de testeos lleva de presentación todos los sets aprobados.
  * Todo lo que escriben los jugadores (nombres, paste, descripciones) va escapado.
  */
+import { createRequire } from 'module';
 import { Utils } from '../../lib';
-import { ssbxSets } from '../../data/mods/gen9ssbx/sets';
 import { TIER_ORDER } from '../../data/mods/gen9ssbx/validator';
 import type { SSBXSet } from '../../data/mods/gen9ssbx/types';
+
+const requireFresh = createRequire(__filename);
+/**
+ * Los sets se piden cada vez (no al cargar el plugin): /ssbxupdate vacía la caché de módulos, y así /ssb, /vr y la
+ * presentación de la sala enseñan los sets nuevos sin reiniciar.
+ */
+const ssbxSets = (): SSBXSet[] => requireFresh('../../data/mods/gen9ssbx/sets').ssbxSets;
 
 const SPRITES = 'https://play.pokemonshowdown.com/sprites/gen5';
 const e = (s: unknown) => Utils.escapeHTML(String(s ?? ''));
@@ -25,9 +32,9 @@ const tag = (text: string, color: string) => `<span style="${TAG};color:${color}
 function findSets(target: string): SSBXSet[] {
 	const id = toID(target);
 	if (!id) return [];
-	const byName = ssbxSets.filter(s => toID(s.name) === id);
+	const byName = ssbxSets().filter(s => toID(s.name) === id);
 	if (byName.length) return byName;
-	return ssbxSets.filter(s => {
+	return ssbxSets().filter(s => {
 		const species = Dex.species.get(s.species);
 		return toID(s.species) === id || species.id === id || toID(species.baseSpecies) === id;
 	});
@@ -82,7 +89,7 @@ interface VRSet { name: string; species: string; tier: string | null }
 
 /** Los aprobados de este servidor (sets.ts), por si La cocina no responde. Ya vienen en el orden del VR. */
 function localVR(): VRSet[] {
-	return ssbxSets.filter(s => s.approved).map(s => ({ name: s.name, species: s.species, tier: s.tier }));
+	return ssbxSets().filter(s => s.approved).map(s => ({ name: s.name, species: s.species, tier: s.tier }));
 }
 
 let liveVR: { sets: VRSet[], at: number } | null = null;

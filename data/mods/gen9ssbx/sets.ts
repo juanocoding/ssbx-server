@@ -4282,5 +4282,127 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Te Voy a Robar"
+	},
+	{
+		"name": "Animero",
+		"species": "Gallade-Mega",
+		"item": "Ability Shield",
+		"ability": "Raider",
+		"moves": [
+			[
+				"Psychic Fangs"
+			],
+			[
+				"Sacred Sword"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Ice Shard"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Después de golpear al objetivo, elige al azar entre aplicar Anulación a uno de sus movimientos aleatoriamente o aplicar el efecto de Embargo. Esta habilidad toma efecto un máximo de 2 veces en el objetivo hasta que cambie o sea debilitado. 50% de que aplique Embargo y 50% de que aplique Anulación a uno de los 4 movimientos (cada uno con el mismo %), un movimiento anulado sigue siendo rolleable, Embargo sigue siendo rolleable aunque ya se haya aplicado. Los efectos de la habilidad no se extienden ni sobreponen.",
+		"level": 86,
+		"card": {
+			"text": "Animero (Gallade-Mega) (M) @ Ability Shield\nAbility: Raider\nLevel: 86\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Psychic Fangs\n- Sacred Sword\n- U-turn\n- Ice Shard",
+			"approvalNumber": null,
+			"origTypes": [
+				"Psychic",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Raider",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Raider"
+	},
+	{
+		"name": "bastiansito",
+		"species": "Slowbro-Mega",
+		"item": "Assault Vest",
+		"ability": "Teravolt",
+		"moves": [
+			[
+				"Pyro Ball"
+			],
+			[
+				"Liquidation"
+			],
+			[
+				"Ice Spinner"
+			],
+			[
+				"Psychic Fangs"
+			]
+		],
+		"approved": false,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "F",
+		"tier": null,
+		"mode": "stats",
+		"description": "",
+		"baseStats": {
+			"hp": 95,
+			"atk": 130,
+			"def": 75,
+			"spa": 30,
+			"spd": 80,
+			"spe": 180
+		},
+		"card": {
+			"text": "bastiansito (Slowbro-Mega) (F) @ Assault Vest\nAbility: Teravolt\nShiny: Yes\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nAdamant Nature\n- Pyro Ball\n- Liquidation\n- Ice Spinner\n- Psychic Fangs",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water",
+				"Psychic"
+			],
+			"statsLine": "HP 95 / Atk 130 (era SpA) / Def 75 (era Atk) / SpA 30 (era Spe) / SpD 80 / Spe 180 (era Def)",
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
 	}
 ];

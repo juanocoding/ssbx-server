@@ -83,7 +83,7 @@ export class RandomSSBXTeams extends RandomTeams {
 			evs: { ...s.evs },
 			ivs: { ...s.ivs },
 			gender: s.gender,
-			level: 100,
+			level: s.level || 100,
 		};
 	}
 

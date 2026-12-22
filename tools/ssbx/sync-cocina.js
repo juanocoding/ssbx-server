@@ -87,6 +87,7 @@ function convert(s) {
 		mode: s.mode,
 		description: s.description || '',
 	};
+	if (p.level && p.level !== 100) out.level = Math.min(100, Math.max(1, Math.floor(p.level)));
 	if (p.abilities && p.abilities.length > 1) out.abilities = p.abilities.map(rename);
 	if (s.types && s.origTypes && s.types.join('/') !== s.origTypes.join('/')) out.types = s.types;
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {

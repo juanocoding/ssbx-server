@@ -21,7 +21,7 @@ const randomSets = () => { const pool = ssbxSets.slice(); prng.shuffle(pool); re
 const spread = (stats, skip) => Object.entries(stats || {}).filter(([, v]) => v !== skip)
 	.map(([k, v]) => `${v} ${{ hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }[k]}`).join(' / ');
 const paste = sets => sets.map(s => `${s.name} (${s.species}) @ ${s.item}\nAbility: ${s.ability}\n` +
-	(spread(s.evs, 0) ? `EVs: ${spread(s.evs, 0)}\n` : '') + (spread(s.ivs, 31) ? `IVs: ${spread(s.ivs, 31)}\n` : '') +
+	(s.level ? `Level: ${s.level}\n` : '') + (spread(s.evs, 0) ? `EVs: ${spread(s.evs, 0)}\n` : '') + (spread(s.ivs, 31) ? `IVs: ${spread(s.ivs, 31)}\n` : '') +
 	(s.nature ? `${s.nature} Nature\n` : '') + s.moves.map(o => `- ${o[0]}`).join('\n')).join('\n\n');
 const v = TeamValidator.get('gen9ssbx');
 let invalid = 0;
