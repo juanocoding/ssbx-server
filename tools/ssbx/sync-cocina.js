@@ -98,7 +98,7 @@ function convert(s) {
 		text: String(s.text || ''),
 		approvalNumber: s.approvalNumber || null,
 		origTypes: s.origTypes || [],
-		statsLine: s.stats?.line || null,
+		statsLine: s.stats?.line ? s.stats.line.replace(/ \(era [^)]*\)/g, '') : null,
 		custom: custom ? { kind: custom.kind, name: custom.name, line: custom.line || null } : null,
 		customAbilityName: s.customAbility?.name || null,
 		abilityDescription: s.abilityDescription || '',

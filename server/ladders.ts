@@ -8,6 +8,7 @@
  * @license MIT
  */
 
+import { Utils } from '../lib';
 import { LadderStore as RemoteLadderStore } from './ladders-remote';
 import { LadderStore as LocalLadderStore } from './ladders-local';
 
@@ -473,6 +474,7 @@ class Ladder extends LadderStore {
 
 		formatTable.searches.set(newSearch.userid, newSearch);
 		Ladder.updateSearch(user);
+		announceSearch(newSearch, user);
 	}
 
 	/**
@@ -547,6 +549,35 @@ class Ladder extends LadderStore {
 			delayedStart,
 		});
 	}
+}
+
+/** SSB X: aviso en la sala principal de que alguien busca combate en ladder. */
+const ANNOUNCE_ROOM = 'lobby';
+const ANNOUNCE_DELAY = 2 * 1000;
+const ANNOUNCE_COOLDOWN = 2 * 60 * 1000;
+/** userid-formatid → cuándo salió su último aviso. */
+const announced = new Map<string, number>();
+
+/**
+ * Espera un par de segundos por si encuentra rival enseguida o cancela, y no repite el aviso de la misma persona y el
+ * mismo formato en dos minutos (para que buscar y cancelar no llene el chat).
+ */
+function announceSearch(search: BattleReady, user: User) {
+	const { formatid, userid } = search;
+	const key = `${userid}-${formatid}`;
+	setTimeout(() => {
+		if (Ladders.searches.get(formatid)?.searches.get(userid) !== search) return;
+		const now = Date.now();
+		if (now - (announced.get(key) || 0) < ANNOUNCE_COOLDOWN) return;
+		for (const [oldKey, time] of announced) {
+			if (now - time >= ANNOUNCE_COOLDOWN) announced.delete(oldKey);
+		}
+		const room = Rooms.get(ANNOUNCE_ROOM);
+		if (!room || !user.connected || user.locked || user.namelocked) return;
+		announced.set(key, now);
+		room.add(`|html|<div class="infobox">⚔️ <strong class="username">${Utils.escapeHTML(user.name)}</strong> está buscando ` +
+			`combate en ladder: <strong>${Utils.escapeHTML(Dex.formats.get(formatid).name)}</strong></div>`).update();
+	}, ANNOUNCE_DELAY);
 }
 
 function getLadder(formatid: string) {

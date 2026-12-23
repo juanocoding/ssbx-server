@@ -104,7 +104,7 @@ const TERRAINS = {
 		};
 		const hp = [a.hp, b.hp];
 		battle.actions.useMove(moveName, a, { target: b });
-		return { damage: hits[0] || 0, field, hp, species: [a.species.name, b.species.name] };
+		return { damage: hits[0] || 0, second: hits[1] || 0, field, hp, species: [a.species.name, b.species.name] };
 	};
 
 	const [onlyA, onlyB] = process.argv.slice(2).map(X.cid);
@@ -125,6 +125,11 @@ const TERRAINS = {
 				const damage = [result.damage].flat(1);
 				const max = Array.isArray(damage[0]) ? damage[0][damage[0].length - 1] : Array.isArray(result.damage[0]) ? result.damage[0].slice(-1)[0] : damage[damage.length - 1];
 				total++;
+				// Obsidianblade: cada golpe es de un tipo, así que se comprueba también el segundo.
+				if (name === 'Obsidianblade' && sim.damage) {
+					const second = Array.isArray(damage[1]) ? damage[1][damage[1].length - 1] : 0;
+					if (second !== sim.second) different.push(`${A.name}: ${name} (Hielo) → ${B.name} (${B.species}): simulador ${sim.second}, calculadora ${second}`);
+				}
 				if (max !== sim.damage) different.push(`${A.name}: ${name} → ${B.name} (${B.species}, ${B.ability}): simulador ${sim.damage}, calculadora ${max}`);
 			}
 		}

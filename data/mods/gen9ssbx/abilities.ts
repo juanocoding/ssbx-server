@@ -52,6 +52,11 @@ function astralConvert(battle: Battle, pokemon: Pokemon, forme: string) {
 	(species as any).abilities = { 0: pokemon.getAbility().name };
 	pokemon.formeChange(species, battle.dex.abilities.get('astralconversion'), true);
 }
+/** En Busca de la Perfeccion (Moreno): ataques con los que absorbe células y las formas por las que pasa. */
+const CELL_MOVES = ['gigadrain', 'paraboliccharge'];
+const CELL_FORMES = ['Solosis', 'Duosion', 'Reuniclus'];
+/** 0 = Solosis, 1 = Duosion, 2 = Reuniclus; -1 si no es ninguno (no hace nada). */
+const cellStage = (pokemon: Pokemon) => (pokemon.transformed ? -1 : CELL_FORMES.indexOf(pokemon.species.baseSpecies));
 /** Quita la carga de los movimientos de dos turnos (como Power Herb, sin gastar objeto). */
 function skipCharge(battle: Battle, pokemon: Pokemon, target: Pokemon, move: ActiveMove, ability: string) {
 	battle.add('-activate', pokemon, `ability: ${ability}`, '[ssbxmsg] charge');
@@ -456,10 +461,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Justfranco. La Bella es el primer Pokémon de tipo Hada del equipo (en el orden del teambuilder).
 	labellaylabestia: {
-		shortDesc: "Enlazado al 1er Hada del equipo: ambos +1 Vel al entrar; si un rival la debilita, +2 Atk al entrar.",
+		shortDesc: "Enlazado al 1er Hada del equipo: ambos +1 Vel al entrar; si un rival la debilita, +1 Atk al entrar.",
 		desc: "La Bella es el primer Pokémon de tipo Hada del equipo, en el orden del teambuilder. Mientras los dos " +
 			"sigan con vida, ambos ganan +1 de Velocidad cada vez que entran al campo. Si un ataque de un rival " +
-			"debilita a La Bella, este Pokémon gana +2 de Ataque cada vez que entra (y ya no +1 de Velocidad).",
+			"debilita a La Bella, este Pokémon gana +1 de Ataque cada vez que entra (y ya no +1 de Velocidad).",
 		name: "La Bella y la Bestia",
 		// El enlace, el +1 de La Bella y lo de "debilitada por un rival" están en la regla SSB X Sets (rulesets.ts).
 		// "[ssbx] strong": el cliente le pone el aura rosa fuerte, que se queda el resto del combate.
@@ -468,7 +473,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (!bella) return;
 			if (pokemon.m.ssbxBellaKilled) {
 				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbx] strong', '[ssbxmsg] beast');
-				this.boost({ atk: 2 }, pokemon, pokemon, null, true);
+				this.boost({ atk: 1 }, pokemon, pokemon, null, true);
 			} else if (!bella.fainted) {
 				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', '[ssbxmsg] beauty');
 				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
@@ -1384,6 +1389,56 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: {},
 		num: -1044,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Moreno. Solosis → Duosion → Reuniclus, para siempre (como Power Construct: suma los PS de más).
+	enbuscadelaperfeccion: {
+		shortDesc: "Solosis evoluciona al golpear con Giga Drain o Parabolic Charge a rivales distintos (máx. 2).",
+		desc: "Empieza como Solosis. Al golpear a un rival con Giga Drain o Parabolic Charge evoluciona para siempre a " +
+			"Duosion: suma los PS de más (como Power Construct) y gana Magic Guard. Si Duosion golpea a otro rival " +
+			"distinto con uno de esos ataques, evoluciona para siempre a Reuniclus: suma los PS de más, mantiene Magic " +
+			"Guard, cura un 30% más con sus drenajes (Big Root) y tiene STAB (x1.5) en sus ataques de tipo Eléctrico.",
+		name: "En Busca de la Perfeccion",
+		onSourceDamagingHit(damage, target, source, move) {
+			if (!CELL_MOVES.includes(move.id) || target.isAlly(source)) return;
+			const stage = cellStage(source);
+			if (stage !== 0 && stage !== 1) return;
+			const absorbed: Pokemon[] = (source.m.ssbxCells ||= []);
+			// Una absorción por ataque: si Parabolic Charge da a dos rivales a la vez, solo cuenta el primero.
+			if (absorbed.includes(target) || absorbed.length > stage) return;
+			absorbed.push(target);
+		},
+		// Al acabar el ataque (ya con lo que ha curado el drenaje).
+		onAfterMoveSecondarySelf(source, target, move) {
+			const stage = cellStage(source);
+			if (!source.hp || (stage !== 0 && stage !== 1) || (source.m.ssbxCells?.length || 0) <= stage) return;
+			const forme = CELL_FORMES[stage + 1];
+			this.add('-activate', source, 'ability: En Busca de la Perfeccion', `[ssbxmsg] cells${forme.toLowerCase()}`);
+			const species = this.dex.deepClone(this.dex.species.get(forme)) as Species;
+			(species as any).abilities = { 0: source.getAbility().name };
+			source.formeChange(species, this.effect, true);
+		},
+		// Magic Guard
+		onDamage(damage, target, source, effect) {
+			if (cellStage(target) < 1 || effect.effectType === 'Move') return;
+			if (effect.effectType === 'Ability') this.add('-activate', source, 'ability: ' + effect.name);
+			return false;
+		},
+		// Big Root
+		onTryHealPriority: 1,
+		onTryHeal(damage, target, source, effect) {
+			if (cellStage(target) === 2 && ['drain', 'leechseed', 'ingrain', 'aquaring', 'strengthsap'].includes(effect?.id)) {
+				return this.chainModify([5324, 4096]);
+			}
+		},
+		onModifySTAB(stab, source, target, move) {
+			if (move.type !== 'Electric' || cellStage(source) !== 2) return;
+			if (source.terastallized === 'Electric') return 2;
+			if (stab === 1) return 1.5;
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1 },
+		num: -1048,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

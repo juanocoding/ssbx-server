@@ -1,5 +1,6 @@
 import { BattleActions } from '../../../sim/battle-actions';
 import { GAS_ABILITIES } from './abilities';
+import { ssbxDescs } from './descs';
 
 /**
  * Toma Jeito Vagabunda (Luna): Wigglytuff megaevoluciona con la Sablenite como en Mix and Mega. Sigue siendo
@@ -133,6 +134,15 @@ const ssbxWeatherLast: any = {
 };
 
 export const Scripts: ModdedBattleScriptsData = {
+	/** Los customs llevan la descripción de su autor en La cocina, con la nota del servidor si hace falta (descs.ts). */
+	init() {
+		const descs = ssbxDescs();
+		for (const table of [this.data.Moves, this.data.Abilities] as { [id: string]: AnyObject }[]) {
+			for (const id in descs) {
+				if (table[id]?.isNonstandard === 'Custom') table[id] = { ...table[id], desc: descs[id] };
+			}
+		}
+	},
 	gen: 9,
 	inherit: 'gen9',
 	...ssbxWeatherLast,

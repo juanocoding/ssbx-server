@@ -7,6 +7,7 @@
 import { createRequire } from 'module';
 import { Utils } from '../../lib';
 import { TIER_ORDER } from '../../data/mods/gen9ssbx/validator';
+import { SSBX_NOTES } from '../../data/mods/gen9ssbx/descs';
 import type { SSBXSet } from '../../data/mods/gen9ssbx/types';
 
 const requireFresh = createRequire(__filename);
@@ -40,6 +41,28 @@ function findSets(target: string): SSBXSet[] {
 	});
 }
 
+/** La nota del servidor de un custom (descs.ts), si hace algo distinto de lo que explica su autor. */
+function noteHTML(name?: string) {
+	const note = SSBX_NOTES[toID(name)];
+	return note ? `<p style="${P}"><b>En el servidor:</b> ${e(note)}</p>` : '';
+}
+
+const TYPE_NAMES: { [type: string]: string } = { Light: 'Luz' };
+
+/** "Dragon · Físico · 80 BP · 24 PP · 100%" con el tipo, la potencia, los PP y la precisión que tiene en el servidor. */
+function moveLine(s: SSBXSet, line: string) {
+	const move = Dex.mod('gen9ssbx').moves.get(s.customMove || '');
+	if (!move.exists || move.isNonstandard !== 'Custom') return line;
+	const hits = typeof move.multihit === 'number' ? `${move.multihit}x` : '';
+	return line.split(' · ').map((part, i) => {
+		if (!i) return TYPE_NAMES[move.type] || move.type;
+		if (/^\d+ BP$/.test(part) && move.basePower) return `${hits}${move.basePower} BP`;
+		if (/^\d+ PP$/.test(part)) return `${move.pp} PP`;
+		if (/^\d+%$/.test(part) && typeof move.accuracy === 'number') return `${move.accuracy}%`;
+		return part;
+	}).join(' · ');
+}
+
 export function ssbCard(s: SSBXSet) {
 	const c = s.card;
 	const isTypeMode = ['type', 'typecustom', 'typestats'].includes(s.mode);
@@ -62,10 +85,12 @@ export function ssbCard(s: SSBXSet) {
 	if (c?.custom) {
 		const kind = c.custom.kind === 'move' ? 'Movimiento' : 'Habilidad';
 		info.push(`<p style="${P}"><b>${kind} custom "${e(c.custom.name)}":</b> ${e(s.description)}</p>`);
-		if (c.custom.line) info.push(`<p style="${P}"><b>Datos:</b> ${e(c.custom.line)}</p>`);
+		if (c.custom.line) info.push(`<p style="${P}"><b>Datos:</b> ${e(moveLine(s, c.custom.line))}</p>`);
+		info.push(noteHTML(s.customMove || s.customAbility));
 	}
 	if (c?.customAbilityName) {
 		info.push(`<p style="${P}"><b>Habilidad custom "${e(c.customAbilityName)}":</b> ${e(c.abilityDescription)}</p>`);
+		info.push(noteHTML(s.customAbility));
 	}
 
 	const sprite = Dex.species.get(s.species).spriteid || toID(s.species);

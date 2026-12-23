@@ -294,6 +294,84 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// #Grillo»
+	laverdad: {
+		num: -2040,
+		accuracy: 100,
+		basePower: 100,
+		category: "Special",
+		name: "La Verdad",
+		shortDesc: "Antes de atacar, el usuario pasa a ser de tipo Luz. Si golpea, cura los estados de su equipo.",
+		desc: "Movimiento de tipo Luz. Antes de atacar, el usuario se convierte en tipo Luz (hasta que sale del campo). Si " +
+			"golpea, cura los problemas de estado de todo su equipo. El tipo Luz es supereficaz (x2) contra Siniestro y " +
+			"Lucha y neutro contra los demás; resiste x4 Siniestro y Lucha, resiste x2 Fuego, es débil x2 a Veneno y es " +
+			"inmune a la parálisis.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		// La línea del movimiento va sin animación: primero recibe las luces y cambia de tipo, y luego lanza la V.
+		onTryMove(source, target, move) {
+			if (source.getTypes().join() === 'Light' || !source.setType('Light')) return;
+			this.attrLastMove('[still]');
+			this.add('-activate', source, 'move: La Verdad', '[ssbxmsg] truth');
+			this.add('-start', source, 'typechange', 'Light', '[from] move: La Verdad');
+			this.addMove('-anim', source, move.name, target);
+		},
+		self: {
+			onHit(pokemon, source, move) {
+				let cured = false;
+				for (const ally of source.side.pokemon) {
+					if (ally !== source && ally.volatiles['substitute'] && !move.infiltrates) continue;
+					if (ally.cureStatus()) cured = true;
+				}
+				if (cured) this.add('-activate', source, 'move: La Verdad', '[ssbxmsg] truthcure');
+			},
+		},
+		target: "normal",
+		type: "Light",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+
+	// KiRU
+	obsidianblade: {
+		num: -2041,
+		accuracy: 95,
+		basePower: 50,
+		// Se calcula antes que la eficacia y el STAB, así que el tipo de cada golpe cuenta para todo.
+		basePowerCallback(pokemon, target, move) {
+			if (move.type === 'Fire' || move.type === 'Ice') move.type = move.hit === 2 ? 'Ice' : 'Fire';
+			return move.basePower;
+		},
+		category: "Physical",
+		name: "Obsidianblade",
+		shortDesc: "Pega 2 veces: Fuego (10% de quemar) y Hielo (10% de congelar). Descongela al rival.",
+		desc: "Pega dos veces, con 50 de potencia cada golpe: el primero es de tipo Fuego (10% de quemar) y el segundo de " +
+			"tipo Hielo (10% de congelar). Si el primero quema, el segundo ya no puede congelar. Si el objetivo estaba " +
+			"congelado, lo descongela. Para las inmunidades (Flash Fire...) cuenta como un ataque de tipo Fuego.",
+		pp: 8,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, slicing: 1, metronome: 1 },
+		multihit: 2,
+		thawsTarget: true,
+		onTryHit(target, source, move) {
+			if (target.status === 'frz') (move as any).ssbxThawed = true;
+		},
+		secondary: {
+			chance: 10,
+			onHit(target, source, move) {
+				if (move.hit !== 2) target.trySetStatus('brn', source, move);
+				else if (!(move as any).ssbxThawed) target.trySetStatus('frz', source, move);
+			},
+		},
+		target: "normal",
+		type: "Fire",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+
 	// ROSADITO
 	dragonbreak: {
 		num: -2004,
@@ -467,7 +545,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	mayonakahearttune: {
 		num: -2034,
 		accuracy: 100,
-		basePower: 95,
+		basePower: 80,
 		category: "Special",
 		name: "Mayonaka Heart Tune",
 		shortDesc: "Neutro contra Fantasma y Acero. Cura 50% del daño. Campo al azar. No se puede usar 2 turnos seguidos.",
