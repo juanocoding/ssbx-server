@@ -3854,7 +3854,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Ataque de Sonido de 95BP con daño neutral contra Ghost y Steel  , cura un 50% del daño infligido e invoca un campo aleatorio de los 4 originales (Hierba , Eléctrico , Psíquico y Niebla). El usuario no podrá usar este movimiento al turno siguiente, a menos que el movimiento falle ( nerfeo del Giganton Hammer).",
+		"description": "Ataque de Sonido de 80BP con daño neutral contra Ghost y Steel  , cura un 50% del daño infligido e invoca un campo aleatorio de los 4 originales (Hierba , Eléctrico , Psíquico y Niebla). El usuario no podrá usar este movimiento al turno siguiente, a menos que el movimiento falle ( nerfeo del Giganton Hammer).",
 		"card": {
 			"text": "Wamr (Meloetta) @ Assault Vest\nAbility: Mimicry\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Mayonaka Heart Tune\n- Terrain Pulse\n- Volt Switch\n- Psychic Noise",
 			"approvalNumber": 65,
@@ -3866,7 +3866,7 @@ export const ssbxSets: SSBXSet[] = [
 			"custom": {
 				"kind": "move",
 				"name": "Mayonaka Heart Tune",
-				"line": "Normal · Especial · 95 BP · 16 PP · 100% · Sonido"
+				"line": "Normal · Especial · 80 BP · 16 PP · 100% · Sonido"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""

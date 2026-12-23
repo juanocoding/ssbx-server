@@ -62,7 +62,7 @@ export const SSBX_NOTES: { [id: string]: string } = {
 	thesis: "A la tercera vez recupera todos los PP. El 25% (de los PS que le queden) se lo quita solo al rival golpeado.",
 	doblevoto: "Sale uno de los dos al azar: el pantano, en el campo rival (Velocidad a un cuarto), o el arcoíris, en el " +
 		"tuyo (doble de probabilidad de efectos secundarios).",
-	mayonakahearttune: "Tiene 80 de potencia. El campo puede ser también el Eclipse, el Oscuro o el de Vientos.",
+	mayonakahearttune: "El campo puede ser también el Eclipse, el Oscuro o el de Vientos.",
 	perlanegra: "Una subida de +2 pasa a -2; las stats que ya estaban bajadas no cambian.",
 	poooin: "El x1.5 es contra un rival que ha entrado al campo este mismo turno.",
 	furioso: "Los otros movimientos cuentan desde que entró al campo.",
