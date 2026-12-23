@@ -1,7 +1,7 @@
 // Movimientos custom de SSB X. Uno por set, con el nombre del dueño encima.
 // Tipo, categoría, potencia, PP, precisión y flags salen del formulario de La cocina (los PP ya son los finales).
 import { Moves as BaseMoves } from '../../moves';
-import { ssbxDirectHeal } from './conditions';
+import { ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
@@ -1698,7 +1698,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
 			...(BaseMoves.wish.condition as any),
 			onEnd(target: Pokemon) {
-				if (target && !target.fainted) {
+				if (target && !target.fainted && !ssbxRefusesHeal(this, target, this.effectState.source)) {
 					const damage = this.heal(this.effectState.hp, target, target);
 					if (damage) {
 						this.add('-heal', target, target.getHealth, '[from] move: Wish', '[wisher] ' + this.effectState.source.name);
@@ -1708,11 +1708,28 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 		},
 	},
+	healpulse: {
+		inherit: true,
+		onHit(target, source, move) {
+			// Made In Heaven: ya sale su propio aviso, sin el de "PS al máximo".
+			if (target.hp < target.maxhp && ssbxRefusesHeal(this, target, source, move)) return this.NOT_FAIL;
+			return (BaseMoves.healpulse as any).onHit.call(this, target, source, move);
+		},
+	},
+	floralhealing: {
+		inherit: true,
+		onHit(target, source, move) {
+			// Made In Heaven: ya sale su propio aviso, sin el de "PS al máximo".
+			if (target.hp < target.maxhp && ssbxRefusesHeal(this, target, source, move)) return this.NOT_FAIL;
+			return (BaseMoves.floralhealing as any).onHit.call(this, target, source, move);
+		},
+	},
 	healingwish: {
 		inherit: true,
 		condition: {
 			...(BaseMoves.healingwish.condition as any),
 			onSwap(target: Pokemon) {
+				if (ssbxRefusesHeal(this, target, this.effectState.source)) return;
 				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
 					ssbxDirectHeal(this, target, target.maxhp);
 					target.clearStatus();
@@ -1729,6 +1746,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
 			...(BaseMoves.lunardance.condition as any),
 			onSwap(target: Pokemon) {
+				if (ssbxRefusesHeal(this, target, this.effectState.source)) return;
 				if (
 					!target.fainted && (
 						target.hp < target.maxhp ||

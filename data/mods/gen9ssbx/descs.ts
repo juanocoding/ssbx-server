@@ -38,6 +38,7 @@ export const SSBX_NOTES: { [id: string]: string } = {
 	snowball: "Los PS también suben. El máximo son 4 veces (+40) en todo el combate.",
 	downburstsurge: "Dura 5 turnos (8 con Terrain Extender) y afecta también a los que no tocan el suelo.",
 	tarjetaroja: "Entra otro Pokémon rival al azar, como con Roar. No funciona contra Ingrain, Suction Cups o Guard Dog.",
+	madeinheaven: "Leftovers y lo que drena sí le curan. Healing Wish y Lunar Dance se guardan para el siguiente aliado que entre.",
 	valardohaeris: "Solo al debilitarse, no al cambiar. Los PS no cuentan como estadística más alta.",
 	tevoyarobar: "Vale para todos sus ataques mientras el rival esté a la mitad de sus PS o menos, no solo para el siguiente.",
 	enbuscadelaperfeccion: "Cada ataque cuenta como una sola absorción. El tema de Cell no está puesto.",

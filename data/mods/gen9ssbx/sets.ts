@@ -101,7 +101,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "Made In Heaven: Al entrar al campo se activa el movimiento Tailwind (con la duración de siempre) + otorga Levitate al usuario",
+		"description": "Made In Heaven: Al entrar al campo se activa el movimiento Tailwind (con la duración de siempre) + otorga Levitate al usuario\nSu soberbia le impide recibir curación de otros aliados.",
 		"card": {
 			"text": "RalseiDarkPrince (Arceus) @ Leftovers\nAbility: Made In Heaven\nTera Type: Normal\nEVs: 248 HP / 252 SpD / 8 Spe\nCalm Nature\n- Judgment\n- Instruct\n- Earth Power\n- Teleport",
 			"approvalNumber": 8,

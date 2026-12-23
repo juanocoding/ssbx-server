@@ -402,13 +402,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// RalseiDarkPrince
 	madeinheaven: {
-		shortDesc: "Al entrar pone Tailwind. Además tiene Levitate.",
+		shortDesc: "Al entrar pone Tailwind. Además tiene Levitate. Otros Pokémon no le pueden curar PS.",
 		name: "Made In Heaven",
 		onStart(pokemon) {
 			this.add('-activate', pokemon, 'ability: Made In Heaven');
 			pokemon.side.addSideCondition('tailwind', pokemon, this.effect);
 		},
-		// La parte de Levitate está en scripts.ts (isGrounded).
+		// La parte de Levitate está en scripts.ts (isGrounded) y la de no aceptar curas, en conditions.ts (ssbxRefusesHeal).
 		flags: { breakable: 1 },
 		num: -1010,
 		gen: 9,

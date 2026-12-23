@@ -33,6 +33,19 @@ function darkForceInverts(battle: Battle, target: Pokemon, source: Pokemon | nul
 	if (target === source) return true;
 	return !!(target.volatiles[effect.id] || target.side.sideConditions[effect.id]);
 }
+/** Curaciones de otro Pokémon que no son un regalo: lo que el propio usuario le absorbe a otro. */
+const ABSORB_HEALS = ['drain', 'leechseed', 'strengthsap'];
+/**
+ * Made In Heaven (Arceus, RalseiDarkPrince): su soberbia le impide que otro Pokémon le cure PS (Wish, Healing Wish, Lunar
+ * Dance, Heal Pulse, Life Dew, Pollen Puff, Hospitality, Valar Dohaeris...). Es de Arceus, así que da igual que le quiten
+ * o anulen la habilidad. Lo que se cura él solo (Leftovers, drenar) sigue igual. Devuelve true si la rechaza.
+ */
+export function ssbxRefusesHeal(battle: Battle, target: Pokemon, source: Pokemon | null, effect?: Effect | null) {
+	if (target.baseAbility !== 'madeinheaven' || !source || source === target) return false;
+	if (effect && (ABSORB_HEALS.includes(effect.id) || !['Move', 'Ability'].includes(effect.effectType))) return false;
+	if (target.hp && target.hp < target.maxhp) battle.add('-activate', target, 'ability: Made In Heaven', '[ssbxmsg] pride');
+	return true;
+}
 /**
  * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con el Campo Oscuro
  * hacen daño, la mitad de lo que habrían curado. Devuelve lo curado (0 si no ha curado).
@@ -455,7 +468,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			const source = this.effectState.source as Pokemon;
 			target.side.removeSlotCondition(target, 'ssbxvalar');
 			this.add('-activate', target, 'move: Valar Dohaeris', '[ssbxmsg] valar', `[of] ${source}`);
-			const healed = ssbxDirectHeal(this, target, target.maxhp / 4);
+			const healed = !ssbxRefusesHeal(this, target, source) && ssbxDirectHeal(this, target, target.maxhp / 4);
 			if (healed) this.add('-heal', target, target.getHealth, '[silent]');
 			target.cureStatus();
 			this.boost({ [target.getBestStat(true, true)]: 1 }, target, target, this.effect);

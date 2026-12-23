@@ -1,3 +1,4 @@
+import { ssbxRefusesHeal } from './conditions';
 import { ssbxSets } from './sets';
 import type { SSBXSet } from './types';
 import type { Species } from '../../../sim/dex-species';
@@ -77,6 +78,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		// Tipo Luz: resiste x4 a Siniestro y a Lucha (la tabla de tipos solo llega a x2 por tipo).
 		onEffectiveness(typeMod, target, type, move) {
 			if (type === 'Light' && (move.type === 'Dark' || move.type === 'Fighting') && typeMod === -1) return -2;
+		},
+		// Made In Heaven (RalseiDarkPrince): Arceus no acepta que otro Pokémon le cure. Va antes que el Campo Oscuro.
+		onTryHealPriority: 2,
+		onTryHeal(damage, target, source, effect) {
+			if (ssbxRefusesHeal(this, target, source, effect)) return null;
 		},
 		onFaint(target, source, effect) {
 			const bestia: Pokemon | undefined = target.m.ssbxBestia;
