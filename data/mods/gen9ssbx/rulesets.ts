@@ -98,6 +98,12 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
 			}
 			if (pokemon.terastallized) return;
+			// La Verdad (#Grillo»): solo por tener el movimiento, recibe las luces y pasa a tipo Luz al entrar.
+			if (pokemon.hasMove('laverdad') && pokemon.setType('Light')) {
+				this.add('-activate', pokemon, 'move: La Verdad', '[ssbxmsg] truth');
+				this.add('-start', pokemon, 'typechange', 'Light', '[from] move: La Verdad');
+				return;
+			}
 			// Tipos cambiados en combate que se mantienen al cambiar (DRAGON BREAK).
 			if (pokemon.m.ssbxTypes && pokemon.setType(pokemon.m.ssbxTypes)) {
 				this.add('-start', pokemon, 'typechange', pokemon.getTypes(true).join('/'), '[silent]');

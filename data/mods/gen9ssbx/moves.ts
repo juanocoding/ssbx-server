@@ -301,8 +301,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 100,
 		category: "Special",
 		name: "La Verdad",
-		shortDesc: "Antes de atacar, el usuario pasa a ser de tipo Luz. Si golpea, cura los estados de su equipo.",
-		desc: "Movimiento de tipo Luz. Antes de atacar, el usuario se convierte en tipo Luz (hasta que sale del campo). Si " +
+		shortDesc: "Quien lo tiene pasa a ser de tipo Luz al entrar al campo. Si golpea, cura los estados de su equipo.",
+		desc: "Movimiento de tipo Luz. Solo por tenerlo, el Pokémon se convierte en tipo Luz al entrar al campo. Si " +
 			"golpea, cura los problemas de estado de todo su equipo. El tipo Luz es supereficaz (x2) contra Siniestro y " +
 			"Lucha y neutro contra los demás; resiste x4 Siniestro y Lucha, resiste x2 Fuego, es débil x2 a Veneno y es " +
 			"inmune a la parálisis.",
@@ -310,14 +310,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
-		// La línea del movimiento va sin animación: primero recibe las luces y cambia de tipo, y luego lanza la V.
-		onTryMove(source, target, move) {
-			if (source.getTypes().join() === 'Light' || !source.setType('Light')) return;
-			this.attrLastMove('[still]');
-			this.add('-activate', source, 'move: La Verdad', '[ssbxmsg] truth');
-			this.add('-start', source, 'typechange', 'Light', '[from] move: La Verdad');
-			this.addMove('-anim', source, move.name, target);
-		},
+		// El cambio a tipo Luz es al entrar al campo, solo por tener el movimiento: onSwitchIn de rulesets.ts.
 		self: {
 			onHit(pokemon, source, move) {
 				let cured = false;

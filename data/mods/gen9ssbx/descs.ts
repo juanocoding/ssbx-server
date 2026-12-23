@@ -67,7 +67,7 @@ export const SSBX_NOTES: { [id: string]: string } = {
 	perlanegra: "Una subida de +2 pasa a -2; las stats que ya estaban bajadas no cambian.",
 	poooin: "El x1.5 es contra un rival que ha entrado al campo este mismo turno.",
 	furioso: "Los otros movimientos cuentan desde que entró al campo.",
-	laverdad: "El tipo Luz dura hasta que sale del campo.",
+	laverdad: "Se vuelve de tipo Luz al entrar al campo, sin tener que usarlo. La cura del equipo sí es al golpear con él.",
 	obsidianblade: "Tiene 8 PP. Si el primer golpe quema, el segundo no puede congelar. Descongela a un rival congelado. " +
 		"Para las inmunidades (Flash Fire...) cuenta como un ataque de tipo Fuego.",
 };
