@@ -2,7 +2,7 @@ import { TypeChart as BaseTypeChart } from '../../typechart';
 
 /**
  * SSB X: el tipo Luz ("Light"), de La Verdad (#Grillo»). Ataca x2 a Siniestro y a Lucha y neutro a los demás. Recibe:
- * Siniestro y Lucha x1/4 (aquí x1/2; el resto, en la regla SSB X Sets), Fuego x1/2 y Veneno x2. No se paraliza.
+ * Siniestro y Lucha x1/4 (aquí x1/2; el resto, en la regla SSB X Sets), Fuego x1/2, y Veneno y Psíquico x2. No se paraliza.
  */
 export const TypeChart: import('../../../sim/dex-data').ModdedTypeDataTable = {
 	light: {
@@ -24,7 +24,7 @@ export const TypeChart: import('../../../sim/dex-data').ModdedTypeDataTable = {
 			Light: 0,
 			Normal: 0,
 			Poison: 1,
-			Psychic: 0,
+			Psychic: 1,
 			Rock: 0,
 			Steel: 0,
 			Stellar: 0,

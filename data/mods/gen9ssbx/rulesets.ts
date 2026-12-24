@@ -60,7 +60,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		// La Bella y la Bestia (Justfranco): La Bella es el primer Pokémon de tipo Hada del equipo (orden del teambuilder).
 		onBegin() {
 			for (const side of this.sides) {
-				// La Verdad (#Grillo»): Iron Valiant se vuelve shiny al pasar a tipo Luz, así que no empieza siéndolo.
+				// La Verdad (#Grillo»): Iron Valiant se vuelve shiny con las luces de su movimiento, así que no empieza siéndolo.
 				for (const pokemon of side.pokemon) {
 					if (!pokemon.set.shiny || !pokemon.baseMoves.includes('laverdad' as ID)) continue;
 					pokemon.set.shiny = false;
@@ -98,12 +98,6 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
 			}
 			if (pokemon.terastallized) return;
-			// La Verdad (#Grillo»): solo por tener el movimiento, recibe las luces y pasa a tipo Luz al entrar.
-			if (pokemon.hasMove('laverdad') && pokemon.setType('Light')) {
-				this.add('-activate', pokemon, 'move: La Verdad', '[ssbxmsg] truth');
-				this.add('-start', pokemon, 'typechange', 'Light', '[from] move: La Verdad');
-				return;
-			}
 			// Tipos cambiados en combate que se mantienen al cambiar (DRAGON BREAK).
 			if (pokemon.m.ssbxTypes && pokemon.setType(pokemon.m.ssbxTypes)) {
 				this.add('-start', pokemon, 'typechange', pokemon.getTypes(true).join('/'), '[silent]');

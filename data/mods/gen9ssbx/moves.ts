@@ -51,6 +51,19 @@ function steamClean(battle: Battle, target: Pokemon, source: Pokemon, move: Acti
 	if (target.side !== source.side) removeSideConditions(battle, target.side, ['reflect', 'lightscreen', 'auroraveil'], ...from);
 }
 
+/** Drive Check (Flowey): cada tirada tiene un 10% de cada efecto y un 60% de que no salga nada. */
+const DRIVE_TRIGGERS = ['critical', 'draw', 'heal', 'stand'];
+/** Hace las dos tiradas y las enseña (la carta). Un efecto repetido solo cuenta una vez. */
+function driveCheck(battle: Battle, pokemon: Pokemon) {
+	const rolls = [0, 1].map(() => DRIVE_TRIGGERS[battle.random(10)] || 'none');
+	const triggers = rolls.filter((roll, i) => roll !== 'none' && rolls.indexOf(roll) === i);
+	// (En dos líneas: el resultado se escribe cuando la carta ha terminado de girar.)
+	const texts = triggers.length ? triggers.map(t => `drive${t}`) : ['drivenone'];
+	battle.add('-activate', pokemon, 'move: Drive Check', '[ssbxmsg] drivecheck', `[ssbxroll] ${rolls.join(',')}`);
+	battle.add('-activate', pokemon, 'move: Drive Check', `[ssbxmsg] ${texts.join(',')}`);
+	return triggers;
+}
+
 /** Movimientos de dos turnos: cargan, obligan a recargar o a repetirlos (Outrage, Rollout, Uproar, Bide...). */
 function ssbxMultiTurn(move: Move) {
 	return !!(move.flags['charge'] || move.flags['recharge'] || move.self?.volatileStatus === 'lockedmove' ||
@@ -298,19 +311,18 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	laverdad: {
 		num: -2040,
 		accuracy: 100,
-		basePower: 100,
+		basePower: 85,
 		category: "Special",
 		name: "La Verdad",
-		shortDesc: "Quien lo tiene pasa a ser de tipo Luz al entrar al campo. Si golpea, cura los estados de su equipo.",
-		desc: "Movimiento de tipo Luz. Solo por tenerlo, el Pokémon se convierte en tipo Luz al entrar al campo. Si " +
-			"golpea, cura los problemas de estado de todo su equipo. El tipo Luz es supereficaz (x2) contra Siniestro y " +
-			"Lucha y neutro contra los demás; resiste x4 Siniestro y Lucha, resiste x2 Fuego, es débil x2 a Veneno y es " +
-			"inmune a la parálisis.",
+		shortDesc: "Tipo Luz. Si golpea, cura los estados de su equipo.",
+		desc: "Movimiento de tipo Luz. Si golpea, cura los problemas de estado de todo su equipo. El tipo Luz es " +
+			"supereficaz (x2) contra Siniestro y Lucha y neutro contra los demás; resiste x4 Siniestro y Lucha, resiste x2 " +
+			"Fuego, es débil x2 a Veneno y a Psíquico y es inmune a la parálisis.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
-		// El cambio a tipo Luz es al entrar al campo, solo por tener el movimiento: onSwitchIn de rulesets.ts.
+		// Iron Valiant es de tipo Luz desde el principio: los tipos de su set (sync-cocina.js).
 		self: {
 			onHit(pokemon, source, move) {
 				let cured = false;
@@ -361,6 +373,92 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Fire",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+
+	// Flowey
+	drivecheck: {
+		num: -2042,
+		accuracy: 100,
+		basePower: 75,
+		category: "Special",
+		name: "Drive Check",
+		shortDesc: "Tira 2 veces: 10% x2 de daño, 10% +1 a una stat, 10% cura el 50%, 10% +3 prioridad el turno siguiente.",
+		desc: "Antes de atacar tira dos veces. En cada tirada: 10% Critical Trigger (hace el doble de daño), 10% Draw Trigger " +
+			"(+1 a una característica al azar), 10% Heal Trigger (cura el 50% del daño), 10% Stand Trigger (su movimiento del " +
+			"turno siguiente tiene prioridad +3) y 60% nada. Pueden salir dos distintos; si se repite, cuenta una vez. Si el " +
+			"rival se va a ir del campo, tira antes: con Critical Trigger golpea al que se va; si no, al que entre.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		beforeTurnCallback(pokemon) {
+			pokemon.addVolatile('drivecheck');
+		},
+		onModifyMove(move, pokemon) {
+			// Si ya ha tirado porque el rival se iba, valen esas tiradas.
+			pokemon.addVolatile('drivecheck');
+			const state = pokemon.volatiles['drivecheck'];
+			const triggers: string[] = state.triggers || driveCheck(this, pokemon);
+			state.triggers = null;
+			(move as any).ssbxTriggers = triggers;
+			if (triggers.includes('heal')) move.drain = [1, 2];
+			if (triggers.includes('stand')) pokemon.addVolatile('ssbxstandtrigger');
+			if (triggers.includes('draw')) {
+				const stats = (['atk', 'def', 'spa', 'spd', 'spe'] as const).filter(stat => pokemon.boosts[stat] < 6);
+				if (stats.length) this.boost({ [this.sample(stats)]: 1 }, pokemon, pokemon, move);
+			}
+		},
+		condition: {
+			duration: 1,
+			onFoeBeforeSwitchOut(pokemon) {
+				const source: Pokemon = this.effectState.target;
+				const action = this.queue.willMove(source);
+				if (!action || action.move.id !== 'drivecheck' || !source.hp || !source.isAdjacent(pokemon)) return;
+				if (['slp', 'frz'].includes(source.status) || this.effectState.triggers) return;
+				const encored = source.volatiles['encore']?.move;
+				if (encored && encored !== 'drivecheck') return;
+				// En dobles, solo si iba a por el que se va.
+				if (this.gameType !== 'singles' && source.getAtLoc(action.targetLoc) !== pokemon) return;
+				this.effectState.triggers = driveCheck(this, source);
+				if (!this.effectState.triggers.includes('critical')) return;
+				this.queue.cancelMove(source);
+				pokemon.pursuitActivated = true;
+				pokemon.removeVolatile('destinybond');
+				this.actions.runMove('drivecheck', source, source.getLocOf(pokemon));
+			},
+			onModifyDamage(damage, source, target, move) {
+				if ((move as any).ssbxTriggers?.includes('critical')) return this.chainModify(2);
+			},
+		},
+		target: "normal",
+		type: "Fighting",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Gian
+	vipersting: {
+		num: -2043,
+		accuracy: 100,
+		basePower: 70,
+		category: "Special",
+		name: "Viper Sting",
+		shortDesc: "100% de bajar la Def. Esp. del rival en 1 y de dejarlo con Heal Block 2 turnos.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		secondary: {
+			chance: 100,
+			boosts: { spd: -1 },
+			onHit(target, source, move) {
+				// (Como con Psychic Noise: el turno en que golpea ya cuenta.)
+				if (target.addVolatile('healblock', source, move)) target.volatiles['healblock'].duration = 2;
+			},
+		},
+		target: "normal",
+		type: "Water",
 		gen: 9,
 		isNonstandard: "Custom",
 	},

@@ -1,6 +1,9 @@
 export const Aliases: import('../sim/dex').AliasesTable = {
 	// SSB X: nombre de La cocina sin tilde (el id con tilde es lamaldicindeahmedadil)
 	lamaldiciondeahmedadil: "La maldición de ahmed adil",
+	// SSB X: los que estuvieron con tilde en La cocina (sets ya copiados)
+	vaporizacin: "Vaporizacion",
+	antihroe: "Antiheroe",
 	// formats
 	randbats: "[Gen 9] Random Battle",
 	randbat: "[Gen 9] Random Battle",

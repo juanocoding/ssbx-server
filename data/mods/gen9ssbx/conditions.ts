@@ -485,6 +485,18 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(damage, pokemon, source, this.dex.getActiveMove('transfixin'));
 		},
 	},
+	// Drive Check (Flowey) - Stand Trigger: el movimiento del turno siguiente tiene prioridad +3.
+	ssbxstandtrigger: {
+		name: "SSBX Stand Trigger",
+		noCopy: true,
+		duration: 2,
+		onRestart() {
+			this.effectState.duration = 2;
+		},
+		onModifyPriority(priority) {
+			return priority + 3;
+		},
+	},
 	// Raider (Animero): cuántas veces ha actuado ya sobre este Pokémon (máximo 2). Se pierde al cambiar.
 	ssbxraider: {
 		name: "SSBX Raider",

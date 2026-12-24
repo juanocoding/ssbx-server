@@ -4286,6 +4286,64 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Valar Dohaeris"
 	},
 	{
+		"name": "Moreno",
+		"species": "Solosis",
+		"item": "Eviolite",
+		"ability": "En Busca de la Perfeccion",
+		"moves": [
+			[
+				"Parabolic Charge"
+			],
+			[
+				"Psyshock"
+			],
+			[
+				"Giga Drain"
+			],
+			[
+				"Calm Mind"
+			]
+		],
+		"approved": true,
+		"nature": "Bold",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 168,
+			"spa": 92,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "En busca de la perfección: Comienza el combate como Solosis (Forma Imperfecta, sin efecto pasivo). Cada vez que golpea a un Pokémon rival distinto con un movimiento de drenaje (Parabolic Charge o Giga Drain), lo \"absorbe\" permanentemente durante el resto del combate (máximo 2 absorciones):\n​1. 1.ª Absorción — Forma Semi-Perfecta: Solosis evoluciona permanentemente a Duosion (sumando la diferencia de PS máximos a sus PS actuales y máximos, +40 PS estilo Power Construct) y desbloquea Magic Guard (regeneración celular: inmune a hazards, Infestation, veneno, quemaduras y Leech Seed).\n​2. 2.ª Absorción — Forma Perfecta: Duosion evoluciona permanentemente a Reuniclus (+90 PS actuales y máximos estilo Power Construct), mantiene Magic Guard y desbloquea su aura bioeléctrica: bono x1.5 a movimientos Eléctricos (estilo Steelworker) y +30% de curación adicional en sus movimientos de drenaje (efecto Big Root).\nAl ser perfecto:  \"Contemplen al ser perfecto\"  (tema de cell perfecto suena)",
+		"card": {
+			"text": "Moreno (Solosis) @ Eviolite\nAbility: En Busca de la Perfeccion\nEVs: 248 HP / 168 Def / 92 SpA\nBold Nature\nIVs: 0 Atk\n- Parabolic Charge\n- Psyshock\n- Giga Drain\n- Calm Mind",
+			"approvalNumber": 74,
+			"origTypes": [
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "En Busca de la Perfeccion",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "En Busca de la Perfeccion"
+	},
+	{
 		"name": "Ezpark",
 		"species": "Snivy",
 		"item": "Eviolite",
@@ -4525,123 +4583,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Schizophrenic Paranoia"
 	},
 	{
-		"name": "Moreno",
-		"species": "Solosis",
-		"item": "Eviolite",
-		"ability": "En Busca de la Perfeccion",
-		"moves": [
-			[
-				"Parabolic Charge"
-			],
-			[
-				"Psyshock"
-			],
-			[
-				"Giga Drain"
-			],
-			[
-				"Calm Mind"
-			]
-		],
-		"approved": false,
-		"nature": "Bold",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 168,
-			"spa": 92,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "En busca de la perfección: Comienza el combate como Solosis (Forma Imperfecta, sin efecto pasivo). Cada vez que golpea a un Pokémon rival distinto con un movimiento de drenaje (Parabolic Charge o Giga Drain), lo \"absorbe\" permanentemente durante el resto del combate (máximo 2 absorciones):\n​1. 1.ª Absorción — Forma Semi-Perfecta: Solosis evoluciona permanentemente a Duosion (sumando la diferencia de PS máximos a sus PS actuales y máximos, +40 PS estilo Power Construct) y desbloquea Magic Guard (regeneración celular: inmune a hazards, Infestation, veneno, quemaduras y Leech Seed).\n​2. 2.ª Absorción — Forma Perfecta: Duosion evoluciona permanentemente a Reuniclus (+90 PS actuales y máximos estilo Power Construct), mantiene Magic Guard y desbloquea su aura bioeléctrica: bono x1.5 a movimientos Eléctricos (estilo Steelworker) y +30% de curación adicional en sus movimientos de drenaje (efecto Big Root).\nAl ser perfecto:  \"Contemplen al ser perfecto\"  (tema de cell perfecto suena)",
-		"card": {
-			"text": "Moreno (Solosis) @ Eviolite\nAbility: En Busca de la Perfeccion\nEVs: 248 HP / 168 Def / 92 SpA\nBold Nature\nIVs: 0 Atk\n- Parabolic Charge\n- Psyshock\n- Giga Drain\n- Calm Mind",
-			"approvalNumber": null,
-			"origTypes": [
-				"Psychic"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "En Busca de la Perfeccion",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "En Busca de la Perfeccion"
-	},
-	{
-		"name": "#Grillo»",
-		"species": "Iron Valiant",
-		"item": "Leftovers",
-		"ability": "Shadow Shield",
-		"moves": [
-			[
-				"La Verdad"
-			],
-			[
-				"Sacred Fire"
-			],
-			[
-				"Healing Wish"
-			],
-			[
-				"Protect"
-			]
-		],
-		"approved": false,
-		"nature": "Naive",
-		"evs": {
-			"hp": 0,
-			"atk": 4,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "El Pokémon **portador** de la verdad se convierte en tipo Luz. Cura estados alterados del equipo. Es de tipo Luz.\n\nTipo Luz: resistencia x4 a Lucha y Siniestro. Resistencia x2 a Fuego. Debilidad x2 a Veneno. Inmune a parálisis.\n\nSúper efectivo contra Siniestro y Lucha. Neutro contra todos los otros tipos.",
-		"card": {
-			"text": "#Grillo» (Iron Valiant) @ Leftovers\nAbility: Shadow Shield\nShiny: Yes\nEVs: 4 Atk / 252 SpA / 252 Spe\nNaive Nature\n- La Verdad\n- Sacred Fire\n- Healing Wish\n- Protect",
-			"approvalNumber": null,
-			"origTypes": [
-				"Fairy",
-				"Fighting"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "La Verdad",
-				"line": "Fairy · Especial · 100 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "La Verdad"
-	},
-	{
 		"name": "KiRU",
 		"species": "Ceruledge",
 		"item": "Air Balloon",
@@ -4699,5 +4640,185 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Obsidianblade"
+	},
+	{
+		"name": "Flowey",
+		"species": "Camerupt-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Magic Bounce",
+		"moves": [
+			[
+				"Drive Check"
+			],
+			[
+				"Fusion Flare"
+			],
+			[
+				"Earth Power"
+			],
+			[
+				"Moonlight"
+			]
+		],
+		"approved": false,
+		"nature": "Modest",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 4,
+			"spa": 252,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Antes del cálculo de daño, se calculan 2 veces las siguientes probabilidades:\nDrive Check: Categoría Especial, sin contacto, tipo lucha, 75 BP. 16 PP. Prioridad 0.\n\n10% - Critical Trigger - El ataque hace el doble de daño.\n10% - Draw Trigger - Una estadística al azar se incrementa en un nivel.\n10% - Heal Trigger - El ataque genera una curación equivalente al 50% del daño realizado.\n10% - Stand Trigger - El siguiente movimiento tiene prioridad +3.\n60% - No ocurre nada\n\n\nNo son acumulativas, es decir, no puede activarse 2 veces critical trigger pero si puede ocurrir critical trigger y draw trigger.\n\nSi el oponente va a cambiar de Pokémon, se aplica solamente el efecto de Critical Trigger y este ataque se efectúa antes del cambio. (En U-turn, chilly reception y todos los moves pivot se activa también)\n\nLa animación le preguntan a GGius los detalles",
+		"card": {
+			"text": "Flowey (Camerupt-Mega) @ Heavy-Duty Boots\nAbility: Magic Bounce\nEVs: 252 HP / 4 Def / 252 SpA\nModest Nature\nIVs: 0 Atk\n- Drive Check\n- Fusion Flare\n- Earth Power\n- Moonlight",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fire",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Drive Check",
+				"line": "Fighting · Especial · 75 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Drive Check"
+	},
+	{
+		"name": "#Grillo»",
+		"species": "Iron Valiant",
+		"item": "Leftovers",
+		"ability": "Shadow Shield",
+		"moves": [
+			[
+				"La Verdad"
+			],
+			[
+				"Sacred Fire"
+			],
+			[
+				"Healing Wish"
+			],
+			[
+				"Protect"
+			]
+		],
+		"approved": false,
+		"nature": "Naive",
+		"evs": {
+			"hp": 0,
+			"atk": 4,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Tipo Luz. El Pokémon **portador** de la verdad se convierte en tipo Luz. Cura cambios de estado del equipo.\n\nTipo Luz: resistencia x4 a Lucha y Siniestro. Resistencia x2 a Fuego. Debilidad x2 a Veneno y Psíquico. Inmune a parálisis.\n\nSúper efectivo contra Siniestro y Lucha. Neutro contra todos los otros tipos.",
+		"types": [
+			"Light"
+		],
+		"card": {
+			"text": "#Grillo» (Iron Valiant) @ Leftovers\nAbility: Shadow Shield\nShiny: Yes\nEVs: 4 Atk / 252 SpA / 252 Spe\nNaive Nature\n- La Verdad\n- Sacred Fire\n- Healing Wish\n- Protect",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fairy",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "La Verdad",
+				"line": "Fairy · Especial · 85 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "La Verdad"
+	},
+	{
+		"name": "Gian",
+		"species": "Walking Wake",
+		"item": "Heavy-Duty Boots",
+		"ability": "Swift Swim",
+		"moves": [
+			[
+				"Viper Sting"
+			],
+			[
+				"Flip Turn"
+			],
+			[
+				"Freeze-Dry"
+			],
+			[
+				"Draco Meteor"
+			]
+		],
+		"approved": false,
+		"nature": "Modest",
+		"evs": {
+			"hp": 76,
+			"atk": 0,
+			"def": 4,
+			"spa": 252,
+			"spd": 4,
+			"spe": 172
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Viper Sting: Flechazo acúatico que baja x1 la SpD y le produce un efecto de HEAL BLOCK al target durante 2 turnos.",
+		"card": {
+			"text": "Gian (Walking Wake) @ Heavy-Duty Boots\nAbility: Swift Swim\nShiny: Yes\nTera Type: Water\nEVs: 76 HP / 4 Def / 252 SpA / 4 SpD / 172 Spe\nModest Nature\n- Viper Sting\n- Flip Turn\n- Freeze-Dry\n- Draco Meteor",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Viper Sting",
+				"line": "Water · Especial · 70 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Viper Sting"
 	}
 ];
