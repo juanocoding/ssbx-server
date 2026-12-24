@@ -2454,7 +2454,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
 		"card": {
-			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antihéroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
+			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
 			"approvalNumber": 30,
 			"origTypes": [
 				"Rock",
@@ -2463,7 +2463,7 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Antihéroe",
+				"name": "Antiheroe",
 				"line": null
 			},
 			"customAbilityName": null,
@@ -2513,7 +2513,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Vaporizacion: Al entrar invoca un clima nuevo de humedad extrema. Efectos del clima:\nMovimientos de tipo fuego y agua reciben un x1.3. | Todos los pokemon son x1.2 mas pesados | La probabilidad de quemar y congelar recibe un x0.5 | Los movimientos Thunder y Hurricane pasan a tener 90% de precision, el movimiento Hydro Steam, recibe un x1.2 extra, el movimiento Solar Beam pega un x0.4 menos, el movimiento Life Dew pasa a curar 1/3 de vida.",
 		"card": {
-			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporización\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
+			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporizacion\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
 			"approvalNumber": 49,
 			"origTypes": [
 				"Water"
@@ -2521,7 +2521,7 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Vaporización",
+				"name": "Vaporizacion",
 				"line": null
 			},
 			"customAbilityName": null,
