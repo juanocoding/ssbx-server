@@ -22,6 +22,8 @@ const TYPOS = { '- junglehealingwish': '- Jungle Healing / Wish' };
 const dex = Dex.mod('gen9');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const STATS = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe' };
+/** Líneas del paste copiadas de Champions: todo va a nivel 100, como en Gen 9 Custom Game. */
+const CHAMPIONS_LEVEL = 50;
 const options = text => text.split('/').map(t => t.trim()).filter(Boolean);
 
 function spread(text, fill, problems) {
@@ -31,6 +33,24 @@ function spread(text, fill, problems) {
 		const stat = m && STATS[toID(m[2])];
 		if (!stat) problems.push(`reparto raro: "${part}"`);
 		else out[stat] = Number(m[1]);
+	}
+	return out;
+}
+
+/**
+ * Champions reparte 66 puntos (32 como mucho en cada stat) en vez de EVs. Cada punto es uno de stat, así que n puntos son
+ * 8n - 4 EVs (32 → 252). Si se pasa de 508, lo que sobra se quita de la stat con menos puntos.
+ */
+function fromChampions(evs) {
+	const used = Object.keys(evs).filter(s => evs[s]);
+	const total = used.reduce((sum, s) => sum + evs[s], 0);
+	if (!total || total > 66 || used.some(s => evs[s] > 32)) return evs;
+	const out = { ...evs };
+	for (const s of used) out[s] = evs[s] * 8 - 4;
+	const extra = used.reduce((sum, s) => sum + out[s], 0) - 508;
+	if (extra > 0) {
+		const least = used.reduce((a, b) => (evs[b] < evs[a] ? b : a));
+		out[least] = Math.max(0, out[least] - extra);
 	}
 	return out;
 }
@@ -69,8 +89,9 @@ function parse(block) {
 		const value = line.slice(colon + 1).trim();
 		if (line.startsWith('-')) set.moves.push(named('moves', options(line.slice(1))));
 		else if (key === 'Ability') set.abilities = named('abilities', options(value));
-		else if (key === 'EVs') set.evs.push(spread(value, 0, problems));
+		else if (key === 'EVs') set.evs.push(fromChampions(spread(value, 0, problems)));
 		else if (key === 'IVs') set.ivs = spread(value, 31, problems);
+		else if (key === 'Level' && Number(value) === CHAMPIONS_LEVEL) continue;
 		else if (key === 'Level') set.level = Number(value);
 		else if (key === 'Happiness') set.happiness = Number(value);
 		else if (key === 'Shiny') set.shiny = /yes/i.test(value);

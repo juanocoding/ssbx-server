@@ -221,6 +221,17 @@ export const handlers: Chat.Handlers = {
 	},
 };
 
+export const crqHandlers: { [k: string]: Chat.CRQHandler } = {
+	/** Tier de cada Pokémon rankeado, para los puntos del teambuilder: { zamazenta: 'S', ... } */
+	async ssbxtiers() {
+		const tiers: { [id: string]: string } = {};
+		for (const s of (await getVR()).sets) {
+			if (s.tier) tiers[Dex.species.get(s.species).id] = s.tier;
+		}
+		return tiers;
+	},
+};
+
 export const commands: Chat.ChatCommands = {
 	ssb(target) {
 		if (!this.runBroadcast()) return;
