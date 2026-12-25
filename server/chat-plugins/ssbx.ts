@@ -7,7 +7,6 @@
 import { createRequire } from 'module';
 import { Utils } from '../../lib';
 import { TIER_ORDER } from '../../data/mods/gen9ssbx/validator';
-import { SSBX_NOTES } from '../../data/mods/gen9ssbx/descs';
 import type { SSBXSet } from '../../data/mods/gen9ssbx/types';
 
 const requireFresh = createRequire(__filename);
@@ -39,12 +38,6 @@ function findSets(target: string): SSBXSet[] {
 		const species = Dex.species.get(s.species);
 		return toID(s.species) === id || species.id === id || toID(species.baseSpecies) === id;
 	});
-}
-
-/** La nota del servidor de un custom (descs.ts), si hace algo distinto de lo que explica su autor. */
-function noteHTML(name?: string) {
-	const note = SSBX_NOTES[toID(name)];
-	return note ? `<p style="${P}"><b>En el servidor:</b> ${e(note)}</p>` : '';
 }
 
 const TYPE_NAMES: { [type: string]: string } = { Light: 'Luz' };
@@ -86,11 +79,9 @@ export function ssbCard(s: SSBXSet) {
 		const kind = c.custom.kind === 'move' ? 'Movimiento' : 'Habilidad';
 		info.push(`<p style="${P}"><b>${kind} custom "${e(c.custom.name)}":</b> ${e(s.description)}</p>`);
 		if (c.custom.line) info.push(`<p style="${P}"><b>Datos:</b> ${e(moveLine(s, c.custom.line))}</p>`);
-		info.push(noteHTML(s.customMove || s.customAbility));
 	}
 	if (c?.customAbilityName) {
 		info.push(`<p style="${P}"><b>Habilidad custom "${e(c.customAbilityName)}":</b> ${e(c.abilityDescription)}</p>`);
-		info.push(noteHTML(s.customAbility));
 	}
 
 	const sprite = Dex.species.get(s.species).spriteid || toID(s.species);

@@ -12,8 +12,16 @@ const isHazardDamage = (effect?: Effect | null) =>
 	!!effect && effect.effectType !== 'Move' && DAMAGE_HAZARDS.includes(effect.id);
 /** Tipos a los que Escama Elemental da STAB. */
 const ELEMENTAL_TYPES = ['Electric', 'Fire', 'Water'];
-/** Climas que pueden sustituir a Ice Age. */
-const ICE_AGE_BREAKERS = ['desolateland', 'primordialsea', 'deltastream'];
+/** Climas primigenios: solo los puede quitar otro primigenio. */
+const PRIMAL_WEATHERS = ['desolateland', 'primordialsea', 'deltastream', 'iceage'];
+/**
+ * Si un clima primigenio puesto (`id`) impide que `source` ponga otro. November Rain usa por dentro "primordialsea",
+ * pero no es primigenio: ni los sustituye ni bloquea a los demás.
+ */
+function primalBlocks(battle: Battle, id: string, source: Pokemon, weather: Condition) {
+	if (battle.field.getWeather().id !== id) return false;
+	return !PRIMAL_WEATHERS.includes(weather.id) || (weather.id === 'primordialsea' && source.hasAbility('novemberrain'));
+}
 
 /**
  * Espada de Yato (ZeusCTM!): sus ataques físicos se saltan también las habilidades defensivas que Mold Breaker no ignora
@@ -178,9 +186,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	novemberrain: {
 		shortDesc: "Al entrar: lluvia pesada (5 turnos, 8 con Damp Rock): nadie flota y pesan el doble. Pega según el peso rival.",
 		desc: "Al entrar al campo invoca lluvia pesada durante 5 turnos (8 con Damp Rock). La lluvia pesada tiene los " +
-			"mismos efectos que la lluvia normal (Agua x1.5, Fuego x0.5), ningún otro clima la puede sustituir mientras " +
-			"dura, hace que todos los Pokémon toquen el suelo (como Gravity, pero sin cambiar la precisión) y duplica el " +
-			"peso de todos. Mientras dura, la potencia de los ataques del usuario depende del peso del rival, como Grass " +
+			"mismos efectos que la lluvia normal (Agua x1.5, Fuego x0.5), hace que todos los Pokémon toquen el suelo (como " +
+			"Gravity, pero sin cambiar la precisión) y duplica el peso de todos. Otro clima la puede sustituir. Mientras dura, la potencia de los ataques del usuario depende del peso del rival, como Grass " +
 			"Knot (los que golpean varias veces no cambian).",
 		name: "November Rain",
 		onStart(source) {
@@ -534,13 +541,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		desc: "Al entrar pone el clima Ice Age, que dura mientras este Pokémon siga en el campo (como Desolate Land). " +
 			"Ice Age: no se pueden usar movimientos de tipo Fuego; los movimientos de daño de tipo Agua pasan a ser de " +
 			"tipo Hielo (misma potencia); los de tipo Hielo tienen x1.5 de Defensa. No hace daño de " +
-			"granizo. Solo lo pueden sustituir Desolate Land, Primordial Sea (y November Rain) y Delta Stream.",
+			"granizo. Es un clima primigenio: solo lo puede sustituir otro (Desolate Land, Primordial Sea o Delta Stream).",
 		name: "Ice Age",
 		onStart(source) {
 			this.field.setWeather('iceage');
 		},
 		onAnySetWeather(target, source, weather) {
-			if (this.field.getWeather().id === 'iceage' && !ICE_AGE_BREAKERS.includes(weather.id)) return false;
+			if (primalBlocks(this, 'iceage', source, weather)) return false;
 		},
 		onEnd(pokemon) {
 			if (this.field.weatherState.source !== pokemon) return;
@@ -1141,8 +1148,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			state.ssbxHappyDay = true;
 		},
 		onAnySetWeather(target, source, weather) {
-			const strongWeathers = ['desolateland', 'primordialsea', 'deltastream'];
-			if (this.field.getWeather().id === 'desolateland' && !strongWeathers.includes(weather.id)) return false;
+			if (primalBlocks(this, 'desolateland', source, weather)) return false;
 		},
 		onEnd(pokemon) {
 			const others = this.getAllActive().filter(p => p !== pokemon && p.hasAbility('happyday'));
@@ -1554,6 +1560,25 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			}
 			if (pokemon.getTypes().join() === type || !pokemon.setType(type)) return;
 			this.add('-start', pokemon, 'typechange', type, '[from] ability: Mimicry');
+		},
+	},
+	// Los climas primigenios se pueden sustituir también por Ice Age (y no por November Rain).
+	desolateland: {
+		inherit: true,
+		onAnySetWeather(target, source, weather) {
+			if (primalBlocks(this, 'desolateland', source, weather)) return false;
+		},
+	},
+	primordialsea: {
+		inherit: true,
+		onAnySetWeather(target, source, weather) {
+			if (primalBlocks(this, 'primordialsea', source, weather)) return false;
+		},
+	},
+	deltastream: {
+		inherit: true,
+		onAnySetWeather(target, source, weather) {
+			if (primalBlocks(this, 'deltastream', source, weather)) return false;
 		},
 	},
 	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom (y cuenta con Chiqui Tapia).
