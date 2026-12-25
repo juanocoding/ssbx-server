@@ -26,6 +26,8 @@ const EDITS = [
 		"function calculateSMSSSV(gen, attacker, defender, move, field) {\n    var _a;\n    if (exports.SSBX) exports.SSBX.start(gen, attacker, defender, move, field);\n"],
 	['mechanics/gen789.js', "    if (defenderAbilityIgnored && (attackerIgnoresAbility || moveIgnoresAbility)) {",
 		"    if (exports.SSBX && exports.SSBX.breakable(defender)) defenderAbilityIgnored = true;\n    if (defenderAbilityIgnored && (attackerIgnoresAbility || moveIgnoresAbility)) {"],
+	['mechanics/gen789.js', "'Searing Sunraze Smash', 'Sunsteel Strike');\n",
+		"'Searing Sunraze Smash', 'Sunsteel Strike');\n    if (exports.SSBX && exports.SSBX.ignoresAbility()) moveIgnoresAbility = true;\n"],
 	['mechanics/gen789.js', "    var isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&",
 		"    if (exports.SSBX) exports.SSBX.abilitiesReady(gen, attacker, defender, move, field, desc);\n    var isCritical = !defender.hasAbility('Battle Armor', 'Shell Armor') &&"],
 	// Tipo del movimiento (antes y después de las habilidades que lo cambian).

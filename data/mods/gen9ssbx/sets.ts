@@ -4344,6 +4344,184 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "En Busca de la Perfeccion"
 	},
 	{
+		"name": "KiRU",
+		"species": "Ceruledge",
+		"item": "Air Balloon",
+		"ability": "Intimidate",
+		"moves": [
+			[
+				"Obsidianblade"
+			],
+			[
+				"Agility"
+			],
+			[
+				"Shadow Sneak"
+			],
+			[
+				"Aqua Cutter"
+			]
+		],
+		"approved": true,
+		"nature": "Naive",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Movimiento tipo fuego que pega dos veces, físico, un ataque es tipo fuego, otro tipo hielo, 50 de potencia 95% precisión, 10% de quemar y 10% congelar, 10 pp (o sino dejen 8 ya fue)",
+		"card": {
+			"text": "KiRU (Ceruledge) @ Air Balloon\nAbility: Intimidate\nEVs: 252 Atk / 4 Def / 252 Spe\nNaive Nature\n- Obsidianblade\n- Agility\n- Shadow Sneak\n- Aqua Cutter",
+			"approvalNumber": 75,
+			"origTypes": [
+				"Fire",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Obsidianblade",
+				"line": "Fire · Físico · Contacto · 80 BP · 8 PP · 95% · Slicy"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Obsidianblade"
+	},
+	{
+		"name": "Animero",
+		"species": "Gallade-Mega",
+		"item": "Ability Shield",
+		"ability": "Raider",
+		"moves": [
+			[
+				"Psychic Fangs"
+			],
+			[
+				"Sacred Sword"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Ice Shard"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Después de golpear al objetivo, elige al azar entre aplicar Anulación a uno de sus movimientos aleatoriamente o aplicar el efecto de Embargo. Esta habilidad toma efecto un máximo de 2 veces en el objetivo hasta que cambie o sea debilitado. 50% de que aplique Embargo y 50% de que aplique Anulación a uno de los 4 movimientos (cada uno con el mismo %), un movimiento anulado sigue siendo rolleable, Embargo sigue siendo rolleable aunque ya se haya aplicado. Los efectos de la habilidad no se extienden ni sobreponen.",
+		"level": 86,
+		"card": {
+			"text": "Animero (Gallade-Mega) (M) @ Ability Shield\nAbility: Raider\nLevel: 86\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Psychic Fangs\n- Sacred Sword\n- U-turn\n- Ice Shard",
+			"approvalNumber": 76,
+			"origTypes": [
+				"Psychic",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Raider",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Raider"
+	},
+	{
+		"name": "MrBanana45",
+		"species": "Pecharunt",
+		"item": "Air Balloon",
+		"ability": "Berserk",
+		"moves": [
+			[
+				"Schizophrenic Paranoia"
+			],
+			[
+				"Shadow Ball"
+			],
+			[
+				"Magma Storm"
+			],
+			[
+				"Malignant Chain"
+			]
+		],
+		"approved": true,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Es un pecharunt que vivió demasiado tiempo y le tocó vivir mil guerras y la extinción de mil especies. Lo ha llevado a un ciclo de locura y de cordura \n\n-Schizophrenic Paranoia\nCategoría ataque especial\nTipo veneno\n16pps \n- Se ataca a si mismo y se quita 50% de su salud ACTUAL, posteriormente se cura de 50% su salud MÁXIMA \n- Como efecto secundario, si el Pokémon que tiene en frente NO es veneno o steel, le aplica Torment y le reduce su evasión dos niveles\n- Si el usuario de este movimiento no es un Pecharunt, se debilita a su mismo\n\nLa idea es que sea un movimiento que le ayude a activarse el berserk de forma \"consistente\"",
+		"card": {
+			"text": "MrBanana45 (Pecharunt) @ Air Balloon\nAbility: Berserk\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Schizophrenic Paranoia\n- Shadow Ball\n- Magma Storm\n- Malignant Chain",
+			"approvalNumber": 77,
+			"origTypes": [
+				"Poison",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Schizophrenic Paranoia",
+				"line": "Poison · Especial · Variable BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Schizophrenic Paranoia"
+	},
+	{
 		"name": "Ezpark",
 		"species": "Snivy",
 		"item": "Eviolite",
@@ -4400,66 +4578,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Te Voy a Robar"
-	},
-	{
-		"name": "Animero",
-		"species": "Gallade-Mega",
-		"item": "Ability Shield",
-		"ability": "Raider",
-		"moves": [
-			[
-				"Psychic Fangs"
-			],
-			[
-				"Sacred Sword"
-			],
-			[
-				"U-turn"
-			],
-			[
-				"Ice Shard"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 4,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "M",
-		"tier": null,
-		"mode": "custom",
-		"description": "Después de golpear al objetivo, elige al azar entre aplicar Anulación a uno de sus movimientos aleatoriamente o aplicar el efecto de Embargo. Esta habilidad toma efecto un máximo de 2 veces en el objetivo hasta que cambie o sea debilitado. 50% de que aplique Embargo y 50% de que aplique Anulación a uno de los 4 movimientos (cada uno con el mismo %), un movimiento anulado sigue siendo rolleable, Embargo sigue siendo rolleable aunque ya se haya aplicado. Los efectos de la habilidad no se extienden ni sobreponen.",
-		"level": 86,
-		"card": {
-			"text": "Animero (Gallade-Mega) (M) @ Ability Shield\nAbility: Raider\nLevel: 86\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Psychic Fangs\n- Sacred Sword\n- U-turn\n- Ice Shard",
-			"approvalNumber": null,
-			"origTypes": [
-				"Psychic",
-				"Fighting"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Raider",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Raider"
 	},
 	{
 		"name": "bastiansito",
@@ -4524,124 +4642,6 @@ export const ssbxSets: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "MrBanana45",
-		"species": "Pecharunt",
-		"item": "Air Balloon",
-		"ability": "Berserk",
-		"moves": [
-			[
-				"Schizophrenic Paranoia"
-			],
-			[
-				"Shadow Ball"
-			],
-			[
-				"Magma Storm"
-			],
-			[
-				"Malignant Chain"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Es un pecharunt que vivió demasiado tiempo y le tocó vivir mil guerras y la extinción de mil especies. Lo ha llevado a un ciclo de locura y de cordura \n\n-Schizophrenic Paranoia\nCategoría ataque especial\nTipo veneno\n16pps \n- Se ataca a si mismo y se quita 50% de su salud ACTUAL, posteriormente se cura de 50% su salud MÁXIMA \n- Como efecto secundario, si el Pokémon que tiene en frente NO es veneno o steel, le aplica Torment y le reduce su evasión dos niveles\n- Si el usuario de este movimiento no es un Pecharunt, se debilita a su mismo\n\nLa idea es que sea un movimiento que le ayude a activarse el berserk de forma \"consistente\"",
-		"card": {
-			"text": "MrBanana45 (Pecharunt) @ Air Balloon\nAbility: Berserk\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Schizophrenic Paranoia\n- Shadow Ball\n- Magma Storm\n- Malignant Chain",
-			"approvalNumber": null,
-			"origTypes": [
-				"Poison",
-				"Ghost"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Schizophrenic Paranoia",
-				"line": "Poison · Especial · Variable BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Schizophrenic Paranoia"
-	},
-	{
-		"name": "KiRU",
-		"species": "Ceruledge",
-		"item": "Air Balloon",
-		"ability": "Intimidate",
-		"moves": [
-			[
-				"Obsidianblade"
-			],
-			[
-				"Agility"
-			],
-			[
-				"Shadow Sneak"
-			],
-			[
-				"Aqua Cutter"
-			]
-		],
-		"approved": false,
-		"nature": "Naive",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Movimiento tipo fuego que pega dos veces, físico, un ataque es tipo fuego, otro tipo hielo, 50 de potencia 95% precisión, 10% de quemar y 10% congelar, 10 pp (o sino dejen 8 ya fue)",
-		"card": {
-			"text": "KiRU (Ceruledge) @ Air Balloon\nAbility: Intimidate\nEVs: 252 Atk / 4 Def / 252 Spe\nNaive Nature\n- Obsidianblade\n- Agility\n- Shadow Sneak\n- Aqua Cutter",
-			"approvalNumber": null,
-			"origTypes": [
-				"Fire",
-				"Ghost"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Obsidianblade",
-				"line": "Fire · Físico · Contacto · 80 BP · 8 PP · 95% · Slicy"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Obsidianblade"
-	},
-	{
 		"name": "Flowey",
 		"species": "Camerupt-Mega",
 		"item": "Heavy-Duty Boots",
@@ -4701,68 +4701,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Drive Check"
 	},
 	{
-		"name": "#Grillo»",
-		"species": "Iron Valiant",
-		"item": "Leftovers",
-		"ability": "Shadow Shield",
-		"moves": [
-			[
-				"La Verdad"
-			],
-			[
-				"Sacred Fire"
-			],
-			[
-				"Healing Wish"
-			],
-			[
-				"Protect"
-			]
-		],
-		"approved": false,
-		"nature": "Naive",
-		"evs": {
-			"hp": 0,
-			"atk": 4,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Tipo Luz. El Pokémon **portador** de la verdad se convierte en tipo Luz. Cura cambios de estado del equipo.\n\nTipo Luz: resistencia x4 a Lucha y Siniestro. Resistencia x2 a Fuego. Debilidad x2 a Veneno y Psíquico. Inmune a parálisis.\n\nSúper efectivo contra Siniestro y Lucha. Neutro contra todos los otros tipos.",
-		"types": [
-			"Light"
-		],
-		"card": {
-			"text": "#Grillo» (Iron Valiant) @ Leftovers\nAbility: Shadow Shield\nShiny: Yes\nEVs: 4 Atk / 252 SpA / 252 Spe\nNaive Nature\n- La Verdad\n- Sacred Fire\n- Healing Wish\n- Protect",
-			"approvalNumber": null,
-			"origTypes": [
-				"Fairy",
-				"Fighting"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "La Verdad",
-				"line": "Fairy · Especial · 85 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "La Verdad"
-	},
-	{
 		"name": "Gian",
 		"species": "Walking Wake",
 		"item": "Heavy-Duty Boots",
@@ -4820,5 +4758,63 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Viper Sting"
+	},
+	{
+		"name": "ZeusCTM!",
+		"species": "Floatzel",
+		"item": "King's Rock",
+		"ability": "Espada de Yato",
+		"moves": [
+			[
+				"Jet Punch"
+			],
+			[
+				"Liquidation"
+			],
+			[
+				"Ice Spinner"
+			],
+			[
+				"Thousand Arrows"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Espada de Yato: Floatzel blande una espada que hace que los ataques físicos del usuario ignoren pantallas, protecciones, habilidades defensivas y cambios de estadísticas del rival. Además, golpea súper eficazmente a los Pokémon de tipo Fantasma.",
+		"card": {
+			"text": "ZeusCTM! (Floatzel) @ King's Rock\nAbility: Espada de Yato\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Jet Punch\n- Liquidation\n- Ice Spinner\n- Thousand Arrows",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Espada de Yato",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Espada de Yato"
 	}
 ];

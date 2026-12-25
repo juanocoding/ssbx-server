@@ -15,6 +15,12 @@ const ELEMENTAL_TYPES = ['Electric', 'Fire', 'Water'];
 /** Climas que pueden sustituir a Ice Age. */
 const ICE_AGE_BREAKERS = ['desolateland', 'primordialsea', 'deltastream'];
 
+/**
+ * Espada de Yato (ZeusCTM!): sus ataques físicos se saltan también las habilidades defensivas que Mold Breaker no ignora
+ * (Prism Armor, Shadow Shield y Antiheroe). Ability Shield las protege, como de Mold Breaker.
+ */
+const yatoIgnores = (target: Pokemon, move: ActiveMove) => !!(move as any).ssbxYato && !target.hasItem('abilityshield');
+
 /** Para habilidades que actúan al final del turno sobre un rival al azar. */
 function randomFoe(pokemon: Pokemon, filter?: (foe: Pokemon) => boolean) {
 	const foes = pokemon.foes().filter(foe => foe.hp && (!filter || filter(foe)));
@@ -285,11 +291,10 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// GGius
 	plantera: {
-		shortDesc: "Leech Seed sin fallar cada 2 turnos; bajo el 50% de PS, cada turno y Planta neutro a sus resistencias.",
+		shortDesc: "Leech Seed sin fallar cada 2 turnos; bajo el 50% de PS, todos los turnos.",
 		desc: "Al final de cada 2 turnos en el campo usa Leech Seed (sin fallar) sobre un rival que no esté ya plantado; " +
 			"si sale del campo, la cuenta empieza de nuevo. Mientras tenga menos del 50% de PS lo usa al final de todos " +
-			"los turnos y sus movimientos de tipo Planta son neutros contra los tipos Volador, Fuego, Dragón, Acero y " +
-			"Bicho. Si vuelve a tener el 50% o más, vuelve al estado inicial (cada 2 turnos, contando desde cero).",
+			"los turnos. Si vuelve a tener el 50% o más, vuelve al estado inicial (cada 2 turnos, contando desde cero).",
 		name: "Plantera",
 		onResidualOrder: 29,
 		onResidual(pokemon) {
@@ -325,12 +330,6 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			} else {
 				this.add('-activate', pokemon, 'ability: Plantera', '[silent]', '[ssbxplantera] high');
 			}
-		},
-		// Bajo el 50% de PS: sus movimientos de Planta no son poco eficaces contra estos tipos (se mira tipo a tipo).
-		onAnyEffectiveness(typeMod, target, type, move) {
-			const user = this.effectState.target as Pokemon;
-			if (this.activePokemon !== user || move.type !== 'Grass' || user.hp * 2 >= user.maxhp) return;
-			if (typeMod < 0 && ['Flying', 'Fire', 'Dragon', 'Steel', 'Bug'].includes(type)) return 0;
 		},
 		flags: {},
 		num: -1006,
@@ -1039,6 +1038,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onSourceModifyDamagePriority: -1,
 		onSourceModifyDamage(damage, source, target, move) {
 			if (target.m.ssbxAntiheroeUsed || target.getMoveHitData(move).typeMod <= 0) return;
+			if (yatoIgnores(target, move)) return;
 			// El golpe a un sustituto no le llega a él.
 			if (target.volatiles['substitute'] && !move.flags['bypasssub'] && !move.infiltrates && source !== target) return;
 			target.m.ssbxAntiheroeUsed = true;
@@ -1584,6 +1584,53 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		num: -1038,
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	// ZeusCTM!
+	espadadeyato: {
+		shortDesc: "Sus ataques físicos ignoran pantallas, Protect, habilidades y stats del rival. x2 a Fantasma.",
+		desc: "Los ataques físicos del usuario ignoran Reflect y Aurora Veil, Protect y los movimientos parecidos (sin sufrir " +
+			"lo que hacen al contacto), las habilidades defensivas del rival y sus cambios de Defensa y evasión. Además, son " +
+			"supereficaces (x2) contra el tipo Fantasma; si el rival tiene otro tipo, se multiplica como siempre.",
+		name: "Espada de Yato",
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Espada de Yato');
+		},
+		onModifyMovePriority: -5,
+		onModifyMove(move) {
+			if (move.category !== 'Physical') return;
+			(move as any).ssbxYato = true; // (pantallas en moves.ts; Prism Armor, Shadow Shield y Antiheroe aquí)
+			move.ignoreAbility = true;
+			move.ignoreDefensive = true;
+			move.ignoreEvasion = true;
+			delete move.flags['protect'];
+			// Normal y Lucha también le dan al tipo Fantasma.
+			if (!move.ignoreImmunity) move.ignoreImmunity = {};
+			if (move.ignoreImmunity !== true) {
+				move.ignoreImmunity['Normal'] = true;
+				move.ignoreImmunity['Fighting'] = true;
+			}
+		},
+		onAnyEffectiveness(typeMod, target, type, move) {
+			if (type === 'Ghost' && (move as any).ssbxYato && this.activePokemon === this.effectState.target) return 1;
+		},
+		flags: {},
+		num: -1039,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	prismarmor: {
+		inherit: true,
+		onSourceModifyDamage(damage, source, target, move) {
+			if (yatoIgnores(target, move)) return;
+			return (BaseAbilities.prismarmor as any).onSourceModifyDamage.call(this, damage, source, target, move);
+		},
+	},
+	shadowshield: {
+		inherit: true,
+		onSourceModifyDamage(damage, source, target, move) {
+			if (yatoIgnores(target, move)) return;
+			return (BaseAbilities.shadowshield as any).onSourceModifyDamage.call(this, damage, source, target, move);
+		},
 	},
 	// Regenerator con el Campo Oscuro (Dark Surge) hace daño en vez de curar.
 	regenerator: {

@@ -1088,6 +1088,27 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			},
 		},
 	},
+	// Los ataques físicos de Espada de Yato (ZeusCTM!) ignoran las pantallas; el Sustituto no (por eso no es "infiltrates").
+	reflect: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.reflect.condition as any),
+			onAnyModifyDamage(damage: number, source: Pokemon, target: Pokemon, move: ActiveMove) {
+				if ((move as any).ssbxYato) return;
+				return (BaseMoves.reflect.condition as any).onAnyModifyDamage.call(this, damage, source, target, move);
+			},
+		},
+	},
+	auroraveil: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.auroraveil.condition as any),
+			onAnyModifyDamage(damage: number, source: Pokemon, target: Pokemon, move: ActiveMove) {
+				if ((move as any).ssbxYato) return;
+				return (BaseMoves.auroraveil.condition as any).onAnyModifyDamage.call(this, damage, source, target, move);
+			},
+		},
+	},
 	// King
 	perlanegra: {
 		num: -2037,

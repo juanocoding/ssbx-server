@@ -21,7 +21,11 @@ export const SSBX_NOTES: { [id: string]: string } = {
 		"Primordial Sea, November Rain y Delta Stream.",
 	wonderofu: "Una debilidad x4 pasa a x0.25. Future Sight va contra el Pokémon que le ha dado el tercer golpe.",
 	thefool: "No le afectan Spikes, Toxic Spikes ni Sticky Web; Stealth Rock y las demás rocas sí.",
-	plantera: "Leech Seed va a un rival que no esté ya plantado.",
+	plantera: "Leech Seed va a un rival que no esté ya plantado. Sus movimientos de tipo Planta ya no pegan neutro por debajo " +
+		"del 50% de PS: tienen siempre su eficacia normal.",
+	espadadeyato: "Atraviesa Protect y los movimientos parecidos, pero el Sustituto sí lo para. Contra un Pokémon con dos tipos, " +
+		"el Fantasma cuenta x2 y el otro como siempre. Ignora también Prism Armor, Shadow Shield y Antiheroe; Ability Shield " +
+		"protege de esto. Los ataques especiales no cambian.",
 	darksurge: "Dura 5 turnos (8 con Terrain Extender) y afecta también a los que no tocan el suelo. Los climas y las " +
 		"trampas siguen haciendo daño. Terrain Pulse es de tipo Fantasma.",
 	antiheroe: "Megaevoluciona sin megapiedra y conserva esta habilidad.",
