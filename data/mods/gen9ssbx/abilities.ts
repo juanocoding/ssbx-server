@@ -29,6 +29,11 @@ function primalBlocks(battle: Battle, id: string, source: Pokemon, weather: Cond
  */
 const yatoIgnores = (target: Pokemon, move: ActiveMove) => !!(move as any).ssbxYato && !target.hasItem('abilityshield');
 
+/** Worryggius (Lalo): avisa de que Gengar desaparece o vuelve a verse (el cliente lo pinta). */
+function worryggius(battle: Battle, pokemon: Pokemon, hidden: boolean) {
+	battle.add('-activate', pokemon, 'ability: Worryggius', `[ssbxmsg] ${hidden ? 'worryhide' : 'worryshow'}`);
+}
+
 /** Para habilidades que actúan al final del turno sobre un rival al azar. */
 function randomFoe(pokemon: Pokemon, filter?: (foe: Pokemon) => boolean) {
 	const foes = pokemon.foes().filter(foe => foe.hp && (!filter || filter(foe)));
@@ -1526,6 +1531,140 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: {},
 		num: -1047,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// #Grillo». Era un movimiento y ahora es la habilidad. Iron Valiant es de tipo Luz desde el principio (los tipos de su
+	// set, ver sync-cocina.js); la animación sale la primera vez que entra y se queda transformado todo el combate.
+	laverdad: {
+		shortDesc: "Tipo Luz. Sus ataques Hada: +5 de potencia, tipo Luz e ignoran las habilidades defensivas.",
+		name: "La Verdad",
+		onStart(pokemon) {
+			if (pokemon.m.ssbxTruth) return;
+			pokemon.m.ssbxTruth = true;
+			this.add('-activate', pokemon, 'ability: La Verdad', '[ssbxmsg] verdad');
+		},
+		onModifyTypePriority: -1,
+		onModifyType(move, pokemon) {
+			if (move.type !== 'Fairy' || move.category === 'Status') return;
+			move.type = 'Light';
+			(move as any).ssbxTruth = true;
+		},
+		onBasePowerPriority: 23,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((move as any).ssbxTruth) return basePower + 5;
+		},
+		onModifyMove(move) {
+			if ((move as any).ssbxTruth) move.ignoreAbility = true;
+		},
+		// No se le puede quitar, cambiar ni anular.
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
+		num: -1048,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Mery
+	aguapurificadora: {
+		shortDesc: "Inmune a los movimientos de tipo Agua. 50% de curarse el estado al final de cada turno.",
+		name: "Agua Purificadora",
+		onTryHit(target, source, move) {
+			if (target === source || move.type !== 'Water') return;
+			this.add('-immune', target, '[from] ability: Agua Purificadora');
+			return null;
+		},
+		onResidualOrder: 5,
+		onResidualSubOrder: 3,
+		onResidual(pokemon) {
+			if (!pokemon.hp || !pokemon.status || !this.randomChance(1, 2)) return;
+			this.add('-activate', pokemon, 'ability: Agua Purificadora', '[ssbxmsg] aguapurificadora');
+			pokemon.cureStatus();
+		},
+		flags: { breakable: 1 },
+		num: -1049,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// %Dipu. Truco (G-Max Cannonade 7 turnos) está en moves.ts.
+	faltaenvidoytruco: {
+		shortDesc: "Cada turno saca un número del 1 al 33: Wish, Wish + Heal Bell o -1 a 2 stats rivales. Cannonade: 7 turnos.",
+		name: "Falta Envido y Truco",
+		onResidualOrder: 29,
+		onResidual(pokemon) {
+			if (!pokemon.hp || !pokemon.isActive) return;
+			const roll = this.random(1, 34);
+			// (En dos líneas: el resultado se escribe cuando la tragaperras se ha parado.)
+			this.add('-activate', pokemon, 'ability: Falta Envido y Truco', '[ssbxmsg] envido', `[ssbxroll] ${roll}`);
+			const result = (msg: string, ...extra: string[]) => {
+				this.add('-activate', pokemon, 'move: Falta Envido', `[ssbxmsg] ${msg}`, `[ssbxeffect] ${roll}`, ...extra);
+			};
+			if (roll <= 10) return result('envidonone');
+			if (roll <= 22) {
+				const foe = randomFoe(pokemon);
+				if (!foe) return result('envidonone');
+				result('envidodrop', `[of] ${foe}`);
+				if (foe.volatiles['substitute']) {
+					this.add('-immune', foe);
+					return;
+				}
+				const stats = (['atk', 'def', 'spa', 'spd', 'spe'] as const).filter(stat => foe.boosts[stat] > -6);
+				this.prng.shuffle(stats);
+				const boost: SparseBoostsTable = {};
+				for (const stat of stats.slice(0, 2)) boost[stat] = -1;
+				// (Con this.effect diría que la habilidad es del rival.)
+				if (stats.length) this.boost(boost, foe, pokemon, this.dex.conditions.get('faltaenvido'));
+				return;
+			}
+			const wish = this.dex.getActiveMove('wish');
+			if (!pokemon.side.addSlotCondition(pokemon, 'wish', pokemon, wish)) return result('envidofail');
+			if (roll >= 30) pokemon.side.slotConditions[pokemon.position]['wish'].ssbxBell = true;
+			result(roll >= 30 ? 'envidowishbell' : 'envidowish');
+		},
+		// "No puede ser negado ni cancelado": no se la pueden quitar, cambiar, copiar ni anular.
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
+		num: -1050,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Lalo
+	worryggius: {
+		shortDesc: "Un turno visible y otro invisible: inmune a todos los movimientos, pero hace la mitad de daño.",
+		name: "Worryggius",
+		// Entra visible, menos si salió con un movimiento de pivote estando visible.
+		onStart(pokemon) {
+			this.effectState.hidden = !!pokemon.m.ssbxWorry;
+			pokemon.m.ssbxWorry = false;
+			if (this.effectState.hidden) worryggius(this, pokemon, true);
+		},
+		onBeforeSwitchOut(pokemon) {
+			// (switchFlag es el id del movimiento de pivote; con Eject Button es true y al cambiar a mano, false.)
+			pokemon.m.ssbxWorry = typeof pokemon.switchFlag === 'string' && !this.effectState.hidden;
+		},
+		onSwitchOut() {
+			this.effectState.hidden = false;
+		},
+		onResidualOrder: 29,
+		onResidual(pokemon) {
+			if (!pokemon.hp || !pokemon.isActive) return;
+			this.effectState.hidden = !this.effectState.hidden;
+			worryggius(this, pokemon, this.effectState.hidden);
+		},
+		onTryHitPriority: 10,
+		onTryHit(target, source, move) {
+			if (!this.effectState.hidden || target === source) return;
+			this.add('-immune', target, '[from] ability: Worryggius');
+			return null;
+		},
+		onModifyDamage(damage, source, target, move) {
+			if (this.effectState.hidden) return this.chainModify(0.5);
+		},
+		// Se la quitan o se la anulan: vuelve a verse.
+		onEnd(pokemon) {
+			if (!this.effectState.hidden) return;
+			this.effectState.hidden = false;
+			if (pokemon.hp && pokemon.isActive) worryggius(this, pokemon, false);
+		},
+		flags: {},
+		num: -1051,
 		gen: 9,
 		isNonstandard: "Custom",
 	},

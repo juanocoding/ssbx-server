@@ -1,7 +1,7 @@
 // Movimientos custom de SSB X. Uno por set, con el nombre del dueño encima.
 // Tipo, categoría, potencia, PP, precisión y flags salen del formulario de La cocina (los PP ya son los finales).
 import { Moves as BaseMoves } from '../../moves';
-import { ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
+import { executorReady, ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
@@ -64,6 +64,13 @@ function driveCheck(battle: Battle, pokemon: Pokemon) {
 	return triggers;
 }
 
+/** Triple Ejecutor (R.para ti): pega dos veces (la mitad cada una) a quien aguantaría el golpe. */
+const executesTwice = (target: Pokemon | null) => !!target &&
+	(!!target.volatiles['substitute'] || target.hasAbility('sturdy') || target.hasItem(['focussash', 'focusband']));
+/** Protect y los que bloquean igual un ataque (Detect usa el de Protect). */
+const PROTECTIONS = [
+	'protect', 'banefulbunker', 'burningbulwark', 'kingsshield', 'spikyshield', 'silktrap', 'obstruct', 'maxguard',
+];
 /** Movimientos de dos turnos: cargan, obligan a recargar o a repetirlos (Outrage, Rollout, Uproar, Bide...). */
 function ssbxMultiTurn(move: Move) {
 	return !!(move.flags['charge'] || move.flags['recharge'] || move.self?.volatileStatus === 'lockedmove' ||
@@ -307,36 +314,117 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// #Grillo»
-	laverdad: {
-		num: -2040,
+	// ILSB
+	souldrain: {
+		num: -2044,
 		accuracy: 100,
-		basePower: 85,
-		category: "Special",
-		name: "La Verdad",
-		shortDesc: "Tipo Luz. Si golpea, cura los estados de su equipo.",
-		desc: "Movimiento de tipo Luz. Si golpea, cura los problemas de estado de todo su equipo. El tipo Luz es " +
-			"supereficaz (x2) contra Siniestro y Lucha y neutro contra los demás; resiste x4 Siniestro y Lucha, resiste x2 " +
-			"Fuego, es débil x2 a Veneno y a Psíquico y es inmune a la parálisis.",
+		basePower: 75,
+		category: "Physical",
+		name: "Soul Drain",
+		shortDesc: "Si golpea, deja fantasmas que drenan 1/8 de los PS cada turno (Leech Seed). No a los Fantasma.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, metronome: 1 },
-		// Iron Valiant es de tipo Luz desde el principio: los tipos de su set (sync-cocina.js).
-		self: {
-			onHit(pokemon, source, move) {
-				let cured = false;
-				for (const ally of source.side.pokemon) {
-					if (ally !== source && ally.volatiles['substitute'] && !move.infiltrates) continue;
-					if (ally.cureStatus()) cured = true;
-				}
-				if (cured) this.add('-activate', source, 'move: La Verdad', '[ssbxmsg] truthcure');
-			},
+		flags: { contact: 1, protect: 1, mirror: 1, punch: 1, metronome: 1 },
+		// Es el mismo estado que Leech Seed (una sola cosa que drene a la vez; Rapid Spin lo quita, Liquid Ooze, Big Root...),
+		// con fantasmas en vez de semillas. Solo se libran los de tipo Fantasma: a los de tipo Planta sí les afecta.
+		onHit(target, source, move) {
+			if (target.hp && !target.hasType('Ghost')) target.addVolatile('leechseed', source, move);
 		},
 		target: "normal",
-		type: "Light",
+		type: "Ghost",
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	leechseed: {
+		inherit: true,
+		condition: {
+			...(BaseMoves.leechseed.condition as any),
+			onStart(target: Pokemon, source: Pokemon, effect: Effect) {
+				const souls = effect?.id === 'souldrain';
+				this.add('-start', target, 'move: Leech Seed', ...(souls ? ['[ssbxsouls]'] : []));
+			},
+		},
+	},
+	// R.para ti
+	tripleejecutor: {
+		num: -2045,
+		accuracy: 95,
+		basePower: 100,
+		basePowerCallback(pokemon, target, move) {
+			const power = pokemon.volatiles['ssbxejecutor']?.ready ? 150 : 100;
+			return (move as any).ssbxTwice ?? executesTwice(target) ? power / 2 : power;
+		},
+		category: "Special",
+		name: "Triple Ejecutor",
+		shortDesc: "Crítico alto. 150 si el rival lo bloqueó o curó 25%+ en un turno. Substitute/Sturdy/Sash: pega 2 veces.",
+		pp: 8,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, metronome: 1 },
+		critRatio: 2,
+		onModifyMove(move, pokemon, target) {
+			(move as any).ssbxTwice = !!target && executesTwice(target);
+			if ((move as any).ssbxTwice) move.multihit = 2;
+		},
+		onAfterMove(pokemon, target, move) {
+			if (!target || move.totalDamage || target.isAlly(pokemon)) return;
+			const blocked = PROTECTIONS.some(id => target.volatiles[id]) || !!target.side.sideConditions['matblock'];
+			if (blocked) executorReady(this, pokemon);
+		},
+		target: "normal",
+		type: "Psychic",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Loriu
+	nahidwin: {
+		num: -2046,
+		accuracy: 100,
+		basePower: 0,
+		category: "Status",
+		name: "Nah I'd Win",
+		shortDesc: "+2 Atk al rival, Encore y Taunt 3 turnos. El usuario aguanta con 1 PS (una de cada 2 veces seguidas).",
+		pp: 32,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, reflectable: 1, mirror: 1, bypasssub: 1, dance: 1 },
+		// Lo del usuario va antes de darle al rival: aguanta aunque se proteja o sea inmune (Prankster contra Siniestro).
+		onPrepareHit(target, source) {
+			if (source.volatiles['ssbxnahused']) {
+				source.removeVolatile('ssbxnahused');
+				this.add('-activate', source, "move: Nah I'd Win", '[ssbxmsg] nahtwice');
+				return;
+			}
+			source.addVolatile('ssbxnahidwin');
+			source.addVolatile('ssbxnahused');
+		},
+		onHit(target, source, move) {
+			this.boost({ atk: 2 }, target, source, move);
+			// Encore en su último movimiento. Si era un ataque (o no ha usado ninguno), además no puede usar los de estado.
+			const last = target.lastMove;
+			const encored = !!last && !!target.addVolatile('encore', source, move);
+			if (!encored || last.category !== 'Status') target.addVolatile('taunt', source, move);
+		},
+		target: "normal",
+		type: "Dark",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Truco (%Dipu): G-Max Cannonade dura 7 turnos si lo pone Falta Envido y Truco.
+	gmaxcannonade: {
+		inherit: true,
+		self: {
+			onHit(source) {
+				for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('gmaxcannonade', source);
+			},
+		},
+		condition: {
+			...(BaseMoves.gmaxcannonade.condition as any),
+			durationCallback(target: Pokemon, source: Pokemon) {
+				return source?.hasAbility('faltaenvidoytruco') ? 7 : 4;
+			},
+		},
 	},
 
 	// KiRU
@@ -1810,6 +1898,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
 			...(BaseMoves.wish.condition as any),
 			onEnd(target: Pokemon) {
+				// Falta Envido (30-33): el Heal Bell llega con el Wish y solo cura a quien está en ese hueco.
+				if (this.effectState.ssbxBell && target && !target.fainted && target.status) {
+					this.add('-activate', target, 'move: Falta Envido', '[ssbxmsg] envidobell');
+					target.cureStatus();
+				}
 				if (target && !target.fainted && !ssbxRefusesHeal(this, target, this.effectState.source)) {
 					const damage = this.heal(this.effectState.hp, target, target);
 					if (damage) {

@@ -88,10 +88,13 @@ function convert(s) {
 		description: s.description || '',
 	};
 	if (p.level && p.level !== 100) out.level = Math.min(100, Math.max(1, Math.floor(p.level)));
+	// "@ Life Orb / Loaded Dice": se puede elegir cualquiera.
+	const items = out.item.split(' / ').map(i => i.trim()).filter(Boolean);
+	if (items.length > 1) Object.assign(out, { item: items[0], items });
 	if (p.abilities && p.abilities.length > 1) out.abilities = p.abilities.map(rename);
 	if (s.types && s.origTypes && s.types.join('/') !== s.origTypes.join('/')) out.types = s.types;
 	// La Verdad (#Grillo»): el formulario no tiene el tipo Luz, lo dice su explicación.
-	if (custom?.kind === 'move' && toID(custom.name) === 'laverdad') out.types = ['Light'];
+	if (toID(custom?.name) === 'laverdad') out.types = ['Light'];
 	if (s.stats && Array.isArray(s.stats.base) && s.stats.base.length === 6) {
 		out.baseStats = Object.fromEntries(STATS.map((k, i) => [k, Number(s.stats.base[i])]));
 	}

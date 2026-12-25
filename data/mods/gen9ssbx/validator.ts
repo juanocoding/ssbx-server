@@ -47,7 +47,9 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 	const label = `${s.name} (${s.species})`;
 	const problems: string[] = [];
 	if (toID(set.species) !== toID(s.species)) problems.push(`${label} tiene que ser ${s.species}.`);
-	if (toID(set.item) !== toID(s.item)) problems.push(`${label} tiene que llevar ${s.item || 'ningún objeto'}.`);
+	const items = s.items || [s.item];
+	const item = items.find(i => toID(i) === toID(set.item));
+	if (item === undefined) problems.push(`${label} tiene que llevar ${items.join(' o ') || 'ningún objeto'}.`);
 	const abilities = s.abilities || [s.ability];
 	const ability = abilities.find(a => toID(a) === toID(set.ability));
 	if (!ability) problems.push(`${label} tiene que tener ${abilities.join(' o ')}.`);
@@ -90,7 +92,7 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 	// Normaliza al set aprobado
 	set.name = s.name;
 	set.species = s.species;
-	set.item = s.item;
+	set.item = item!;
 	set.ability = ability!;
 	set.moves = chosen;
 	set.nature = s.nature;

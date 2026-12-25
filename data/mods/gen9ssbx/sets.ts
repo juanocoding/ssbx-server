@@ -4522,6 +4522,123 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Schizophrenic Paranoia"
 	},
 	{
+		"name": "ZeusCTM!",
+		"species": "Floatzel",
+		"item": "King's Rock",
+		"ability": "Espada de Yato",
+		"moves": [
+			[
+				"Jet Punch"
+			],
+			[
+				"Liquidation"
+			],
+			[
+				"Ice Spinner"
+			],
+			[
+				"Thousand Arrows"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Espada de Yato: Floatzel blande una espada que hace que los ataques físicos del usuario ignoren pantallas, protecciones, habilidades defensivas y cambios de estadísticas del rival. Además, golpea súper eficazmente a los Pokémon de tipo Fantasma.",
+		"card": {
+			"text": "ZeusCTM! (Floatzel) @ King's Rock\nAbility: Espada de Yato\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Jet Punch\n- Liquidation\n- Ice Spinner\n- Thousand Arrows",
+			"approvalNumber": 78,
+			"origTypes": [
+				"Water"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Espada de Yato",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Espada de Yato"
+	},
+	{
+		"name": "Gian",
+		"species": "Walking Wake",
+		"item": "Heavy-Duty Boots",
+		"ability": "Swift Swim",
+		"moves": [
+			[
+				"Viper Sting"
+			],
+			[
+				"Flip Turn"
+			],
+			[
+				"Freeze-Dry"
+			],
+			[
+				"Draco Meteor"
+			]
+		],
+		"approved": true,
+		"nature": "Modest",
+		"evs": {
+			"hp": 76,
+			"atk": 0,
+			"def": 4,
+			"spa": 252,
+			"spd": 4,
+			"spe": 172
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Viper Sting: Flechazo acúatico que baja x1 la SpD y le produce un efecto de HEAL BLOCK al target durante 2 turnos.",
+		"card": {
+			"text": "Gian (Walking Wake) @ Heavy-Duty Boots\nAbility: Swift Swim\nShiny: Yes\nTera Type: Water\nEVs: 76 HP / 4 Def / 252 SpA / 4 SpD / 172 Spe\nModest Nature\n- Viper Sting\n- Flip Turn\n- Freeze-Dry\n- Draco Meteor",
+			"approvalNumber": 79,
+			"origTypes": [
+				"Water",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Viper Sting",
+				"line": "Water · Especial · 70 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Viper Sting"
+	},
+	{
 		"name": "Ezpark",
 		"species": "Snivy",
 		"item": "Eviolite",
@@ -4701,91 +4818,32 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Drive Check"
 	},
 	{
-		"name": "Gian",
-		"species": "Walking Wake",
-		"item": "Heavy-Duty Boots",
-		"ability": "Swift Swim",
+		"name": "ILSB",
+		"species": "Marshadow",
+		"item": "Toxic Orb",
+		"ability": "Poison Heal",
 		"moves": [
 			[
-				"Viper Sting"
+				"Soul Drain"
 			],
 			[
-				"Flip Turn"
+				"Substitute"
 			],
 			[
-				"Freeze-Dry"
+				"Close Combat"
 			],
 			[
-				"Draco Meteor"
-			]
-		],
-		"approved": false,
-		"nature": "Modest",
-		"evs": {
-			"hp": 76,
-			"atk": 0,
-			"def": 4,
-			"spa": 252,
-			"spd": 4,
-			"spe": 172
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Viper Sting: Flechazo acúatico que baja x1 la SpD y le produce un efecto de HEAL BLOCK al target durante 2 turnos.",
-		"card": {
-			"text": "Gian (Walking Wake) @ Heavy-Duty Boots\nAbility: Swift Swim\nShiny: Yes\nTera Type: Water\nEVs: 76 HP / 4 Def / 252 SpA / 4 SpD / 172 Spe\nModest Nature\n- Viper Sting\n- Flip Turn\n- Freeze-Dry\n- Draco Meteor",
-			"approvalNumber": null,
-			"origTypes": [
-				"Water",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Viper Sting",
-				"line": "Water · Especial · 70 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Viper Sting"
-	},
-	{
-		"name": "ZeusCTM!",
-		"species": "Floatzel",
-		"item": "King's Rock",
-		"ability": "Espada de Yato",
-		"moves": [
-			[
-				"Jet Punch"
-			],
-			[
-				"Liquidation"
-			],
-			[
-				"Ice Spinner"
-			],
-			[
-				"Thousand Arrows"
+				"Protect"
 			]
 		],
 		"approved": false,
 		"nature": "Jolly",
 		"evs": {
-			"hp": 0,
+			"hp": 4,
 			"atk": 252,
 			"def": 0,
 			"spa": 0,
-			"spd": 4,
+			"spd": 0,
 			"spe": 252
 		},
 		"ivs": {
@@ -4799,22 +4857,438 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Espada de Yato: Floatzel blande una espada que hace que los ataques físicos del usuario ignoren pantallas, protecciones, habilidades defensivas y cambios de estadísticas del rival. Además, golpea súper eficazmente a los Pokémon de tipo Fantasma.",
+		"description": "Leech seed al que recibe el ataque, los fantasmas son inmunes al drenaje (no al daño)\nLore:Marshadow pasa de robar boosts (forma ofensiva) a robar vida y stallear (forma defensiva)",
 		"card": {
-			"text": "ZeusCTM! (Floatzel) @ King's Rock\nAbility: Espada de Yato\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Jet Punch\n- Liquidation\n- Ice Spinner\n- Thousand Arrows",
+			"text": "ILSB (Marshadow) @ Toxic Orb\nAbility: Poison Heal\nShiny: Yes\nTera Type: Ghost\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Soul Drain\n- Substitute\n- Close Combat\n- Protect",
 			"approvalNumber": null,
 			"origTypes": [
-				"Water"
+				"Fighting",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Soul Drain",
+				"line": "Ghost · Físico · Contacto · 75 BP · 16 PP · 100% · Puños"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Soul Drain"
+	},
+	{
+		"name": "R.para ti",
+		"species": "Meowstic-M-Mega",
+		"item": "Meowsticite",
+		"ability": "Fluffy",
+		"moves": [
+			[
+				"Triple Ejecutor"
+			],
+			[
+				"Substitute"
+			],
+			[
+				"Focus Energy"
+			],
+			[
+				"Miracle Eye"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 0,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Altas Chances de Crítico, Si el oponente se protege y bloquea el ataque o restaura 25% o más de la vida en un turno en frente del usuario gana +50 de potencia (máximo 150. Se reinicia si el usuario selecciona otro movimiento), si el oponente tiene Substituto, Robustes, Banda Focus o Cinta Focus Pega 2 veces pero hace la mitad del daño",
+		"card": {
+			"text": "R.para ti (Meowstic-M-Mega) (M) @ Meowsticite\nAbility: Fluffy\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Triple Ejecutor\n- Substitute\n- Focus Energy\n- Miracle Eye",
+			"approvalNumber": null,
+			"origTypes": [
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Triple Ejecutor",
+				"line": "Psychic · Especial · 100 BP · 8 PP · 95%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Triple Ejecutor"
+	},
+	{
+		"name": "Mery",
+		"species": "Golurk-Mega",
+		"item": "Assault Vest",
+		"ability": "Agua Purificadora",
+		"moves": [
+			[
+				"Thousand Arrows"
+			],
+			[
+				"Shadow Bone"
+			],
+			[
+				"Shadow Sneak"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Brave",
+		"evs": {
+			"hp": 252,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Inmune a todos los movimientos Tipo Agua. Al final de cada turno, 50% de curarse el estado alterado.",
+		"card": {
+			"text": "Mery (Golurk-Mega) @ Assault Vest\nAbility: Agua Purificadora\nEVs: 252 HP / 252 Atk / 4 Def\nBrave Nature\nIVs: 0 Spe\n- Thousand Arrows\n- Shadow Bone\n- Shadow Sneak\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Ground",
+				"Ghost"
 			],
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Espada de Yato",
+				"name": "Agua Purificadora",
 				"line": null
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customAbility": "Espada de Yato"
+		"customAbility": "Agua Purificadora"
+	},
+	{
+		"name": "EB",
+		"species": "Krilowatt",
+		"item": "Life Orb",
+		"ability": "Magic Guard",
+		"moves": [
+			[
+				"Calm Mind"
+			],
+			[
+				"Parabolic Charge"
+			],
+			[
+				"Thunderclap",
+				"Water Shuriken"
+			],
+			[
+				"Steam Eruption"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 0,
+			"atk": 0,
+			"def": 4,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "slashes",
+		"description": "",
+		"items": [
+			"Life Orb",
+			"Loaded Dice"
+		],
+		"card": {
+			"text": "EB (Krilowatt) @ Life Orb / Loaded Dice\nAbility: Magic Guard\nEVs: 4 Def / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Calm Mind\n- Parabolic Charge\n- Thunderclap / Water Shuriken\n- Steam Eruption",
+			"approvalNumber": null,
+			"origTypes": [
+				"Electric",
+				"Water"
+			],
+			"statsLine": null,
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "Loriu",
+		"species": "Emolga",
+		"item": "Mental Herb",
+		"ability": "Prankster",
+		"moves": [
+			[
+				"Nah I'd Win"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Heal Bell"
+			],
+			[
+				"Healing Wish"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Aplica una versión híbrida de Taunt y Encore al objetivo durante 3 turnos. Sube su ataque en +2 niveles (como Contoneo). Si el objetivo ya había usado un movimiento de estado en el turno actual o anterior, queda bloqueado a repetir ese movimiento (o a fallar si intenta cambiar); si solo usó un ataque, queda forzado a repetir su último ataque y no puede usar movimientos de estado. Durante este turno Emolga sobrevive a cualquier ataque con 1HP; si lo usa dos veces seguidas, la segunda no aguanta (aplican el resto de estados).",
+		"card": {
+			"text": "Loriu (Emolga) (M) @ Mental Herb\nAbility: Prankster\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Nah I'd Win\n- U-turn\n- Heal Bell\n- Healing Wish",
+			"approvalNumber": null,
+			"origTypes": [
+				"Electric",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Nah I'd Win",
+				"line": "Dark · Estado · BP - · 32 PP · 100% · Danza"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Nah I'd Win"
+	},
+	{
+		"name": "#Grillo»",
+		"species": "Iron Valiant",
+		"item": "Leftovers",
+		"ability": "La Verdad",
+		"moves": [
+			[
+				"Dazzling Gleam"
+			],
+			[
+				"Heal Bell"
+			],
+			[
+				"Healing Wish"
+			],
+			[
+				"Protect"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 48,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 208
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "El usuario se convierte en tipo Luz y los movimientos tipo Hada del usuario reciben un aumento de 5 puntos en su BP y pasan a ser tipo Luz, además de ganar el efecto de ignorar habilidades defensivas rivales. Esta habilidad no se le puede quitar ni anular.\n\nTipo Luz: resistencia x4 a Siniestro y Lucha. Resistencia x2 a Fuego. Debilidad x2 a Veneno y Psíquico.\nEfectividad x2 contra Siniestro y Lucha. Neutro contra todo lo demás.",
+		"types": [
+			"Light"
+		],
+		"card": {
+			"text": "#Grillo» (Iron Valiant) @ Leftovers\nAbility: La Verdad\nShiny: Yes\nEVs: 48 HP / 252 SpA / 208 Spe\nTimid Nature\n- Dazzling Gleam\n- Heal Bell\n- Healing Wish\n- Protect",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fairy",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "La Verdad",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "La Verdad"
+	},
+	{
+		"name": "%Dipu",
+		"species": "Swampert-Mega",
+		"item": "Leftovers",
+		"ability": "Falta Envido y Truco",
+		"moves": [
+			[
+				"G-Max Cannonade"
+			],
+			[
+				"Surging Strikes"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Life Dew"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Falta Envido no puede ser negado ni cancelado por otra habilidad o movimiento pokémon.\nFalta Envido: Al final de cada turno el pokémon que tenga esta habilidad mientras permanezca en el campo hace un !dice 33 y dependiendo del número que salga son los siguientes efectos. Si sale entre 30-33 usa wish+heal bell (heal bell solo funciona con 1 pokémon y se activa como wish); Si sale entre 23-29 utiliza wish; Si sale entre 11-22 disminuye 2 stats aleatorios del pokémon rival en 1 nivel; Si sale entre 1-10 no hay efectos.\nTruco: Aumenta la duración de G-Max Cannonade/Gigacañonazo a 7 turnos (solo funciona cuando el movimiento dejó de tener efecto y no reinicia la cuenta)",
+		"card": {
+			"text": "%Dipu (Swampert-Mega) (M) @ Leftovers\nAbility: Falta Envido y Truco\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- G-Max Cannonade\n- Surging Strikes\n- U-turn\n- Life Dew",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Falta Envido y Truco",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Falta Envido y Truco"
+	},
+	{
+		"name": "Lalo",
+		"species": "Gengar",
+		"item": "Focus Sash",
+		"ability": "Worryggius",
+		"moves": [
+			[
+				"Bitter Malice"
+			],
+			[
+				"Volt Switch"
+			],
+			[
+				"Acid Spray"
+			],
+			[
+				"Taunt"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Desaparece cada 1 turno (si un turno esta visible, el siguiente va a estar invisible), en el turno que esta invisible es inmune a todos los movimientos y hace la mitad de daño. Si hace pivot cuando esta visible, aparece invisible cuando vuelva a entrar al campo",
+		"card": {
+			"text": "Lalo (Gengar) @ Focus Sash\nAbility: Worryggius\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Bitter Malice\n- Volt Switch\n- Acid Spray\n- Taunt",
+			"approvalNumber": null,
+			"origTypes": [
+				"Ghost",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Worryggius",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Worryggius"
 	}
 ];

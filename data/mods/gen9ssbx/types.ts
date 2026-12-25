@@ -3,6 +3,8 @@ export interface SSBXSet {
 	name: string;
 	species: string;
 	item: string;
+	/** Objetos a elegir ("@ A / B" en el paste); item es el primero. */
+	items?: string[];
 	ability: string;
 	/** Habilidades a elegir ("Ability: A / B" en el paste); ability es la primera. */
 	abilities?: string[];

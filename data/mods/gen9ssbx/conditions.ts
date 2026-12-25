@@ -57,6 +57,16 @@ export function ssbxDirectHeal(battle: Battle, pokemon: Pokemon, amount: number)
 	return 0;
 }
 
+/** Triple Ejecutor: 150 de potencia desde ahora y hasta que elija otro movimiento o salga del campo. */
+export function executorReady(battle: Battle, pokemon: Pokemon) {
+	if (!pokemon.hp) return;
+	pokemon.addVolatile('ssbxejecutor');
+	const state = pokemon.volatiles['ssbxejecutor'];
+	if (!state || state.ready) return;
+	state.ready = true;
+	battle.add('-activate', pokemon, 'move: Triple Ejecutor', '[ssbxmsg] ejecutor', '[ssbxready]');
+}
+
 export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true } } = {
 	// Hemorragia (Cuervopunzada, +juano): estado como quemadura o parálisis (uno a la vez). Por debajo del 50% de PS,
 	// los ataques que recibe son crítico la mitad de las veces y, si el ataque o el atacante suben el ratio de
@@ -492,6 +502,47 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onModifyPriority(priority) {
 			return priority + 3;
 		},
+	},
+	// Triple Ejecutor (R.para ti): mientras está en el campo mira lo que se cura cada rival en el turno. `ready` = +50 de
+	// potencia; lo pierde al elegir otro movimiento.
+	ssbxejecutor: {
+		name: "SSBX Ejecutor",
+		noCopy: true,
+		onBeforeTurn(pokemon) {
+			this.effectState.healed = {};
+			const action = this.queue.willMove(pokemon);
+			if (!this.effectState.ready || !action || action.move.id === 'tripleejecutor') return;
+			this.effectState.ready = false;
+			this.add('-activate', pokemon, 'move: Triple Ejecutor', '[silent]', '[ssbxreset]');
+		},
+		onFoeHeal(this: Battle, amount: number, target: Pokemon) {
+			if (!amount) return;
+			const healed: { [id: string]: number } = (this.effectState.healed ||= {});
+			const id = target.fullname;
+			healed[id] = (healed[id] || 0) + amount;
+			if (healed[id] >= Math.floor(target.maxhp / 4)) executorReady(this, this.effectState.target);
+		},
+	} as ModdedConditionData,
+	// Nah I'd Win (Loriu): ese turno aguanta cualquier ataque con 1 PS.
+	ssbxnahidwin: {
+		name: "SSBX Nah I'd Win",
+		noCopy: true,
+		duration: 1,
+		onStart(pokemon) {
+			this.add('-singleturn', pokemon, "move: Nah I'd Win");
+		},
+		onDamagePriority: -10,
+		onDamage(damage, target, source, effect) {
+			if (effect?.effectType !== 'Move' || damage < target.hp) return;
+			this.add('-activate', target, "move: Nah I'd Win", '[ssbxmsg] nahendure');
+			return target.hp - 1;
+		},
+	},
+	// (Si ya aguantó el turno anterior, esta vez no.)
+	ssbxnahused: {
+		name: "SSBX Nah Used",
+		noCopy: true,
+		duration: 2,
 	},
 	// Raider (Animero): cuántas veces ha actuado ya sobre este Pokémon (máximo 2). Se pierde al cambiar.
 	ssbxraider: {

@@ -117,8 +117,8 @@ const TERRAINS = {
 			for (const [moveName] of A.moves) {
 				const name = moves[X.cid(moveName)];
 				const data = calc.MOVES[9][name];
-				// Doom Desire pega más tarde y Sucker Punch necesita que el rival vaya a atacar.
-				if (!data || !data.category || data.category === 'Status' || !data.bp || ['Doom Desire', 'Sucker Punch'].includes(name)) continue;
+				// Doom Desire pega más tarde; Sucker Punch y Thunderclap necesitan que el rival vaya a atacar.
+				if (!data || !data.category || data.category === 'Status' || !data.bp || ['Doom Desire', 'Sucker Punch', 'Thunderclap'].includes(name)) continue;
 				const sim = inSim(A, B, moveName);
 				const a = toCalc(A, sim.hp[0], sim.species[0]), b = toCalc(B, sim.hp[1], sim.species[1]);
 				const result = calc.calculate(gen, a, b, new calc.Move(gen, name, { ability: a.ability, item: a.item }), new calc.Field(sim.field));
