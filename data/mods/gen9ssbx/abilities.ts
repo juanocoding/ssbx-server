@@ -705,9 +705,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				foe.addVolatile('yawn', pokemon);
 				// Si entra al acabar el turno (por un debilitado) o al empezar el combate, este turno ya no cuenta: el rival
 				// se duerme al final del siguiente, como con Yawn.
-				if (!this.queue.list.some(action => action.choice === 'residual') && foe.volatiles['yawn']) {
-					foe.volatiles['yawn'].duration = 1;
-				}
+				const yawn = (foe.volatiles as { [id: string]: EffectState | undefined })['yawn'];
+				if (yawn && !this.queue.list.some(action => action.choice === 'residual')) yawn.duration = 1;
 			}
 		},
 		onFoeTrapPokemon(pokemon) {
