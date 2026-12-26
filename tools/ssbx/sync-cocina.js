@@ -25,6 +25,10 @@ const RENAMES = {
 	antihroe: 'Antiheroe',
 	vaporizacin: 'Vaporizacion',
 };
+/** Sets enviados que de momento no entran en el servidor (nombre sin símbolos). */
+const LEFT_OUT = [
+	'scizorboladao', // Donphan (Magic World): se está discutiendo (2026-12-26)
+];
 const rename = name => RENAMES[toID(name)] || name;
 const STAT_NAMES = { hp: 'hp', atk: 'atk', def: 'def', spa: 'spa', spd: 'spd', spe: 'spe', spatk: 'spa', spdef: 'spd' };
 
@@ -121,7 +125,7 @@ async function main() {
 	const data = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : await (await fetch(API)).json();
 	if (!Array.isArray(data.approved)) throw new Error('Respuesta inesperada de la API (falta "approved").');
 	const sent = approvedOnly ? data.approved : [...data.approved, ...(data.pending || [])];
-	const sets = sent.map(convert);
+	const sets = sent.filter(s => !LEFT_OUT.includes(toID(s.name))).map(convert);
 	const names = new Set();
 	for (const s of sets) {
 		const id = toID(s.name);

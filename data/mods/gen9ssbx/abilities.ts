@@ -1668,6 +1668,24 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// woo
+	maliciousroots: {
+		shortDesc: "Los rivales con un estado alterado quedan sembrados (Leech Seed). No afecta a los de tipo Planta.",
+		name: "Malicious Roots",
+		// Mira siempre: vale si el rival ya venía con el estado, si se lo ponen ahora o si entra después.
+		onUpdate(pokemon) {
+			if (!pokemon.hp || !pokemon.isActive) return;
+			for (const foe of pokemon.foes()) {
+				if (!foe.hp || !foe.status || foe.volatiles['leechseed'] || foe.volatiles['substitute'] || foe.hasType('Grass')) continue;
+				this.add('-ability', pokemon, 'Malicious Roots');
+				foe.addVolatile('leechseed', pokemon, this.effect);
+			}
+		},
+		flags: {},
+		num: -1052,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// El Campo de Vientos (Downburst Surge) también activa Wind Rider, como Tailwind: al ponerse y al entrar con él puesto.
 	windrider: {
 		inherit: true,
