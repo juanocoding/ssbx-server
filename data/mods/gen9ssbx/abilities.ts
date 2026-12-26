@@ -703,6 +703,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 					activated = true;
 				}
 				foe.addVolatile('yawn', pokemon);
+				// Si entra al acabar el turno (por un debilitado) o al empezar el combate, este turno ya no cuenta: el rival
+				// se duerme al final del siguiente, como con Yawn.
+				if (!this.queue.list.some(action => action.choice === 'residual') && foe.volatiles['yawn']) {
+					foe.volatiles['yawn'].duration = 1;
+				}
 			}
 		},
 		onFoeTrapPokemon(pokemon) {
@@ -1663,7 +1668,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			this.effectState.hidden = false;
 			if (pokemon.hp && pokemon.isActive) worryggius(this, pokemon, false);
 		},
-		flags: {},
+		// (Defensiva: la ignoran Espada de Yato, Mold Breaker, Teravolt, La Verdad...)
+		flags: { breakable: 1 },
 		num: -1051,
 		gen: 9,
 		isNonstandard: "Custom",

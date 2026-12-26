@@ -1418,8 +1418,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 0,
 		category: "Special",
 		name: "Schizophrenic Paranoia",
-		shortDesc: "Solo Pecharunt. Pierde 50% PS actuales y cura 50% máx. Si no es Veneno/Acero: -2 Evasión y Torment.",
-		desc: "Solo funciona si el usuario es Pecharunt. Nunca falla. El usuario se golpea a sí mismo y pierde la mitad " +
+		shortDesc: "Pierde 50% PS actuales y cura 50% máx. Si no es Veneno/Acero: -2 Evasión y Torment.",
+		desc: "Si el usuario no es Pecharunt, se debilita. Nunca falla. El usuario se golpea a sí mismo y pierde la mitad " +
 			"de sus PS actuales (si con eso baja al 50% o menos y tiene Berserk, se activa) y después recupera un 50% de " +
 			"sus PS máximos. Si golpea a un rival que no es de tipo Veneno ni Acero, le baja 2 niveles la Evasión y le " +
 			"aplica Torment (no puede usar el mismo movimiento dos veces seguidas).",
@@ -1428,10 +1428,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, heal: 1 },
 		ignoreImmunity: true,
-		onTry(source) {
+		onTry(source, target, move) {
 			if (source.species.baseSpecies === 'Pecharunt') return;
-			this.add('-fail', source);
+			// Si lo usa otro (con Patita Mañosa, por ejemplo), se debilita y no hace nada más.
 			this.attrLastMove('[still]');
+			this.faint(source, source, move);
 			return null;
 		},
 		// Lo que se hace a sí mismo va antes de golpear: pasa aunque el rival se proteja.

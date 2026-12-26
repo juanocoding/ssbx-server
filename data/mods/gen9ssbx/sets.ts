@@ -43,7 +43,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "Cuando el pokemon entra en combate activa la habilidad y al Pokémon rival le das la habilidad Mummy, para que el Pokémon rival pueda quitarse la habilidad Mummy es necesario que este cambie, si Zamazenta es cambiado la habilidad aún queda activa en el Pokémon que esté en combate y si es en dobles afecta a los dos Pokémones rivales.",
+		"description": "Al entrar, cambia la habilidad de los rivales a Mummy hasta que salgan del campo.",
 		"card": {
 			"text": "Zambetsu (Zamazenta) @ Assault Vest\nAbility: Yes Mommy (Mummy)\nEVs: 140 HP / 252 Def / 116 SpD\nImpish Nature\n- Mortal Spin\n- Thunderous Kick\n- U-turn\n- Stone Axe",
 			"approvalNumber": 15,
@@ -101,7 +101,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "Made In Heaven: Al entrar al campo se activa el movimiento Tailwind (con la duración de siempre) + otorga Levitate al usuario\nSu soberbia le impide recibir curación de otros aliados.",
+		"description": "Levitate. Al entrar activa Tailwind. Su soberbia le impide recibir curaciones de Pokémon aliados.",
 		"card": {
 			"text": "RalseiDarkPrince (Arceus) @ Leftovers\nAbility: Made In Heaven\nTera Type: Normal\nEVs: 248 HP / 252 SpD / 8 Spe\nCalm Nature\n- Judgment\n- Instruct\n- Earth Power\n- Teleport",
 			"approvalNumber": 8,
@@ -159,7 +159,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "levitate + intimidate nada mas",
+		"description": "Levitate + Intimidate.",
 		"card": {
 			"text": "LOLO (Rotom-Wash) @ Leftovers\nAbility: Bañense Sucios\nEVs: 252 HP / 228 Def / 28 Spe\nBold Nature\nIVs: 0 Atk\n- Scald\n- Volt Switch\n- Recover\n- Toxic",
 			"approvalNumber": 70,
@@ -218,7 +218,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos hace que el equipo rival este en desventaja deportiva en todo momento al inutilizarle las habilidades. Pero eso no es todo, ya que además de tal ventaja, Zapdos podrá entrar tranquilamente sin miedo al daño de hazards. (Neutralizing Gas + Mountaineer). Y NO TIENE OBLIVION >:(",
+		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos, hace que el equipo rival esté en desventaja deportiva en todo momento (Neutralizing Gas + Mountaineer).",
 		"card": {
 			"text": "#faku (Zapdos) @ Leftovers\nAbility: Chiqui Tapia\nTera Type: Electric\nEVs: 248 HP / 8 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Cage\n- Hurricane\n- Taunt\n- Roost",
 			"approvalNumber": 61,
@@ -277,7 +277,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Honchkrow ataca y regresa dando paso a otro miembro del equipo. Además, el usuario golpeado pasa a tener el estado \"Hemorragia\" donde la probabilidad de recibir un golpe crítico pasa a ser del 50% si el pokemon está por debajo del 50% de HP.",
+		"description": "El usuario cambia y deja al rival con Hemorragia: por debajo del 50% de PS, recibe críticos la mitad de las veces.",
 		"card": {
 			"text": "+juano (Honchkrow) @ Choice Scarf\nAbility: Tough Claws\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Cuervopunzada\n- Wicked Blow\n- Leaf Blade\n- Drain Punch",
 			"approvalNumber": 43,
@@ -336,7 +336,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Refrigerate + Ice Scales",
+		"description": "Refrigerate + Ice Scales.",
 		"card": {
 			"text": "Imperial (Ninetales-Alola) @ Heavy-Duty Boots\nAbility: Arctic Resilience\nShiny: Yes\nTera Type: Fighting\nEVs: 248 HP / 8 SpA / 252 Spe\nTimid Nature\n- Rapid Spin\n- Recover\n- Spikes\n- Boomburst",
 			"approvalNumber": 17,
@@ -395,7 +395,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Cambia el tipo del usuario de dragon/tierra a fairy/tierra y viceversa. Es del tipo principal del pokemon. Se mantiene al switchear.",
+		"description": "Es del tipo principal del usuario. Después de golpear, su tipo Dragón pasa a Hada, o al revés. Se mantiene al cambiar.",
 		"card": {
 			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- Dragon Break\n- Thousand Arrows\n- Recover\n- U-turn",
 			"approvalNumber": 37,
@@ -454,7 +454,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Envenena al enemigo, le inflige Taunt y le permite al usuario cambiar a un aliado. Falla si no puede envenenarlo.",
+		"description": "Envenena al rival, le aplica Taunt y el usuario cambia. Falla si no puede envenenarlo.",
 		"card": {
 			"text": "&Crocs (Naganadel) @ Draco Plate\nAbility: Queenly Majesty\nEVs: 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Rage Bait\n- Earth Power\n- Judgment\n- Venoshock",
 			"approvalNumber": 38,
@@ -513,7 +513,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Medio tempo: Coloca un Trick room como surge al entrar. Si lax sale y vuelve a entrar no se desactiva el TR, solo se va a los 5 turnos o si otro pokemon activa TR con habilidad o movimiento. Ademas al ir a la mitad del tiempo del resto, todos sus movimientos tienen 100% de precisión, pero se ve afectada si un rival realiza un movimiento de reducción",
+		"description": "Al entrar pone Trick Room si no estaba. Sus ataques tienen 100% de precisión.",
 		"card": {
 			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Rock Slide",
 			"approvalNumber": 48,
@@ -571,7 +571,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "When this move hits remove hazards on your side of the field and screens on the opp side",
+		"description": "Quita los hazards de tu lado y las pantallas del rival.",
 		"card": {
 			"text": "Fran (Empoleon) @ Rocky Helmet\nAbility: Regenerator\nEVs: 252 HP / 200 Def / 56 SpA\nBold Nature\n- Pressurized Steam\n- Tachyon Cutter\n- G-Max Steelsurge\n- Flip Turn",
 			"approvalNumber": 52,
@@ -630,7 +630,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Eclipse Surge: Crea un campo de eclipse que genera los siguientes efectos: El tipo siniestro se cura un 6% por turno y obtiene un 25% de daño en los movimientos de sipo siniestro. Los movimientos de tipo hada y fuego hacen un 25% menos de daño mientras el campo este activo. (Basicamente es un terrain pero de tipo siniestro, la duracion es la misma que la de un terrain)",
+		"description": "Al entrar pone el Campo Eclipse 5 turnos: los Siniestro curan 1/16 por turno, sus ataques hacen x1.25 y los de Hada y Fuego, x0.75.",
 		"card": {
 			"text": "Lits (Wo-Chien) @ Leftovers\nAbility: Eclipse Surge\nTera Type: Dark\nEVs: 252 HP / 4 Atk / 252 Def\nImpish Nature\n- Knock Off\n- Ceaseless Edge\n- Baneful Bunker\n- Jungle Healing",
 			"approvalNumber": 14,
@@ -689,7 +689,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "G-Max Windsurge + Haze\nOsea quita todas las hazards, screens, terrains, y cambios de estadistica",
+		"description": "Quita hazards, pantallas, campos y cambios de stats de los dos lados.",
 		"card": {
 			"text": "JereRetorno (Scream Tail) @ Leftovers\nAbility: Air Lock\nEVs: 252 HP / 4 SpD / 252 Spe\nTimid Nature\n- Nuh-Huh\n- Wish\n- Spiky Shield\n- Seismic Toss",
 			"approvalNumber": 29,
@@ -748,7 +748,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Antes del cálculo de daño, se calculan 2 veces las siguientes probabilidades:\nDrive Check: Categoría Especial, sin contacto, tipo lucha, 75 BP. 16 PP. Prioridad 0.\n\n10% - Critical Trigger - El ataque hace el doble de daño.\n10% - Draw Trigger - Una estadística al azar se incrementa en un nivel.\n10% - Heal Trigger - El ataque genera una curación equivalente al 50% del daño realizado.\n10% - Stand Trigger - El movimiento del turno siguiente tiene prioridad +3.\n60% - No ocurre nada\n\n\nNo son acumulativas, es decir, no puede activarse 2 veces critical trigger pero si puede ocurrir critical trigger y draw trigger.\n\nSi el oponente va a cambiar de Pokémon, este ataque se efectúa antes del cambio solo si sale Critical Trigger; si no sale, golpea al que entra. (En U-turn, chilly reception y todos los moves pivot se activa también)\n\nLa animación le preguntan a GGius los detalles",
+		"description": "Tira dos veces antes de atacar. Cada tirada tiene un 10% de cada efecto: daño x2, +1 a una stat al azar, curar el 50% del daño o +3 de prioridad el turno siguiente. Si sale el daño x2 y el rival iba a cambiar, le pega antes de que salga.",
 		"card": {
 			"text": "Flowey (Camerupt-Mega) @ Heavy-Duty Boots\nAbility: Magic Bounce\nEVs: 252 HP / 4 Def / 252 SpA\nModest Nature\nIVs: 0 Atk\n- Drive Check\n- Fusion Flare\n- Earth Power\n- Moonlight",
 			"approvalNumber": 82,
@@ -807,7 +807,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A+",
 		"mode": "custom",
-		"description": "Si al entrar al campo hay un pokemon que puede evolucionar o mide 1 metro o menos, Muk recibe +1 en Ataque y +1 en Defensa",
+		"description": "Al entrar, +1 Ataque y +1 Defensa si el rival puede evolucionar o mide 1 metro o menos.",
 		"card": {
 			"text": "Pavo (Muk-Alola) @ Leftovers\nAbility: Predator\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Recover\n- Gunk Shot\n- Knock Off\n- Mortal Spin",
 			"approvalNumber": 56,
@@ -866,7 +866,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Ataca usando el shuriken gigante del que flota",
+		"description": "Sin efecto adicional.",
 		"card": {
 			"text": "StevenCox (Greninja-Mega) @ Greninjite\nAbility: Battle Bond\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Mega Shuriken\n- Ice Beam\n- Fiery Wrath\n- Flip Turn",
 			"approvalNumber": 7,
@@ -925,7 +925,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Prioridad +1, Durante este turno y el siguiente todos los moves del rival que fuercen switch (U-Turn, Volt Switch, Flip Turn, Baton Pass, Parting Shot, Teleport, Shed Tail, Chilly Reception y los customs que hacen cambiar) quedan disable",
+		"description": "Prioridad +1. El rival no puede usar movimientos de pivot ni este turno ni el siguiente.",
 		"card": {
 			"text": "Excamb (Aegislash) @ Leftovers\nAbility: Stamina\nShiny: Yes\nEVs: 4 HP / 252 Def / 252 SpD\nCareful Nature\n- Switching Jail\n- Spirit Shackle\n- Perish Song\n- Leech Seed",
 			"approvalNumber": 32,
@@ -984,7 +984,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Pega de 2 a 5 veces (como el resto de mov), y cada hit tiene 5% de envenenar",
+		"description": "Golpea de 2 a 5 veces. Cada golpe tiene un 5% de envenenar.",
 		"card": {
 			"text": "Yui (Beedrill-Mega) @ Heavy-Duty Boots\nAbility: Skill Link\nShiny: Yes\nTera Type: Bug\nEVs: 76 HP / 180 Atk / 252 Spe\nJolly Nature\n- Fury Stinger\n- Pin Missile\n- U-turn\n- Bone Rush",
 			"approvalNumber": 44,
@@ -1043,7 +1043,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Antes de empezar el combate, el primer Pokemon tipo Hada (La Bella) de tu equipo se enlaza con este. Mientas ambos Pokemon estén con vida, ambos ganan +1 Speed cada vez que entran al campo de batalla. Si La Bella es derrotada por un ataque directo del oponente, este Pokemon pasa a ganar +1 Attack cada vez que entra al campo (ya no gana el +1 Speed)",
+		"description": "Se enlaza con el primer Hada de tu equipo: los dos ganan +1 Velocidad al entrar. Si un rival debilita al Hada, este gana +1 Ataque en su lugar.",
 		"card": {
 			"text": "Justfranco (Pangoro) (M) @ Choice Scarf\nAbility: La Bella y la Bestia\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Close Combat\n- Knock Off\n- U-turn\n- Noxious Torque",
 			"approvalNumber": 22,
@@ -1102,7 +1102,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "The opponent becomes taunted. This move is Slicy and Sound-based",
+		"description": "Aplica Taunt. Es un movimiento de corte y de sonido.",
 		"card": {
 			"text": "Irpachuza (Absol) @ Absolite Z\nAbility: Magic Bounce\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Sharp Tongue\n- Chilly Reception\n- Sacred Sword\n- Ceaseless Edge",
 			"approvalNumber": 31,
@@ -1218,7 +1218,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Gold Experience: El usuario recupera 1/16 de vida por cada turno que esté en el campo y un 20% de vida al salir del mismo",
+		"description": "Cura 1/16 de sus PS cada turno y un 20% al salir del campo.",
 		"card": {
 			"text": "LongSpirit (Gholdengo) @ Air Balloon\nAbility: Gold Experience\nEVs: 252 HP / 252 SpA / 4 Spe\nSerious Nature\nIVs: 0 Atk\n- Doom Desire\n- Volt Switch\n- Leech Seed\n- Infernal Parade",
 			"approvalNumber": 47,
@@ -1277,7 +1277,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Summon Lluvia, Sol, Nieve, Arena, Tailwind y +1 atk en ese orden (el movimiento termina\nsiendo sandstorm + tailwind + atk 1)\n24pp, categoria estado TIPO TIERRA\nPriority: 0\nEl atk es individual para el usuario",
+		"description": "Pone lluvia, sol, nieve y arena seguidos (se queda la arena), activa Tailwind y sube +1 el Ataque del usuario.",
 		"card": {
 			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La Maldición de Ahmed Adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
 			"approvalNumber": 34,
@@ -1397,7 +1397,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Al recibir un ataque resta 2 PP adicionales al movimiento que lo dañó + Unaware",
+		"description": "Unaware. Los ataques que recibe gastan 2 PP más.",
 		"card": {
 			"text": "Bictero (Skeledirge) @ Heavy-Duty Boots\nAbility: Réquiem\nEVs: 248 HP / 252 Def / 8 SpA\nBold Nature\n- Wish\n- Teleport\n- Protect\n- Infernal Parade",
 			"approvalNumber": 25,
@@ -1456,7 +1456,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "El usuario es inmune a TODOS los movimientos Tierra y no se ve afectado por las hazards que se coloquen en el suelo. Los ataques de este Pokémon hacen daño x2 a Pokémon débiles al tipo Tierra.",
+		"description": "Inmune a los ataques Tierra y a los hazards de suelo. Hace x2 de daño a los débiles a Tierra.",
 		"card": {
 			"text": "Dorriggy (Silvally-Steel) @ Leftovers\nAbility: The Fool\nEVs: 252 HP / 216 SpD / 40 Spe\nCareful Nature\n- G-Max Steelsurge\n- Shore Up\n- Iron Tail\n- Coil",
 			"approvalNumber": 45,
@@ -1514,7 +1514,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "It's Dark and Hell Is Hot: Cuando Moltres-g utilice Fiery Dance, este se volverá Moltres , y cuando moltres utilice Fiery Wrath se volverá Moltres-g. Además, Fiery Wrath tendrá chance del 50% de subir speed",
+		"description": "Se vuelve Moltres al usar Fiery Dance y Moltres-Galar al usar Fiery Wrath, que además tiene un 50% de subir +1 la Velocidad.",
 		"card": {
 			"text": "GhiteOff (Moltres-Galar) @ Heavy-Duty Boots\nAbility: It's Dark and Hell Is Hot\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fiery Wrath\n- Fiery Dance\n- Apple Acid\n- Oblivion Wing",
 			"approvalNumber": 39,
@@ -1573,7 +1573,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "On switch-in, the weather becomes Intense Sun and Trick Room is set. This weather and Trick Room remains in effect until this Ability is no longer active for any Pokemon (Trick Room also ends if another Pokemon uses it).",
+		"description": "Al entrar pone el sol de Desolate Land y Trick Room, que duran mientras siga en el campo.",
 		"card": {
 			"text": "joaqo (Sunflora) (M) @ Flower Sweet\nAbility: Happy Day\nEVs: 252 HP / 252 SpA / 4 SpD\nQuiet Nature\nIVs: 0 Spe\n- Solar Beam\n- Searing Shot\n- Luster Purge\n- Morning Sun",
 			"approvalNumber": 46,
@@ -1631,7 +1631,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Facade tipo volador aceptenlo carajo",
+		"description": "Hace el doble de daño si el usuario está quemado, envenenado o paralizado.",
 		"card": {
 			"text": "Dids (Cawmodore) @ Flame Orb\nAbility: Guts\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Dids Party\n- Fake Out\n- Behemoth Bash\n- Blazing Torque",
 			"approvalNumber": 54,
@@ -1690,7 +1690,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Genera un clima nevado mientras el usuario esté en el campo que tenga el  aumento de defensa de clima Snow. Además, los movimientos Fuego no tienen efecto, los ataques Agua se convierten en Hielo. Este clima no se puede quitar salvo con climas primigenios.",
+		"description": "Mientras esté en el campo hay un clima helado: los ataques Fuego no funcionan, los de Agua pasan a Hielo y los tipo Hielo ganan un 50% de Defensa. Solo lo quita un clima primigenio.",
 		"card": {
 			"text": "daniel UX mur (Abomasnow-Mega) @ Abomasite\nAbility: Ice Age\nEVs: 252 HP / 252 Atk / 4 Def\nAdamant Nature\n- Ice Hammer\n- Horn Leech\n- Jet Punch\n- Earthquake",
 			"approvalNumber": 35,
@@ -1749,7 +1749,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Fire Gotcha = mismo efecto q matcha gotcha pero tipo fuego",
+		"description": "Cura el 50% del daño hecho. 20% de quemar.",
 		"card": {
 			"text": "lanzallamasmou (Iron Moth) @ Booster Energy\nAbility: Quark Drive\nShiny: Yes\nTera Type: Fire\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fire Gotcha\n- Matcha Gotcha\n- Sludge Wave\n- Armor Cannon",
 			"approvalNumber": 41,
@@ -1808,7 +1808,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "El usuario usa sus lanzas y da un fuerte barrido, removiendo los hazards del campo aliado. Cada capa de hazards removida otorga 20 de BP adicional. El esfuerzo causa que el usuario baje en un nivel su velocidad, el movimiento falla si no hay hazards en el campo aliado.",
+		"description": "Quita los hazards de tu lado y gana 20 de potencia por cada capa. Baja 1 la Velocidad del usuario. Falla si no hay hazards.",
 		"card": {
 			"text": "Low (Escavalier) @ Heavy-Duty Boots\nAbility: Regenerator\nTera Type: Bug\nEVs: 252 HP / 128 Atk / 64 Def / 64 SpD\nAdamant Nature\n- Sweep Up\n- U-turn\n- Leech Life\n- Knock Off",
 			"approvalNumber": 28,
@@ -1867,7 +1867,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Wonder Of U: Todas las debilidades pasan a ser resistencias (incluye hazzards), a los 3 ataques recibidos (los multihit cuentan cada golpe, no cuentan status move) se ejecuta Future Sight con daño neutro (recibe stab por ser psychic) a todos los tipos (se reinicia el contador de los 3 ataques cada vez que es cambiado).",
+		"description": "Sus debilidades pasan a ser resistencias, también con los hazards. Cada 3 golpes que recibe lanza un Future Sight que hace daño neutro a todos.",
 		"card": {
 			"text": "SoyProYeah (Mr. Rime) @ Leftovers\nAbility: Wonder of U\nShiny: Yes\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Infestation\n- Teleport\n- Recover\n- Stealth Rock",
 			"approvalNumber": 23,
@@ -1926,7 +1926,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "All moves that require a turn to charge are charged immediately and their damage is calculated using the users special attack stat",
+		"description": "Los movimientos de carga salen en un turno y usan su Ataque Especial.",
 		"card": {
 			"text": "lathe (Silvally-Flying) @ Heavy-Duty Boots\nAbility: Divine Providence\nEVs: 252 HP / 4 Def / 252 SpA\nQuiet Nature\n- Meteor Beam\n- Skull Bash\n- Sky Attack\n- Vacuum Wave",
 			"approvalNumber": 19,
@@ -1984,7 +1984,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Si el pokemon rival esta a mitad de vida o menos, los ataques del usuario tienen prioridad +1 y hacen el doble de daño, a su vez mantiene la habilidad respondón.",
+		"description": "Contrary. Si el rival está a la mitad de PS o menos, sus ataques tienen +1 de prioridad y hacen x2 de daño.",
 		"card": {
 			"text": "Ezpark (Snivy) @ Eviolite\nAbility: Te Voy a Robar\nShiny: Yes\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Leaf Storm\n- Ice Beam\n- Earth Power\n- Giga Drain",
 			"approvalNumber": 80,
@@ -2042,7 +2042,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Poñoñoin, ataque físico tipo hada, 70 de BP con chances de 50% de paralizar, si el pokemon rival switchea, se multiplica el daño por 1.5.",
+		"description": "50% de paralizar. Hace x1.5 de daño si el rival acaba de ser cambiado (como Stakeout).",
 		"card": {
 			"text": "Atoq (Tinkaton) @ Air Balloon\nAbility: Anger Point\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Poñoñoin\n- Precipice Blades\n- Gigaton Hammer\n- Baneful Bunker",
 			"approvalNumber": 67,
@@ -2101,7 +2101,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Viper Sting: Flechazo acúatico que baja x1 la SpD y le produce un efecto de HEAL BLOCK al target durante 2 turnos.",
+		"description": "Baja 1 la Defensa Especial del rival y le impide curarse durante 2 turnos.",
 		"card": {
 			"text": "Gian (Walking Wake) @ Heavy-Duty Boots\nAbility: Swift Swim\nShiny: Yes\nTera Type: Water\nEVs: 76 HP / 4 Def / 252 SpA / 4 SpD / 172 Spe\nModest Nature\n- Viper Sting\n- Flip Turn\n- Freeze-Dry\n- Draco Meteor",
 			"approvalNumber": 79,
@@ -2217,7 +2217,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Priority: +1. Latios suelta un grito a la velocidad del sonido para infligir daño a su rival.",
+		"description": "Prioridad +1.",
 		"card": {
 			"text": "ZetaAlfa (Latios) (M) @ Soul Dew\nAbility: Dragonize\nTera Type: Dragon\nEVs: 4 Def / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Jet Shout\n- Fiery Dance\n- Twin Beam\n- Hyper Voice",
 			"approvalNumber": 9,
@@ -2276,7 +2276,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Es un ataque de tipo fuego que al hacer contacto con éxito deja un campo de rocas ardientes en el campo rival, hace 25% de daño a pokemon tipo Acero, hielo, bicho y planta al entrar al campo, 6.25% a Agua, roca y dragon y neutro al resto de tipos",
+		"description": "Deja Rocas Ardientes en el campo rival: Stealth Rock, pero de tipo Fuego.",
 		"card": {
 			"text": "Flamita (Victini) @ Choice Scarf\nAbility: Victory Star\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Burning Rock\n- V-create\n- Supercell Slam\n- Flip Turn",
 			"approvalNumber": 16,
@@ -2335,7 +2335,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Una estocada psíquica que atraviesa al objetivo de parte a parte. Si Transfixión debilita a un Pokémon, el daño extra que no fue absorbido se traspasa directamente al siguiente Pokémon que entre en combate.",
+		"description": "Si debilita al rival, el daño sobrante se lo lleva el siguiente que entre.",
 		"card": {
 			"text": "ClaudioINK (Aurumoth) @ Heavy-Duty Boots\nAbility: Wind Rider\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Transfixión\n- Leech Life\n- U-turn\n- Blazing Torque",
 			"approvalNumber": 33,
@@ -2394,7 +2394,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Hace que el usuario en cualquiera de los climas recupere en cada turno un 6% de su HP total y ambas defensas se vean mejoradas en 1.2 haciéndolo inmune a cualquier daño residual de los climas (Sandstorm, Hail, etc)",
+		"description": "Con cualquier clima cura un 6% por turno, sus dos defensas suben x1.2 y el clima no le hace daño.",
 		"card": {
 			"text": "Kuro (Drampa-Mega) @ Expert Belt\nAbility: Weather Blessing\nEVs: 248 HP / 252 SpA / 8 SpD\nModest Nature\nIVs: 0 Atk\n- Hyper Voice\n- Weather Ball\n- Core Enforcer\n- Life Dew",
 			"approvalNumber": 40,
@@ -2453,7 +2453,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Plantera: Cada 2 turnos envia leech seed con 100% de Acc al final del segundo turno (Si cambias después del primer turno, se resetea). \nCuando el Pokémon con esta hab se encuentre a menos de 50% de HP, se enviarán las 100% Acc leech seed al final de todos los turnos. \nSi se recupera vida sobre el 50% regresa a su estado inicial.",
+		"description": "Lanza Leech Seed sin fallar cada 2 turnos, o cada turno si está por debajo del 50% de PS.",
 		"card": {
 			"text": "GGius (Tsareena) @ Big Root\nAbility: Plantera\nEVs: 252 HP / 64 Def / 192 SpD\nCareful Nature\n- Spiky Shield\n- Mortal Spin\n- Jungle Healing\n- Ivy Cudgel",
 			"approvalNumber": 27,
@@ -2573,7 +2573,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Ataque de Sonido de 80BP con daño neutral contra Ghost y Steel  , cura un 50% del daño infligido e invoca un campo aleatorio entre los 4 originales (Hierba , Eléctrico , Psíquico y Niebla) y los customs (Eclipse, Oscuro y de Vientos). El usuario no podrá usar este movimiento al turno siguiente, a menos que el movimiento falle ( nerfeo del Giganton Hammer).",
+		"description": "Daño neutro a Fantasma y Acero. Cura el 50% del daño hecho y pone un campo al azar. No se puede usar dos turnos seguidos.",
 		"card": {
 			"text": "Wamr (Meloetta) @ Assault Vest\nAbility: Mimicry\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Mayonaka Heart Tune\n- Terrain Pulse\n- Volt Switch\n- Psychic Noise",
 			"approvalNumber": 65,
@@ -2632,7 +2632,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Solo se puede usar una vez Annihilape haya usado todos sus otros movimientos al menos una vez desde que entró al campo. Si debilita al pokémon rival con el movimiento, se vuelve a usar automáticamente el siguiente turno, repitiendose hasta que no debilite al oponente. Despues de este uso el movimiento no se puede volver a seleccionar bajo ninguna circunstancia.",
+		"description": "Solo funciona si ya has usado tus otros movimientos desde que entraste. Se repite solo mientras siga debilitando rivales. Un uso por combate.",
 		"card": {
 			"text": "francofrancofranco (Annihilape) @ Assault Vest\nAbility: Chilling Neigh\nEVs: 116 HP / 252 Atk / 140 Spe\nAdamant Nature\n- Furioso\n- Drain Punch\n- Aqua Step\n- Spectral Thief",
 			"approvalNumber": 71,
@@ -2691,7 +2691,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "F",
 		"tier": "B",
 		"mode": "custom",
-		"description": "+1 de defensa cuando el usuario use un move de estado.",
+		"description": "+1 Defensa cada vez que usa un movimiento de estado.",
 		"card": {
 			"text": "Seven7h (Gardevoir) (F) @ Leftovers\nAbility: Planning\nEVs: 252 HP / 4 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Moonblast\n- Mystical Power\n- Recover\n- Spiky Shield",
 			"approvalNumber": 1,
@@ -2750,7 +2750,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Antihéroe: Una sola vez por combate, cuando Tyranitar recibe un ataque supereficaz, reduce el daño de ese golpe en un 50%, aumenta en +1 su Ataque Especial y su Velocidad, y Megaevoluciona a Mega Tyranitar por el resto del combate. Mientras Tyranitar esté en el campo con Antihéroe activado (en su forma Mega), si un rival intenta usar un movimiento de pivoteo (U-turn, Flip Turn, Volt Switch, Parting Shot, Teleport, Chilly Reception, Shed Tail, Baton pass o cualquier pivot), se anula el cambio de Pokémon (el rival permanece en el campo) y aparece en el chat el mensaje: \"eres un perdedor, Eddie\". No impide cambios manuales.",
+		"description": "Una vez por combate, el primer golpe supereficaz le hace la mitad, gana +1 Ataque Especial y Velocidad y se vuelve Mega Tyranitar. Desde entonces, los movimientos de pivot del rival no le hacen cambiar.",
 		"card": {
 			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
 			"approvalNumber": 30,
@@ -2809,7 +2809,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Los movimientos ofensivos del usuario de tipo Eléctrico, Fuego y Agua ocasionan 50% de daño adicional",
+		"description": "Tiene STAB en los ataques Eléctrico, Fuego y Agua.",
 		"card": {
 			"text": "MaxiHuenu (Dragonite-Mega) @ Dragoninite\nAbility: Escama Elemental\nTera Type: Water\nEVs: 128 Atk / 128 SpA / 252 Spe\n- Flamethrower\n- Thunderbolt\n- Outrage\n- Aqua Jet",
 			"approvalNumber": 57,
@@ -2868,7 +2868,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Downburst Surge: Al entrar activa por 5 turnos un Campo de vientos extremadamente fuertes con una presión enorme, en este campo los Pokémon voladores verán sus defensas aumentadas en un 1.2, los ataques voladores no fallaran y los Pokémon que no sean voladores perderán 1/12 de vida cada turno",
+		"description": "Al entrar pone el Campo de Vientos 5 turnos: los Volador ganan x1.2 en ambas defensas, los ataques Volador no fallan y los que no son de tipo Volador pierden 1/12 PS por turno.",
 		"card": {
 			"text": "Abraham (Altaria) @ Heavy-Duty Boots\nAbility: Downburst Surge\nEVs: 252 HP / 104 SpA / 152 SpD\nCalm Nature\nIVs: 0 Atk\n- Hurricane\n- Toxic\n- Cosmic Power\n- Roost",
 			"approvalNumber": 68,
@@ -2927,7 +2927,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Espada de Yato: Floatzel blande una espada que hace que los ataques físicos del usuario ignoren pantallas, protecciones, habilidades defensivas y cambios de estadísticas del rival. Además, golpea súper eficazmente a los Pokémon de tipo Fantasma.",
+		"description": "Sus ataques físicos ignoran pantallas, Protect, habilidades defensivas y cambios de stats del rival. Son supereficaces contra Fantasma.",
 		"card": {
 			"text": "ZeusCTM! (Floatzel) @ King's Rock\nAbility: Espada de Yato\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Jet Punch\n- Liquidation\n- Ice Spinner\n- Thousand Arrows",
 			"approvalNumber": 78,
@@ -2985,7 +2985,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "F",
 		"tier": "B",
 		"mode": "custom",
-		"description": "November Rain: Invoca lluvia pesada al entrar al campo (5 turnos, 8 con Damp Rock), la lluvia pesada  obtiene todos los efectos de la lluvia normal, duplica el peso de todos los Pokémon, aplica el efecto de gravity (sin cambiar la precisión), es decir los pokémon que floten ya no son inmunes a spikes ni mov tierra. En este clima todos los movimientos ofensivos del usuario pasan a calcular el daño usando la fórmula de Grass knot / Low Kick (Los movimientos de Multihit no reciben cambios en su BP). Todos los movimientos que reciba el usuario de November Rain conservarán su BP original.",
+		"description": "Al entrar pone una lluvia de 5 turnos en la que todos pesan el doble y nadie flota. La potencia de los ataques de Lilligant depende del peso del rival, como Grass Knot, salvo los multigolpe.",
 		"card": {
 			"text": "Ngolatria (Lilligant) (F) @ Damp Rock\nAbility: November Rain\nEVs: 252 HP / 76 SpA / 180 SpD\nCalm Nature\n- Syrup Bomb\n- Chilling Water\n- Roost\n- Flip Turn",
 			"approvalNumber": 55,
@@ -3043,7 +3043,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "F",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Emite una dulce melodía que sana los problemas de estado de todos sus alidos (como Heal Bell)",
+		"description": "Cura los estados de todo tu equipo.",
 		"card": {
 			"text": "Tanyapon (Lucario-Mega-Z) (F) @ Lucarionite Z\nAbility: Fairy Aura\nEVs: 252 Def / 4 SpA / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Canto Angelical\n- Draining Kiss\n- Aura Sphere\n- Flash Cannon",
 			"approvalNumber": 36,
@@ -3102,7 +3102,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Cuando el Pokémon entra al campo de batalla activa su propio \"terrain\" de 5 turnos en este caso uno oscuro, en donde todos los efectos de curación se invierten. Esto incluye movimientos, objetos equipados, efectos climáticos y habilidades.\n\nEn lugar de recuperar PS, estos efectos causarán daño equivalente al 50% de los PS que normalmente habrían recuperado.\n\nSi Regenerator se activa durante este periodo, su efecto de curación se invertirá y causará daño equivalente al 50% de los PS que normalmente habría recuperado.\n\nSi un move hace daño de retroceso este curara, si un move deja un daño como salt cure o fire spin, entre otros, este curara, si un move te quita vida a cambio de boost, este curara.\n\nEl veneno y quemaduras no curaran pero si restaran hp en casos como poison heal.\n\nel usuario no es ajeno al efecto",
+		"description": "Al entrar pone el Campo Oscuro 5 turnos: las curaciones pasan a restar la mitad de la vida que curarían, y el retroceso y el daño residual de los movimientos curan. Afecta a todos.",
 		"card": {
 			"text": "+Kaipro (Umbreon) @ Heavy-Duty Boots\nAbility: Dark Surge\nTera Type: Fairy\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- Foul Play\n- Belly Drum\n- Body Press\n- Poison Sting",
 			"approvalNumber": 59,
@@ -3160,7 +3160,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Siempre usa la stat de Defensa para el cálculo de daño recibido. Ignora stat changes. No se le puede dar golpe crítico",
+		"description": "Unaware. Recibe todos los ataques con su Defensa, también los especiales, y nunca críticos.",
 		"card": {
 			"text": "Buchi (Ivysaur) (M) @ Eviolite\nAbility: Hawai 5.0\nEVs: 252 HP / 248 Def / 8 Spe\nBold Nature\nIVs: 0 Atk\n- Night Shade\n- Ruination\n- Toxic\n- Recover",
 			"approvalNumber": 20,
@@ -3277,7 +3277,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Al entrar al campo Zeraora le roba los cambios de estadisticas al Pokemon enemigo. Ademas, le cambia al tipo primario del pokemon enemigo y el pokemon enemigo pierde dicho tipo (si hay un pokemon que solo tiene un tipo este se queda sin tipo, como cuando un pokemon tipo fuego usa el ataque ese que le quita el tipo fuego y se queda sin debilidades)",
+		"description": "Al entrar roba al rival sus cambios de stats y su tipo principal, adquiriéndolos Zeraora.",
 		"card": {
 			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
 			"approvalNumber": 24,
@@ -3335,7 +3335,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Perla Negra: 70 BP, físico. Al efectuarse con éxito invierte las subidas de estadísticas del rival, si el rival no tenía ninguna estadística subida le bajara en un nivel una al azar",
+		"description": "Convierte las subidas de stats del rival en bajadas. Si no tiene ninguna, le baja 1 una stat al azar.",
 		"card": {
 			"text": "King (Sableye-Mega) @ Rocky Helmet\nAbility: Vessel of Ruin\nEVs: 252 HP / 252 Def / 4 SpD\nCareful Nature\n- Perla Negra\n- Ceaseless Edge\n- Slack Off\n- Baneful Bunker",
 			"approvalNumber": 66,
@@ -3394,7 +3394,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Una vez por combate el pokemon puede convertirse en Solgaleo o Lunala permanentemente dependiendo del clima del campo, al transformarse sus ataques usan la stat ofensiva mayor:\n\n-Solgaleo: Si hay sol, Sol abrasador, Tormenta de arena, Humedad Extrema\n-Lunala: Si hay lluvia, DIluvio, November Rain, Granizo, Ice Age, Delta Stream\n\nSi el pokemon entra en combate y no hay un clima establecido tendrá, que entrar una segunda vez al campo para transformarse y escogerá una variante aleatoriamente.",
+		"description": "Una vez por combate, Cosmoem se transforma para siempre según el clima: Solgaleo con sol, arena o humedad, y Lunala con lluvia, nieve o vientos. Sin clima, se transforma al azar la segunda vez que entra. Ataca con su mejor stat ofensiva.",
 		"card": {
 			"text": "TrollYui (Cosmoem) @ Leftovers\nAbility: Astral Conversion\nEVs: 252 HP / 4 Def / 252 Spe\n- Photon Geyser\n- Knock Off\n- Jungle Healing\n- Toxic Spikes",
 			"approvalNumber": 69,
@@ -3452,7 +3452,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Al debilitarse, transfiere su fuerza vital y sube en un nivel la estadística mas alta del siguiente Pokémon que entre al combate. El Pokémon aliado que entra a reemplazarlo recupera un 25 % de sus PS máximos, cura cualquier problema de estado alterado (quemadura, parálisis, envenenamiento, etc.)",
+		"description": "Al debilitarse, el siguiente en entrar cura un 25% de PS y su estado, y gana +1 en su mejor stat.",
 		"card": {
 			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- G-Max Resonance\n- Core Enforcer\n- Rapid Spin",
 			"approvalNumber": 73,
@@ -3511,7 +3511,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Hab: Provoca somnolencia en los rivales al entrar en combate. Mientras Musharna sea el Pokemon activo, los rivales dormidos con todos sus PS no pueden huir ni ser relevados.",
+		"description": "Al entrar aplica Yawn a los rivales. Los que estén dormidos con todos sus PS no pueden cambiar.",
 		"card": {
 			"text": "Kiss (Musharna) @ Leftovers\nAbility: Trampa Onírica\nEVs: 252 HP / 252 SpA / 4 SpD\nQuiet Nature\nIVs: 0 Atk\n- Dream Eater\n- Trick Room\n- Strange Steam\n- Fiery Dance",
 			"approvalNumber": 11,
@@ -3569,7 +3569,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Vaporizacion: Al entrar invoca un clima nuevo de humedad extrema (5 turnos). Efectos del clima:\nMovimientos de tipo fuego y agua reciben un x1.3. | Todos los pokemon son x1.2 mas pesados | La probabilidad de quemar y congelar recibe un x0.5 | Los movimientos Thunder y Hurricane pasan a tener 90% de precision, el movimiento Hydro Steam, recibe un x1.2 extra, el movimiento Solar Beam pega un x0.4 menos, el movimiento Life Dew pasa a curar 1/3 de vida.",
+		"description": "Al entrar pone Humedad Extrema 5 turnos: Fuego y Agua hacen x1.3 de daño, todos pesan x1.2 y quemar y congelar es la mitad de probable. Thunder y Hurricane tienen 90% de precisión, Hydro Steam hace x1.2, Solar Beam x0.6 y Life Dew cura 1/3.",
 		"card": {
 			"text": "Rayitto (Milotic) @ Leftovers\nAbility: Vaporizacion\nEVs: 252 HP / 4 Def / 252 SpA\nBold Nature\nIVs: 0 Atk\n- Hydro Steam\n- Volt Switch\n- Defog\n- Life Dew",
 			"approvalNumber": 49,
@@ -3627,7 +3627,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Causa daño a todos los enemigos, reemplaza el segundo tipo del usuario por el tipo Tierra (o lo añade como segundo tipo si el usuario es de un solo tipo) y le otorga resistencia (x0.5) a los movimientos de tipo Agua mientras permanezca en el campo.",
+		"description": "Golpea a todos los rivales. El segundo tipo del usuario pasa a ser Tierra y resiste el Agua hasta que salga del campo.",
 		"card": {
 			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Blue Flare\n- Energy Ball",
 			"approvalNumber": 62,
@@ -3685,7 +3685,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "B-",
 		"mode": "custom",
-		"description": "Si un Pokémon hace daño al con un move de categoría físico o especial al poseedor de esta habilidad (después del cálculo de daño) el recibe la misma cantidad de daño que causó, misma interacción si el poseedor de la hab golpea a otro Pokémon (el daño se trata como daño reflejado no daño por efecto así que Magic guard no lo cubre)(la hab no actúa si uno de los pokemons muere durante el cálculo de daño)",
+		"description": "El daño que le hace un ataque también lo recibe el atacante, y el que hace él también lo recibe. No funciona si el golpe debilita a uno de los dos.",
 		"card": {
 			"text": "~lmena (Spiritomb) @ Leftovers\nAbility: Soul Linker\nShiny: Yes\nTera Type: Ghost\nEVs: 252 HP / 84 Def / 172 SpD\nCareful Nature\n- Pain Split\n- Sucker Punch\n- Obstruct\n- Shadow Strike",
 			"approvalNumber": 50,
@@ -3744,7 +3744,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C+",
 		"mode": "custom",
-		"description": "Usa un movimiento Custom aleatorio de los miembros de su equipo (aun si esta debilitado). En caso de ser un ataque, utiliza el ataque fisico/especial y el STAB del pokemon original",
+		"description": "Usa un movimiento custom al azar de un compañero, aunque esté debilitado, con la stat de ataque y el STAB de ese compañero.",
 		"card": {
 			"text": "Jozar (Sprigatito) @ Eviolite\nAbility: Prankster\nEVs: 248 HP / 252 Def / 8 SpD\nBold Nature\nIVs: 0 Atk\n- Patita Mañosa\n- Lunar Dance\n- Helping Hand\n- Parting Shot",
 			"approvalNumber": 5,
@@ -3802,7 +3802,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C+",
 		"mode": "custom",
-		"description": "Skarmory saca una roja al rival cada vez que recibe un golpe y lo expulsa del campo.",
+		"description": "Expulsa a quien le golpea y entra otro rival al azar.",
 		"card": {
 			"text": "JuanoBot (Skarmory-Mega) @ Iapapa Berry\nAbility: Tarjeta Roja\nEVs: 252 HP / 4 Atk / 252 Def\nImpish Nature\n- Steel Roller\n- Acrobatics\n- Endure\n- Teleport",
 			"approvalNumber": 72,
@@ -3861,7 +3861,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "C+",
 		"mode": "custom",
-		"description": "Después de golpear al objetivo, elige al azar entre aplicar Anulación a uno de sus movimientos aleatoriamente o aplicar el efecto de Embargo. Esta habilidad toma efecto un máximo de 2 veces en el objetivo hasta que cambie o sea debilitado. 50% de que aplique Embargo y 50% de que aplique Anulación a uno de los 4 movimientos (cada uno con el mismo %), un movimiento anulado sigue siendo rolleable, Embargo sigue siendo rolleable aunque ya se haya aplicado. Los efectos de la habilidad no se extienden ni sobreponen.",
+		"description": "Al golpear aplica Embargo o anula un movimiento del rival, al 50%. Máximo 2 veces por rival hasta que cambie.",
 		"level": 86,
 		"card": {
 			"text": "Animero (Gallade-Mega) (M) @ Ability Shield\nAbility: Raider\nLevel: 86\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Psychic Fangs\n- Sacred Sword\n- U-turn\n- Ice Shard",
@@ -3982,7 +3982,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C+",
 		"mode": "custom",
-		"description": "Pone rocas eléctricas (Stealth Rocks pero siguiendo tabla de tipos Electrico) en el campo rival y cambia el typing secundario de Aurorus de Hielo a Electrico.",
+		"description": "Pone Rocas Eléctricas en el campo rival (Stealth Rock de tipo Eléctrico). El segundo tipo del usuario pasa a ser Eléctrico.",
 		"card": {
 			"text": "Music (Aurorus) @ Assault Vest\nAbility: Electric Surge\nEVs: 4 HP / 252 SpA / 252 SpD\nModest Nature\nIVs: 0 Atk\n- Electrodynamics\n- Paleo Wave\n- Volt Switch\n- Freeze-Dry",
 			"approvalNumber": 21,
@@ -4041,7 +4041,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "F",
 		"tier": "C",
 		"mode": "custom",
-		"description": "Funciona como Stakeout, solo se activa si el objetivo entró al campo este turno (ya sea por Switch o por Pivot). Al activarse, resta 4 PPs a 1 Movimiento del objetivo, el Movimiento a restar será el que tenga Menos PPs en total, si hay 2 de igual cantidad, se elige random. -7 de Prioridad.",
+		"description": "Prioridad -7. Quita 4 PP al movimiento con menos PP del rival. Solo funciona si el rival ha entrado este turno.",
 		"card": {
 			"text": "Hairoll (Hatterene) (F) @ Rocky Helmet\nAbility: Regenerator\nEVs: 252 HP / 4 Def / 252 SpA\nModest Nature\nIVs: 0 Atk\n- Psychic Vampire\n- Mystical Fire\n- Toxic\n- Psyshock",
 			"approvalNumber": 6,
@@ -4100,7 +4100,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C",
 		"mode": "custom",
-		"description": "En busca de la perfección: Comienza el combate como Solosis (Forma Imperfecta, sin efecto pasivo). Cada vez que golpea a un Pokémon rival distinto con un movimiento de drenaje (Parabolic Charge o Giga Drain), lo \"absorbe\" permanentemente durante el resto del combate (máximo 2 absorciones):\n​1. 1.ª Absorción — Forma Semi-Perfecta: Solosis evoluciona permanentemente a Duosion (sumando la diferencia de PS máximos a sus PS actuales y máximos, +40 PS estilo Power Construct) y desbloquea Magic Guard (regeneración celular: inmune a hazards, Infestation, veneno, quemaduras y Leech Seed).\n​2. 2.ª Absorción — Forma Perfecta: Duosion evoluciona permanentemente a Reuniclus (+90 PS actuales y máximos estilo Power Construct), mantiene Magic Guard y desbloquea su aura bioeléctrica: bono x1.5 a movimientos Eléctricos (estilo Steelworker) y +30% de curación adicional en sus movimientos de drenaje (efecto Big Root).\nAl ser perfecto:  \"Contemplen al ser perfecto\"",
+		"description": "Evoluciona al golpear con Giga Drain o Parabolic Charge a dos rivales distintos. Como Duosion gana Magic Guard. Como Reuniclus, además, x1.5 en ataques Eléctricos y un 30% más de curación al drenar.",
 		"card": {
 			"text": "Moreno (Solosis) @ Eviolite\nAbility: En Busca de la Perfeccion\nEVs: 248 HP / 168 Def / 92 SpA\nBold Nature\nIVs: 0 Atk\n- Parabolic Charge\n- Psyshock\n- Giga Drain\n- Calm Mind",
 			"approvalNumber": 74,
@@ -4158,7 +4158,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C",
 		"mode": "custom",
-		"description": "Movimiento tipo fuego que pega dos veces, físico, un ataque es tipo fuego, otro tipo hielo, 50 de potencia 95% precisión, 10% de quemar y 10% congelar, 8 pp",
+		"description": "Golpea dos veces: una de Fuego, con un 10% de quemar, y otra de Hielo, con un 10% de congelar.",
 		"card": {
 			"text": "KiRU (Ceruledge) @ Air Balloon\nAbility: Intimidate\nEVs: 252 Atk / 4 Def / 252 Spe\nNaive Nature\n- Obsidianblade\n- Agility\n- Shadow Sneak\n- Aqua Cutter",
 			"approvalNumber": 75,
@@ -4217,7 +4217,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": "C",
 		"mode": "custom",
-		"description": "Wonder Wintertide: Al entrar al campo el usuario genera un neblina gélida y anómala afectando las defensas y los ataques de los Pokémon.\nDescripción: Al entrar al campo activa Wonder Room por cinco turnos y permite, si el usuario es Ice-type, que los ataques de dos o más turnos se efectúen en un solo turno.",
+		"description": "Al entrar pone Wonder Room 5 turnos. Si es tipo Hielo, sus movimientos de carga salen en un turno.",
 		"card": {
 			"text": "RenaTheos (Castform-Snowy) (M) @ Heavy-Duty Boots\nAbility: Wonder Wintertide\nTera Type: Electric\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\nIVs: 0 Atk\n- Ice Burn\n- Electro Shot\n- Luster Purge\n- Agility",
 			"approvalNumber": 12,
@@ -4275,7 +4275,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C",
 		"mode": "custom",
-		"description": "Glitch: El usuario se cura en vez de dañarse por hazards de chip damage, Sticky Web le sube la velocidad en un nivel en vez de bajarla y son inmunes a todo status provocado por hazards.",
+		"description": "Los hazards le curan en vez de dañarle, Sticky Web le da +1 Velocidad y Toxic Spikes no le envenena.",
 		"card": {
 			"text": "Masterofthemaster (Porygon-Z) @ Assault Vest\nAbility: Glitch\nEVs: 128 HP / 128 SpA / 252 Spe\nCalm Nature\nIVs: 0 Atk\n- Tri Attack\n- Moonblast\n- Oblivion Wing\n- Secret Sword",
 			"approvalNumber": 13,
@@ -4333,7 +4333,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C-",
 		"mode": "custom",
-		"description": "Otorga el efecto papa caliente por uno a tres turnos a alguien en campo aleatoriamente, la cual puede ser pasada por movimientos de contactos, cuando explota 25% del la vida maxima, y quema en el 50% de las veces (el efecto puede ocurrir en el usuario también, sin importar su tipo (blacephalon)). Explota inmediatamente al cambio. \n\n-condición volatil (como confusión)",
+		"description": "Le cae al usuario o al rival, al azar, y se pasa con los golpes de contacto. Explota en 1-3 turnos o al cambiar: quita el 25% de los PS y tiene un 50% de quemar.",
 		"card": {
 			"text": "Platanomajoncho (Blacephalon) @ Red Card\nAbility: Guts\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Papa Caliente\n- Fire Lash\n- Land's Wrath\n- Spirit Shackle",
 			"approvalNumber": 42,
@@ -4392,7 +4392,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C-",
 		"mode": "custom",
-		"description": "Ataque superefectivo a resistencias o inmunidades de Normal-type; a la tercera vez que se utilice este movimiento, los PP de Spinda son infinitos. Por cada boost que acumule a través de contrary, aumentará un 10% la probabilidad de que Spinda le quite un 25% de sus HP actuales al Pokémon golpeado.",
+		"description": "Supereficaz contra Fantasma, Acero y Roca. Al tercer uso, el usuario deja de gastar PP. Por cada subida de stats, 10% de quitar además un 25% de los PS que le queden al rival.",
 		"card": {
 			"text": "+Clorodulce (Spinda) @ Leftovers\nAbility: Contrary\nEVs: 252 HP / 4 SpA / 252 SpD\nCalm Nature\n- Thesis\n- V-create\n- Fleur Cannon\n- Recover",
 			"approvalNumber": 26,
@@ -4450,7 +4450,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "C-",
 		"mode": "custom",
-		"description": "Cuando el pokemon entra en combate sus stats pasan a ser las de scalemon :v",
+		"description": "Sus stats base se escalan hasta sumar 600, como en Scalemons.",
 		"card": {
 			"text": "Izuri (Trapinch) @ Soft Sand\nAbility: Training Arc\nEVs: 252 HP / 128 Def / 128 SpD\nBrave Nature\nIVs: 0 Spe\n- Magnitude\n- Nuzzle\n- Recover\n- Fell Stinger",
 			"approvalNumber": 10,
@@ -4563,7 +4563,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "D",
 		"mode": "custom",
-		"description": "Se convierte en tipo Agua. Poison Heal. Inmune a daño de hazards.",
+		"description": "Poison Heal. Pasa a ser tipo Agua y los hazards no le hacen daño.",
 		"card": {
 			"text": "DESI CHIQUITO (Meltan) @ Toxic Orb\nAbility: Power of the Tide\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Spe\n- Flip Turn\n- Silk Trap\n- Psycho Shift\n- Court Change",
 			"approvalNumber": 51,
@@ -4621,7 +4621,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "D",
 		"mode": "custom",
-		"description": "New World: El usuario genera un clima aleatorio, un terreno aleatorio, Gravity y Trick Room",
+		"description": "Pone un clima y un campo al azar, Gravity y Trick Room.",
 		"card": {
 			"text": "Totogito45 (Slowking-Galar) @ Black Sludge\nAbility: Multiscale\nEVs: 252 HP / 240 Def / 16 SpA\nQuiet Nature\nIVs: 0 Spe\n- New World\n- Terrain Pulse\n- Weather Ball\n- Gastro Acid",
 			"approvalNumber": 3,
@@ -4680,7 +4680,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "D",
 		"mode": "custom",
-		"description": "Activa por 5 turnos los campos Pledge Arcoiris o Pantano (uno al azar). Falla si ya tiene uno activo",
+		"description": "Pone 5 turnos de Pantano (Velocidad rival a un cuarto) o Arcoíris (doble de efectos secundarios para tu equipo), al azar. Falla si ya hay uno.",
 		"card": {
 			"text": "Michexlr9 (Miraidon) @ Ability Shield\nAbility: Slow Start\nEVs: 8 HP / 252 Atk / 248 Spe\nAdamant Nature\n- Doble Voto\n- Breaking Swipe\n- Meteor Mash\n- Spark",
 			"approvalNumber": 60,
@@ -4739,7 +4739,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": "D",
 		"mode": "custom",
-		"description": "Al finalizar cada turno se mejoran 10 puntos base (si tenia 90 de hp ahora 100) todas sus estadisticas mientras este en el campo. Si sale se mantienen sus estadisticas mejoradas pero no siguen sumando hasta que vuelva a entrar. Se stackea hasta 4 veces.",
+		"description": "Cada turno en el campo gana +10 en todas sus stats base, hasta 4 veces. Se mantiene al cambiar.",
 		"card": {
 			"text": "CANCILLER DEL MAL (Igglybuff) @ Eviolite\nAbility: Snowball\nEVs: 248 HP / 8 SpA / 252 Spe\nTimid Nature\n- Recover\n- Will-O-Wisp\n- Hyper Voice\n- Moonblast",
 			"approvalNumber": 58,
@@ -4798,7 +4798,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Es un pecharunt que vivió demasiado tiempo y le tocó vivir mil guerras y la extinción de mil especies. Lo ha llevado a un ciclo de locura y de cordura \n\n-Schizophrenic Paranoia\nCategoría ataque especial\nTipo veneno\n16pps \n- Se ataca a si mismo y se quita 50% de su salud ACTUAL, posteriormente se cura de 50% su salud MÁXIMA \n- Como efecto secundario, si el Pokémon que tiene en frente NO es veneno o steel, le aplica Torment y le reduce su evasión dos niveles\n- Si el usuario de este movimiento no es un Pecharunt, se debilita a su mismo\n\nLa idea es que sea un movimiento que le ayude a activarse el berserk de forma \"consistente\"",
+		"description": "El usuario pierde la mitad de sus PS actuales y luego cura el 50% del total. Si el rival no es Veneno ni Acero, le baja 2 la Evasión y le aplica Torment. Si lo usa otro que no sea Pecharunt, se debilita.",
 		"card": {
 			"text": "MrBanana45 (Pecharunt) @ Air Balloon\nAbility: Berserk\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Schizophrenic Paranoia\n- Shadow Ball\n- Magma Storm\n- Malignant Chain",
 			"approvalNumber": 77,
@@ -4857,7 +4857,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": null,
 		"mode": "custom",
-		"description": "Altas Chances de Crítico, Si el oponente se protege y bloquea el ataque o restaura 25% o más de la vida en un turno en frente del usuario gana +50 de potencia (máximo 150. Se reinicia si el usuario selecciona otro movimiento), si el oponente tiene Substituto, Robustes, Banda Focus o Cinta Focus Pega 2 veces pero hace la mitad del daño",
+		"description": "Crítico alto. Sube a 150 de potencia si el rival se protege de él o se cura un 25% o más en un turno, y vuelve a 100 al usar otro movimiento. Contra Substitute, Sturdy, Focus Sash y Focus Band golpea dos veces a mitad de potencia.",
 		"card": {
 			"text": "R.para ti (Meowstic-M-Mega) (M) @ Meowsticite\nAbility: Fluffy\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Triple Ejecutor\n- Substitute\n- Focus Energy\n- Miracle Eye",
 			"approvalNumber": 83,
@@ -4974,7 +4974,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": null,
 		"mode": "custom",
-		"description": "Aplica una versión híbrida de Taunt y Encore al objetivo durante 3 turnos. Sube su ataque en +2 niveles (como Contoneo). Si el objetivo ya había usado un movimiento de estado en el turno actual o anterior, queda bloqueado a repetir ese movimiento (o a fallar si intenta cambiar); si solo usó un ataque, queda forzado a repetir su último ataque y no puede usar movimientos de estado. Durante este turno Emolga sobrevive a cualquier ataque con 1HP; si lo usa dos veces seguidas, la segunda no aguanta (aplican el resto de estados).",
+		"description": "Sube +2 el Ataque del rival y le obliga a repetir su último movimiento 3 turnos. Si era un ataque, también le aplica Taunt. El usuario aguanta ese turno con 1 PS, pero no dos veces seguidas.",
 		"card": {
 			"text": "Loriu (Emolga) (M) @ Mental Herb\nAbility: Prankster\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Nah I'd Win\n- U-turn\n- Heal Bell\n- Healing Wish",
 			"approvalNumber": 85,
@@ -5033,7 +5033,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "El usuario se convierte en tipo Luz y los movimientos tipo Hada del usuario reciben un aumento de 5 puntos en su BP y pasan a ser tipo Luz, además de ganar el efecto de ignorar habilidades defensivas rivales. Esta habilidad no se le puede quitar ni anular.\n\nTipo Luz: resistencia x4 a Siniestro y Lucha. Resistencia x2 a Fuego. Debilidad x2 a Veneno y Psíquico.\nEfectividad x2 contra Siniestro y Lucha. Neutro contra todo lo demás.",
+		"description": "Es tipo Luz. Sus ataques Hada pasan a ser Luz, ganan 5 de potencia e ignoran las habilidades defensivas. No se puede anular. Tipo Luz: x2 a Siniestro y Lucha; resiste x4 Siniestro y Lucha, y x2 Fuego; débil a Veneno y Psíquico.",
 		"types": [
 			"Light"
 		],
@@ -5095,7 +5095,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Desaparece cada 1 turno (si un turno esta visible, el siguiente va a estar invisible), en el turno que esta invisible es inmune a todos los movimientos y hace la mitad de daño. Si hace pivot cuando esta visible, aparece invisible cuando vuelva a entrar al campo",
+		"description": "Alterna un turno visible y otro invisible. Invisible es inmune a todos los movimientos, pero hace la mitad de daño. Entra visible, salvo si salió visible con un movimiento de pivot.",
 		"card": {
 			"text": "Lalo (Gengar) @ Focus Sash\nAbility: Worryggius\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Bitter Malice\n- Volt Switch\n- Acid Spray\n- Taunt",
 			"approvalNumber": 87,
@@ -5154,7 +5154,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Leech seed al que recibe el ataque, los fantasmas son inmunes al drenaje (no al daño)\nLore:Marshadow pasa de robar boosts (forma ofensiva) a robar vida y stallear (forma defensiva)",
+		"description": "Deja fantasmas que drenan al rival cada turno, como Leech Seed. A los tipo Fantasma no los drena.",
 		"card": {
 			"text": "ILSB (Marshadow) @ Toxic Orb\nAbility: Poison Heal\nShiny: Yes\nTera Type: Ghost\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Soul Drain\n- Substitute\n- Close Combat\n- Protect",
 			"approvalNumber": null,
@@ -5213,7 +5213,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "M",
 		"tier": null,
 		"mode": "custom",
-		"description": "Falta Envido no puede ser negado ni cancelado por otra habilidad o movimiento pokémon.\nFalta Envido: Al final de cada turno el pokémon que tenga esta habilidad mientras permanezca en el campo hace un !dice 33 y dependiendo del número que salga son los siguientes efectos. Si sale entre 30-33 usa wish+heal bell (heal bell solo funciona con 1 pokémon y se activa como wish); Si sale entre 23-29 utiliza wish; Si sale entre 11-22 disminuye 2 stats aleatorios del pokémon rival en 1 nivel; Si sale entre 1-10 no hay efectos.\nTruco: Aumenta la duración de G-Max Cannonade/Gigacañonazo a 7 turnos (solo funciona cuando el movimiento dejó de tener efecto y no reinicia la cuenta)",
+		"description": "Cada turno saca un número del 1 al 33. 1-10: nada. 11-22: baja 1 dos stats del rival al azar. 23-29: Wish. 30-33: Wish que además cura el estado. Su G-Max Cannonade dura 7 turnos. No se puede anular.",
 		"card": {
 			"text": "%Dipu (Swampert-Mega) (M) @ Leftovers\nAbility: Falta Envido y Truco\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- G-Max Cannonade\n- Surging Strikes\n- U-turn\n- Life Dew",
 			"approvalNumber": null,
@@ -5272,7 +5272,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Inmune a todos los movimientos Tipo Agua. Al final de cada turno, 50% de curarse el estado alterado.",
+		"description": "Inmune a los ataques Agua. Cada turno tiene un 50% de curarse el estado.",
 		"card": {
 			"text": "Mery (Golurk-Mega) @ Assault Vest\nAbility: Agua Purificadora\nEVs: 252 HP / 252 Atk / 4 Def\nBrave Nature\nIVs: 0 Spe\n- Land's Wrath\n- Shadow Bone\n- Shadow Sneak\n- U-turn",
 			"approvalNumber": null,
@@ -5385,7 +5385,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "When the opponent has a status condition and Roselia is on the field, it gets seeded. (Pueden copiar de woomod ya estuve en PS)",
+		"description": "Siembra con Leech Seed a los rivales que tengan un estado alterado.",
 		"card": {
 			"text": "woo (Roselia) @ Eviolite\nAbility: Malicious Roots\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpA\n- Thunder Wave\n- Sludge Bomb\n- Protect\n- Giga Drain",
 			"approvalNumber": null,

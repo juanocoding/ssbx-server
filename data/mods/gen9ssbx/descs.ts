@@ -1,8 +1,7 @@
 /**
- * SSB X: descripciones de los customs. Es la explicación que escribió el autor en La cocina del SSB (sale de sets.ts, así
- * que se actualiza sola con cada sincronización). Si un custom cambia respecto a lo que escribió, se corrige ese trozo del
- * texto en La cocina (api/_lib/ssb-names.js, TEXTS), no aquí. La descripción corta (shortDesc) sigue en moves.ts y
- * abilities.ts.
+ * SSB X: descripciones de los customs. Salen de La cocina del SSB (api/_lib/ssb-names.js, DESCRIPTIONS) a través de sets.ts:
+ * un solo texto, igual en la web, en !dt, en los tooltips y en las tarjetas de /ssb. Se cambian allí y se sincroniza. Las
+ * de moves.ts y abilities.ts solo se usan en los customs que ya no tienen set.
  */
 import { ssbxSets } from './sets';
 

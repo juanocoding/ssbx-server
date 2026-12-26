@@ -134,12 +134,12 @@ const ssbxWeatherLast: any = {
 };
 
 export const Scripts: ModdedBattleScriptsData = {
-	/** Los customs llevan la descripción de su autor en La cocina, con la nota del servidor si hace falta (descs.ts). */
+	/** Los customs llevan la misma descripción que en La cocina, también la corta (descs.ts). */
 	init() {
 		const descs = ssbxDescs();
 		for (const table of [this.data.Moves, this.data.Abilities] as { [id: string]: AnyObject }[]) {
 			for (const id in descs) {
-				if (table[id]?.isNonstandard === 'Custom') table[id] = { ...table[id], desc: descs[id] };
+				if (table[id]?.isNonstandard === 'Custom') table[id] = { ...table[id], desc: descs[id], shortDesc: descs[id] };
 			}
 		}
 	},
