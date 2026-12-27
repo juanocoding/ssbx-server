@@ -410,6 +410,52 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// ddex
+	bugtaser: {
+		num: -2053,
+		accuracy: 100,
+		basePower: 95,
+		category: "Physical",
+		name: "Bug Taser",
+		shortDesc: "Prioridad +2. Baja 1 todas las stats del rival. Solo funciona el primer turno. Atraviesa Protect.",
+		desc: "Prioridad +2. Baja un nivel el Ataque, la Defensa, el Ataque Especial, la Defensa Especial y la Velocidad del " +
+			"rival. Falla si no es el primer turno del usuario en el campo. Golpea aunque el rival se proteja.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 2,
+		// (Sin la marca "protect": atraviesa las protecciones.)
+		flags: { mirror: 1 },
+		onTry(source) {
+			if (source.activeMoveActions > 1) {
+				this.hint("Bug Taser only works on your first turn out.");
+				return false;
+			}
+		},
+		secondary: { chance: 100, boosts: { atk: -1, def: -1, spa: -1, spd: -1, spe: -1 } },
+		target: "normal",
+		type: "Bug",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// #TheJesucristoOsAm
+	liberationbeat: {
+		num: -2054,
+		accuracy: 100,
+		basePower: 80,
+		category: "Special",
+		name: "Liberation Beat",
+		shortDesc: "El usuario cambia por otro miembro del equipo y le cura el estado al que entra.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1 },
+		selfSwitch: true,
+		self: { volatileStatus: 'ssbxlatido' },
+		target: "normal",
+		type: "Fairy",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// +juano
 	cuervopunzada: {
 		num: -2003,

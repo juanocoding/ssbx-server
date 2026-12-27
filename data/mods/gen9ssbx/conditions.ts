@@ -571,6 +571,27 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.boost({ [target.getBestStat(true, true)]: 1 }, target, target, this.effect);
 		},
 	},
+	// Liberation Beat (#TheJesucristoOsAm): si el usuario se va con el movimiento, cura el estado de quien entra.
+	ssbxlatido: {
+		name: "SSBX Latido",
+		duration: 1,
+		noCopy: true,
+		// (Al pedir el cambio: después ya no se sabe con qué movimiento se va.)
+		onBeforeSwitchOut(pokemon) {
+			if (pokemon.switchFlag === 'liberationbeat') pokemon.side.addSlotCondition(pokemon, 'ssbxlatidocura', pokemon);
+		},
+	},
+	ssbxlatidocura: {
+		name: "SSBX Latido Cura",
+		// (Antes que las trampas: cura el estado que traía.)
+		onSwitchInPriority: 1,
+		onSwitchIn(target) {
+			target.side.removeSlotCondition(target, 'ssbxlatidocura');
+			if (target.fainted || !target.status) return;
+			this.add('-activate', target, 'move: Liberation Beat', '[ssbxmsg] latido');
+			target.cureStatus();
+		},
+	},
 	// Transfixión (AuruINK): el daño que sobró al debilitar a un Pokémon espera al siguiente que entre en ese lado.
 	ssbxtransfix: {
 		name: "SSBX Transfix",

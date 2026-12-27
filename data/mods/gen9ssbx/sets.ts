@@ -5416,32 +5416,32 @@ export const ssbxSets: SSBXSet[] = [
 		"customMove": "Flood"
 	},
 	{
-		"name": "%Dipu",
-		"species": "Swampert-Mega",
-		"item": "Leftovers",
-		"ability": "Falta Envido y Truco",
+		"name": "Titi~Wii",
+		"species": "Scrafty-Mega",
+		"item": "Life Orb",
+		"ability": "Cleptomano",
 		"moves": [
 			[
-				"G-Max Cannonade"
+				"Knock Off"
 			],
 			[
-				"Surging Strikes"
+				"Combat Torque"
 			],
 			[
-				"U-turn"
+				"Spiky Shield"
 			],
 			[
-				"Life Dew"
+				"Rapid Spin"
 			]
 		],
-		"approved": false,
-		"nature": "Impish",
+		"approved": true,
+		"nature": "Careful",
 		"evs": {
 			"hp": 252,
-			"atk": 0,
-			"def": 252,
+			"atk": 4,
+			"def": 0,
 			"spa": 0,
-			"spd": 4,
+			"spd": 252,
 			"spe": 0
 		},
 		"ivs": {
@@ -5452,27 +5452,28 @@ export const ssbxSets: SSBXSet[] = [
 			"spd": 31,
 			"spe": 31
 		},
-		"gender": "M",
+		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Cada turno saca un número del 1 al 33. 1-10: nada. 11-22: baja 1 dos stats del rival al azar. 23-29: Wish. 30-33: Wish que además cura el estado. Su G-Max Cannonade dura 7 turnos. No se puede anular.",
+		"description": "Knock Off siempre pega potenciado y roba el objeto. Lleva hasta 4 distintos y los usa todos; si está lleno, cambia uno al azar.",
+		"shiny": true,
 		"card": {
-			"text": "%Dipu (Swampert-Mega) (M) @ Leftovers\nAbility: Falta Envido y Truco\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- G-Max Cannonade\n- Surging Strikes\n- U-turn\n- Life Dew",
-			"approvalNumber": null,
+			"text": "Titi~Wii (Scrafty-Mega) @ Life Orb\nAbility: Cleptomano\nShiny: Yes\nTera Type: Dark\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Knock Off\n- Combat Torque\n- Spiky Shield\n- Rapid Spin",
+			"approvalNumber": 93,
 			"origTypes": [
-				"Water",
-				"Ground"
+				"Dark",
+				"Fighting"
 			],
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "Falta Envido y Truco",
+				"name": "Cleptomano",
 				"line": null
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customAbility": "Falta Envido y Truco"
+		"customAbility": "Cleptomano"
 	},
 	{
 		"name": "Mery",
@@ -5593,66 +5594,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "The Situation"
 	},
 	{
-		"name": "Titi~Wii",
-		"species": "Scrafty-Mega",
-		"item": "Life Orb",
-		"ability": "Cleptomano",
-		"moves": [
-			[
-				"Knock Off"
-			],
-			[
-				"Combat Torque"
-			],
-			[
-				"Spiky Shield"
-			],
-			[
-				"Rapid Spin"
-			]
-		],
-		"approved": false,
-		"nature": "Careful",
-		"evs": {
-			"hp": 252,
-			"atk": 4,
-			"def": 0,
-			"spa": 0,
-			"spd": 252,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Knock Off siempre pega potenciado y roba el objeto. Lleva hasta 4 distintos y los usa todos; si está lleno, cambia uno al azar.",
-		"shiny": true,
-		"card": {
-			"text": "Titi~Wii (Scrafty-Mega) @ Life Orb\nAbility: Cleptomano\nShiny: Yes\nTera Type: Dark\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Knock Off\n- Combat Torque\n- Spiky Shield\n- Rapid Spin",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark",
-				"Fighting"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Cleptomano",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Cleptomano"
-	},
-	{
 		"name": "JuanS13",
 		"species": "Blaziken-Mega",
 		"item": "Heavy-Duty Boots",
@@ -5751,7 +5692,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Los ataques contra Nihilego solo hacen daño, sin ningún otro efecto.",
+		"description": "Los ataques contra Nihilego solo hacen el daño de su tarjeta, sin ningún otro efecto.",
 		"card": {
 			"text": "DorronBot (Nihilego) @ Ability Shield\nAbility: Whitesnake\nEVs: 252 HP / 252 Def / 4 SpA\nBold Nature\n- Stealth Rock\n- Aromatherapy\n- Paleo Wave\n- Jungle Healing",
 			"approvalNumber": null,
@@ -5810,7 +5751,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Cuando el Pokémon con esta habilidad tome 20% (o 25%, no se cual es mas balanceado) de recoil (contando Life Orb), coloca un substituto. El recoil que recibe se acumula al cambiar, y es inmune a hazards.",
+		"description": "Por cada 25% de vida que pierde por retroceso o Life Orb, pone un Sustituto gratis. La cuenta sigue aunque cambie. Inmune a las trampas.",
 		"card": {
 			"text": "Rebecca (Flareon) @ Life Orb\nAbility: Blood Wall\nEVs: 252 HP / 252 Atk / 4 SpD\nAdamant Nature\n- Flare Blitz\n- Wood Hammer\n- Toxic\n- Milk Drink",
 			"approvalNumber": null,
@@ -5868,7 +5809,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Duplica la estadística de Ataque del usuario cuando recibe un movimiento que resulta supereficaz o daño por Trampa Rocas.",
+		"description": "Al recibir un golpe supereficaz o daño de Trampa Rocas, su Ataque se duplica hasta que cambie.",
 		"card": {
 			"text": "Heres (Weavile) @ Scope Lens\nAbility: Frío Yugular\nEVs: 252 Atk / 252 Spe\nJolly Nature\n- Endure\n- Low Kick\n- Ice Spinner\n- Night Slash",
 			"approvalNumber": null,
@@ -5927,7 +5868,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Todo move normal es pursuit pero el damage es 0.5x en switch out",
+		"description": "Si el rival cambia, sus ataques Normal le golpean antes de salir, con la mitad de daño.",
 		"happiness": 0,
 		"card": {
 			"text": "Miojo (Purugly) @ Choice Band\nAbility: Mr. Self Destruct\nHappiness: 0\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Frustration\n- Self-Destruct\n- Knock Off\n- U-turn",
@@ -5986,7 +5927,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Al inicio del turno, el tipo del usuario cambia a uno correspondiente de uno de sus movimientos. Si el usuario usa un movimiento del mismo tipo del usuario, una stat random, excepto SpA, se boostea a +1 y gana el efecto de clear body y comatose por el resto del turno. Si no usa un movimiento del mismo tipo del usuario, recibe -1 a una stat random, excepto SpA.",
+		"description": "Cada turno pasa a ser del tipo de uno de sus ataques, al azar. Si ataca con ese tipo, sube una stat al azar y ese turno no le pueden bajar stats ni ponerle estados. Si no, baja una.",
 		"card": {
 			"text": "AdrielDX (Dragapult) @ Mental Herb\nAbility: Color Match\nTera Type: Dark\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Drain Punch\n- Dragon Claw\n- Play Rough\n- Power Trip",
 			"approvalNumber": null,
@@ -6063,5 +6004,123 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Tienes Toda la Razón"
+	},
+	{
+		"name": "ddex",
+		"species": "Charjabug",
+		"item": "Eviolite",
+		"ability": "Good as Gold",
+		"moves": [
+			[
+				"Bug Taser"
+			],
+			[
+				"Nuzzle"
+			],
+			[
+				"Spiky Shield"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 244,
+			"atk": 12,
+			"def": 252,
+			"spa": 0,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Prioridad +2. Baja al oponente en un nivel: ATK, DEF, SPA, SPD y SPE. Solo funciona el primer turno. Atraviesa protección.",
+		"card": {
+			"text": "ddex (Charjabug) (M) @ Eviolite\nAbility: Good as Gold\nEVs: 244 HP / 12 Atk / 252 Def\nImpish Nature\n- Bug Taser\n- Nuzzle\n- Spiky Shield\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Bug",
+				"Electric"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Bug Taser",
+				"line": "Bug · Físico · No contacto · 95 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Bug Taser"
+	},
+	{
+		"name": "#TheJesucristoOsAm",
+		"species": "Infernape",
+		"item": "Wise Glasses",
+		"ability": "Multiscale",
+		"moves": [
+			[
+				"Liberation Beat"
+			],
+			[
+				"Secret Sword"
+			],
+			[
+				"Thunderbolt"
+			],
+			[
+				"Torch Song"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Movimiento custom \"Liberation Beat\": También llamado como el Latido de la Liberación, hace que el corazón de Infernape resuene y desate un pulso rítmico de energía feérica que golpea al rival, cambia de Pokémon y disipe cualquier estado alterado del Pokémon aliado que salgue si es que tiene alguno (quemadura, parálisis, veneno, sueño o congelación).",
+		"card": {
+			"text": "#TheJesucristoOsAm (Infernape) @ Wise Glasses\nAbility: Multiscale\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Liberation Beat\n- Secret Sword\n- Thunderbolt\n- Torch Song",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fire",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Liberation Beat",
+				"line": "Fairy · Especial · 80 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Liberation Beat"
 	}
 ];
