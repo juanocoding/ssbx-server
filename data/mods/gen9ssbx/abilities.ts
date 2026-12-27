@@ -1646,19 +1646,19 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// %Dipu. Truco (G-Max Cannonade 7 turnos) está en moves.ts.
 	faltaenvidoytruco: {
-		shortDesc: "Cada turno saca un número del 1 al 33: Wish, Wish + Heal Bell o -1 a 2 stats rivales. Cannonade: 7 turnos.",
+		shortDesc: "Cada turno tira cartas de espadas (1-33): 18-24 -1 a 2 stats rivales; 25-30 Wish; 31-33 Wish que cura. Cannonade: 7 turnos.",
 		name: "Falta Envido y Truco",
 		onResidualOrder: 29,
 		onResidual(pokemon) {
 			if (!pokemon.hp || !pokemon.isActive) return;
 			const roll = this.random(1, 34);
-			// (En dos líneas: el resultado se escribe cuando la tragaperras se ha parado.)
+			// (En dos líneas: el resultado se escribe cuando ya se han visto las cartas.)
 			this.add('-activate', pokemon, 'ability: Falta Envido y Truco', '[ssbxmsg] envido', `[ssbxroll] ${roll}`);
 			const result = (msg: string, ...extra: string[]) => {
 				this.add('-activate', pokemon, 'move: Falta Envido', `[ssbxmsg] ${msg}`, `[ssbxeffect] ${roll}`, ...extra);
 			};
-			if (roll <= 10) return result('envidonone');
-			if (roll <= 22) {
+			if (roll <= 17) return result('envidonone');
+			if (roll <= 24) {
 				const foe = randomFoe(pokemon);
 				if (!foe) return result('envidonone');
 				result('envidodrop', `[of] ${foe}`);
@@ -1676,8 +1676,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			}
 			const wish = this.dex.getActiveMove('wish');
 			if (!pokemon.side.addSlotCondition(pokemon, 'wish', pokemon, wish)) return result('envidofail');
-			if (roll >= 30) pokemon.side.slotConditions[pokemon.position]['wish'].ssbxBell = true;
-			result(roll >= 30 ? 'envidowishbell' : 'envidowish');
+			if (roll >= 31) pokemon.side.slotConditions[pokemon.position]['wish'].ssbxBell = true;
+			result(roll >= 31 ? 'envidowishbell' : 'envidowish');
 		},
 		// "No puede ser negado ni cancelado": no se la pueden quitar, cambiar, copiar ni anular.
 		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },

@@ -2078,7 +2078,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		condition: {
 			...(BaseMoves.wish.condition as any),
 			onEnd(target: Pokemon) {
-				// Falta Envido (30-33): el Heal Bell llega con el Wish y solo cura a quien está en ese hueco.
+				// Falta Envido (31-33): el Heal Bell llega con el Wish y solo cura a quien está en ese hueco.
 				if (this.effectState.ssbxBell && target && !target.fainted && target.status) {
 					this.add('-activate', target, 'move: Falta Envido', '[ssbxmsg] envidobell');
 					target.cureStatus();

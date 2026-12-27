@@ -6122,5 +6122,64 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customMove": "Liberation Beat"
+	},
+	{
+		"name": "%Dipu",
+		"species": "Swampert",
+		"item": "Leftovers",
+		"ability": "Falta Envido y Truco",
+		"moves": [
+			[
+				"G-Max Cannonade"
+			],
+			[
+				"Surging Strikes"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Life Dew"
+			]
+		],
+		"approved": false,
+		"nature": "Impish",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "M",
+		"tier": null,
+		"mode": "custom",
+		"description": "Cada turno tira unas cartas de espadas del 1 al 33. 1-17: nada. 18-24: baja 1 dos stats del rival al azar. 25-30: Wish. 31-33: Wish que además cura el estado. Su G-Max Cannonade dura 7 turnos. No se puede anular.",
+		"card": {
+			"text": "%Dipu (Swampert) (M) @ Leftovers\nAbility: Falta Envido y Truco\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- G-Max Cannonade\n- Surging Strikes\n- U-turn\n- Life Dew",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Falta Envido y Truco",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Falta Envido y Truco"
 	}
 ];
