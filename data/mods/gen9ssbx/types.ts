@@ -15,6 +15,8 @@ export interface SSBXSet {
 	ivs: StatsTable;
 	gender: string;
 	/** Nivel del set (sin poner = 100). */
+	/** Como en el paste de La cocina (en los combates aleatorios). */
+	shiny?: boolean;
 	level?: number;
 	/** false = enviado a La cocina pero aún sin aprobar. */
 	approved: boolean;

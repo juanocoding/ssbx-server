@@ -337,6 +337,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A+",
 		"mode": "custom",
 		"description": "Refrigerate + Ice Scales.",
+		"shiny": true,
 		"card": {
 			"text": "Imperial (Ninetales-Alola) @ Heavy-Duty Boots\nAbility: Arctic Resilience\nShiny: Yes\nTera Type: Fighting\nEVs: 248 HP / 8 SpA / 252 Spe\nTimid Nature\n- Rapid Spin\n- Recover\n- Spikes\n- Boomburst",
 			"approvalNumber": 17,
@@ -396,6 +397,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A+",
 		"mode": "custom",
 		"description": "Es del tipo principal del usuario. Después de golpear, su tipo Dragón pasa a Hada, o al revés. Se mantiene al cambiar.",
+		"shiny": true,
 		"card": {
 			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- Dragon Break\n- Thousand Arrows\n- Recover\n- U-turn",
 			"approvalNumber": 37,
@@ -926,6 +928,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A",
 		"mode": "custom",
 		"description": "Prioridad +1. El rival no puede usar movimientos de pivot ni este turno ni el siguiente.",
+		"shiny": true,
 		"card": {
 			"text": "Excamb (Aegislash) @ Leftovers\nAbility: Stamina\nShiny: Yes\nEVs: 4 HP / 252 Def / 252 SpD\nCareful Nature\n- Switching Jail\n- Spirit Shackle\n- Perish Song\n- Leech Seed",
 			"approvalNumber": 32,
@@ -985,6 +988,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A",
 		"mode": "custom",
 		"description": "Golpea de 2 a 5 veces. Cada golpe tiene un 5% de envenenar.",
+		"shiny": true,
 		"card": {
 			"text": "Yui (Beedrill-Mega) @ Heavy-Duty Boots\nAbility: Skill Link\nShiny: Yes\nTera Type: Bug\nEVs: 76 HP / 180 Atk / 252 Spe\nJolly Nature\n- Fury Stinger\n- Pin Missile\n- U-turn\n- Bone Rush",
 			"approvalNumber": 44,
@@ -1336,6 +1340,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A",
 		"mode": "stats",
 		"description": "",
+		"shiny": true,
 		"baseStats": {
 			"hp": 95,
 			"atk": 130,
@@ -1750,6 +1755,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A-",
 		"mode": "custom",
 		"description": "Cura el 50% del daño hecho. 20% de quemar.",
+		"shiny": true,
 		"card": {
 			"text": "lanzallamasmou (Iron Moth) @ Booster Energy\nAbility: Quark Drive\nShiny: Yes\nTera Type: Fire\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fire Gotcha\n- Matcha Gotcha\n- Sludge Wave\n- Armor Cannon",
 			"approvalNumber": 41,
@@ -1868,6 +1874,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A-",
 		"mode": "custom",
 		"description": "Sus debilidades pasan a ser resistencias, también con los hazards. Cada 3 golpes que recibe lanza un Future Sight que hace daño neutro a todos.",
+		"shiny": true,
 		"card": {
 			"text": "SoyProYeah (Mr. Rime) @ Leftovers\nAbility: Wonder of U\nShiny: Yes\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Atk / 0 Spe\n- Infestation\n- Teleport\n- Recover\n- Stealth Rock",
 			"approvalNumber": 23,
@@ -1985,6 +1992,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A-",
 		"mode": "custom",
 		"description": "Contrary. Si el rival está a la mitad de PS o menos, sus ataques tienen +1 de prioridad y hacen x2 de daño.",
+		"shiny": true,
 		"card": {
 			"text": "Ezpark (Snivy) @ Eviolite\nAbility: Te Voy a Robar\nShiny: Yes\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Leaf Storm\n- Ice Beam\n- Earth Power\n- Giga Drain",
 			"approvalNumber": 80,
@@ -2102,6 +2110,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "A-",
 		"mode": "custom",
 		"description": "Baja 1 la Defensa Especial del rival y le impide curarse durante 2 turnos.",
+		"shiny": true,
 		"card": {
 			"text": "Gian (Walking Wake) @ Heavy-Duty Boots\nAbility: Swift Swim\nShiny: Yes\nTera Type: Water\nEVs: 76 HP / 4 Def / 252 SpA / 4 SpD / 172 Spe\nModest Nature\n- Viper Sting\n- Flip Turn\n- Freeze-Dry\n- Draco Meteor",
 			"approvalNumber": 79,
@@ -3686,6 +3695,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": "B-",
 		"mode": "custom",
 		"description": "El daño que le hace un ataque también lo recibe el atacante, y el que hace él también lo recibe. No funciona si el golpe debilita a uno de los dos.",
+		"shiny": true,
 		"card": {
 			"text": "~lmena (Spiritomb) @ Leftovers\nAbility: Soul Linker\nShiny: Yes\nTera Type: Ghost\nEVs: 252 HP / 84 Def / 172 SpD\nCareful Nature\n- Pain Split\n- Sucker Punch\n- Obstruct\n- Shadow Strike",
 			"approvalNumber": 50,
@@ -5034,6 +5044,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": null,
 		"mode": "custom",
 		"description": "Es tipo Luz. Sus ataques Hada pasan a ser Luz, ganan 5 de potencia e ignoran las habilidades defensivas. No se puede anular. Tipo Luz: x2 a Siniestro y Lucha; resiste x4 Siniestro y Lucha, y x2 Fuego; débil a Veneno y Psíquico.",
+		"shiny": true,
 		"types": [
 			"Light"
 		],
@@ -5155,6 +5166,7 @@ export const ssbxSets: SSBXSet[] = [
 		"tier": null,
 		"mode": "custom",
 		"description": "Deja fantasmas que drenan al rival cada turno, como Leech Seed. A los tipo Fantasma no los drena.",
+		"shiny": true,
 		"card": {
 			"text": "ILSB (Marshadow) @ Toxic Orb\nAbility: Poison Heal\nShiny: Yes\nTera Type: Ghost\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Soul Drain\n- Substitute\n- Close Combat\n- Protect",
 			"approvalNumber": null,
@@ -5444,7 +5456,8 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Al debilitar un Pokémon este roba su habilidad por el resto del combate o hasta que derribe a otro Pokémon y robe otra habilidad, cuando debilita un Pokémon todos los Pokémon adyacentes se sienten intimidados y su capacidad ofensiva(ataque y ataque especial se reduce un x0.10) incluyendo sus aliados y Haxorus lo gana en fuerza (se le añade x0.10 en ambos ataques mientras este en combate) \n\nEj: (en vez de x1 ahora el multiplicador es x0.90) \n\nLos Pokémon afectados por esta habilidad tienen esa reducción ofensiva por el resto del combate\n\nEl efecto de la habilidad de haxorus de robar fuerza sigue activo independientemente de la habilidad que haya robado \n\n\n(Aura azul de sung jin woo)",
+		"description": "Al debilitar a un Pokémon le roba la habilidad y gana un 10% en sus ataques. En dobles, los de al lado pierden un 10%. Dura todo el combate.",
+		"shiny": true,
 		"card": {
 			"text": "Cloud ☁️ (Haxorus) @ Life Orb\nAbility: The Situation\nShiny: Yes\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Drain Punch\n- Glaive Rush\n- Fire Lash\n- Earthquake",
 			"approvalNumber": null,
@@ -5502,7 +5515,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Enotomy: Todos los ataques (que no sean de estado) pegan 5 veces, pero el BP de cada movimiento será el 20% del movimiento original. Ejemplo: Sentencia que es un mov con 100 BP, se reduce a 20 BP, Power-Up Punch se reduce a 8 BP.",
+		"description": "Sus ataques golpean 5 veces, cada golpe con el 20% de la potencia.",
 		"card": {
 			"text": "Kjinno (Falinks-Mega) @ Lum Berry\nAbility: Enotomy\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Power-Up Punch\n- Trailblaze\n- Knock Off\n- Substitute",
 			"approvalNumber": null,
@@ -5560,7 +5573,8 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Cleptomano: la Hab hace que el knock off siempre pegue potenciado y Scrafty puede tener hasta 4 items en el inventario que los usa todos, si usa knock al tener 4 items intercambia un item al azar con el del rival",
+		"description": "Knock Off siempre pega potenciado y roba el objeto. Lleva hasta 4 distintos y los usa todos; si está lleno, cambia uno al azar.",
+		"shiny": true,
 		"card": {
 			"text": "Titi~Wii (Scrafty-Mega) @ Life Orb\nAbility: Cleptomano\nShiny: Yes\nTera Type: Dark\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Knock Off\n- Combat Torque\n- Spiky Shield\n- Rapid Spin",
 			"approvalNumber": null,
@@ -5619,7 +5633,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Infinity: 85 BP - High critical ratio \nEl movimiento Z convierte Infinity en Imaginary Technique: Purple\n\nImaginary Technique: Purple: BP 185 \n\nAl impactar el ataque borra todos los Climas, Hazards, Campos, objetos, buffs, screens de ambos campos (Absolutamente todo). Por los siguientes tres turnos después de lanzar el movimiento no se podrá colocar nada en el campo (Ni clima, Ni Hazards, ni terrain, ni algún elemento que afecte al campo). La protección solo lo cubre del 30% del daño.",
+		"description": "Crítico alto. Con Darkinium Z es Imaginary Technique: Purple (185 BP): borra todo el campo, los objetos y los cambios de stats, y durante 3 turnos no se puede poner nada. Protegerse solo quita un 30% del daño.",
 		"card": {
 			"text": "Roren (Darkrai) @ Darkinium Z\nAbility: Dark Aura\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Infinity\n- Malignant Chain\n- Will-O-Wisp\n- U-turn",
 			"approvalNumber": null,
@@ -5677,7 +5691,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Duplica la estadística de Ataque del usuario cuando recibe un movimiento que resulta supereficaz.",
+		"description": "Al recibir un golpe supereficaz, su Ataque se duplica hasta que cambie.",
 		"card": {
 			"text": "Heres (Weavile) @ Heavy-Duty Boots\nAbility: Frío Yugular\nEVs: 252 Atk / 252 Spe\nJolly Nature\n- Endure\n- Low Kick\n- Glacial Lance\n- Wicked Blow",
 			"approvalNumber": null,

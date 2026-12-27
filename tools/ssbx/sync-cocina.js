@@ -92,6 +92,7 @@ function convert(s) {
 		description: s.description || '',
 	};
 	if (p.level && p.level !== 100) out.level = Math.min(100, Math.max(1, Math.floor(p.level)));
+	if (p.shiny) out.shiny = true;
 	// "@ Life Orb / Loaded Dice": se puede elegir cualquiera.
 	const items = out.item.split(' / ').map(i => i.trim()).filter(Boolean);
 	if (items.length > 1) Object.assign(out, { item: items[0], items });

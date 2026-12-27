@@ -84,6 +84,7 @@ export class RandomSSBXTeams extends RandomTeams {
 			ivs: { ...s.ivs },
 			gender: s.gender,
 			level: s.level || 100,
+			...(s.shiny ? { shiny: true } : {}),
 		};
 	}
 
