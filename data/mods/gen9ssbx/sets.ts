@@ -5811,7 +5811,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Golpea a todos los rivales y los deja Wet 3 turnos: Eléctrico les hace x1,5 y los Tierra lo resisten en vez de ser inmunes.",
+		"description": "Supereficaz contra Planta. Golpea a todos los rivales y los deja Wet 3 turnos: Eléctrico les hace x1,5 y los Tierra lo resisten en vez de ser inmunes.",
 		"card": {
 			"text": "Rafaxsg (Quagsire) @ Leftovers\nAbility: Intimidate\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\n- Flood\n- Earth Power\n- Slack Off\n- Knock Off",
 			"approvalNumber": null,
