@@ -49,6 +49,7 @@ const EDITS = [
 		"        : (move.category === 'Special' ? 'spa' : 'atk');\n    if (exports.SSBX) attackStat = exports.SSBX.attackStat(attackStat, attacker, move, desc);\n    desc.attackEVs ="],
 	['mechanics/gen789.js', "    var dfMods = calculateDfModsSMSSSV(",
 		"    if (exports.SSBX) defense = exports.SSBX.defense(defense, defender, move, field, desc, hitsPhysical);\n    var dfMods = calculateDfModsSMSSSV("],
+	['mechanics/gen789.js', "    return atMods;\n", "    if (exports.SSBX) exports.SSBX.atMods(atMods, attacker, defender, move, field, desc);\n    return atMods;\n"],
 	['mechanics/gen789.js', "    return dfMods;\n", "    if (exports.SSBX) exports.SSBX.dfMods(dfMods, attacker, defender, move, field, desc, hitsPhysical);\n    return dfMods;\n"],
 	['mechanics/gen789.js', "    if (isCritical) {\n        baseDamage = Math.floor(",
 		"    if (exports.SSBX) baseDamage = exports.SSBX.weatherDamage(baseDamage, attacker, defender, move, field, desc);\n    if (isCritical) {\n        baseDamage = Math.floor("],

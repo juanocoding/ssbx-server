@@ -1,6 +1,9 @@
 import { BattleActions } from '../../../sim/battle-actions';
 import { GAS_ABILITIES } from './abilities';
 import { ssbxDescs } from './descs';
+import {
+	SITUATION_INERT, bagExtras, bagHas, ceterisActive, ceterisBlocks, ceterisHandlers, fullBag, roomWorks, syncBag,
+} from './helpers';
 
 /**
  * Toma Jeito Vagabunda (Luna): Wigglytuff megaevoluciona con la Sablenite como en Mix and Mega. Sigue siendo
@@ -133,6 +136,111 @@ const ssbxWeatherLast: any = {
 	},
 };
 
+/** Ceteris Paribus (JuanS13): los campos, pantallas, Rooms... siguen puestos, pero no hacen nada mientras esté. */
+const ssbxCeteris: any = {
+	findFieldEventHandlers(this: Battle, field: Field, name: string, ...rest: any[]) {
+		return ceterisHandlers(this, Object.getPrototypeOf(this).findFieldEventHandlers.call(this, field, name, ...rest), name);
+	},
+	findSideEventHandlers(this: Battle, side: Side, name: string, ...rest: any[]) {
+		return ceterisHandlers(this, Object.getPrototypeOf(this).findSideEventHandlers.call(this, side, name, ...rest), name);
+	},
+};
+/** Wonder Room y Magic Room se miran directamente en el campo: con Ceteris Paribus se apartan mientras se calcula. */
+function withoutRoom<T>(battle: Battle, id: string, run: () => T): T {
+	const { field } = battle;
+	if (!field.pseudoWeather[id] || !ceterisActive(battle)) return run();
+	const all = field.pseudoWeather;
+	field.pseudoWeather = { ...all };
+	delete field.pseudoWeather[id];
+	try {
+		return run();
+	} finally {
+		field.pseudoWeather = all;
+	}
+}
+
+/**
+ * Cleptomano (Titi~Wii): objetos de más. Lo que use, se coma o le quiten puede ser uno de los guardados; el resto del
+ * simulador solo conoce el que lleva (pokemon.item), así que se ponen un momento en su sitio.
+ */
+const ssbxBag: any = {
+	hasItem(this: Pokemon, item: string | string[]) {
+		const own = Object.getPrototypeOf(this).hasItem.call(this, item);
+		if (own || !this.m.ssbxBag?.length) return own;
+		return [item].flat().map(i => this.battle.toID(i)).some(id => {
+			if (!bagHas(this, id) || this.ignoringItem()) return false;
+			// Blunder Policy la gasta el propio simulador después de preguntar si la lleva.
+			if (id === 'blunderpolicy') this.m.ssbxUseNext = id;
+			return true;
+		});
+	},
+	ssbxWithItem(this: Pokemon, id: string | null, run: () => any) {
+		const bag = bagExtras(this);
+		if (!id || !bag.includes(id)) return run();
+		const key = `item:${id}`;
+		const old = this.item;
+		const oldState = this.itemState;
+		this.item = id as ID;
+		this.itemState = this.volatiles[key] || this.battle.initEffectState({ id: id as ID, target: this });
+		const done = run();
+		if (!this.item) {
+			bag.splice(bag.indexOf(id), 1);
+			delete this.volatiles[key];
+		}
+		this.item = old;
+		this.itemState = oldState;
+		return done;
+	},
+	/** El objeto guardado que se está usando (por el efecto que lo pide), o null si es el que lleva. */
+	ssbxUsing(this: Pokemon, effect?: Effect | null) {
+		const next = this.m.ssbxUseNext;
+		delete this.m.ssbxUseNext;
+		const id = String((effect || this.battle.effect)?.id || '');
+		if (id.startsWith('item:')) return id.slice(5);
+		return next || null;
+	},
+	useItem(this: any, source?: Pokemon, sourceEffect?: Effect) {
+		const id = this.m.ssbxBag ? this.ssbxUsing(sourceEffect) : null;
+		const effect = id ? this.battle.dex.items.get(id) : sourceEffect;
+		const run = () => Object.getPrototypeOf(this).useItem.call(this, source, effect);
+		if (!this.m.ssbxBag) return run();
+		const done = this.ssbxWithItem(id, run);
+		if (done) syncBag(this.battle, this);
+		return done;
+	},
+	eatItem(this: any, force?: boolean, source?: Pokemon, sourceEffect?: Effect) {
+		const id = this.m.ssbxBag ? this.ssbxUsing(sourceEffect) : null;
+		const effect = id ? this.battle.dex.items.get(id) : sourceEffect;
+		const run = () => Object.getPrototypeOf(this).eatItem.call(this, force, source, effect);
+		if (!this.m.ssbxBag) return run();
+		const done = this.ssbxWithItem(id, run);
+		if (done) syncBag(this.battle, this);
+		return done;
+	},
+	/** Le quitan uno al azar (Bug Bite, Pluck e Incinerate, que miran antes la baya, el que lleva). */
+	takeItem(this: any, source?: Pokemon) {
+		const run = () => Object.getPrototypeOf(this).takeItem.call(this, source);
+		if (!this.m.ssbxBag?.length) return run();
+		const mirando = ['bugbite', 'pluck', 'incinerate'].includes(this.battle.activeMove?.id || '');
+		const id = mirando ? this.item : this.battle.sample(fullBag(this));
+		const taken = id === this.item ? run() : this.ssbxWithItem(id, run);
+		if (taken) syncBag(this.battle, this);
+		return taken;
+	},
+	/** Con objetos guardados, el que le den (Trick) se suma al inventario; '' le quita el que lleva y sale otro. */
+	setItem(this: any, item: string | Item, source?: Pokemon, effect?: Effect) {
+		const id = typeof item === 'string' ? this.battle.toID(item) : item.id;
+		if (this.m.ssbxBag && id && this.item && this.hp && this.isActive) {
+			if (!fullBag(this).includes(id)) this.m.ssbxBag.push(id);
+			syncBag(this.battle, this);
+			return true;
+		}
+		const done = Object.getPrototypeOf(this).setItem.call(this, item, source, effect);
+		if (done && this.m.ssbxBag) syncBag(this.battle, this);
+		return done;
+	},
+};
+
 export const Scripts: ModdedBattleScriptsData = {
 	/** Los customs llevan la misma descripción que en La cocina, también la corta (descs.ts). */
 	init() {
@@ -146,6 +254,7 @@ export const Scripts: ModdedBattleScriptsData = {
 	gen: 9,
 	inherit: 'gen9',
 	...ssbxWeatherLast,
+	...ssbxCeteris,
 	actions: {
 		getZMove(move, pokemon, skipChecks) {
 			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getZMove.call(this, move, pokemon, skipChecks);
@@ -191,6 +300,15 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (purpleVoidBlocks(this.battle, id, sourceEffect || this.battle.effect)) return false;
 			return Object.getPrototypeOf(this).addPseudoWeather.call(this, status, source, sourceEffect);
 		},
+		// Ceteris Paribus: como si no hubiera campo, Trick Room, Gravity...
+		effectiveTerrain(target) {
+			if (this.terrain && ceterisActive((this as any).battle)) return '';
+			return Object.getPrototypeOf(this).effectiveTerrain.call(this, target);
+		},
+		getPseudoWeather(status) {
+			const found = Object.getPrototypeOf(this).getPseudoWeather.call(this, status);
+			return found && ceterisBlocks((this as any).battle, found.id) ? null : found;
+		},
 	},
 	side: {
 		addSideCondition(status, source, sourceEffect) {
@@ -201,9 +319,27 @@ export const Scripts: ModdedBattleScriptsData = {
 	},
 	pokemon: {
 		...ssbxPokemon,
+		...ssbxBag,
+		calculateStat(statName: StatIDExceptHP, boost: number, modifier?: number, statUser?: Pokemon) {
+			return withoutRoom(this.battle, 'wonderroom', () => (
+				Object.getPrototypeOf(this).calculateStat.call(this, statName, boost, modifier, statUser)));
+		},
+		getStat(statName: StatIDExceptHP, unboosted?: boolean, unmodified?: boolean) {
+			return withoutRoom(this.battle, 'wonderroom', () => (
+				Object.getPrototypeOf(this).getStat.call(this, statName, unboosted, unmodified)));
+		},
+		ignoringItem(isFling = false) {
+			return withoutRoom(this.battle, 'magicroom', () => Object.getPrototypeOf(this).ignoringItem.call(this, isFling));
+		},
+		// (Stored Power, Punishment, 1000 Goles...)
+		positiveBoosts(this: any) {
+			return ceterisActive(this.battle) ? 0 : Object.getPrototypeOf(this).positiveBoosts.call(this);
+		},
 		// Chiqui Tapia (#faku) anula las habilidades como Neutralizing Gas (el simulador solo mira el id de este).
 		ignoringAbility() {
 			if (this.battle.gen >= 5 && !this.isActive) return true;
+			// The Situation (Cloud): las que Haxorus roba pero no le hacen nada.
+			if (this.m.ssbxSituation && SITUATION_INERT.includes(this.ability)) return true;
 			if (this.getAbility().flags['notransform'] && this.transformed) return true;
 			if (this.getAbility().flags['cantsuppress']) return false;
 			if (this.volatiles['gastroacid']) return true;
@@ -219,19 +355,20 @@ export const Scripts: ModdedBattleScriptsData = {
 		},
 		// Made In Heaven (RalseiDarkPrince) y Bañense Sucios (LOLO) incluyen Levitate.
 		isGrounded(negateImmunity = false) {
-			if ('gravity' in this.battle.field.pseudoWeather) return true;
+			if (roomWorks(this.battle, 'gravity')) return true;
 			// La lluvia pesada de November Rain (Ngolatria) tampoco deja flotar a nadie.
 			if (this.battle.field.isWeather('primordialsea')) return true;
 			if ('ingrain' in this.volatiles && this.battle.gen >= 4) return true;
 			if ('smackdown' in this.volatiles) return true;
 			const item = (this.ignoringItem() ? '' : this.item);
-			if (item === 'ironball') return true;
+			const bag = (id: string) => bagHas(this, id) && !this.ignoringItem();
+			if (item === 'ironball' || bag('ironball')) return true;
 			// If a Fire/Flying type uses Burn Up and Roost, it becomes ???/Flying-type, but it's still grounded.
 			if (!negateImmunity && this.hasType('Flying') && !(this.hasType('???') && 'roost' in this.volatiles)) return false;
 			if (this.hasAbility(['levitate', 'madeinheaven', 'baensesucios']) && !this.battle.suppressingAbility(this)) return null;
 			if ('magnetrise' in this.volatiles) return false;
 			if ('telekinesis' in this.volatiles) return false;
-			return item !== 'airballoon';
+			return item !== 'airballoon' && !bag('airballoon');
 		},
 	},
 };

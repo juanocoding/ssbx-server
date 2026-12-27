@@ -1,6 +1,7 @@
 // Movimientos custom de SSB X. Uno por set, con el nombre del dueño encima.
 // Tipo, categoría, potencia, PP, precisión y flags salen del formulario de La cocina (los PP ya son los finales).
 import { Moves as BaseMoves } from '../../moves';
+import { BAG_MAX, bagExtras, fullBag, showBag, syncBag } from './helpers';
 import { executorReady, ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
@@ -126,7 +127,7 @@ const GOLES_MAX = 160;
 /**
  * Imaginary Technique: Purple (Z de Infinity, Roren): borra todo lo que hay en el campo de los dos lados (climas,
  * campos, Trick Room y demás, trampas, pantallas, Tailwind...), los objetos y los cambios de stats de los Pokémon en
- * el campo, y deja el Vacío Púrpura (5 turnos contando este: no se puede poner nada; ver scripts.ts).
+ * el campo, y deja el Vacío Púrpura (4 turnos contando este: no se puede poner nada; ver scripts.ts).
  */
 function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
 	if ((move as any).ssbxVoidDone) return;
@@ -145,6 +146,8 @@ function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
 		removeSideConditions(battle, side, Object.keys(side.sideConditions).filter(id => !id.startsWith('ssbx')), from);
 	}
 	for (const pokemon of battle.getAllActive()) {
+		// (Cleptomano: también los que lleva guardados.)
+		for (const id of bagExtras(pokemon).splice(0)) battle.add('-enditem', pokemon, battle.dex.items.get(id).name, from);
 		if (!pokemon.item) continue;
 		const item = pokemon.getItem();
 		if (pokemon.setItem('')) battle.add('-enditem', pokemon, item.name, from);
@@ -247,8 +250,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			this.field.setWeather(this.sample(WEATHERS), source, move);
 			this.field.setTerrain(this.sample(TERRAINS), source, move);
 			// "Genera" Gravity y Trick Room: si ya están, se quedan (Trick Room normal se quitaría al repetirlo).
-			if (!this.field.getPseudoWeather('gravity')) this.field.addPseudoWeather('gravity', source, move);
-			if (!this.field.getPseudoWeather('trickroom')) this.field.addPseudoWeather('trickroom', source, move);
+			if (!this.field.pseudoWeather['gravity']) this.field.addPseudoWeather('gravity', source, move);
+			if (!this.field.pseudoWeather['trickroom']) this.field.addPseudoWeather('trickroom', source, move);
 		},
 		target: "all",
 		type: "Psychic",
@@ -356,7 +359,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			return (move as any).ssbxTwice ?? executesTwice(target) ? power / 2 : power;
 		},
 		category: "Special",
-		name: "Triple Ejecutor",
+		name: "Tr.iple Ejecutor",
 		shortDesc: "Crítico alto. 150 si el rival lo bloqueó o curó 25%+ en un turno. Substitute/Sturdy/Sash: pega 2 veces.",
 		pp: 8,
 		noPPBoosts: true,
@@ -851,27 +854,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		target: "normal",
 		type: "Fairy",
-		gen: 9,
-		isNonstandard: "Custom",
-	},
-	// #faku
-	chiquitapia: {
-		num: -2021,
-		accuracy: 90,
-		basePower: 90,
-		category: "Special",
-		name: "Chiqui Tapia",
-		shortDesc: "Atrapa al rival y le quita 1/8 de sus PS cada turno durante 4-5 turnos (Magma Storm).",
-		desc: "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos, invade la mente del rival: " +
-			"como Magma Storm, lo atrapa (no puede cambiar) y le quita 1/8 de sus PS máximos al final de cada turno " +
-			"durante 4-5 turnos (7 con Grip Claw; 1/6 con Binding Band).",
-		pp: 16,
-		noPPBoosts: true,
-		priority: 0,
-		flags: { protect: 1, mirror: 1, pulse: 1, metronome: 1 },
-		volatileStatus: 'partiallytrapped',
-		target: "normal",
-		type: "Dark",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -1662,23 +1644,19 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 85,
 		category: "Special",
 		name: "Infinity",
-		shortDesc: "30% de hacer retroceder. Alto ratio de crítico. Con Darkinium Z: Imaginary Technique: Purple.",
-		desc: "30% de probabilidad de hacer retroceder al rival y alto ratio de crítico. Con el Darkinium Z, su " +
-			"movimiento Z es Imaginary Technique: Purple (210 de potencia): borra todo lo del campo de los dos lados " +
-			"(climas, campos, trampas, pantallas...), los objetos y los cambios de stats, y durante los 4 turnos " +
+		shortDesc: "Alto ratio de crítico. Con Darkinium Z: Imaginary Technique: Purple.",
+		desc: "Alto ratio de crítico. Con el Darkinium Z, su " +
+			"movimiento Z es Imaginary Technique: Purple (185 de potencia): borra todo lo del campo de los dos lados " +
+			"(climas, campos, trampas, pantallas...), los objetos y los cambios de stats, y durante los 3 turnos " +
 			"siguientes no se puede poner nada en el campo. Protect solo para el 30% de su daño.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
 		critRatio: 2,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
-		secondary: {
-			chance: 30,
-			volatileStatus: 'flinch',
-		},
 		target: "normal",
 		type: "Dark",
-		zMove: { basePower: 210 },
+		zMove: { basePower: 185 },
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -1686,13 +1664,13 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	imaginarytechniquepurple: {
 		num: -2033,
 		accuracy: true,
-		basePower: 210,
+		basePower: 185,
 		category: "Special",
 		name: "Imaginary Technique: Purple",
-		shortDesc: "Borra todo del campo, objetos y stats; 4 turnos sin poder poner nada. Protect solo para el 30%.",
+		shortDesc: "Borra todo del campo, objetos y stats; 3 turnos sin poder poner nada. Protect solo para el 30%.",
 		desc: "Movimiento Z de Infinity. Al impactar borra los climas, campos, Trick Room y demás, trampas, pantallas " +
 			"y todo lo que haya en los dos lados del campo, los objetos y los cambios de stats de los Pokémon en el campo. " +
-			"Durante los 4 turnos siguientes no se puede poner nada en el campo (ni clima, ni campo, ni trampas, ni " +
+			"Durante los 3 turnos siguientes no se puede poner nada en el campo (ni clima, ni campo, ni trampas, ni " +
 			"pantallas...). Si el rival se protege, solo para el 30% del daño.",
 		pp: 1,
 		priority: 0,
@@ -1712,6 +1690,46 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		type: "Dark",
 		gen: 9,
 		isNonstandard: "Custom",
+	},
+	// Cleptomano (Titi~Wii): Knock Off siempre potenciado; se queda el objeto del rival (hasta 4 y ninguno repetido) y, con
+	// el inventario lleno, le cambia uno suyo al azar por el del rival.
+	knockoff: {
+		inherit: true,
+		onBasePower(basePower, source, target, move) {
+			if (source.hasAbility('cleptomano')) return this.chainModify(1.5);
+			return (BaseMoves.knockoff as any).onBasePower.call(this, basePower, source, target, move);
+		},
+		onAfterHit(target, source, move) {
+			if (!source.hp || !source.hasAbility('cleptomano')) {
+				(BaseMoves.knockoff as any).onAfterHit.call(this, target, source, move);
+				return;
+			}
+			const item = target.takeItem(source);
+			if (!item) return;
+			this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
+			const bag = fullBag(source);
+			// Uno que ya tiene no lo guarda: el rival lo pierde, como con cualquier Knock Off.
+			if (bag.includes(item.id)) return;
+			source.m.ssbxBag ||= [];
+			let given = '';
+			if (bag.length >= BAG_MAX) {
+				given = this.sample(bag);
+				if (given === source.item) {
+					source.item = '';
+					this.clearEffectState(source.itemState);
+				} else {
+					source.m.ssbxBag.splice(source.m.ssbxBag.indexOf(given), 1);
+				}
+			}
+			this.add('-activate', source, 'ability: Cleptomano', `[ssbxmsg] ${given ? 'cleptoswap' : 'cleptosteal'}`,
+				`[ssbxeffect] ${item.name}`, `[of] ${target}`);
+			source.m.ssbxBag.push(item.id);
+			syncBag(this, source);
+			showBag(this, source);
+			if (given && target.setItem(given, source, move)) {
+				this.add('-item', target, this.dex.items.get(given).name, '[silent]');
+			}
+		},
 	},
 	// Ataque de la habilidad Cucharero (Eternity_Showdown). No lo lleva ningún set.
 	cucharas: {

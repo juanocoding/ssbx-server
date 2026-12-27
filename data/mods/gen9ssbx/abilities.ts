@@ -1,6 +1,7 @@
 // Habilidades custom de SSB X. Una por set, con el nombre del dueño encima.
 import { Abilities as BaseAbilities } from '../../abilities';
 import { ssbxDirectHeal } from './conditions';
+import { ceterisBlocks } from './helpers';
 const GAMBLER_MOVES = [
 	'quiverdance', 'shellsmash', 'nastyplot', 'disable', 'taunt', 'courtchange', 'lightthatburnsthesky', 'partingshot',
 	'growl', 'harden', 'metronome', 'lunardance', 'attract', 'forestscurse', 'holdhands', 'grudge', 'healingwish',
@@ -117,7 +118,7 @@ function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokem
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
 /** Lo que se acaba en cuanto le anulan la habilidad a su Pokémon (como Desolate Land, o el tipo Agua de Power of the Tide). */
-const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'powerofthetide'];
+const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'powerofthetide', 'ceterisparibus'];
 /** Al entrar con Neutralizing Gas o Chiqui Tapia (como Neutralizing Gas, con sus climas y campos de habilidad). */
 function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
 	battle.add('-ability', pokemon, pokemon.getAbility().name);
@@ -159,6 +160,51 @@ function gasEnd(battle: Battle, source: Pokemon) {
 		battle.singleEvent('Start', pokemon.getAbility(), pokemon.abilityState, pokemon);
 		if (pokemon.ability === "gluttony") pokemon.abilityState.gluttony = false;
 	}
+}
+
+/** Cambia las stats base de un Pokémon en el campo por las que da ahora la regla SSB X Sets (Snowball, Training Arc). */
+export function refreshBaseStats(battle: Battle, pokemon: Pokemon, effect?: Effect | null) {
+	const raw = battle.dex.species.get(pokemon.species.id);
+	const types = pokemon.types;
+	pokemon.species = battle.runEvent('ModifySpecies', pokemon, null, effect || null, raw) || raw;
+	pokemon.types = types;
+	const stats = battle.spreadModify(pokemon.species.baseStats, pokemon.set);
+	let stat: StatIDExceptHP;
+	for (stat in pokemon.storedStats) pokemon.storedStats[stat] += stats[stat] - pokemon.baseStoredStats[stat];
+	pokemon.baseStoredStats = stats;
+	pokemon.updateMaxHp();
+}
+
+/**
+ * The Situation (Cloud): roba la habilidad de quien ha debilitado y la cambia por la que tenía, para el resto del combate
+ * o hasta que robe otra. Entra en juego como si acabara de entrar con ella (climas, campos, Trick Room...).
+ */
+export function situationSteal(battle: Battle, pokemon: Pokemon, id: string, from: Pokemon) {
+	const ability = battle.dex.abilities.get(id);
+	if (!ability.exists || ability.id === 'noability') return;
+	const old = pokemon.getAbility();
+	battle.add('-activate', pokemon, 'ability: The Situation', '[ssbxmsg] situation', `[of] ${from}`, `[ssbxeffect] ${ability.name}`,
+		`[ssbxsouls] ${pokemon.m.ssbxSouls}`);
+	if (old.id === ability.id) return;
+	const training = [old.id, ability.id].includes('trainingarc' as ID);
+	// La Verdad: el tipo Luz se va con ella.
+	if (old.id === 'laverdad' && pokemon.m.ssbxTypes) {
+		delete pokemon.m.ssbxTypes;
+		const types = pokemon.species.types;
+		if (pokemon.setType(types)) battle.add('-start', pokemon, 'typechange', types.join('/'));
+	}
+	// (true = como un cambio de forma: ni las que no se pueden quitar lo impiden, y el aviso ya ha salido.)
+	pokemon.baseAbility = ability.id;
+	delete pokemon.m.ssbxTruth;
+	const gas = GAS_ABILITIES.includes(ability.id);
+	pokemon.setAbility(ability, null, null, true);
+	battle.add('-ability', pokemon, ability.name, '[silent]');
+	if (gas) gasSwitchIn(battle, pokemon);
+	if (ability.id === 'laverdad' && !pokemon.terastallized) {
+		pokemon.m.ssbxTypes = ['Light'];
+		if (pokemon.setType('Light')) battle.add('-start', pokemon, 'typechange', 'Light');
+	}
+	if (training) refreshBaseStats(battle, pokemon, ability);
 }
 
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
@@ -327,6 +373,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		// Al entrar se activa (sin Leech Seed): le salen raíces alrededor de los pies y Plantera crece detrás.
 		// La cuenta de turnos va en el estado de la habilidad, que se crea de nuevo cada vez que entra.
 		onStart(pokemon) {
+			if (pokemon.m.ssbxSituation) return; // (robada por Haxorus: solo Leech Seed, sin raíces)
 			const low = pokemon.hp * 2 < pokemon.maxhp;
 			this.effectState.shownLow = low;
 			this.add('-activate', pokemon, 'ability: Plantera', '[ssbxmsg] planteraroots', `[ssbxplantera] ${low ? 'low' : 'high'}`);
@@ -356,7 +403,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"del rival. Los que nunca fallan siguen sin fallar.",
 		name: "Medio Tempo",
 		onStart(pokemon) {
-			if (this.field.getPseudoWeather('trickroom')) return;
+			if (this.field.pseudoWeather['trickroom']) return;
 			this.actions.useMove('trickroom', pokemon);
 		},
 		onModifyMovePriority: -10,
@@ -767,7 +814,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		shortDesc: "Al entrar pone Wonder Room (5 turnos). Si es de tipo Hielo, los movimientos de carga van en 1 turno.",
 		name: "Wonder Wintertide",
 		onStart(pokemon) {
-			if (this.field.getPseudoWeather('wonderroom')) return;
+			if (this.field.pseudoWeather['wonderroom']) return;
 			this.add('-activate', pokemon, 'ability: Wonder Wintertide');
 			this.field.addPseudoWeather('wonderroom', pokemon, this.effect);
 		},
@@ -1149,9 +1196,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		name: "Happy Day",
 		onStart(source) {
 			this.field.setWeather('desolateland');
-			if (this.field.getPseudoWeather('trickroom')) return;
+			if ('trickroom' in this.field.pseudoWeather) return;
 			if (!this.field.addPseudoWeather('trickroom', source, this.effect)) return;
-			const state = this.field.pseudoWeather['trickroom'];
+			const state: EffectState = this.field.pseudoWeather['trickroom'];
 			// Sin duración: se quita al salir (onEnd).
 			state.duration = 0;
 			state.ssbxHappyDay = true;
@@ -1378,13 +1425,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			this.add('-activate', pokemon, 'ability: Snowball', '[ssbxmsg] snowball', `[ssbxlevel] ${pokemon.m.ssbxSnowball}`);
 			// Las stats base nuevas las da la regla "SSB X Sets" (rulesets.ts). Aquí se suma la diferencia, sin tocar el tipo ni
 			// otros cambios del combate.
-			const raw = this.dex.species.get(pokemon.species.id);
-			pokemon.species = this.runEvent('ModifySpecies', pokemon, null, this.effect, raw) || pokemon.species;
-			const stats = this.spreadModify(pokemon.species.baseStats, pokemon.set);
-			let stat: StatIDExceptHP;
-			for (stat in pokemon.storedStats) pokemon.storedStats[stat] += stats[stat] - pokemon.baseStoredStats[stat];
-			pokemon.baseStoredStats = stats;
-			pokemon.updateMaxHp();
+			refreshBaseStats(this, pokemon, this.effect);
 		},
 		flags: { notransform: 1 },
 		num: -1042,
@@ -1691,6 +1732,93 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Kjinno. Los golpes que siguen al primero los dibuja el cliente como cabezas de Falinks.
+	enotomy: {
+		shortDesc: "Sus ataques golpean 5 veces, cada golpe con el 20% de la potencia.",
+		name: "Enotomy",
+		onPrepareHit(source, target, move) {
+			if (move.category === 'Status' || move.multihit || move.flags['noparentalbond'] || move.flags['charge'] ||
+				move.flags['futuremove'] || move.isZ || move.isMax || move.callsMove) return;
+			move.multihit = 5;
+			(move as any).ssbxEnotomy = true;
+			if (!target || target.runImmunity(move)) this.add('-activate', source, 'ability: Enotomy', '[ssbxmsg] enotomy');
+		},
+		onBasePowerPriority: 7,
+		onBasePower(basePower, attacker, defender, move) {
+			if ((move as any).ssbxEnotomy) return this.chainModify([819, 4096]);
+		},
+		flags: {},
+		num: -1053,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Titi~Wii. Robar el objeto está en knockoff (moves.ts); que funcionen todos, en helpers.ts y scripts.ts.
+	cleptomano: {
+		shortDesc: "Knock Off siempre potenciado: roba el objeto y lo usa. Hasta 4 distintos; lleno, cambia uno al azar.",
+		name: "Cleptomano",
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1 },
+		num: -1054,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Heres
+	froyugular: {
+		shortDesc: "Al recibir un ataque supereficaz, su Ataque x2 hasta que cambie.",
+		name: "Frío Yugular",
+		onDamagingHit(damage, target, source, move) {
+			if (!target.hp || this.effectState.cold || target.getMoveHitData(move).typeMod <= 0) return;
+			this.effectState.cold = true;
+			this.add('-activate', target, 'ability: Frío Yugular', '[ssbxmsg] yugular');
+		},
+		onModifyAtkPriority: 5,
+		onModifyAtk() {
+			if (this.effectState.cold) return this.chainModify(2);
+		},
+		// Se la quitan o se la anulan: se le va el aura (al salir del campo se va sola).
+		onEnd(pokemon) {
+			if (!this.effectState.cold) return;
+			this.effectState.cold = false;
+			if (pokemon.hp && pokemon.isActive) this.add('-activate', pokemon, 'ability: Frío Yugular', '[silent]', '[ssbxcold] off');
+		},
+		flags: {},
+		num: -1055,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// JuanS13. Lo que deja sin efecto está en helpers.ts (CETERIS_FIELD y CETERIS_SIDE) y scripts.ts.
+	ceterisparibus: {
+		shortDesc: "En el campo: los cambios de stats, campos, Rooms y pantallas se ignoran. Climas y trampas, no.",
+		name: "Ceteris Paribus",
+		onSwitchInPriority: 3,
+		onStart(pokemon) {
+			this.add('-activate', pokemon, 'ability: Ceteris Paribus', '[ssbxmsg] ceteris');
+			// Quark Drive, Mimicry, los que dependen del campo...: como si no hubiera.
+			if (this.field.terrain) this.eachEvent('TerrainChange');
+		},
+		onAnyModifyBoost(boosts) {
+			let i: BoostID;
+			for (i in boosts) boosts[i] = 0;
+		},
+		onEnd(pokemon) {
+			if (pokemon.abilityState.ending) return;
+			pokemon.abilityState.ending = true;
+			this.add('-activate', pokemon, 'ability: Ceteris Paribus', '[ssbxmsg] ceterisend');
+			if (this.field.terrain) this.eachEvent('TerrainChange');
+		},
+		flags: {},
+		num: -1056,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Cloud ☁️. Lo que pasa al debilitar está en rulesets.ts (sigue aunque ya tenga otra habilidad).
+	thesituation: {
+		shortDesc: "Al debilitar: roba la habilidad y +10% a sus ataques. En dobles, los de al lado pierden un 10%.",
+		name: "The Situation",
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1 },
+		num: -1057,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// El Campo de Vientos (Downburst Surge) también activa Wind Rider, como Tailwind: al ponerse y al entrar con él puesto.
 	windrider: {
 		inherit: true,
@@ -1700,7 +1828,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onStart(pokemon) {
 			const wind = this.field.isTerrain('downburstterrain') && !pokemon.abilityState.ssbxWindField;
 			if (wind) pokemon.abilityState.ssbxWindField = true;
-			if (wind || pokemon.side.sideConditions['tailwind']) this.boost({ atk: 1 }, pokemon, pokemon);
+			if (wind || (pokemon.side.sideConditions['tailwind'] && !ceterisBlocks(this, 'tailwind'))) this.boost({ atk: 1 }, pokemon, pokemon);
 		},
 		onTerrainChange(pokemon) {
 			const wind = this.field.isTerrain('downburstterrain');

@@ -1,7 +1,7 @@
 /**
  * SSB X: /ssb [mote o Pokémon] enseña el set tal cual se ve en La cocina del SSB
  * (sprite, etiquetas, paste y la explicación del custom). /vr enseña el Viability Ranking de La cocina,
- * /calc enlaza a su calculadora de SSB X y la sala de testeos lleva de presentación todos los sets aprobados.
+ * /calc enlaza a su calculadora de SSB X y la sala principal lleva de presentación todos los sets aprobados.
  * Todo lo que escriben los jugadores (nombres, paste, descripciones) va escapado.
  */
 import { createRequire } from 'module';
@@ -175,24 +175,24 @@ function vrHTML(sets: VRSet[], live: boolean) {
 		`<div style="margin-top:6px;color:#8b8b93;font-size:0.75rem">Pulsa un Pokémon para ver su set.</div></div>`;
 }
 
-// ----- Presentación de la sala de testeos: todos los aprobados (en orden del VR); al pulsar uno, su /ssb. -----
+// ----- Presentación de la sala principal: todos los aprobados (en orden del VR); al pulsar uno, su /ssb. -----
 /** Marca de la presentación automática: si alguien pone otra a mano, no se toca. */
 const INTRO_MARK = 'ssbx-approved-intro';
 const INTRO_BTN = 'background:#fff3b0;border:1px solid #d8b200;border-radius:5px;width:40px;height:34px;padding:0;' +
 	'margin:2px;cursor:pointer;vertical-align:top';
-const isTesteos = (room: BasicRoom) => toID(room.title).includes('testeos');
+const isMainRoom = (room: BasicRoom) => room.roomid === 'lobby';
 
 function introHTML() {
 	const sets = liveVR?.sets || localVR();
 	return `<div class="${INTRO_MARK}" style="text-align:center">` +
 		`<div style="font-size:1.25rem;font-weight:bold;color:#e8a33b;margin:2px 0 6px">` +
-		`\u{1F33F} \u2694\uFE0F SSB X \u2014 Testeos \u2694\uFE0F \u{1F33F}</div>` +
+		`SSB-X-Aprobados</div>` +
 		`<div>${sets.map(s => setButton(s, INTRO_BTN)).join('')}</div>` +
 		`<div style="font-size:0.8rem;margin-top:4px">${sets.length} sets aprobados. Pulsa uno para ver su set ` +
 		`(/ssb), <code>!vr</code> para el Viability Ranking y <code>/calc</code> para la calculadora.</div></div>`;
 }
 function updateIntro(room: BasicRoom) {
-	if (!isTesteos(room)) return;
+	if (!isMainRoom(room)) return;
 	const current = room.settings.introMessage || '';
 	if (current && !current.includes(INTRO_MARK)) return;
 	// Solo en memoria (no se guarda en chatrooms.json): se rehace al arrancar con los sets de ese momento.

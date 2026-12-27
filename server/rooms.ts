@@ -786,7 +786,7 @@ export abstract class BasicRoom {
 		if (newTitle.includes(',') || newTitle.includes('|')) {
 			throw new Chat.ErrorMessage(`Room title "${newTitle}" can't contain any of: ,|`);
 		}
-		// SSB X: la sala lobby (id fijo "lobby") se llama TESTEOS-SSB-X, con guiones.
+		// SSB X: la sala lobby (id fijo "lobby") se llama TORNEOS-SSB-X, con guiones.
 		if (newID !== 'lobby' && (!newID.includes('-') || newID.startsWith('groupchat-')) && newTitle.includes('-')) {
 			throw new Chat.ErrorMessage(`Room title "${newTitle}" can't contain -`);
 		}
@@ -1227,9 +1227,9 @@ export class GlobalRoomState {
 
 		if (!this.settingsList.length) {
 			this.settingsList = [{
-				title: 'TESTEOS-SSB-X', // SSB X: nombre de la sala principal
+				title: 'TORNEOS-SSB-X', // SSB X: nombre de la sala principal
 				roomid: 'lobby',
-				aliases: ['testeosssbx', 'testeos-ssb-x'],
+				aliases: ['torneosssbx', 'torneos-ssb-x', 'testeosssbx', 'testeos-ssb-x'],
 				auth: {},
 				creationTime: Date.now(),
 				autojoin: true,
@@ -1259,6 +1259,11 @@ export class GlobalRoomState {
 				(settings as any).autojoin = true;
 				if (!settings.modjoin) settings.modjoin = '%';
 				if (settings.isPrivate === true) settings.isPrivate = 'hidden';
+			}
+			// SSB X: la sala principal cambió de nombre (2026-12-27). Los alias antiguos siguen valiendo.
+			if (settings.title === 'TESTEOS-SSB-X') {
+				settings.title = 'TORNEOS-SSB-X';
+				settings.aliases = [...new Set(['torneosssbx', 'torneos-ssb-x', ...(settings.aliases || [])])];
 			}
 
 			// We're okay with assigning type `ID` to `RoomID` here

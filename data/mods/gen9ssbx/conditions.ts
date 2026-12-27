@@ -1,5 +1,6 @@
 import type { ModdedConditionData } from "../../../sim/dex-conditions";
 import { ssbxSetOf } from "./rulesets";
+import { situationFactor } from "./helpers";
 
 /**
  * Patita Mañosa: la habilidad del dueño original del ataque prestado, si es de las que cambian el tipo del
@@ -64,7 +65,7 @@ export function executorReady(battle: Battle, pokemon: Pokemon) {
 	const state = pokemon.volatiles['ssbxejecutor'];
 	if (!state || state.ready) return;
 	state.ready = true;
-	battle.add('-activate', pokemon, 'move: Triple Ejecutor', '[ssbxmsg] ejecutor', '[ssbxready]');
+	battle.add('-activate', pokemon, 'move: Tr.iple Ejecutor', '[ssbxmsg] ejecutor', '[ssbxready]');
 }
 
 export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true } } = {
@@ -433,11 +434,11 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-fieldend', 'Dark Terrain');
 		},
 	},
-	// Vacío Púrpura (Imaginary Technique: Purple, de Roren): el turno en que se usa y los 4 siguientes no se puede poner
+	// Vacío Púrpura (Imaginary Technique: Purple, de Roren): el turno en que se usa y los 3 siguientes no se puede poner
 	// nada en el campo (ver field y side en scripts.ts).
 	purplevoid: {
 		name: "Purple Void",
-		duration: 5,
+		duration: 4,
 		onFieldStart(field, source) {
 			this.add('-fieldstart', 'Purple Void', `[of] ${source}`);
 		},
@@ -503,6 +504,28 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			return priority + 3;
 		},
 	},
+	// The Situation (Cloud): lo que ha ganado Haxorus y lo que han perdido los que tenía al lado (dobles). Dura todo el
+	// combate: se vuelve a poner al entrar (rulesets.ts) y no depende de la habilidad que tenga.
+	ssbxsituation: {
+		name: "SSBX Situation",
+		noCopy: true,
+		onStart(pokemon) {
+			this.add('-start', pokemon, 'SSBX Situation', '[silent]', `[ssbxfactor] ${situationFactor(pokemon)}`,
+				`[ssbxsouls] ${pokemon.m.ssbxSouls || 0}`);
+		},
+		onRestart(pokemon) {
+			this.add('-start', pokemon, 'SSBX Situation', '[silent]', `[ssbxfactor] ${situationFactor(pokemon)}`,
+				`[ssbxsouls] ${pokemon.m.ssbxSouls || 0}`);
+		},
+		onModifyAtkPriority: 5,
+		onModifyAtk(atk, pokemon) {
+			return this.chainModify(situationFactor(pokemon));
+		},
+		onModifySpAPriority: 5,
+		onModifySpA(spa, pokemon) {
+			return this.chainModify(situationFactor(pokemon));
+		},
+	},
 	// Triple Ejecutor (R.para ti): mientras está en el campo mira lo que se cura cada rival en el turno. `ready` = +50 de
 	// potencia; lo pierde al elegir otro movimiento.
 	ssbxejecutor: {
@@ -513,7 +536,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			const action = this.queue.willMove(pokemon);
 			if (!this.effectState.ready || !action || action.move.id === 'tripleejecutor') return;
 			this.effectState.ready = false;
-			this.add('-activate', pokemon, 'move: Triple Ejecutor', '[silent]', '[ssbxreset]');
+			this.add('-activate', pokemon, 'move: Tr.iple Ejecutor', '[silent]', '[ssbxreset]');
 		},
 		onFoeHeal(this: Battle, amount: number, target: Pokemon) {
 			if (!amount) return;

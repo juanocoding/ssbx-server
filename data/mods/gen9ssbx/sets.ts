@@ -4824,7 +4824,7 @@ export const ssbxSets: SSBXSet[] = [
 		"ability": "Fluffy",
 		"moves": [
 			[
-				"Triple Ejecutor"
+				"Tr.iple Ejecutor"
 			],
 			[
 				"Substitute"
@@ -4859,7 +4859,7 @@ export const ssbxSets: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Crítico alto. Sube a 150 de potencia si el rival se protege de él o se cura un 25% o más en un turno, y vuelve a 100 al usar otro movimiento. Contra Substitute, Sturdy, Focus Sash y Focus Band golpea dos veces a mitad de potencia.",
 		"card": {
-			"text": "R.para ti (Meowstic-M-Mega) (M) @ Meowsticite\nAbility: Fluffy\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Triple Ejecutor\n- Substitute\n- Focus Energy\n- Miracle Eye",
+			"text": "R.para ti (Meowstic-M-Mega) (M) @ Meowsticite\nAbility: Fluffy\nEVs: 252 SpA / 4 SpD / 252 Spe\nTimid Nature\n- Tr.iple Ejecutor\n- Substitute\n- Focus Energy\n- Miracle Eye",
 			"approvalNumber": 83,
 			"origTypes": [
 				"Psychic"
@@ -4867,13 +4867,13 @@ export const ssbxSets: SSBXSet[] = [
 			"statsLine": null,
 			"custom": {
 				"kind": "move",
-				"name": "Triple Ejecutor",
+				"name": "Tr.iple Ejecutor",
 				"line": "Psychic · Especial · 100 BP · 8 PP · 95%"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customMove": "Triple Ejecutor"
+		"customMove": "Tr.iple Ejecutor"
 	},
 	{
 		"name": "EB",
@@ -5403,5 +5403,356 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Malicious Roots"
+	},
+	{
+		"name": "Cloud ☁️",
+		"species": "Haxorus",
+		"item": "Life Orb",
+		"ability": "The Situation",
+		"moves": [
+			[
+				"Drain Punch"
+			],
+			[
+				"Glaive Rush"
+			],
+			[
+				"Fire Lash"
+			],
+			[
+				"Earthquake"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Al debilitar un Pokémon este roba su habilidad por el resto del combate o hasta que derribe a otro Pokémon y robe otra habilidad, cuando debilita un Pokémon todos los Pokémon adyacentes se sienten intimidados y su capacidad ofensiva(ataque y ataque especial se reduce un x0.10) incluyendo sus aliados y Haxorus lo gana en fuerza (se le añade x0.10 en ambos ataques mientras este en combate) \n\nEj: (en vez de x1 ahora el multiplicador es x0.90) \n\nLos Pokémon afectados por esta habilidad tienen esa reducción ofensiva por el resto del combate\n\nEl efecto de la habilidad de haxorus de robar fuerza sigue activo independientemente de la habilidad que haya robado \n\n\n(Aura azul de sung jin woo)",
+		"card": {
+			"text": "Cloud ☁️ (Haxorus) @ Life Orb\nAbility: The Situation\nShiny: Yes\nEVs: 252 Atk / 4 Def / 252 Spe\nJolly Nature\n- Drain Punch\n- Glaive Rush\n- Fire Lash\n- Earthquake",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "The Situation",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "The Situation"
+	},
+	{
+		"name": "Kjinno",
+		"species": "Falinks-Mega",
+		"item": "Lum Berry",
+		"ability": "Enotomy",
+		"moves": [
+			[
+				"Power-Up Punch"
+			],
+			[
+				"Trailblaze"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"Substitute"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Enotomy: Todos los ataques (que no sean de estado) pegan 5 veces, pero el BP de cada movimiento será el 20% del movimiento original. Ejemplo: Sentencia que es un mov con 100 BP, se reduce a 20 BP, Power-Up Punch se reduce a 8 BP.",
+		"card": {
+			"text": "Kjinno (Falinks-Mega) @ Lum Berry\nAbility: Enotomy\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Power-Up Punch\n- Trailblaze\n- Knock Off\n- Substitute",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Enotomy",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Enotomy"
+	},
+	{
+		"name": "Titi~Wii",
+		"species": "Scrafty-Mega",
+		"item": "Life Orb",
+		"ability": "Cleptomano",
+		"moves": [
+			[
+				"Knock Off"
+			],
+			[
+				"Combat Torque"
+			],
+			[
+				"Spiky Shield"
+			],
+			[
+				"Rapid Spin"
+			]
+		],
+		"approved": false,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 4,
+			"def": 0,
+			"spa": 0,
+			"spd": 252,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Cleptomano: la Hab hace que el knock off siempre pegue potenciado y Scrafty puede tener hasta 4 items en el inventario que los usa todos, si usa knock al tener 4 items intercambia un item al azar con el del rival",
+		"card": {
+			"text": "Titi~Wii (Scrafty-Mega) @ Life Orb\nAbility: Cleptomano\nShiny: Yes\nTera Type: Dark\nEVs: 252 HP / 4 Atk / 252 SpD\nCareful Nature\n- Knock Off\n- Combat Torque\n- Spiky Shield\n- Rapid Spin",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Cleptomano",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Cleptomano"
+	},
+	{
+		"name": "Roren",
+		"species": "Darkrai",
+		"item": "Darkinium Z",
+		"ability": "Dark Aura",
+		"moves": [
+			[
+				"Infinity"
+			],
+			[
+				"Malignant Chain"
+			],
+			[
+				"Will-O-Wisp"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": false,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Infinity: 85 BP - High critical ratio \nEl movimiento Z convierte Infinity en Imaginary Technique: Purple\n\nImaginary Technique: Purple: BP 185 \n\nAl impactar el ataque borra todos los Climas, Hazards, Campos, objetos, buffs, screens de ambos campos (Absolutamente todo). Por los siguientes tres turnos después de lanzar el movimiento no se podrá colocar nada en el campo (Ni clima, Ni Hazards, ni terrain, ni algún elemento que afecte al campo). La protección solo lo cubre del 30% del daño.",
+		"card": {
+			"text": "Roren (Darkrai) @ Darkinium Z\nAbility: Dark Aura\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Infinity\n- Malignant Chain\n- Will-O-Wisp\n- U-turn",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Infinity",
+				"line": "Dark · Especial · 85 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Infinity"
+	},
+	{
+		"name": "Heres",
+		"species": "Weavile",
+		"item": "Heavy-Duty Boots",
+		"ability": "Frío Yugular",
+		"moves": [
+			[
+				"Endure"
+			],
+			[
+				"Low Kick"
+			],
+			[
+				"Glacial Lance"
+			],
+			[
+				"Wicked Blow"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Duplica la estadística de Ataque del usuario cuando recibe un movimiento que resulta supereficaz.",
+		"card": {
+			"text": "Heres (Weavile) @ Heavy-Duty Boots\nAbility: Frío Yugular\nEVs: 252 Atk / 252 Spe\nJolly Nature\n- Endure\n- Low Kick\n- Glacial Lance\n- Wicked Blow",
+			"approvalNumber": null,
+			"origTypes": [
+				"Dark",
+				"Ice"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Frío Yugular",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Frío Yugular"
+	},
+	{
+		"name": "JuanS13",
+		"species": "Blaziken-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Ceteris Paribus",
+		"moves": [
+			[
+				"Close Combat"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Bitter Blade"
+			],
+			[
+				"Trop Kick"
+			]
+		],
+		"approved": false,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 48,
+			"atk": 208,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Ceteris Paribus: Al entrar en campo, la ansia de luchar de Blaziken arde en llamas y hace que todo cambio de terreno o stats sea completamente ignorado por cualquiera de los Pokémon en batalla, igualando las condiciones. Climas y Hazards no son tomados en cuenta",
+		"card": {
+			"text": "JuanS13 (Blaziken-Mega) @ Heavy-Duty Boots\nAbility: Ceteris Paribus\nEVs: 48 HP / 208 Atk / 252 Spe\nJolly Nature\n- Close Combat\n- U-turn\n- Bitter Blade\n- Trop Kick",
+			"approvalNumber": null,
+			"origTypes": [
+				"Fire",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Ceteris Paribus",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Ceteris Paribus"
 	}
 ];

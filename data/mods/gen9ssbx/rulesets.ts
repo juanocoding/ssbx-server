@@ -1,4 +1,6 @@
+import { situationSteal } from './abilities';
 import { ssbxRefusesHeal } from './conditions';
+import { showBag, syncBag } from './helpers';
 import { ssbxSets } from './sets';
 import type { SSBXSet } from './types';
 import type { Species } from '../../../sim/dex-species';
@@ -24,6 +26,26 @@ export function scalemonsStats(base: StatsTable): StatsTable {
 	return out;
 }
 
+/** The Situation (Cloud): lo que gana Haxorus por cada debilitado, y lo que pierden los de al lado en dobles. */
+function situationKills(battle: Battle, source: Pokemon) {
+	const kills: [Pokemon, string][] = source.m.ssbxKills;
+	source.m.ssbxKills = [];
+	if (!(source.m.ssbxSituation ||= source.hasAbility('thesituation'))) return;
+	for (const [victim, ability] of kills) {
+		source.m.ssbxSouls = (source.m.ssbxSouls || 0) + 1;
+		source.addVolatile('ssbxsituation');
+		situationSteal(battle, source, ability, victim);
+		if (battle.gameType === 'singles') continue;
+		const near = [...source.adjacentFoes(), ...source.adjacentAllies()].filter(p => p.hp);
+		if (!near.length) continue;
+		battle.add('-activate', source, 'ability: The Situation', '[ssbxmsg] situationfear');
+		for (const pokemon of near) {
+			pokemon.m.ssbxFear = (pokemon.m.ssbxFear || 0) + 1;
+			pokemon.addVolatile('ssbxsituation');
+		}
+	}
+}
+
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
 	ssbxsets: {
 		effectType: 'Rule',
@@ -33,6 +55,14 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (!pokemon || pokemon.transformed) return;
 			// Snowball (CANCILLER DEL MAL): +10 a todas las stats base por cada turno que ha terminado en el campo (máximo 4).
 			const grown = 10 * (pokemon.m?.ssbxSnowball || 0);
+			// Training Arc robada por Haxorus (The Situation): Scalemons, y encima lo que haya crecido con Snowball.
+			if (pokemon.m?.ssbxSituation && (grown || pokemon.baseAbility === 'trainingarc')) {
+				const own = Object.assign(Object.create(Object.getPrototypeOf(species)), species) as Species;
+				const stats = pokemon.baseAbility === 'trainingarc' ? scalemonsStats(species.baseStats) : { ...species.baseStats };
+				for (const stat in stats) stats[stat as StatID] += grown;
+				(own as any).baseStats = stats;
+				return own;
+			}
 			if (grown) {
 				const bigger = Object.assign(Object.create(Object.getPrototypeOf(species)), species) as Species;
 				const stats = { ...species.baseStats };
@@ -85,9 +115,31 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			if (ssbxRefusesHeal(this, target, source, effect)) return null;
 		},
 		onFaint(target, source, effect) {
+			// (Si se la estaban anulando, como con Neutralizing Gas, se mira cuando el debilitado ya no está.)
+			if (source && source !== target && effect?.effectType === 'Move' &&
+				(source.m.ssbxSituation || source.ability === 'thesituation')) {
+				(source.m.ssbxKills ||= []).push([target, target.ability]);
+			}
 			const bestia: Pokemon | undefined = target.m.ssbxBestia;
 			if (!bestia || effect?.effectType !== 'Move' || !source || source.side === target.side) return;
 			bestia.m.ssbxBellaKilled = true;
+		},
+		// Cleptomano (Titi~Wii): el inventario (helpers.ts).
+		onBeforeSwitchIn(pokemon) {
+			if (pokemon.m.ssbxBag) syncBag(this, pokemon);
+		},
+		onUpdate(pokemon) {
+			if (!pokemon.m.ssbxBag) return;
+			syncBag(this, pokemon);
+			showBag(this, pokemon);
+		},
+		// The Situation (Cloud): al debilitar a un Pokémon con un ataque (también a su aliado) le roba la habilidad y gana un 10%
+		// en sus ataques, tenga la habilidad que tenga desde entonces. En dobles, los que tiene al lado pierden un 10%.
+		onAfterFaint() {
+			// (Se miran todos: si caen varios a la vez, el evento solo habla del último.)
+			for (const pokemon of this.getAllActive()) {
+				if (pokemon.m.ssbxKills?.length) situationKills(this, pokemon);
+			}
 		},
 		onSwitchInPriority: 101,
 		onSwitchIn(pokemon) {
@@ -99,6 +151,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 			}
 			// Triple Ejecutor: desde que entra cuenta lo que se curan los rivales.
 			if (pokemon.hasMove('tripleejecutor')) pokemon.addVolatile('ssbxejecutor');
+			// The Situation (Cloud): lo ganado y lo perdido dura todo el combate.
+			if (pokemon.m.ssbxSouls || pokemon.m.ssbxFear) pokemon.addVolatile('ssbxsituation');
 			if (pokemon.terastallized) return;
 			// Tipos cambiados en combate que se mantienen al cambiar (DRAGON BREAK).
 			if (pokemon.m.ssbxTypes && pokemon.setType(pokemon.m.ssbxTypes)) {

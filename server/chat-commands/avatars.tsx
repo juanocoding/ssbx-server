@@ -49,6 +49,7 @@ const AVATARES_FIJOS = new Map<string, AvatarID>([
 	['rosadito', 'ssbx-rosadito.png'],
 	['desi', 'ssbx-desi.png'],
 	['mena', 'ssbx-mena.png'],
+	['ghostgius', 'ssbx-ghostgius.png'],
 ]);
 
 try {
