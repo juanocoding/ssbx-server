@@ -5751,7 +5751,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "movability",
-		"description": "Elige al azar a uno de los Pokémon vivos del equipo rival (los debilitados quedan fuera del sorteo). Si el elegido tiene un movimiento custom, lo copia y ejecuta al momento: si es físico usa el Ataque de Hoopa, si es especial usa su Ataque Especial y si es de estado solo copia su efecto. Si el elegido no tiene movimiento custom (o si ya no quedan rivales vivos con movimiento custom), el portal dispara siempre un ataque de 80 BP de tipo y categoría (física o especial) aleatorios",
+		"description": "Copia el movimiento custom de un rival vivo al azar. Si no tiene, ataca con 80 de potencia, tipo y categoría al azar.",
 		"card": {
 			"text": "Kroevitz (Hoopa) @ Heavy-Duty Boots\nAbility: Sello Roto\nEVs: 60 HP / 100 Atk / 100 SpA / 248 Spe\nSerious Nature\n- Espejo de Anillos\n- Knock Off\n- Psystrike\n- Drain Punch",
 			"approvalNumber": null,
@@ -5766,7 +5766,7 @@ export const ssbxSets: SSBXSet[] = [
 				"line": "Psychic · Estado · BP - · 16 PP · 100%"
 			},
 			"customAbilityName": "Sello Roto",
-			"abilityDescription": "Funciona de forma similar a Agrupamiento (Power Construct). Al final del turno en que los PS de Hoopa sean iguales o inferiores al 50%, se transforma en Hoopa-Unbound y recupera un 30% de sus PS máximos"
+			"abilityDescription": "Con la mitad de los PS o menos al final del turno, pasa a Hoopa Desatado y cura un 30%."
 		},
 		"customMove": "Espejo de Anillos",
 		"customAbility": "Sello Roto"
@@ -5811,7 +5811,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "El movimiento \"Flood\" tiene 90 de potencia, 95 de precisión y 10 de PP. Golpea en área (sin afectar a los aliados), inflige daño supereficaz a los Pokémon de tipo Planta y aplica un estado personalizado llamado \"Wet\" durante 3 turnos. Este estado hace que los movimientos de tipo Eléctrico sean más fuertes contra los Pokémon que lo padecen, recibiendo estos un 0,5x de daño adicional respecto a lo normal.",
+		"description": "Golpea a todos los rivales y los deja Wet 3 turnos: Eléctrico les hace x1,5 y los Tierra lo resisten en vez de ser inmunes.",
 		"card": {
 			"text": "Rafaxsg (Quagsire) @ Leftovers\nAbility: Intimidate\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\n- Flood\n- Earth Power\n- Slack Off\n- Knock Off",
 			"approvalNumber": null,
@@ -5870,7 +5870,7 @@ export const ssbxSets: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Elimina absolutamente cualquier efecto de los ataques físicos y especiales de los rivales salvo el daño del ataque.",
+		"description": "Los ataques contra Nihilego solo hacen daño, sin ningún otro efecto.",
 		"card": {
 			"text": "DorronBot (Nihilego) @ Ability Shield\nAbility: Whitesnake\nEVs: 252 HP / 252 Def / 4 SpA\nBold Nature\n- Stealth Rock\n- Aromatherapy\n- Paleo Wave\n- Jungle Healing",
 			"approvalNumber": null,

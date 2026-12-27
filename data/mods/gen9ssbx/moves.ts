@@ -363,11 +363,14 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		basePower: 90,
 		category: "Special",
 		name: "Flood",
-		shortDesc: "Golpea a todos los rivales y los deja mojados 3 turnos: los ataques Eléctricos les hacen x1.5.",
+		shortDesc: "Supereficaz contra Planta. Golpea a todos los rivales y los deja mojados 3 turnos: los ataques Eléctricos les hacen x1.5.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
+		onEffectiveness(typeMod, target, type) {
+			if (type === 'Grass') return 1;
+		},
 		secondary: { chance: 100, volatileStatus: 'ssbxwet' },
 		target: "allAdjacentFoes",
 		type: "Water",
