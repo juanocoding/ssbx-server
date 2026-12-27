@@ -5126,6 +5126,119 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Worryggius"
 	},
 	{
+		"name": "eggdude",
+		"species": "Togetic",
+		"item": "Eviolite",
+		"ability": "Triage",
+		"moves": [
+			[
+				"Calm Mind"
+			],
+			[
+				"Torch Song"
+			],
+			[
+				"Draining Kiss"
+			],
+			[
+				"Oblivion Wing"
+			]
+		],
+		"approved": true,
+		"nature": "Bold",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 252,
+			"spa": 8,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 0,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "none",
+		"description": "",
+		"card": {
+			"text": "eggdude (Togetic) @ Eviolite\nAbility: Triage\nEVs: 248 HP / 252 Def / 8 SpA\nBold Nature\nIVs: 0 Atk\n- Calm Mind\n- Torch Song\n- Draining Kiss\n- Oblivion Wing",
+			"approvalNumber": 88,
+			"origTypes": [
+				"Fairy",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "AminitraboTTT",
+		"species": "Wormadam-Sandy",
+		"item": "Heavy-Duty Boots",
+		"ability": "Panchitada Histórica",
+		"moves": [
+			[
+				"Sticky Web"
+			],
+			[
+				"Heal Order"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Knock Off"
+			]
+		],
+		"approved": true,
+		"nature": "Impish",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "F",
+		"tier": null,
+		"mode": "custom",
+		"description": "Panchitada Histórica: Wormadam llama a su familia de panchitos para que lo defiendan (Gana las resistencias e inmunidades de Grass y Steel pero sin tomar sus debilidades) (Solo débil a fire, inmune a leech seed y toxic)",
+		"card": {
+			"text": "AminitraboTTT (Wormadam-Sandy) (F) @ Heavy-Duty Boots\nAbility: Panchitada Histórica\nEVs: 252 HP / 252 Def / 4 SpD\nImpish Nature\n- Sticky Web\n- Heal Order\n- U-turn\n- Knock Off",
+			"approvalNumber": 89,
+			"origTypes": [
+				"Bug",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Panchitada Histórica",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Panchitada Histórica"
+	},
+	{
 		"name": "ILSB",
 		"species": "Marshadow",
 		"item": "Toxic Orb",
@@ -5302,119 +5415,6 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Agua Purificadora"
-	},
-	{
-		"name": "eggdude",
-		"species": "Togetic",
-		"item": "Eviolite",
-		"ability": "Triage",
-		"moves": [
-			[
-				"Calm Mind"
-			],
-			[
-				"Torch Song"
-			],
-			[
-				"Draining Kiss"
-			],
-			[
-				"Oblivion Wing"
-			]
-		],
-		"approved": false,
-		"nature": "Bold",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 252,
-			"spa": 8,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "none",
-		"description": "",
-		"card": {
-			"text": "eggdude (Togetic) @ Eviolite\nAbility: Triage\nEVs: 248 HP / 252 Def / 8 SpA\nBold Nature\nIVs: 0 Atk\n- Calm Mind\n- Torch Song\n- Draining Kiss\n- Oblivion Wing",
-			"approvalNumber": null,
-			"origTypes": [
-				"Fairy",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": null,
-			"customAbilityName": null,
-			"abilityDescription": ""
-		}
-	},
-	{
-		"name": "woo",
-		"species": "Roselia",
-		"item": "Eviolite",
-		"ability": "Malicious Roots",
-		"moves": [
-			[
-				"Thunder Wave"
-			],
-			[
-				"Sludge Bomb"
-			],
-			[
-				"Protect"
-			],
-			[
-				"Giga Drain"
-			]
-		],
-		"approved": false,
-		"nature": "Serious",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 252,
-			"spa": 4,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Siembra con Leech Seed a los rivales que tengan un estado alterado.",
-		"card": {
-			"text": "woo (Roselia) @ Eviolite\nAbility: Malicious Roots\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpA\n- Thunder Wave\n- Sludge Bomb\n- Protect\n- Giga Drain",
-			"approvalNumber": null,
-			"origTypes": [
-				"Grass",
-				"Poison"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Malicious Roots",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Malicious Roots"
 	},
 	{
 		"name": "Cloud ☁️",
@@ -5594,64 +5594,6 @@ export const ssbxSets: SSBXSet[] = [
 		"customAbility": "Cleptomano"
 	},
 	{
-		"name": "Roren",
-		"species": "Darkrai",
-		"item": "Darkinium Z",
-		"ability": "Dark Aura",
-		"moves": [
-			[
-				"Infinity"
-			],
-			[
-				"Malignant Chain"
-			],
-			[
-				"Will-O-Wisp"
-			],
-			[
-				"U-turn"
-			]
-		],
-		"approved": false,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Crítico alto. Con Darkinium Z es Imaginary Technique: Purple (185 BP): borra todo el campo, los objetos y los cambios de stats, y durante 3 turnos no se puede poner nada. Protegerse solo quita un 30% del daño.",
-		"card": {
-			"text": "Roren (Darkrai) @ Darkinium Z\nAbility: Dark Aura\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Infinity\n- Malignant Chain\n- Will-O-Wisp\n- U-turn",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Infinity",
-				"line": "Dark · Especial · 85 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Infinity"
-	},
-	{
 		"name": "Heres",
 		"species": "Weavile",
 		"item": "Heavy-Duty Boots",
@@ -5768,5 +5710,183 @@ export const ssbxSets: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Ceteris Paribus"
+	},
+	{
+		"name": "Kroevitz",
+		"species": "Hoopa",
+		"item": "Heavy-Duty Boots",
+		"ability": "Sello Roto",
+		"moves": [
+			[
+				"Espejo de Anillos"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"Psystrike"
+			],
+			[
+				"Drain Punch"
+			]
+		],
+		"approved": false,
+		"nature": "Serious",
+		"evs": {
+			"hp": 60,
+			"atk": 100,
+			"def": 0,
+			"spa": 100,
+			"spd": 0,
+			"spe": 248
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "movability",
+		"description": "Elige al azar a uno de los Pokémon vivos del equipo rival (los debilitados quedan fuera del sorteo). Si el elegido tiene un movimiento custom, lo copia y ejecuta al momento: si es físico usa el Ataque de Hoopa, si es especial usa su Ataque Especial y si es de estado solo copia su efecto. Si el elegido no tiene movimiento custom (o si ya no quedan rivales vivos con movimiento custom), el portal dispara siempre un ataque de 80 BP de tipo y categoría (física o especial) aleatorios",
+		"card": {
+			"text": "Kroevitz (Hoopa) @ Heavy-Duty Boots\nAbility: Sello Roto\nEVs: 60 HP / 100 Atk / 100 SpA / 248 Spe\nSerious Nature\n- Espejo de Anillos\n- Knock Off\n- Psystrike\n- Drain Punch",
+			"approvalNumber": null,
+			"origTypes": [
+				"Psychic",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Espejo de Anillos",
+				"line": "Psychic · Estado · BP - · 16 PP · 100%"
+			},
+			"customAbilityName": "Sello Roto",
+			"abilityDescription": "Funciona de forma similar a Agrupamiento (Power Construct). Al final del turno en que los PS de Hoopa sean iguales o inferiores al 50%, se transforma en Hoopa-Unbound y recupera un 30% de sus PS máximos"
+		},
+		"customMove": "Espejo de Anillos",
+		"customAbility": "Sello Roto"
+	},
+	{
+		"name": "Rafaxsg",
+		"species": "Quagsire",
+		"item": "Leftovers",
+		"ability": "Intimidate",
+		"moves": [
+			[
+				"Flood"
+			],
+			[
+				"Earth Power"
+			],
+			[
+				"Slack Off"
+			],
+			[
+				"Knock Off"
+			]
+		],
+		"approved": false,
+		"nature": "Relaxed",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "El movimiento \"Flood\" tiene 90 de potencia, 95 de precisión y 10 de PP. Golpea en área (sin afectar a los aliados), inflige daño supereficaz a los Pokémon de tipo Planta y aplica un estado personalizado llamado \"Wet\" durante 3 turnos. Este estado hace que los movimientos de tipo Eléctrico sean más fuertes contra los Pokémon que lo padecen, recibiendo estos un 0,5x de daño adicional respecto a lo normal.",
+		"card": {
+			"text": "Rafaxsg (Quagsire) @ Leftovers\nAbility: Intimidate\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\n- Flood\n- Earth Power\n- Slack Off\n- Knock Off",
+			"approvalNumber": null,
+			"origTypes": [
+				"Water",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Flood",
+				"line": "Water · Especial · 90 BP · 16 PP · 95%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Flood"
+	},
+	{
+		"name": "DorronBot",
+		"species": "Nihilego",
+		"item": "Ability Shield",
+		"ability": "Whitesnake",
+		"moves": [
+			[
+				"Stealth Rock"
+			],
+			[
+				"Aromatherapy"
+			],
+			[
+				"Paleo Wave"
+			],
+			[
+				"Jungle Healing"
+			]
+		],
+		"approved": false,
+		"nature": "Bold",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 4,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": null,
+		"mode": "custom",
+		"description": "Elimina absolutamente cualquier efecto de los ataques físicos y especiales de los rivales salvo el daño del ataque.",
+		"card": {
+			"text": "DorronBot (Nihilego) @ Ability Shield\nAbility: Whitesnake\nEVs: 252 HP / 252 Def / 4 SpA\nBold Nature\n- Stealth Rock\n- Aromatherapy\n- Paleo Wave\n- Jungle Healing",
+			"approvalNumber": null,
+			"origTypes": [
+				"Rock",
+				"Poison"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Whitesnake",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Whitesnake"
 	}
 ];

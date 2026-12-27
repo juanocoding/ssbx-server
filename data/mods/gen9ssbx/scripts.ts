@@ -3,6 +3,7 @@ import { GAS_ABILITIES } from './abilities';
 import { ssbxDescs } from './descs';
 import {
 	SITUATION_INERT, bagExtras, bagHas, ceterisActive, ceterisBlocks, ceterisHandlers, fullBag, roomWorks, syncBag,
+	whitesnakeStrip,
 } from './helpers';
 
 /**
@@ -256,6 +257,16 @@ export const Scripts: ModdedBattleScriptsData = {
 	...ssbxWeatherLast,
 	...ssbxCeteris,
 	actions: {
+		// Whitesnake: justo antes de golpear (ya se sabe a quién y que ha acertado).
+		hitStepStealBoosts(targets, pokemon, move) {
+			whitesnakeStrip(this.battle, targets, pokemon, move);
+			return BattleActions.prototype.hitStepStealBoosts.call(this, targets, pokemon, move);
+		},
+		runMoveEffects(damage, targets, source, move, moveData, isSecondary, isSelf) {
+			const holders: Pokemon[] = (moveData as any).ssbxOnlyDamage || [];
+			const others = holders.length ? targets.map(target => (target && holders.includes(target) ? false : target)) : targets;
+			return BattleActions.prototype.runMoveEffects.call(this, damage, others, source, move, moveData, isSecondary, isSelf);
+		},
 		getZMove(move, pokemon, skipChecks) {
 			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getZMove.call(this, move, pokemon, skipChecks);
 			if (!skipChecks) {

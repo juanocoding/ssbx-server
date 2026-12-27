@@ -1785,6 +1785,95 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// AminitraboTTT
+	panchitadahistrica: {
+		shortDesc: "Gana las resistencias e inmunidades de Planta y Acero, sin sus debilidades.",
+		name: "Panchitada Histórica",
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Panchitada Histórica');
+		},
+		onEffectiveness(typeMod, target, type, move) {
+			// (Se suma una sola vez, con su primer tipo.)
+			if (!target || type !== target.getTypes()[0]) return;
+			for (const extra of ['Grass', 'Steel']) typeMod += Math.min(0, this.dex.getEffectiveness(move.type, extra));
+			return typeMod;
+		},
+		onTryHitPriority: 1,
+		onTryHit(target, source, move) {
+			if (target === source) return;
+			if ((move.type === 'Poison' && move.category !== 'Status') || move.flags['powder'] || move.id === 'leechseed') {
+				this.add('-immune', target, '[from] ability: Panchitada Histórica');
+				return null;
+			}
+		},
+		onSetStatus(status, target, source, effect) {
+			if (!['psn', 'tox'].includes(status.id) || source?.hasAbility('corrosion')) return;
+			if ((effect as Move)?.status) this.add('-immune', target, '[from] ability: Panchitada Histórica');
+			return false;
+		},
+		onTryAddVolatile(status, target, source, effect) {
+			// (Los fantasmas de Soul Drain usan el mismo estado, pero no son semillas.)
+			if (status.id === 'leechseed' && effect?.id !== 'souldrain') return null;
+		},
+		onImmunity(type) {
+			if (type === 'sandstorm' || type === 'powder') return false;
+		},
+		flags: { breakable: 1 },
+		num: -1057,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Kroevitz: como Power Construct. (El cliente dibuja la esfera oscura con "[ssbxseal]".)
+	selloroto: {
+		shortDesc: "Hoopa: al final del turno con el 50% de PS o menos, pasa a Hoopa-Unbound y cura un 30%.",
+		name: "Sello Roto",
+		onStart(pokemon) {
+			if (pokemon.species.id === 'hoopa') this.add('-activate', pokemon, 'ability: Sello Roto', '[silent]', '[ssbxseal] on');
+		},
+		onResidualOrder: 29,
+		onResidual(pokemon) {
+			if (pokemon.baseSpecies.baseSpecies !== 'Hoopa' || pokemon.transformed || !pokemon.hp) return;
+			if (pokemon.species.id === 'hoopaunbound' || pokemon.hp > pokemon.maxhp / 2) return;
+			this.add('-activate', pokemon, 'ability: Sello Roto', '[ssbxmsg] seal');
+			const species = this.dex.deepClone(this.dex.species.get('Hoopa-Unbound')) as Species;
+			(species as any).abilities = { 0: 'Sello Roto' };
+			pokemon.formeChange(species, this.effect, true);
+			pokemon.formeRegression = true;
+			this.heal(pokemon.maxhp * 0.3, pokemon, pokemon, this.effect);
+		},
+		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
+		num: -1058,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// DorronBot. Lo que se borra de cada ataque está en helpers.ts (whitesnakeStrip).
+	whitesnake: {
+		shortDesc: "Los ataques que recibe solo hacen daño: ningún otro efecto, ni para él ni para quien ataca.",
+		name: "Whitesnake",
+		onAnyModifyMove(move, source, target) {
+			if (move.category === 'Status') return;
+			// Los efectos secundarios del propio ataque (King's Rock y Stench añaden los suyos después, con prioridad -1).
+			(move as any).ssbxOwnSecondaries = move.secondaries?.slice() || [];
+			// Explosion y Self-Destruct debilitan al usuario antes de golpear.
+			const holder = this.effectState.target;
+			if (move.selfdestruct && target === holder && source !== holder && !source.adjacentAllies().length &&
+				source.adjacentFoes().every(foe => foe === holder)) {
+				delete move.selfdestruct;
+				(move as any).ssbxNoBoom = true;
+			}
+		},
+		onModifySecondaries(secondaries, target, source, move) {
+			if (!(move as any).ssbxOnlyDamage) return;
+			return secondaries.filter(s => !!s.self || !(move as any).ssbxOwnSecondaries.includes(s));
+		},
+		onSourceTryHeal(damage, target, source, effect) {
+			if (effect?.id === 'drain' && source === this.effectState.target) return false;
+		},
+		flags: { breakable: 1 },
+		num: -1059,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// JuanS13. Lo que deja sin efecto está en helpers.ts (CETERIS_FIELD y CETERIS_SIDE) y scripts.ts.
 	ceterisparibus: {
 		shortDesc: "En el campo: los cambios de stats, campos, Rooms y pantallas se ignoran. Climas y trampas, no.",

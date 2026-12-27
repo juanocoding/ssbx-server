@@ -448,6 +448,34 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.add('-fieldend', 'Purple Void');
 		},
 	},
+	// Flood (Rafaxsg): los ataques Eléctricos hacen x1.5; los de tipo Tierra dejan de ser inmunes y los resisten (sin el x1.5).
+	ssbxwet: {
+		name: "SSBX Wet",
+		// (El turno en que se pone y los 3 siguientes, como Purple Void.)
+		duration: 4,
+		noCopy: true,
+		onStart(pokemon) {
+			this.add('-start', pokemon, 'SSBX Wet', '[silent]');
+			this.add('-activate', pokemon, 'move: Flood', '[ssbxmsg] wet');
+		},
+		onRestart() {
+			this.effectState.duration = 4;
+		},
+		onNegateImmunity(pokemon, type) {
+			if (type === 'Electric' && pokemon.hasType('Ground')) return false;
+		},
+		onEffectiveness(typeMod, target, type, move) {
+			if (move.type === 'Electric' && type === 'Ground') return -1;
+		},
+		onSourceModifyDamage(damage, source, target, move) {
+			if (move.type === 'Electric' && !target.hasType('Ground')) return this.chainModify(1.5);
+		},
+		onResidualOrder: 20,
+		onEnd(pokemon) {
+			this.add('-end', pokemon, 'SSBX Wet', '[silent]');
+			this.add('-activate', pokemon, 'move: Flood', '[ssbxmsg] wetend');
+		},
+	},
 	// Volcanic Power (Volcan): el Agua es poco eficaz (x0.5 en total) mientras siga en el campo.
 	ssbxvolcanic: {
 		name: "SSBX Volcanic",

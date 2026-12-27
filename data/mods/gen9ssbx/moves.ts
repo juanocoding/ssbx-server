@@ -295,6 +295,85 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
+	// Kroevitz. "[ssbxrings]" le dice al cliente cuándo quitar los anillos.
+	espejodeanillos: {
+		num: -2050,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Espejo de Anillos",
+		shortDesc: "Usa el movimiento custom de un rival vivo al azar. Si no tiene, ataque aleatorio de 80 BP.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { failencore: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failmimic: 1, failinstruct: 1 },
+		onHit(pokemon) {
+			const rivals: Pokemon[] = [];
+			for (const side of this.sides) {
+				if (side === pokemon.side || side === pokemon.side.allySide) continue;
+				rivals.push(...side.pokemon.filter(p => !p.fainted && p.hp));
+			}
+			if (!rivals.length) return false;
+			const chosen = this.sample(rivals);
+			// (El suyo propio, en otro Hoopa, no se copia: no acabaría nunca.)
+			const custom = chosen.baseMoveSlots.map(slot => this.dex.moves.get(slot.id))
+				.filter(move => move.isNonstandard === 'Custom' && !['espejodeanillos', 'cucharas'].includes(move.id));
+			let move: ActiveMove;
+			if (custom.length) {
+				move = this.dex.getActiveMove(this.sample(custom).id);
+				this.add('-activate', pokemon, 'move: Espejo de Anillos', '[ssbxmsg] mirror', `[ssbxeffect] ${chosen.name}`,
+					`[ssbxmove] ${move.name}`);
+			} else {
+				move = this.dex.getActiveMove('disparodelportal');
+				move.type = this.sample(this.dex.types.names().filter(type => !['Stellar', 'Light'].includes(type)));
+				move.category = this.sample(['Physical', 'Special']);
+				this.add('-activate', pokemon, 'move: Espejo de Anillos', '[ssbxmsg] mirrorshot', `[ssbxeffect] ${chosen.name}`,
+					`[ssbxmove] ${move.type}`, `[ssbxshot] ${move.type},${move.category}`);
+			}
+			this.actions.useMove(move, pokemon);
+			this.add('-activate', pokemon, 'move: Espejo de Anillos', '[silent]', '[ssbxrings] off');
+		},
+		callsMove: true,
+		target: "self",
+		type: "Psychic",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// El ataque de Espejo de Anillos cuando no hay nada que copiar (tipo y categoría los pone él). No lo lleva ningún set.
+	disparodelportal: {
+		num: -2102,
+		accuracy: 100,
+		basePower: 80,
+		category: "Special",
+		name: "Disparo del Portal",
+		shortDesc: "El ataque aleatorio de Espejo de Anillos: tipo y categoría al azar.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, failencore: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failmimic: 1, failinstruct: 1 },
+		target: "normal",
+		type: "Normal",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Rafaxsg
+	flood: {
+		num: -2051,
+		accuracy: 95,
+		basePower: 90,
+		category: "Special",
+		name: "Flood",
+		shortDesc: "Golpea a todos los rivales y los deja mojados 3 turnos: los ataques Eléctricos les hacen x1.5.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1 },
+		secondary: { chance: 100, volatileStatus: 'ssbxwet' },
+		target: "allAdjacentFoes",
+		type: "Water",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
 	// +juano
 	cuervopunzada: {
 		num: -2003,

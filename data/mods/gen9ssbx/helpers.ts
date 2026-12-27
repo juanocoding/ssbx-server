@@ -1,6 +1,6 @@
 /**
  * SSB X: lo que comparten varios ficheros del mod para The Situation (Cloud), Cleptomano (Titi~Wii) y Ceteris Paribus
- * (JuanS13).
+ * (JuanS13), y Whitesnake (DorronBot).
  */
 
 // ----- Ceteris Paribus -----
@@ -103,9 +103,65 @@ export function showBag(battle: Battle, pokemon: Pokemon) {
 /** Las que Haxorus roba pero no le hacen nada (decidido por juano, 2026-12-27). */
 export const SITUATION_INERT = [
 	'itsdarkandhellishot', 'divineprovidence', 'planning', 'antiheroe', 'astralconversion', 'enbuscadelaperfeccion',
-	'labellaylabestia',
+	'labellaylabestia', 'selloroto',
 ];
 /** Multiplicador de sus ataques: +0.1 por cada debilitado con The Situation, -0.1 por cada vez que otro le ha intimidado. */
 export function situationFactor(pokemon: Pokemon) {
 	return Math.max(1, 10 + (pokemon.m.ssbxSouls || 0) - (pokemon.m.ssbxFear || 0)) / 10;
+}
+
+// ----- Whitesnake -----
+/** Lo que hace un ataque además de quitar PS (también lo que le cuesta a quien lo usa). */
+const MOVE_EFFECTS = [
+	'secondary', 'self', 'selfBoost', 'selfSwitch', 'forceSwitch', 'selfdestruct', 'drain', 'recoil', 'mindBlownRecoil', 'hasCrashDamage',
+	'boosts', 'status', 'volatileStatus', 'sideCondition', 'slotCondition', 'weather', 'terrain', 'pseudoWeather', 'stealsBoosts', 'heal',
+	'onHit', 'onAfterHit', 'onAfterSubDamage', 'onAfterMove', 'onAfterMoveSecondary', 'onAfterMoveSecondarySelf',
+];
+/** Los que quitan pantallas antes de golpear. */
+const BREAK_SCREENS = ['brickbreak', 'psychicfangs', 'ragingbull'];
+/** Su onAfterMove no es un efecto: solo lleva la cuenta de sus usos. */
+const KEEP_AFTER_MOVE = ['furioso', 'tripleejecutor'];
+const onlyDamage = (battle: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) => (
+	target !== source && target.hasAbility('whitesnake') && !(move.ignoreAbility && battle.suppressingAbility(target))
+);
+/**
+ * Whitesnake (DorronBot): de los ataques que recibe solo queda el daño. Lo que añaden la habilidad o el objeto del
+ * atacante (Poison Touch, King's Rock, Cleptomano...) sí funciona. Si el ataque golpea a más Pokémon, a ellos les hace
+ * lo de siempre, y lo que le pasa al usuario también.
+ */
+export function whitesnakeStrip(battle: Battle, targets: Pokemon[], source: Pokemon, move: ActiveMove) {
+	if (move.category === 'Status') return;
+	const holders = targets.filter(target => onlyDamage(battle, target, source, move));
+	if (!holders.length) return;
+	const data = move as any;
+	const own: any[] = data.ssbxOwnSecondaries || [];
+	const keepsHit = move.id === 'knockoff' && source.hasAbility('cleptomano');
+	const all = holders.length === targets.length;
+	let changed = own.length > 0 || !!data.ssbxNoBoom;
+	if (all) {
+		for (const key of MOVE_EFFECTS) {
+			if (!data[key] || (key === 'onAfterHit' && keepsHit) || (key === 'onAfterMove' && KEEP_AFTER_MOVE.includes(move.id))) continue;
+			changed = true;
+			delete data[key];
+		}
+		if (BREAK_SCREENS.includes(move.id)) {
+			changed = true;
+			delete data.onTryHit;
+		}
+		// Final Gambit: quita los mismos PS sin que el usuario se debilite.
+		if (move.id === 'finalgambit') data.damageCallback = (pokemon: Pokemon) => pokemon.hp;
+		if (own.length) move.secondaries = (move.secondaries || []).filter(s => !own.includes(s));
+	} else {
+		data.ssbxOnlyDamage = holders;
+		for (const key of ['onHit', 'onAfterHit']) {
+			const run = data[key];
+			if (!run || keepsHit) continue;
+			changed = true;
+			data[key] = function (this: Battle, target: Pokemon, ...rest: any[]) {
+				if (!holders.includes(target)) return run.call(this, target, ...rest);
+			};
+		}
+	}
+	if (!changed) return;
+	for (const target of holders) battle.add('-activate', target, 'ability: Whitesnake', '[ssbxmsg] whitesnake', `[ssbxmove] ${move.name}`);
 }
