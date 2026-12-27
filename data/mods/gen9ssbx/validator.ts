@@ -100,6 +100,8 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 	set.ivs = { ...s.ivs };
 	set.gender = s.gender;
 	set.level = level;
+	if (s.happiness === undefined) delete set.happiness;
+	else set.happiness = s.happiness;
 	return null;
 }
 

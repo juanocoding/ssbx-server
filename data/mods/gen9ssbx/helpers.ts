@@ -121,11 +121,62 @@ const MOVE_EFFECTS = [
 const BREAK_SCREENS = ['brickbreak', 'psychicfangs', 'ragingbull'];
 /** Su onAfterMove no es un efecto: solo lleva la cuenta de sus usos. */
 const KEEP_AFTER_MOVE = ['furioso', 'tripleejecutor'];
+/**
+ * Lo que cambia el daño de un ataque aparte de su tipo, categoría y potencia (lo que pone en su tarjeta de /dt): potencia
+ * variable, críticos, usar otra stat, ignorar subidas o tener otra eficacia.
+ */
+const POWER_EFFECTS = [
+	'basePowerCallback', 'onBasePower', 'multiaccuracy', 'onEffectiveness', 'overrideOffensiveStat', 'overrideDefensiveStat',
+	'overrideOffensivePokemon', 'overrideDefensivePokemon', 'ignoreOffensive', 'ignoreDefensive', 'ignoreNegativeOffensive',
+	'ignorePositiveDefensive',
+];
+/** Deja el ataque como en su tarjeta de /dt: un golpe, sin críticos propios y con la potencia que pone. */
+function cardMove(battle: Battle, move: ActiveMove) {
+	const data = move as any;
+	const card = battle.dex.moves.get(move.id);
+	let changed = false;
+	// Los que no tienen potencia en la tarjeta (Low Kick, Frustration...) siguen con la suya: no hay otra que usar.
+	const hasPower = card.basePower > 0 && !move.isZ && !move.isMax;
+	for (const key of POWER_EFFECTS) {
+		if (!data[key] || (key === 'basePowerCallback' && !hasPower)) continue;
+		changed = true;
+		delete data[key];
+	}
+	// (Weather Ball, Terrain Pulse, Tera Blast... la cambian antes de golpear.)
+	if (hasPower && (card as any).onModifyMove && move.basePower !== card.basePower) {
+		changed = true;
+		move.basePower = card.basePower;
+	}
+	if (move.willCrit || (move.critRatio || 1) > 1) {
+		changed = true;
+		delete data.willCrit;
+		move.critRatio = 1;
+	}
+	// Varios golpes: solo los del propio ataque (Parental Bond y Enotomy son habilidades de quien ataca).
+	if (move.multihit && move.multihitType !== 'parentalbond' && !data.ssbxEnotomy) {
+		changed = true;
+		delete data.multihit;
+	}
+	// Drive Check: Critical Trigger (daño x2).
+	if (data.ssbxTriggers?.includes('critical')) {
+		changed = true;
+		data.ssbxTriggers = data.ssbxTriggers.filter((trigger: string) => trigger !== 'critical');
+	}
+	return changed;
+}
+/** El ataque con el que se calcula el daño: contra Whitesnake, solo lo de su tarjeta (sin tocar el que golpea a los demás). */
+export function whitesnakeCard(battle: Battle, source: Pokemon, target: Pokemon, move: ActiveMove) {
+	if (move.category === 'Status' || !onlyDamage(battle, target, source, move)) return move;
+	target.getMoveHitData(move);
+	const card = Object.assign(Object.create(Object.getPrototypeOf(move)), move) as ActiveMove;
+	cardMove(battle, card);
+	return card;
+}
 const onlyDamage = (battle: Battle, target: Pokemon, source: Pokemon, move: ActiveMove) => (
 	target !== source && target.hasAbility('whitesnake') && !(move.ignoreAbility && battle.suppressingAbility(target))
 );
 /**
- * Whitesnake (DorronBot): de los ataques que recibe solo queda el daño. Lo que añaden la habilidad o el objeto del
+ * Whitesnake (DorronBot): de los ataques que recibe solo queda el daño, con la potencia de su tarjeta de /dt. Lo que añaden la habilidad o el objeto del
  * atacante (Poison Touch, King's Rock, Cleptomano...) sí funciona. Si el ataque golpea a más Pokémon, a ellos les hace
  * lo de siempre, y lo que le pasa al usuario también.
  */
@@ -151,6 +202,7 @@ export function whitesnakeStrip(battle: Battle, targets: Pokemon[], source: Poke
 		// Final Gambit: quita los mismos PS sin que el usuario se debilite.
 		if (move.id === 'finalgambit') data.damageCallback = (pokemon: Pokemon) => pokemon.hp;
 		if (own.length) move.secondaries = (move.secondaries || []).filter(s => !own.includes(s));
+		if (cardMove(battle, move)) changed = true;
 	} else {
 		data.ssbxOnlyDamage = holders;
 		for (const key of ['onHit', 'onAfterHit']) {

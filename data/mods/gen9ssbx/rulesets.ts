@@ -109,7 +109,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onEffectiveness(typeMod, target, type, move) {
 			if (type === 'Light' && (move.type === 'Dark' || move.type === 'Fighting') && typeMod === -1) return -2;
 		},
-		// Made In Heaven (RalseiDarkPrince): Arceus no acepta que otro Pokémon le cure. Va antes que el Campo Oscuro.
+		// Made In Heaven (RalseiDarkPrince): Arceus no acepta que otro Pokémon le cure. Va antes que Soul Terrain.
 		onTryHealPriority: 2,
 		onTryHeal(damage, target, source, effect) {
 			if (ssbxRefusesHeal(this, target, source, effect)) return null;

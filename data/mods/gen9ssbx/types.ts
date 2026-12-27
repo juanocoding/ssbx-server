@@ -27,6 +27,7 @@ export interface SSBXSet {
 	/** Tipos nuevos (cambio de tipo). */
 	types?: string[];
 	/** Stats base reordenadas. */
+	happiness?: number;
 	baseStats?: StatsTable;
 	customMove?: string;
 	customAbility?: string;

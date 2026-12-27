@@ -6,8 +6,8 @@ import { executorReady, ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
 const TERRAINS = ['electricterrain', 'grassyterrain', 'mistyterrain', 'psychicterrain'];
-/** Mayonaka Heart Tune (Wamr): los 4 campos normales y los de SSB X (Eclipse, Oscuro y de Vientos). */
-const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain', 'darkterrain', 'downburstterrain'];
+/** Mayonaka Heart Tune (Wamr): los 4 campos normales y los de SSB X (Eclipse, Soul Terrain y de Vientos). */
+const HEART_TUNE_TERRAINS = [...TERRAINS, 'eclipseterrain', 'soulterrain', 'downburstterrain'];
 
 /** Trampas de rocas custom: Rocas Ardientes (Burning Rock) y Rocas Eléctricas (Electrodynamics). */
 const SSBX_ROCKS: [string, string][] = [['burningrocks', 'Burning Rocks'], ['electricrocks', 'Electric Rocks']];
@@ -110,9 +110,11 @@ function potatoBoom(battle: Battle, pokemon: Pokemon) {
 
 /**
  * The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan, como a un Pokémon volador (Stealth Rock y el
- * resto de rocas sí). Solo avisa si la trampa le habría hecho algo.
+ * resto de rocas sí). Solo avisa si la trampa le habría hecho algo. A quien tiene Blood Wall (Rebecca) no le afecta
+ * ninguna: las que hacen daño se paran en la propia habilidad.
  */
 function foolAvoids(battle: Battle, pokemon: Pokemon, hazard: 'spikes' | 'toxicspikes' | 'stickyweb') {
+	if (pokemon.hasAbility('bloodwall')) return true;
 	if (!pokemon.hasAbility('thefool') || !pokemon.isGrounded()) return false;
 	// Un tipo Veneno en el suelo absorbería las Toxic Spikes; flotando, no las toca (sin aviso: no le libra de nada).
 	if (hazard === 'toxicspikes' && pokemon.hasType('Poison')) return true;
@@ -353,6 +355,37 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: { protect: 1, mirror: 1, failencore: 1, nosleeptalk: 1, noassist: 1, failcopycat: 1, failmimic: 1, failinstruct: 1 },
 		target: "normal",
 		type: "Normal",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Claude. (Sin la tilde de "Razón", que toID quita: tienestodalarazn.)
+	tienestodalarazn: {
+		num: -2052,
+		accuracy: 100,
+		basePower: 50,
+		category: "Special",
+		name: "Tienes Toda la Razón",
+		shortDesc: "Quita los hazards de tu lado. Si el rival le ha golpeado este turno, le baja 1 la stat con la que atacó.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1 },
+		onHit(target, source, move) {
+			const mistakes = SSBX_HAZARDS.filter(id => source.side.sideConditions[id]);
+			if (mistakes.length) {
+				const names = mistakes.map(id => this.dex.conditions.get(id).name).join(', ');
+				this.add('-activate', source, `move: ${move.name}`, '[ssbxmsg] razon', `[ssbxeffect] ${names}`);
+				removeSideConditions(this, source.side, mistakes, `[from] move: ${move.name}`, `[of] ${source}`);
+			}
+			const hit = source.attackedBy.filter(a => a.source === target && a.thisTurn && a.damage > 0).pop();
+			if (!hit || !target.hp) return;
+			// (La categoría con la que salió: Photon Geyser, Tera Blast... la cambian.)
+			const last = target.lastMoveUsed;
+			const used = last && last.id === hit.move ? last : this.dex.moves.get(hit.move);
+			this.boost({ [used.category === 'Special' ? 'spa' : 'atk']: -1 }, target, source, move);
+		},
+		target: "normal",
+		type: "Electric",
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -1833,23 +1866,23 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	},
 
 	// Belly Drum (Umbreon, +Kaipro): Umbreon lo puede usar siempre, también con +6 de Ataque o con la mitad de los PS o
-	// menos (si no le llegan los PS para pagarlo, se debilita). Con el Campo Oscuro, lo que cuesta cura en vez de hacer daño.
+	// menos (si no le llegan los PS para pagarlo, se debilita). Con Soul Terrain, lo que cuesta cura en vez de hacer daño.
 	bellydrum: {
 		inherit: true,
 		onHit(target) {
 			const always = target.baseSpecies.baseSpecies === 'Umbreon';
 			if (!always && (target.hp <= target.maxhp / 2 || target.boosts.atk >= 6 || target.maxhp === 1)) return false;
-			if (this.field.isTerrain('darkterrain')) {
-				this.heal(Math.floor(target.maxhp / 2), target, target, this.dex.conditions.get('darkterrain'));
+			if (this.field.isTerrain('soulterrain')) {
+				this.heal(Math.floor(target.maxhp / 2), target, target, this.dex.conditions.get('soulterrain'));
 			} else {
 				this.directDamage(target.maxhp / 2);
 			}
 			this.boost({ atk: 12 }, target);
 		},
-		shortDesc: "Pierde el 50% de los PS. Ataque al máximo. Umbreon lo puede usar siempre. Campo Oscuro: cura el 50%.",
+		shortDesc: "Pierde el 50% de los PS. Ataque al máximo. Umbreon lo puede usar siempre. Soul Terrain: cura el 50%.",
 		desc: "El usuario pierde la mitad de sus PS máximos y su Ataque sube al máximo. Falla si no le quedan PS para pagarlo " +
 			"o si ya tiene el Ataque al máximo, menos con Umbreon, que lo puede usar siempre (si no le llegan los PS, se " +
-			"debilita). Con el Campo Oscuro, en vez de perder la mitad de los PS, los recupera.",
+			"debilita). Con Soul Terrain, en vez de perder la mitad de los PS, los recupera.",
 	},
 
 	// The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan.
@@ -1964,7 +1997,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 			if (this.field.isTerrain('downburstterrain')) move.type = 'Flying';
 			if (!pokemon.isGrounded()) return;
 			if (this.field.isTerrain('eclipseterrain')) move.type = 'Dark';
-			if (this.field.isTerrain('darkterrain')) move.type = 'Ghost';
+			if (this.field.isTerrain('soulterrain')) move.type = 'Ghost';
 		},
 		// La potencia ya se duplica con cualquier campo en el Terrain Pulse normal, pero solo si toca el suelo.
 		onModifyMove(move, pokemon) {
@@ -2039,8 +2072,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 				if (!target.fainted && (target.hp < target.maxhp || target.status)) {
 					ssbxDirectHeal(this, target, target.maxhp);
 					target.clearStatus();
-					// Con el Campo Oscuro no cura (hace daño): sin el aviso de curación.
-					if (!this.field.isTerrain('darkterrain')) this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
+					// Con Soul Terrain no cura (hace daño): sin el aviso de curación.
+					if (!this.field.isTerrain('soulterrain')) this.add('-heal', target, target.getHealth, '[from] move: Healing Wish');
 					target.side.removeSlotCondition(target, 'healingwish');
 					ssbxFerventWish(this, target, 'healingwish');
 				}
@@ -2065,8 +2098,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 					for (const moveSlot of target.moveSlots) {
 						moveSlot.pp = moveSlot.maxpp;
 					}
-					// Con el Campo Oscuro no cura (hace daño): sin el aviso de curación.
-					if (!this.field.isTerrain('darkterrain')) this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
+					// Con Soul Terrain no cura (hace daño): sin el aviso de curación.
+					if (!this.field.isTerrain('soulterrain')) this.add('-heal', target, target.getHealth, '[from] move: Lunar Dance');
 					target.side.removeSlotCondition(target, 'lunardance');
 					ssbxFerventWish(this, target, 'healingwish');
 				}

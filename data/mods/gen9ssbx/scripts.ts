@@ -3,7 +3,7 @@ import { GAS_ABILITIES } from './abilities';
 import { ssbxDescs } from './descs';
 import {
 	SITUATION_INERT, bagExtras, bagHas, ceterisActive, ceterisBlocks, ceterisHandlers, fullBag, roomWorks, syncBag,
-	whitesnakeStrip,
+	whitesnakeCard, whitesnakeStrip,
 } from './helpers';
 
 /**
@@ -56,10 +56,11 @@ function ssbxBasePowers(pokemon: Pokemon) {
 				battle.singleEvent('ModifyType', move, null, pokemon, target, move, move);
 				battle.runEvent('ModifyType', pokemon, target, move, move);
 				if (BP_PREVIEW_MODIFYMOVE.includes(move.id)) battle.singleEvent('ModifyMove', move, null, pokemon, target, move, move);
-				let basePower = move.basePower;
-				if (move.basePowerCallback) basePower = move.basePowerCallback.call(battle, pokemon, target, move) as number;
+				const used = whitesnakeCard(battle, pokemon, target, move);
+				let basePower = used.basePower;
+				if (used.basePowerCallback) basePower = used.basePowerCallback.call(battle, pokemon, target, used) as number;
 				if (!basePower) continue;
-				basePower = battle.runEvent('BasePower', pokemon, target, move, basePower, true);
+				basePower = battle.runEvent('BasePower', pokemon, target, used, basePower, true);
 				if (typeof basePower === 'number' && basePower > 0) out[move.id] = Math.max(1, battle.trunc(basePower));
 			} catch {}
 		}
@@ -261,6 +262,11 @@ export const Scripts: ModdedBattleScriptsData = {
 		hitStepStealBoosts(targets, pokemon, move) {
 			whitesnakeStrip(this.battle, targets, pokemon, move);
 			return BattleActions.prototype.hitStepStealBoosts.call(this, targets, pokemon, move);
+		},
+		// (En un ataque a varios, a los demás les hace lo de siempre: aquí se aparta lo que no cuenta contra Whitesnake.)
+		getDamage(source, target, move, suppressMessages) {
+			const used = typeof move === 'object' ? whitesnakeCard(this.battle, source, target, move) : move;
+			return BattleActions.prototype.getDamage.call(this, source, target, used, suppressMessages);
 		},
 		runMoveEffects(damage, targets, source, move, moveData, isSecondary, isSelf) {
 			const holders: Pokemon[] = (moveData as any).ssbxOnlyDamage || [];

@@ -19,10 +19,10 @@ function ssbxWindFlyer(pokemon: Pokemon) {
 	return pokemon.hasType('Flying') || (!!pokemon.volatiles['roost'] && pokemon.types.includes('Flying'));
 }
 
-/** Campo Oscuro: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
+/** Soul Terrain: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
 const DARK_FORCE_HAZARDS = ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
 /**
- * Campo Oscuro (Dark Surge): el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
+ * Soul Terrain (Dark Surge): el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
  * fallar High Jump Kick...) y el daño residual que dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech
  * Seed, Curse, Nightmare, Fire Pledge, G-Max Vine Lash...). Los estados (veneno, quemadura...), los climas y las
  * trampas siguen haciendo daño.
@@ -48,13 +48,13 @@ export function ssbxRefusesHeal(battle: Battle, target: Pokemon, source: Pokemon
 	return true;
 }
 /**
- * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con el Campo Oscuro
+ * Curaciones que no pasan por Battle#heal (Regenerator, Gold Experience, Healing Wish, Lunar Dance): con Soul Terrain
  * hacen daño, la mitad de lo que habrían curado. Devuelve lo curado (0 si no ha curado).
  */
 export function ssbxDirectHeal(battle: Battle, pokemon: Pokemon, amount: number) {
-	if (!battle.field.isTerrain('darkterrain')) return pokemon.heal(amount);
+	if (!battle.field.isTerrain('soulterrain')) return pokemon.heal(amount);
 	const healed = Math.min(battle.trunc(amount), pokemon.maxhp - pokemon.hp);
-	if (healed > 0) battle.damage(Math.max(1, Math.floor(healed / 2)), pokemon, pokemon, battle.dex.conditions.get('darkterrain'));
+	if (healed > 0) battle.damage(Math.max(1, Math.floor(healed / 2)), pokemon, pokemon, battle.dex.conditions.get('soulterrain'));
 	return 0;
 }
 
@@ -395,11 +395,11 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
 	},
-	// Campo Oscuro (Dark Surge, de +Kaipro): un campo de 5 turnos (8 con Terrain Extender) que afecta a todos, también a
+	// Soul Terrain (Dark Surge, de +Kaipro): un campo de 5 turnos (8 con Terrain Extender) que afecta a todos, también a
 	// los que no tocan el suelo y al usuario. Las curaciones hacen daño (la mitad de lo que habrían curado) y el retroceso
 	// y el daño residual de los ataques curan.
-	darkterrain: {
-		name: "Dark Terrain",
+	soulterrain: {
+		name: "Soul Terrain",
 		effectType: 'Terrain',
 		duration: 5,
 		durationCallback(source) {
@@ -408,15 +408,15 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		},
 		onFieldStart(field, source, effect) {
 			if (effect?.effectType === 'Ability') {
-				this.add('-fieldstart', 'Dark Terrain', '[from] ability: ' + effect.name, `[of] ${source}`);
+				this.add('-fieldstart', 'Soul Terrain', '[from] ability: ' + effect.name, `[of] ${source}`);
 			} else {
-				this.add('-fieldstart', 'Dark Terrain');
+				this.add('-fieldstart', 'Soul Terrain');
 			}
 		},
 		// Después de lo que impide curarse (Heal Block...).
 		onTryHealPriority: -100,
 		onTryHeal(damage, target, source, effect) {
-			if (!damage || effect?.id === 'darkterrain' || !target?.hp || !target.isActive) return damage;
+			if (!damage || effect?.id === 'soulterrain' || !target?.hp || !target.isActive) return damage;
 			// Lo que habría curado de verdad (a tope de PS no cura nada, así que tampoco hace daño).
 			const healed = Math.min(damage, target.maxhp - target.hp);
 			if (healed > 0) this.damage(Math.max(1, Math.floor(healed / 2)), target, source, this.effect);
@@ -431,7 +431,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onFieldResidualOrder: 27,
 		onFieldResidualSubOrder: 7,
 		onFieldEnd() {
-			this.add('-fieldend', 'Dark Terrain');
+			this.add('-fieldend', 'Soul Terrain');
 		},
 	},
 	// Vacío Púrpura (Imaginary Technique: Purple, de Roren): el turno en que se usa y los 3 siguientes no se puede poner
@@ -474,6 +474,68 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		onEnd(pokemon) {
 			this.add('-end', pokemon, 'SSBX Wet', '[silent]');
 			this.add('-activate', pokemon, 'move: Flood', '[ssbxmsg] wetend');
+		},
+	},
+	// Mr. Self Destruct (Miojo): como Pursuit con cualquier ataque de tipo Normal (en la habilidad, la mitad de daño).
+	ssbxselfdestruct: {
+		name: "SSBX Self Destruct",
+		duration: 1,
+		noCopy: true,
+		onFoeBeforeSwitchOut(pokemon) {
+			const source: Pokemon = this.effectState.target;
+			if (!source.hp || !pokemon.hp || !source.hasAbility('mrselfdestruct') || !source.isAdjacent(pokemon)) return;
+			const action = this.queue.willMove(source);
+			if (!action) return;
+			const encored = source.volatiles['encore']?.move;
+			if (encored && encored !== action.move.id) return;
+			const move = this.dex.getActiveMove(action.move.id);
+			if (move.category === 'Status') return;
+			this.singleEvent('ModifyType', move, null, source, pokemon, move, move);
+			this.runEvent('ModifyType', source, pokemon, move, move);
+			if (move.type !== 'Normal' || !this.queue.cancelMove(source)) return;
+			pokemon.pursuitActivated = true;
+			this.add('-activate', source, 'ability: Mr. Self Destruct', '[ssbxmsg] selfdestruct', `[of] ${pokemon}`);
+			pokemon.removeVolatile('destinybond');
+			this.effectState.chasing = true;
+			this.actions.runMove(action.move.id, source, source.getLocOf(pokemon), { zMove: action.zmove });
+			this.effectState.chasing = false;
+		},
+	},
+	// Color Match (AdrielDX): lo que gana al usar un ataque de su tipo, hasta el final del turno.
+	ssbxcolormatch: {
+		name: "SSBX Color Match",
+		duration: 1,
+		noCopy: true,
+		onStart(pokemon) {
+			this.add('-start', pokemon, 'SSBX Color Match', '[silent]');
+		},
+		// Como Clear Body...
+		onTryBoost(boost, target, source, effect) {
+			if (source && target === source) return;
+			if ((effect as ActiveMove)?.ignoreAbility && this.suppressingAbility(target)) return;
+			let showMsg = false;
+			let i: BoostID;
+			for (i in boost) {
+				if (boost[i]! >= 0) continue;
+				delete boost[i];
+				showMsg = true;
+			}
+			if (showMsg && !(effect as ActiveMove).secondaries && effect.id !== 'octolock') {
+				this.add('-fail', target, 'unboost', '[from] ability: Color Match', `[of] ${target}`);
+			}
+		},
+		// ...y como Comatose.
+		onSetStatus(status, target, source, effect) {
+			if ((effect as Move)?.status) this.add('-immune', target, '[from] ability: Color Match');
+			return false;
+		},
+		onTryAddVolatile(status, target) {
+			if (status.id !== 'yawn') return;
+			this.add('-immune', target, '[from] ability: Color Match');
+			return null;
+		},
+		onEnd(pokemon) {
+			this.add('-end', pokemon, 'SSBX Color Match', '[silent]');
 		},
 	},
 	// Volcanic Power (Volcan): el Agua es poco eficaz (x0.5 en total) mientras siga en el campo.

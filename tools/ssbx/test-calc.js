@@ -34,7 +34,7 @@ const WEATHERS = {
 };
 const TERRAINS = {
 	electricterrain: 'Electric', grassyterrain: 'Grassy', mistyterrain: 'Misty', psychicterrain: 'Psychic',
-	eclipseterrain: 'Eclipse', darkterrain: 'Dark', downburstterrain: 'Downburst',
+	eclipseterrain: 'Eclipse', soulterrain: 'Soul', downburstterrain: 'Downburst',
 };
 
 (async () => {

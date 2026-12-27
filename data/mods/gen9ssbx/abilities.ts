@@ -115,6 +115,21 @@ function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokem
 	battle.directDamage(damage, victim, holder, battle.dex.abilities.get('soullinker'));
 }
 
+/** Blood Wall (Rebecca): retroceso de un ataque (también Steel Beam, Mind Blown...) o de Life Orb. */
+function isRecoil(effect: Effect, target: Pokemon, source: Pokemon | null) {
+	if (['recoil', 'lifeorb'].includes(effect.id)) return true;
+	return source === target && ['mindblown', 'steelbeam', 'chloroblast'].includes(effect.id);
+}
+/** Con un 25% de sus PS máximos acumulado pone el muro. Si ya tiene uno (o un Substitute), espera a que se rompa. */
+function bloodWall(this: Battle, pokemon: Pokemon) {
+	const need = pokemon.maxhp / 4;
+	if (!pokemon.hp || !pokemon.isActive || (pokemon.m.ssbxBlood || 0) < need || pokemon.volatiles['substitute']) return;
+	// (A mitad de un ataque espera: el golpe que rompe un muro no hace salir el siguiente antes de acabar.)
+	if (this.activeMove && this.activePokemon !== pokemon) return;
+	pokemon.m.ssbxBlood -= need;
+	this.add('-activate', pokemon, 'ability: Blood Wall', '[ssbxmsg] bloodwall', '[ssbxwall]');
+	pokemon.addVolatile('substitute', pokemon, this.dex.abilities.get('bloodwall'));
+}
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
 /** Lo que se acaba en cuanto le anulan la habilidad a su Pokémon (como Desolate Land, o el tipo Agua de Power of the Tide). */
@@ -1226,8 +1241,8 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// +Kaipro
 	darksurge: {
-		shortDesc: "Al entrar, Campo Oscuro (5 turnos): curar hace daño (la mitad); retroceso y daño residual curan.",
-		desc: "Al entrar crea el Campo Oscuro durante 5 turnos (8 con Terrain Extender). Afecta a todos los Pokémon " +
+		shortDesc: "Al entrar, Soul Terrain (5 turnos): curar hace daño (la mitad); retroceso y daño residual curan.",
+		desc: "Al entrar crea Soul Terrain durante 5 turnos (8 con Terrain Extender). Afecta a todos los Pokémon " +
 			"(también a los que no tocan el suelo y al usuario). Todos los efectos de curación (movimientos, objetos, climas, " +
 			"habilidades, Regenerator, Poison Heal...) en vez de curar hacen daño: la mitad de lo que habrían curado. El " +
 			"retroceso de los ataques (también Steel Beam o Mind Blown), lo que cuesta Belly Drum y el daño residual que " +
@@ -1235,7 +1250,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"los climas y las trampas siguen haciendo daño. Terrain Pulse es de tipo Fantasma.",
 		name: "Dark Surge",
 		onStart(source) {
-			this.field.setTerrain('darkterrain');
+			this.field.setTerrain('soulterrain');
 		},
 		flags: {},
 		num: -1036,
@@ -1763,12 +1778,24 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Heres
 	froyugular: {
-		shortDesc: "Al recibir un ataque supereficaz, su Ataque x2 hasta que cambie.",
+		shortDesc: "Al recibir un ataque supereficaz o daño de Stealth Rock, su Ataque x2 hasta que cambie.",
 		name: "Frío Yugular",
 		onDamagingHit(damage, target, source, move) {
 			if (!target.hp || this.effectState.cold || target.getMoveHitData(move).typeMod <= 0) return;
 			this.effectState.cold = true;
 			this.add('-activate', target, 'ability: Frío Yugular', '[ssbxmsg] yugular');
+		},
+		onDamagePriority: -101,
+		onDamage(damage, target, source, effect) {
+			if (effect?.id === 'stealthrock' && effect.effectType !== 'Move' && damage > 0) this.effectState.rocks = true;
+		},
+		// (Cuando ya se ha visto el daño de las rocas, y solo si sigue en pie.)
+		onUpdate(pokemon) {
+			if (!this.effectState.rocks) return;
+			this.effectState.rocks = false;
+			if (!pokemon.hp || this.effectState.cold) return;
+			this.effectState.cold = true;
+			this.add('-activate', pokemon, 'ability: Frío Yugular', '[ssbxmsg] yugular');
 		},
 		onModifyAtkPriority: 5,
 		onModifyAtk() {
@@ -1848,7 +1875,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// DorronBot. Lo que se borra de cada ataque está en helpers.ts (whitesnakeStrip).
 	whitesnake: {
-		shortDesc: "Los ataques que recibe solo hacen daño: ningún otro efecto, ni para él ni para quien ataca.",
+		shortDesc: "Los ataques que recibe solo hacen el daño de su potencia base: ni efectos, ni críticos, ni varios golpes.",
 		name: "Whitesnake",
 		onAnyModifyMove(move, source, target) {
 			if (move.category === 'Status') return;
@@ -1871,6 +1898,71 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		},
 		flags: { breakable: 1 },
 		num: -1059,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Rebecca. El muro es un Substitute gratis (lo dibuja el cliente con "[ssbxwall]").
+	bloodwall: {
+		shortDesc: "Cada 25% de sus PS perdido por retroceso (cuenta Life Orb y al cambiar) pone un Substitute. Inmune a hazards.",
+		name: "Blood Wall",
+		onDamagePriority: -101,
+		onDamage(damage, target, source, effect) {
+			if (!effect || !damage) return;
+			// (Las que no hacen daño, Toxic Spikes y Sticky Web, en foolAvoids, moves.ts.)
+			if (isHazardDamage(effect)) return false;
+			if (isRecoil(effect, target, source)) target.m.ssbxBlood = (target.m.ssbxBlood || 0) + Math.min(damage, target.hp);
+		},
+		onUpdate: bloodWall,
+		onResidualOrder: 29,
+		onResidual: bloodWall,
+		flags: {},
+		num: -1060,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Miojo
+	mrselfdestruct: {
+		shortDesc: "Si el rival cambia, sus ataques Normal le golpean antes de que salga, con la mitad de daño.",
+		name: "Mr. Self Destruct",
+		onBeforeTurn(pokemon) {
+			pokemon.addVolatile('ssbxselfdestruct');
+		},
+		onModifyMove(move, source, target) {
+			if (!source.volatiles['ssbxselfdestruct']?.chasing) return;
+			(move as any).ssbxChase = true;
+			move.accuracy = true;
+			move.tracksTarget = true;
+		},
+		onModifyDamage(damage, source, target, move) {
+			if ((move as any).ssbxChase) return this.chainModify(0.5);
+		},
+		flags: {},
+		num: -1061,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// AdrielDX. El cliente pinta el cuerpo de Dragapult del tipo que tenga.
+	colormatch: {
+		shortDesc: "Cada turno es del tipo de uno de sus ataques. Si usa ese tipo: +1 al azar, Clear Body y Comatose; si no, -1.",
+		name: "Color Match",
+		onBeforeTurn(pokemon) {
+			if (!pokemon.hp || pokemon.terastallized || this.queue.willSwitch(pokemon)) return;
+			const types = pokemon.moveSlots.map(slot => this.dex.moves.get(slot.id).type).filter(type => type !== '???');
+			if (!types.length) return;
+			const type = this.sample(types);
+			if (!pokemon.setType(type)) return;
+			this.add('-start', pokemon, 'typechange', type, '[from] ability: Color Match');
+		},
+		onAfterMove(pokemon, target, move) {
+			if (!pokemon.hp || !pokemon.isActive) return;
+			const match = pokemon.hasType(move.type);
+			const stats = (['atk', 'def', 'spd', 'spe'] as const).filter(stat => (match ? pokemon.boosts[stat] < 6 : pokemon.boosts[stat] > -6));
+			this.add('-activate', pokemon, 'ability: Color Match', `[ssbxmsg] ${match ? 'colormatch' : 'colormiss'}`);
+			if (match) pokemon.addVolatile('ssbxcolormatch');
+			if (stats.length) this.boost({ [this.sample(stats)]: match ? 1 : -1 }, pokemon, pokemon, null, true);
+		},
+		flags: {},
+		num: -1062,
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -1926,12 +2018,12 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (wind) this.boost({ atk: 1 }, pokemon, pokemon);
 		},
 	},
-	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Oscuro Fantasma,
+	// Mimicry (Wamr) también cambia con los campos de SSB X, como Terrain Pulse: Eclipse Siniestro, Soul Terrain Fantasma,
 	// de Vientos Volador.
 	mimicry: {
 		inherit: true,
 		onTerrainChange(pokemon) {
-			const type = this.field.isTerrain('eclipseterrain') ? 'Dark' : this.field.isTerrain('darkterrain') ? 'Ghost' :
+			const type = this.field.isTerrain('eclipseterrain') ? 'Dark' : this.field.isTerrain('soulterrain') ? 'Ghost' :
 				this.field.isTerrain('downburstterrain') ? 'Flying' : '';
 			if (!type) {
 				(BaseAbilities.mimicry as any).onTerrainChange.call(this, pokemon);
@@ -2036,7 +2128,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			return (BaseAbilities.shadowshield as any).onSourceModifyDamage.call(this, damage, source, target, move);
 		},
 	},
-	// Regenerator con el Campo Oscuro (Dark Surge) hace daño en vez de curar.
+	// Regenerator con Soul Terrain (Dark Surge) hace daño en vez de curar.
 	regenerator: {
 		inherit: true,
 		onSwitchOut(pokemon) {

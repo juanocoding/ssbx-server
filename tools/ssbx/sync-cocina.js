@@ -63,6 +63,7 @@ function parsePaste(text) {
 		else if (line.startsWith('EVs:')) set.evs = parseSpread(line.slice(4));
 		else if (line.startsWith('IVs:')) set.ivs = parseSpread(line.slice(4));
 		else if (line.startsWith('Level:')) set.level = Number(line.slice(6)) || 100;
+		else if (line.startsWith('Happiness:')) set.happiness = Number(line.slice(10));
 		else if (line.startsWith('Tera Type:')) set.teraType = line.slice(10).trim();
 		else if (line.startsWith('Shiny:')) set.shiny = /yes/i.test(line);
 		else if (/ Nature$/.test(line)) set.nature = line.replace(/ Nature$/, '').trim();
@@ -93,6 +94,8 @@ function convert(s) {
 	};
 	if (p.level && p.level !== 100) out.level = Math.min(100, Math.max(1, Math.floor(p.level)));
 	if (p.shiny) out.shiny = true;
+	// (Frustration y Return: sin poner es 255.)
+	if (p.happiness >= 0 && p.happiness < 255) out.happiness = Math.floor(p.happiness);
 	// "@ Life Orb / Loaded Dice": se puede elegir cualquiera.
 	const items = out.item.split(' / ').map(i => i.trim()).filter(Boolean);
 	if (items.length > 1) Object.assign(out, { item: items[0], items });
