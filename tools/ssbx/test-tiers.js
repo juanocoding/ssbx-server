@@ -3,7 +3,7 @@
  * Comprueba las tiers del evento (data/mods/gen9ssbx/tiers.ts):
  * - que La cocina (index.html y js/ssb-customs.js) deja fuera a los mismos Pokémon que el servidor cada día;
  * - que cada tier se puede jugar (salen equipos legales) y rechaza los ilegales;
- * - que los equipos de Random Battle cumplen la clásica viable de La cocina.
+ * - que los equipos de Random Battle cumplen la clásica de La cocina.
  * Uso: node tools/ssbx/test-tiers.js [carpeta de La cocina]   (antes, node build)
  */
 const fs = require('fs');
@@ -125,9 +125,9 @@ const IDS = { norecovery: 'norecovery', cleanfield: 'cleanfield', nopivot: 'nopi
 			const set = { species: p.species, item: p.item, fields: [['Ability', p.ability]], moves: p.moves };
 			return { tier: s.tier, points: T.TIER_POINTS[s.tier], base: dex.species.get(s.species).baseSpecies, hazards: X.hazardRoles(set) };
 		});
-		if (!X.isValidTeam(cands, { viable: true, format: X.FORMATS.classic })) wrong++;
+		if (!X.isValidTeam(cands, { viable: false, format: X.FORMATS.classic })) wrong++;
 	}
-	check(!wrong, `Random Battle: ${N} equipos, ${wrong} incumplen la clásica viable de La cocina (${((Date.now() - t0) / N).toFixed(1)} ms por equipo)`);
+	check(!wrong, `Random Battle: ${N} equipos, ${wrong} incumplen la clásica de La cocina (${((Date.now() - t0) / N).toFixed(1)} ms por equipo)`);
 	check(seen.size === approved.filter(s => s.tier).length, `Random Battle: salen ${seen.size} de los ${approved.length} sets${approved.filter(s => !seen.has(s.name)).map(s => ', falta ' + s.species).join('')}`);
 	console.log(bad ? `\n${bad} MAL` : '\nTodo bien');
 	process.exit(bad ? 1 : 0);

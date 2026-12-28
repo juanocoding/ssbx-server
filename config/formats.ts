@@ -42,8 +42,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] SSB X Random Battle",
-		desc: "Equipos al azar con los sets de La cocina del SSB: restricción clásica (de 30 a 32 puntos) y siempre con alguien " +
-			"que quite trampas y alguien que las ponga.",
+		desc: "Equipos al azar con los sets de La cocina del SSB: restricción clásica (de 30 a 32 puntos).",
 		mod: 'gen9ssbx',
 		team: 'randomSSBX',
 		ruleset: SSBX_RULES,

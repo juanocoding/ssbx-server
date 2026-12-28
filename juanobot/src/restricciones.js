@@ -4,7 +4,7 @@ const C = 'Restricción clásica.';
 
 /** [nombre, regla], en el orden del calendario. */
 export const RESTRICCIONES = [
-	['Random Battle', 'Los equipos a utilizar serán generados aleatoriamente, siguiendo la restricción clásica viable.'],
+	['Random Battle', 'Los equipos a utilizar serán generados aleatoriamente, siguiendo la restricción clásica.'],
 	['No Recovery', 'Los Pokémon que contengan en su set cualquier tipo de recovery no se permitirán. Esto incluye: movimientos de curación directa (Heal Order, Recover, etc.), movimientos de robo de vida (Drain Punch, Leech Life, etc.), ' +
 		`objetos de curación (Leftovers, Black Sludge, Berries, etc.) y habilidades que permitan curar (Grassy Surge, Regenerator, Hospitality, etc.). SÍ SE PERMITEN MOVIMIENTOS QUE CUREN STATUS. ${C}`],
 	['Inverse', `La tabla de tipos se invertirá para los combates del torneo. ${C}`],

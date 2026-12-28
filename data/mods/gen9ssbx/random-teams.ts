@@ -5,20 +5,25 @@ import { timeMachineSets } from './timemachine-sets';
 import type { SSBXSet, TimeMachineSet } from './types';
 
 /**
- * Random Battle de SSB X: equipos como los de "Generar equipos" de La cocina con la restricción clásica viable: entre 30 y 32
- * puntos, SABBCD o AABBCC, máximo un S y un A+, S con D y sin A+, especies distintas, y siempre con algún Pokémon que quite
- * trampas y alguno que las ponga. Solo salen sets aprobados con tier. Las reglas están en tiers.ts.
+ * Random Battle de SSB X: equipos como los de "Generar equipos" de La cocina con la restricción clásica: entre 30 y 32 puntos,
+ * SABBCD o AABBCC, máximo un S y un A+, S con D y sin A+ y especies distintas. Solo salen sets aprobados con tier. Las reglas
+ * están en tiers.ts.
  */
 const STRUCTURES = ['SABBCD', 'AABBCC'];
 const MIN_POINTS = 30;
 const ATTEMPTS = 20000;
+/**
+ * Con `true`, la restricción viable: siempre alguien que quite trampas y alguien que las ponga. Pocos hacen las dos cosas, así que
+ * esos salen muchísimo (Zamazenta, en el 27 % de los equipos en vez del 9 %). Se cambia sin reiniciar: git push y /ssbxupdate.
+ */
+const VIABLE = false;
 
 export class RandomSSBXTeams extends RandomTeams {
 	randomSSBXTeam(): PokemonSet[] {
 		const pool = ssbxSets.filter(s => s.approved && s.tier && s.tier in TIER_POINTS);
 		const byLetter: { [letter: string]: SSBXSet[] } = {};
 		for (const s of pool) (byLetter[s.tier![0]] ||= []).push(s);
-		// Si con los sets que hay no sale ninguno viable, vale uno de la clásica; y si tampoco, seis cualesquiera.
+		// Si con los sets que hay no sale ninguno así, vale uno de la clásica; y si tampoco, seis cualesquiera.
 		let classic: PokemonSet[] | null = null;
 		for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
 			const team: SSBXSet[] = [];
@@ -30,7 +35,7 @@ export class RandomSSBXTeams extends RandomTeams {
 			if (teamProblems(team, 'classic', this.dex).length) continue;
 			this.prng.shuffle(team);
 			const sets = team.map(s => this.toPokemonSet(s));
-			if (hasHazardRoles(sets)) return sets;
+			if (!VIABLE || hasHazardRoles(sets)) return sets;
 			classic ||= sets;
 		}
 		return classic || this.anyTeam();
