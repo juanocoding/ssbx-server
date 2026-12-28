@@ -114,7 +114,7 @@ export function validateSSBXSet(set: PokemonSet, dex: ModdedDex, tierId = ''): s
 	return null;
 }
 
-/** El equipo ya validado Pokémon a Pokémon (con el nombre del set puesto): puntos, estructura y especies. */
+/** El equipo ya validado Pokémon a Pokémon (con el nombre del set puesto): puntos, tiers y especies. */
 export function validateSSBXTeam(team: PokemonSet[], dex: ModdedDex, tierId = ''): string[] | void {
 	const sets = team.map(set => ssbxSets.find(s => toID(s.name) === toID(set.name))).filter(s => !!s);
 	// (Si alguno no es un set de La cocina, ya lo ha dicho validateSSBXSet.)

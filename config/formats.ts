@@ -58,7 +58,7 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	{
 		name: "[Gen 9] SSB X",
 		desc: "Super Rank Bros: tu equipo con los sets de La cocina del SSB. Restricción clásica: 32 puntos como máximo, " +
-			"SABBCD o AABBCC, máximo un S y un A+, con S hay que llevar D y S no va con A+.",
+			"como mucho 2 Pokémon entre S y A (un solo S y un solo A+), con S hay que llevar D y S no va con A+.",
 		mod: 'gen9ssbx',
 		ruleset: ['Team Preview', ...SSBX_RULES],
 		validateSet(set) { return validateSSBXSet(set, this.dex); },

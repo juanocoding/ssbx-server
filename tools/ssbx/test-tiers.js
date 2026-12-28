@@ -109,10 +109,33 @@ const IDS = { norecovery: 'norecovery', cleanfield: 'cleanfield', nopivot: 'nopi
 	const rejects = (team, re, text) => { const p = v.validateTeam(toSets(team)); check(p?.some(x => re.test(x)), `${text}: ${p?.join(' | ')}`); };
 	rejects([...byTier('S').slice(0, 1), ...byTier('A').slice(0, 1), ...byTier('B+').slice(0, 2), ...byTier('C+').slice(0, 1), ...byTier('D').slice(0, 1)], /suma 33/, '33 puntos');
 	rejects([...byTier('S').slice(0, 1), ...byTier('A+').slice(0, 1), ...byTier('B-').slice(0, 2), ...byTier('C-').slice(0, 1), ...byTier('D').slice(0, 1)], /S y un A\+/, 'S con A+');
-	rejects(byTier('B-').slice(0, 6), /SABBCD o AABBCC/, 'otra estructura');
 	rejects(byTier('D').slice(0, 3), /6 Pokémon/, 'solo 3 Pokémon');
 	const low = [...byTier('A-').slice(0, 2), ...byTier('B-').slice(0, 2), ...byTier('C-').slice(0, 2)];
 	check(!v.validateTeam(toSets(low)), 'un equipo de 24 puntos vale (sin mínimo)');
+	// Sin estructura fija: vale llevar más tiers bajas, pero no más de 2 entre S y A. (Los de menos puntos de cada letra.)
+	const ofLetters = letters => {
+		const team = [];
+		for (const l of letters) {
+			team.push(approved.filter(s => s.tier?.[0] === l && !team.some(t => dex.species.get(t.species).baseSpecies === dex.species.get(s.species).baseSpecies))
+				.sort((a, b) => T.TIER_POINTS[a.tier] - T.TIER_POINTS[b.tier])[0]);
+		}
+		return team.every(Boolean) ? team : null; // (puede que no haya tantos de una letra)
+	};
+	for (const id of ['gen9ssbx', 'gen9ssbxvgc']) {
+		for (const letters of ['SABBCD', 'AABBCC', 'SABCCD', 'SACCCD', 'SCCCCD', 'SDDDDD', 'AACCCC', 'ABCCDD', 'BBCCCC', 'CCCCCC', 'DDDDDD']) {
+			const team = ofLetters(letters);
+			if (!team) { console.log(`--  no hay sets para ${letters}`); continue; }
+			const p = TeamValidator.get(id).validateTeam(toSets(team));
+			check(!p, `${id}: ${letters} vale ${p ? p.join(' | ') : ''}`);
+		}
+		for (const letters of ['AAACCC', 'AAADDD', 'SAACCD', 'SAADDD', 'AAAAAA']) {
+			const team = ofLetters(letters);
+			if (!team) { console.log(`--  no hay sets para ${letters}`); continue; }
+			const p = TeamValidator.get(id).validateTeam(toSets(team));
+			check(p?.some(x => /entre S y A/.test(x)), `${id}: ${letters} no vale: ${p?.join(' | ')}`);
+		}
+	}
+	rejects(ofLetters('SABCCC'), /tienes que llevar un D/, 'S sin D');
 
 	// Random Battle: con las propias reglas de La cocina.
 	let wrong = 0, sameType = 0, oneSide = 0, withS = 0, seen = new Set(), t0 = Date.now();

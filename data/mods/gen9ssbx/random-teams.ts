@@ -6,7 +6,7 @@ import type { SSBXSet, TimeMachineSet } from './types';
 
 /**
  * Random Battle de SSB X: equipos como los de "Generar equipos" de La cocina con la restricción clásica: entre 30 y 32 puntos,
- * SABBCD o AABBCC, máximo un S y un A+, S con D y sin A+ y especies distintas (esas reglas están en tiers.ts). Además, solo aquí:
+ * máximo un S y un A+, S con D y sin A+ y especies distintas (esas reglas están en tiers.ts). Además, solo aquí: SABBCD o AABBCC,
  * como mucho 3 Pokémon que compartan un tipo, y al menos un atacante físico y uno especial. Solo salen sets aprobados con tier.
  */
 const WITH_S = 'SABBCD';

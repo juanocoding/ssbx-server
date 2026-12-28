@@ -137,13 +137,12 @@ const TEAM_SIZE = 6;
 export const TIER_POINTS: { [tier: string]: number } = {
 	'S': 10, 'A+': 9, 'A': 8, 'A-': 7, 'B+': 6, 'B': 5, 'B-': 4, 'C+': 3, 'C': 2, 'C-': 1, 'D': 0,
 };
-const LETTERS = 'SABCD';
 
 interface TeamRules {
 	maxPoints: number;
-	/** Estructuras permitidas por letra de tier (A = A+/A/A-); sin poner = cualquiera. */
-	structures?: string[];
 	maxS?: number;
+	/** Máximo de Pokémon entre S y A (A = A+/A/A-). */
+	maxTop?: number;
 	maxAPlus?: number;
 	maxBPlus?: number;
 	/** Mínimo de cada letra. */
@@ -152,8 +151,9 @@ interface TeamRules {
 	sNeedsD?: boolean;
 }
 const TEAM_RULES: { [id: string]: TeamRules } = {
-	// Restricción clásica: como en La cocina, pero sin el mínimo de 30 puntos.
-	classic: { maxPoints: 32, structures: ['SABBCD', 'AABBCC'], maxS: 1, maxAPlus: 1, sNeedsD: true },
+	// Restricción clásica: como en La cocina, pero sin el mínimo de 30 puntos y sin estructura fija: quien quiera puede llevar
+	// más Pokémon de tiers bajas (SABCCD, todo C, todo D...), pero nunca AAA ni SAA.
+	classic: { maxPoints: 32, maxS: 1, maxTop: 2, maxAPlus: 1, sNeedsD: true },
 	ou: { maxPoints: 52, maxS: 1 },
 	uu: { maxPoints: Infinity, maxBPlus: 2, min: { C: 1, D: 1 } },
 };
@@ -179,18 +179,15 @@ export function teamProblems(team: SSBXSet[], rulesId: string, dex: ModdedDex): 
 	const points = team.reduce((sum, s) => sum + TIER_POINTS[s.tier!], 0);
 	if (points > rules.maxPoints) problems.push(`El equipo suma ${points} puntos y el máximo es ${rules.maxPoints}.`);
 	if (rules.maxS !== undefined && count('S') > rules.maxS) problems.push(`Máximo ${rules.maxS} Pokémon de tier S.`);
+	if (rules.maxTop !== undefined && letter('S') + letter('A') > rules.maxTop) {
+		problems.push(`Máximo ${rules.maxTop} Pokémon entre S y A (cuentan A+, A y A-), y llevas ${letter('S') + letter('A')}.`);
+	}
 	if (rules.maxAPlus !== undefined && count('A+') > rules.maxAPlus) problems.push(`Máximo ${rules.maxAPlus} Pokémon de tier A+.`);
 	if (rules.maxBPlus !== undefined && count('B+') > rules.maxBPlus) problems.push(`Máximo ${rules.maxBPlus} Pokémon de tier B+.`);
 	if (rules.sNeedsD && count('S') && !letter('D')) problems.push('Si llevas un S tienes que llevar un D.');
 	if (rules.sNeedsD && count('S') && count('A+')) problems.push('No puedes llevar un S y un A+ en el mismo equipo.');
 	for (const l in rules.min) {
 		if (letter(l) < rules.min[l]) problems.push(`Tienes que llevar al menos ${rules.min[l]} Pokémon de tier ${l}.`);
-	}
-	if (rules.structures && team.length === TEAM_SIZE) {
-		const structure = [...LETTERS].map(l => l.repeat(letter(l))).join('');
-		if (!rules.structures.includes(structure)) {
-			problems.push(`Las tiers del equipo tienen que ser ${rules.structures.join(' o ')} (A vale por A+, A y A-, y así todas) y son ${structure}.`);
-		}
 	}
 	return problems;
 }
