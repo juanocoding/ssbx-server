@@ -138,22 +138,17 @@ function ssbxExitHeal(battle: Battle, pokemon: Pokemon, amount: number, ability:
 /** Lavos Shell (Scizor Boladao): turnos desde que Landorus-Therian entra por primera vez (la cuenta está en conditions.ts). */
 export function lavosAwake(battle: Battle, pokemon: Pokemon) {
 	if (pokemon.fainted || !pokemon.hp || pokemon.baseSpecies.id !== 'landorustherian') return;
-	const species = battle.dex.deepClone(battle.dex.species.get('Landorus')) as Species;
-	(species as any).abilities = { 0: 'Lavos Core' };
-	const effect = battle.dex.abilities.get('lavosshell');
-	if (pokemon.isActive) {
+	// En el banquillo solo avisa: se transforma al volver a entrar (rulesets.ts), que es cuando se ve.
+	if (!pokemon.isActive) {
+		pokemon.m.ssbxLavosReady = true;
 		battle.add('-activate', pokemon, 'ability: Lavos Shell', '[ssbxmsg] lavos');
-		pokemon.formeChange(species, effect, true);
 		return;
 	}
-	// En el banquillo: cambia igual, y el cliente sabe quién es cuando vuelva a entrar.
-	pokemon.setSpecies(species, effect);
-	pokemon.baseSpecies = pokemon.species;
-	pokemon.details = pokemon.getUpdatedDetails();
-	pokemon.updateMaxHp();
-	pokemon.setAbility('lavoscore', null, null, true);
-	pokemon.baseAbility = pokemon.ability;
-	battle.add('-activate', pokemon, 'ability: Lavos Shell', '[ssbxmsg] lavos', `[ssbxdetails] ${pokemon.details}`);
+	const species = battle.dex.deepClone(battle.dex.species.get('Landorus')) as Species;
+	(species as any).abilities = { 0: 'Lavos Core' };
+	battle.add('-activate', pokemon, 'ability: Lavos Shell', `[ssbxmsg] ${pokemon.m.ssbxLavosReady ? 'lavosentra' : 'lavos'}`);
+	pokemon.m.ssbxLavosReady = false;
+	pokemon.formeChange(species, battle.dex.abilities.get('lavosshell'), true);
 }
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];

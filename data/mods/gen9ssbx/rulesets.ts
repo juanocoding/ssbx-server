@@ -1,4 +1,4 @@
-import { situationSteal } from './abilities';
+import { lavosAwake, situationSteal } from './abilities';
 import { ssbxRefusesHeal } from './conditions';
 import { showBag, syncBag } from './helpers';
 import { ssbxSets } from './sets';
@@ -154,6 +154,8 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				pokemon.m.ssbxLavos = true;
 				pokemon.side.addSideCondition('ssbxlavos', pokemon);
 			}
+			// ...y si se acabó con él en el banquillo, se transforma ahora.
+			if (pokemon.m.ssbxLavosReady) lavosAwake(this, pokemon);
 			// Triple Ejecutor: desde que entra cuenta lo que se curan los rivales.
 			if (pokemon.hasMove('tripleejecutor')) pokemon.addVolatile('ssbxejecutor');
 			// The Situation (Cloud): lo ganado y lo perdido dura todo el combate.
