@@ -51,3 +51,18 @@ test('el mensaje de la replay lleva los equipos como en Showdown, sin motes ni K
 	assert.ok(!/KO|Mote|💀|🟢/.test(JSON.stringify(e)));
 	assert.match(e.description, /Gana \*\*Ana\*\*/);
 });
+
+test('en Chiqui Mafias solo está y ayuda: los torneos se crean en la principal', t => {
+	const b = bot(t), dicho = [];
+	Object.assign(b, { otrasSalas: ['chiquimafias'] });
+	b.cliente.decir = (sala, texto) => dicho.push([sala, texto]);
+	const escribe = (sala, texto) => b.alChat({ sala, rango: '#', nombre: 'Ana', id: 'ana', texto });
+	escribe('otra', '.ayuda');
+	assert.equal(dicho.length, 0);
+	escribe('chiquimafias', '.torneotest SSB UU, elimination');
+	assert.equal(b.pendiente, null);
+	assert.deepEqual(dicho.pop(), ['chiquimafias', 'Los torneos se crean en la sala principal.']);
+	escribe('chiquimafias', '.ayuda');
+	assert.equal(dicho.length, 1);
+	assert.equal(dicho[0][0], 'chiquimafias');
+});

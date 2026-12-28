@@ -149,6 +149,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				this.add('-activate', pokemon, 'ability: La Bella y la Bestia', `[of] ${bestia}`);
 				this.boost({ spe: 1 }, pokemon, pokemon, null, true);
 			}
+			// Lavos Shell (Scizor Boladao): la cuenta atrás empieza la primera vez que entra.
+			if (pokemon.baseSpecies.id === 'landorustherian' && pokemon.baseAbility === 'lavosshell' && !pokemon.m.ssbxLavos) {
+				pokemon.m.ssbxLavos = true;
+				pokemon.side.addSideCondition('ssbxlavos', pokemon);
+			}
 			// Triple Ejecutor: desde que entra cuenta lo que se curan los rivales.
 			if (pokemon.hasMove('tripleejecutor')) pokemon.addVolatile('ssbxejecutor');
 			// The Situation (Cloud): lo ganado y lo perdido dura todo el combate.

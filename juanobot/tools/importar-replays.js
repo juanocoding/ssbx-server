@@ -33,7 +33,7 @@ export function deReplay(replay, archivo, formas = {}) {
 	const id = archivo.replace(/\.json$/, '');
 	return {
 		version: 1, importada: true, roomid: `battle-${id}`, time: replay.uploadtime * 1000,
-		format: { id: toID(replay.format), name: replay.format, picked: /time machine$/i.test(replay.format) ? 1 : 0 },
+		format: { id: toID(replay.format), name: replay.format, picked: /time machine( cc1v1)?$/i.test(replay.format) ? 1 : 0 },
 		players: [...jugadores.values()], winner: gana ? toID(gana[2]) : '', endType: 'normal', turns: 0,
 		tour: lineas.some(p => p[1] === 'rated' && /tournament/i.test(p[2] ?? '')) ? { name: 'Torneo anterior al bot', room: '' } : null,
 		bestOf: null, log: replay.log, replay: id,

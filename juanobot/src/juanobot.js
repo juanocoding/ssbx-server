@@ -37,8 +37,8 @@ const AYUDA_HTML = `<b>Comandos de Juanobot</b><table border="1" cellspacing="0"
 	`<b>SISTEMA:</b> ${LISTA_SISTEMAS}.<br /><b>TIER:</b> ${Object.values(TIERS).map(t => esc(t.nombre)).join(', ')}.`;
 
 export class Juanobot {
-	constructor({ cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala = 'lobby', admin = 'juano', esperas = {} }) {
-		Object.assign(this, { cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala, admin });
+	constructor({ cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala = 'lobby', otrasSalas = [], admin = 'juano', esperas = {} }) {
+		Object.assign(this, { cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala, otrasSalas, admin });
 		this.esperas = { crear: 10_000, comprobar: 10_000, cierre: 4_000, partidas: 2_000, reintento: 30_000, ...esperas };
 		this.pendiente = null; // torneo pedido con /tour create que aún no ha salido en la sala
 		this.vivo = false; // el torneo activo se ha visto en la sala desde la última conexión
@@ -55,7 +55,7 @@ export class Juanobot {
 	get activo() { return this.e.torneos[this.e.activo] ?? null; }
 
 	iniciar() {
-		this.cliente.entrar(this.sala);
+		for (const sala of [this.sala, ...this.otrasSalas]) this.cliente.entrar(sala);
 		this.cliente.conectar();
 		this.bucle(() => this.recogerPartidas(), this.esperas.partidas);
 		this.bucle(() => this.trabajar(), 1_000);
@@ -72,16 +72,19 @@ export class Juanobot {
 	// ─────────────── Comandos ───────────────
 
 	alChat({ sala, rango, nombre, id, texto }) {
-		if (sala !== this.sala) return;
+		const principal = sala === this.sala;
+		if (!principal && !this.otrasSalas.includes(sala)) return;
 		const m = /^\.([a-z]+)(?:\s+(.*))?$/i.exec(texto.trim());
 		if (!m) return;
 		const cmd = m[1].toLowerCase(), resto = (m[2] ?? '').trim();
 		const esAdmin = id === this.admin && rango === '~';
 		const quien = { nombre, esAdmin, esDueno: esAdmin || DUENOS.has(rango) };
 		const comandos = { torneo: 'cmdTorneo', forcetorneo: 'cmdForce', torneotest: 'cmdTest', empezarssb: 'cmdEmpezar' };
+		// En las otras salas (Chiqui Mafias) solo está y ayuda: los torneos son de la principal.
+		if (comandos[cmd] && !principal) return this.cliente.decir(sala, 'Los torneos se crean en la sala principal.');
 		if (comandos[cmd]) return this[comandos[cmd]](quien, resto);
 		// Un # la enseña a toda la sala; a los demás se les contesta solo a ellos, para no llenar el chat.
-		if (cmd === 'ayuda' || cmd === 'comandos') this.decir(`${quien.esDueno ? '/addhtmlbox ' : `/sendprivatehtmlbox ${id}, `}${AYUDA_HTML}`);
+		if (cmd === 'ayuda' || cmd === 'comandos') this.cliente.decir(sala, `${quien.esDueno ? '/addhtmlbox ' : `/sendprivatehtmlbox ${id}, `}${AYUDA_HTML}`);
 	}
 	cmdEmpezar({ esAdmin }) {
 		if (!esAdmin) return this.decir('Solo juano puede empezar el SSB.');

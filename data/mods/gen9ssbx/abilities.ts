@@ -106,7 +106,7 @@ function raiderEmbargo(battle: Battle, target: Pokemon, source: Pokemon) {
 
 /**
  * Soul Linker (~lmena): `victim` (el atacante) pierde los mismos PS que ha quitado con el golpe. Daño directo: ni Magic
- * Guard ni Dark Surge lo tratan como daño por efecto.
+ * Guard ni Soul Terrain lo tratan como daño por efecto.
  */
 function soulLink(battle: Battle, holder: Pokemon, other: Pokemon, victim: Pokemon, damage: number, move: ActiveMove) {
 	if (!damage || move.category === 'Status' || holder === other) return;
@@ -120,15 +120,40 @@ function isRecoil(effect: Effect, target: Pokemon, source: Pokemon | null) {
 	if (['recoil', 'lifeorb'].includes(effect.id)) return true;
 	return source === target && ['mindblown', 'steelbeam', 'chloroblast'].includes(effect.id);
 }
-/** Con un 25% de sus PS máximos acumulado pone el muro. Si ya tiene uno (o un Substitute), espera a que se rompa. */
+/** Con un 20% de sus PS máximos acumulado pone el muro, y la cuenta vuelve a cero. */
 function bloodWall(this: Battle, pokemon: Pokemon) {
-	const need = pokemon.maxhp / 4;
+	const need = pokemon.maxhp / 5;
 	if (!pokemon.hp || !pokemon.isActive || (pokemon.m.ssbxBlood || 0) < need || pokemon.volatiles['substitute']) return;
 	// (A mitad de un ataque espera: el golpe que rompe un muro no hace salir el siguiente antes de acabar.)
 	if (this.activeMove && this.activePokemon !== pokemon) return;
-	pokemon.m.ssbxBlood -= need;
+	pokemon.m.ssbxBlood = 0;
 	this.add('-activate', pokemon, 'ability: Blood Wall', '[ssbxmsg] bloodwall', '[ssbxwall]');
 	pokemon.addVolatile('substitute', pokemon, this.dex.abilities.get('bloodwall'));
+}
+/** Lo que se cura al salir del campo (Regenerator, Gold Experience), con la barra subiendo antes de irse. */
+function ssbxExitHeal(battle: Battle, pokemon: Pokemon, amount: number, ability: string) {
+	if (!ssbxDirectHeal(battle, pokemon, amount)) return;
+	battle.add('-heal', pokemon, pokemon.getHealth, `[from] ability: ${ability}`, '[silent]');
+}
+/** Lavos Shell (Scizor Boladao): turnos desde que Landorus-Therian entra por primera vez (la cuenta está en conditions.ts). */
+export function lavosAwake(battle: Battle, pokemon: Pokemon) {
+	if (pokemon.fainted || !pokemon.hp || pokemon.baseSpecies.id !== 'landorustherian') return;
+	const species = battle.dex.deepClone(battle.dex.species.get('Landorus')) as Species;
+	(species as any).abilities = { 0: 'Lavos Core' };
+	const effect = battle.dex.abilities.get('lavosshell');
+	if (pokemon.isActive) {
+		battle.add('-activate', pokemon, 'ability: Lavos Shell', '[ssbxmsg] lavos');
+		pokemon.formeChange(species, effect, true);
+		return;
+	}
+	// En el banquillo: cambia igual, y el cliente sabe quién es cuando vuelva a entrar.
+	pokemon.setSpecies(species, effect);
+	pokemon.baseSpecies = pokemon.species;
+	pokemon.details = pokemon.getUpdatedDetails();
+	pokemon.updateMaxHp();
+	pokemon.setAbility('lavoscore', null, null, true);
+	pokemon.baseAbility = pokemon.ability;
+	battle.add('-activate', pokemon, 'ability: Lavos Shell', '[ssbxmsg] lavos', `[ssbxdetails] ${pokemon.details}`);
 }
 /** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
 export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
@@ -1240,7 +1265,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		isNonstandard: "Custom",
 	},
 	// +Kaipro
-	darksurge: {
+	soulterrain: {
 		shortDesc: "Al entrar, Soul Terrain (5 turnos): curar hace daño (la mitad); retroceso y daño residual curan.",
 		desc: "Al entrar crea Soul Terrain durante 5 turnos (8 con Terrain Extender). Afecta a todos los Pokémon " +
 			"(también a los que no tocan el suelo y al usuario). Todos los efectos de curación (movimientos, objetos, climas, " +
@@ -1248,7 +1273,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			"retroceso de los ataques (también Steel Beam o Mind Blown), lo que cuesta Belly Drum y el daño residual que " +
 			"dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech Seed, Curse...) curan en vez de hacer daño. El veneno, la quemadura, " +
 			"los climas y las trampas siguen haciendo daño. Terrain Pulse es de tipo Fantasma.",
-		name: "Dark Surge",
+		name: "Soul Terrain",
 		onStart(source) {
 			this.field.setTerrain('soulterrain');
 		},
@@ -1644,9 +1669,9 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// %Dipu. Truco (G-Max Cannonade 7 turnos) está en moves.ts.
+	// %Dipu
 	faltaenvidoytruco: {
-		shortDesc: "Cada turno tira cartas de espadas (1-33): 18-24 -1 a 2 stats rivales; 25-30 Wish; 31-33 Wish que cura. Cannonade: 7 turnos.",
+		shortDesc: "Cada turno tira cartas de espadas (1-33): 18-24 -1 a 2 stats rivales; 25-30 Wish; 31-33 Wish que cura.",
 		name: "Falta Envido y Truco",
 		onResidualOrder: 29,
 		onResidual(pokemon) {
@@ -1679,8 +1704,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (roll >= 31) pokemon.side.slotConditions[pokemon.position]['wish'].ssbxBell = true;
 			result(roll >= 31 ? 'envidowishbell' : 'envidowish');
 		},
-		// "No puede ser negado ni cancelado": no se la pueden quitar, cambiar, copiar ni anular.
-		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, cantsuppress: 1 },
+		flags: {},
 		num: -1050,
 		gen: 9,
 		isNonstandard: "Custom",
@@ -1903,13 +1927,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Rebecca. El muro es un Substitute gratis (lo dibuja el cliente con "[ssbxwall]").
 	bloodwall: {
-		shortDesc: "Cada 25% de sus PS perdido por retroceso (cuenta Life Orb y al cambiar) pone un Substitute. Inmune a hazards.",
+		shortDesc: "Al perder un 20% de sus PS por retroceso pone un Substitute gratis. La cuenta sigue al cambiar; con uno puesto, no cuenta.",
 		name: "Blood Wall",
 		onDamagePriority: -101,
 		onDamage(damage, target, source, effect) {
 			if (!effect || !damage) return;
-			// (Las que no hacen daño, Toxic Spikes y Sticky Web, en foolAvoids, moves.ts.)
-			if (isHazardDamage(effect)) return false;
+			// (Los muros no se acumulan: lo que pierda con uno puesto no cuenta para el siguiente.)
+			if (target.volatiles['substitute']) return;
 			if (isRecoil(effect, target, source)) target.m.ssbxBlood = (target.m.ssbxBlood || 0) + Math.min(damage, target.hp);
 		},
 		onUpdate: bloodWall,
@@ -1917,6 +1941,68 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 		onResidual: bloodWall,
 		flags: {},
 		num: -1060,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Scizor Boladao. La transformación (15 turnos) está en lavosAwake y en ssbxlavos, conditions.ts.
+	lavosshell: {
+		shortDesc: "Intimidate. A los 15 turnos de entrar por primera vez, se vuelve Landorus-Incarnate con Lavos Core.",
+		name: "Lavos Shell",
+		onStart(pokemon) {
+			// Con el efecto de Intimidate, como Bañense Sucios.
+			const intimidate = this.dex.abilities.get('intimidate');
+			let activated = false;
+			for (const target of pokemon.adjacentFoes()) {
+				if (!activated) {
+					this.add('-ability', pokemon, 'Lavos Shell', 'boost');
+					activated = true;
+				}
+				if (target.volatiles['substitute']) {
+					this.add('-immune', target);
+				} else {
+					this.boost({ atk: -1 }, target, pokemon, intimidate, true);
+				}
+			}
+		},
+		flags: {},
+		num: -1063,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	lavoscore: {
+		shortDesc: "Todos sus ataques hacen x1.3 de daño.",
+		desc: "Lavos Shell se convierte en Lavos Core cuando Landorus se transforma: todos sus ataques hacen x1.3 de daño, como " +
+			"con Life Orb pero sin perder vida.",
+		name: "Lavos Core",
+		onStart(pokemon) {
+			this.add('-ability', pokemon, 'Lavos Core');
+		},
+		onModifyDamage(damage, source, target, move) {
+			return this.chainModify([5324, 4096]);
+		},
+		flags: {},
+		num: -1064,
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// Woo
+	seismicsensor: {
+		shortDesc: "El turno en que entra, si le dan con un ataque Tierra no recibe daño y se lo devuelve al rival.",
+		name: "Seismic Sensor",
+		onTryHitPriority: 1,
+		onTryHit(target, source, move) {
+			if (target === source || move.type !== 'Ground' || move.hasBounced || !target.newlySwitched) return;
+			this.add('-activate', target, 'ability: Seismic Sensor', '[ssbxmsg] seismic', `[of] ${source}`, `[ssbxmove] ${move.name}`);
+			const newMove = this.dex.getActiveMove(move.id);
+			newMove.hasBounced = true;
+			newMove.pranksterBoosted = false;
+			// (Earthquake y compañía, en dobles, solo a quien atacó.)
+			newMove.target = 'normal';
+			this.actions.useMove(newMove, target, { target: source });
+			return null;
+		},
+		flags: { breakable: 1 },
+		num: -1065,
 		gen: 9,
 		isNonstandard: "Custom",
 	},
@@ -2074,7 +2160,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			this.heal(pokemon.baseMaxhp / 16);
 		},
 		onSwitchOut(pokemon) {
-			ssbxDirectHeal(this, pokemon, pokemon.baseMaxhp / 5);
+			ssbxExitHeal(this, pokemon, pokemon.baseMaxhp / 5, 'Gold Experience');
 		},
 		flags: {},
 		num: -1038,
@@ -2128,11 +2214,11 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			return (BaseAbilities.shadowshield as any).onSourceModifyDamage.call(this, damage, source, target, move);
 		},
 	},
-	// Regenerator con Soul Terrain (Dark Surge) hace daño en vez de curar.
+	// Regenerator como en Champions: se ve la vida que gana antes de salir. (Con Soul Terrain hace daño en vez de curar.)
 	regenerator: {
 		inherit: true,
 		onSwitchOut(pokemon) {
-			ssbxDirectHeal(this, pokemon, pokemon.baseMaxhp / 3);
+			ssbxExitHeal(this, pokemon, pokemon.baseMaxhp / 3, 'Regenerator');
 		},
 	},
 	// StevenCox: en SSB X Battle Bond funciona en Greninja-Mega (además de en Greninja con Battle Bond).

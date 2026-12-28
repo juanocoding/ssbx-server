@@ -3,6 +3,7 @@
 # Corre como el usuario ssbx. Lo lanzan /ssbxupdate (vía ssbx-update.path) y vm-install.sh.
 #   ssbx-update.sh        lo que haga falta (si no hay cambios, nada)
 #   ssbx-update.sh all    compila todo aunque no haya cambios
+# Si la petición empieza por "sync-" (/ssbxsync), no descarga nada: solo compila el cliente con los sets sincronizados.
 # Va dejando el estado en server/logs/ssbx-update-status.json para que el chat lo cuente.
 set -uo pipefail
 APP=/opt/ssbx; S=$APP/server; C=$APP/client; LOGS=$S/logs; BRANCH=ssbx
@@ -28,6 +29,15 @@ pull() {
 	fi
 	[[ "$old" != "$new" ]]
 }
+client_build() {
+	(cd "$C" && node build full --no-update) > "$LOGS/ssbx-update-client.log" 2>&1 || fail "Falló la compilación del cliente (logs/ssbx-update-client.log)."
+	status done "Cliente compilado."
+}
+if [[ "${1:-}" != all && "$ID" == sync-* ]]; then
+	status running "Compilando el cliente..."
+	client_build
+	exit 0
+fi
 status running "Descargando de GitHub..."
 pull "$S"; rs=$?; [[ $rs -ge 2 ]] && fail "No se pudo descargar o instalar el servidor (código $rs)."
 pull "$C"; rc=$?; [[ $rc -ge 2 ]] && fail "No se pudo descargar o instalar el cliente (código $rc)."
@@ -44,5 +54,4 @@ if [[ "${1:-}" == all || $rs == 0 ]]; then
 fi
 status server "Servidor compilado. Compilando el cliente..."
 # Los datos del cliente (movimientos, sets, descripciones) salen del servidor: se compila siempre.
-(cd "$C" && node build full --no-update) > "$LOGS/ssbx-update-client.log" 2>&1 || fail "Falló la compilación del cliente (logs/ssbx-update-client.log)."
-status done "Cliente compilado."
+client_build

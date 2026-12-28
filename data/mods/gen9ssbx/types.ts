@@ -30,6 +30,8 @@ export interface SSBXSet {
 	happiness?: number;
 	baseStats?: StatsTable;
 	customMove?: string;
+	/** Potencia, precisión y PP del movimiento custom en La cocina (solo los que son un número). */
+	customData?: { bp?: number, acc?: number, pp?: number };
 	customAbility?: string;
 	/** Datos de la tarjeta del set en La cocina (para /ssb). */
 	card?: SSBXCard;

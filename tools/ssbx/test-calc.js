@@ -64,6 +64,8 @@ const TERRAINS = {
 		for (const c of X.controlsOf(ability, names)) values[c.id] = c.def;
 		// Equipos de uno y sin clima: ni La Bella ni Weather Blessing están activas.
 		Object.assign(values, { bella: 'none', blessing: false });
+		// Moon On Glacial River, con equipos de uno, siempre es el último; y Seismic Sensor acaba de entrar.
+		Object.assign(values, { lastmon: true, sensor: true });
 		// Astral Conversion: la forma que tiene en el simulador (se transforma al entrar si hay clima).
 		if (X.cid(ability) === 'astralconversion') values.astral = ['Solgaleo', 'Lunala'].includes(simSpecies) ? simSpecies : 'Cosmoem';
 		const form = X.formOf(state, ability, names, values);
@@ -86,6 +88,7 @@ const TERRAINS = {
 		if (battle.requestState === 'teampreview') battle.makeChoices('team 1', 'team 1');
 		const a = battle.p1.active[0], b = battle.p2.active[0];
 		if (moveName === 'Moonstare') a.m.ssbxMoonstare = true;
+		if (b.ability === 'seismicsensor') b.newlySwitched = true;
 		// Furioso solo sale cuando ya se han usado los demás.
 		if (moveName === 'Furioso') for (const slot of a.moveSlots) slot.used = true;
 		if (moveName === 'Sweep Up') battle.p1.addSideCondition('stealthrock', b);

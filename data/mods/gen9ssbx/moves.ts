@@ -110,11 +110,9 @@ function potatoBoom(battle: Battle, pokemon: Pokemon) {
 
 /**
  * The Fool (Dorriggy): Spikes, Toxic Spikes y Sticky Web no le afectan, como a un Pokémon volador (Stealth Rock y el
- * resto de rocas sí). Solo avisa si la trampa le habría hecho algo. A quien tiene Blood Wall (Rebecca) no le afecta
- * ninguna: las que hacen daño se paran en la propia habilidad.
+ * resto de rocas sí). Solo avisa si la trampa le habría hecho algo.
  */
 function foolAvoids(battle: Battle, pokemon: Pokemon, hazard: 'spikes' | 'toxicspikes' | 'stickyweb') {
-	if (pokemon.hasAbility('bloodwall')) return true;
 	if (!pokemon.hasAbility('thefool') || !pokemon.isGrounded()) return false;
 	// Un tipo Veneno en el suelo absorbería las Toxic Spikes; flotando, no las toca (sin aviso: no le libra de nada).
 	if (hazard === 'toxicspikes' && pokemon.hasType('Poison')) return true;
@@ -125,6 +123,23 @@ function foolAvoids(battle: Battle, pokemon: Pokemon, hazard: 'spikes' | 'toxics
 
 /** 1000 Goles (LunaSnow): como Stored Power (20 + 20 por cada subida), con un máximo de 160. */
 const GOLES_MAX = 160;
+
+/** Moon On Glacial River (Vistar): si a su equipo no le queda nadie más. */
+const lastOneLeft = (pokemon: Pokemon) => !pokemon.side.pokemon.some(p => p !== pokemon && !p.fainted && p.hp);
+/** Lo que pagará el siguiente aliado que entre: 1/3 de sus PS, o 2/3 si es el segundo turno seguido que lo usa. */
+function glacialCost(battle: Battle, pokemon: Pokemon) {
+	const again = !!pokemon.volatiles['ssbxglacial'];
+	const old = pokemon.side.sideConditions['ssbxglacialdebt'];
+	// (Con Magic Guard por medio puede quedar algo pendiente de otro: se suma.)
+	const layers = again || (old && old.source !== pokemon) ? 2 : 1;
+	if (!old) pokemon.side.addSideCondition('ssbxglacialdebt', pokemon);
+	const debt = pokemon.side.sideConditions['ssbxglacialdebt'];
+	if (!debt) return;
+	debt.source = pokemon;
+	debt.layers = layers;
+	pokemon.addVolatile('ssbxglacial');
+	battle.add('-activate', pokemon, 'move: Moon On Glacial River', `[ssbxmsg] glacial${layers}`, `[ssbxdebt] ${layers}`);
+}
 
 /**
  * Imaginary Technique: Purple (Z de Infinity, Roren): borra todo lo que hay en el campo de los dos lados (climas,
@@ -575,19 +590,40 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// Truco (%Dipu): G-Max Cannonade dura 7 turnos si lo pone Falta Envido y Truco.
+	// Vistar. El coste (lo que pierde el siguiente aliado que entre) está en ssbxglacialdebt, conditions.ts.
+	moononglacialriver: {
+		num: -2054,
+		accuracy: 100,
+		basePower: 130,
+		basePowerCallback(pokemon, target, move) {
+			return lastOneLeft(pokemon) ? 70 : move.basePower;
+		},
+		category: "Physical",
+		name: "Moon On Glacial River",
+		shortDesc: "Pone nieve. El siguiente aliado en entrar pierde 1/3 de sus PS (2/3 si se usa seguido). 70 BP si es el último.",
+		pp: 16,
+		noPPBoosts: true,
+		priority: 0,
+		flags: { contact: 1, protect: 1, mirror: 1, slicing: 1 },
+		// (Al usarlo: el aliado paga aunque el rival se proteja o el golpe falle.)
+		onTryMove(pokemon) {
+			if (!lastOneLeft(pokemon)) glacialCost(this, pokemon);
+		},
+		onAfterMoveSecondarySelf(pokemon, target, move) {
+			if (!lastOneLeft(pokemon)) this.field.setWeather('snowscape', pokemon, move);
+		},
+		target: "allAdjacentFoes",
+		type: "Ice",
+		gen: 9,
+		isNonstandard: "Custom",
+	},
+	// (%Dipu) G-Max Cannonade dura 5 turnos.
 	gmaxcannonade: {
 		inherit: true,
-		self: {
-			onHit(source) {
-				for (const side of source.side.foeSidesWithConditions()) side.addSideCondition('gmaxcannonade', source);
-			},
-		},
+		shortDesc: "Quita 1/6 de sus PS a los rivales que no sean de tipo Agua durante 5 turnos.",
 		condition: {
 			...(BaseMoves.gmaxcannonade.condition as any),
-			durationCallback(target: Pokemon, source: Pokemon) {
-				return source?.hasAbility('faltaenvidoytruco') ? 7 : 4;
-			},
+			duration: 5,
 		},
 	},
 

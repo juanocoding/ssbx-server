@@ -31,6 +31,7 @@ const bot = new Juanobot({
 	carpetaPartidas: env.SSBX_PARTIDAS_DIR || path.join(servidor, 'logs/ssbx-partidas'),
 	enlaceReplay: env.JUANOBOT_REPLAYS || 'https://ssbx.tailbf3eb2.ts.net/replay/',
 	sala: env.JUANOBOT_SALA || 'lobby',
+	otrasSalas: (env.JUANOBOT_OTRAS_SALAS ?? 'chiquimafias').split(',').map(s => s.trim()).filter(Boolean),
 	admin: env.JUANOBOT_ADMIN || 'juano',
 });
 bot.iniciar();

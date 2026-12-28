@@ -5,6 +5,7 @@ import {
 	SITUATION_INERT, bagExtras, bagHas, ceterisActive, ceterisBlocks, ceterisHandlers, fullBag, roomWorks, syncBag,
 	whitesnakeCard, whitesnakeStrip,
 } from './helpers';
+import { ssbxSets } from './sets';
 
 /**
  * Toma Jeito Vagabunda (Luna): Wigglytuff megaevoluciona con la Sablenite como en Mix and Mega. Sigue siendo
@@ -251,6 +252,20 @@ export const Scripts: ModdedBattleScriptsData = {
 			for (const id in descs) {
 				if (table[id]?.isNonstandard === 'Custom') table[id] = { ...table[id], desc: descs[id], shortDesc: descs[id] };
 			}
+		}
+		// Los cambios de balance hechos en La cocina: potencia, precisión y PP de los movimientos custom.
+		const moves = this.data.Moves as { [id: string]: AnyObject };
+		for (const { customMove, customData } of ssbxSets) {
+			const id = String(customMove || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+			const move = moves[id];
+			if (!customData || move?.isNonstandard !== 'Custom') continue;
+			const { bp, acc, pp } = customData;
+			moves[id] = {
+				...move,
+				...(bp && move.basePower ? { basePower: bp } : {}),
+				...(acc && typeof move.accuracy === 'number' ? { accuracy: Math.min(100, acc) } : {}),
+				...(pp ? { pp } : {}),
+			};
 		}
 	},
 	gen: 9,

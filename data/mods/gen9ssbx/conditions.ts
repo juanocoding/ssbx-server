@@ -1,5 +1,6 @@
 import type { ModdedConditionData } from "../../../sim/dex-conditions";
 import { ssbxSetOf } from "./rulesets";
+import { lavosAwake } from "./abilities";
 import { situationFactor } from "./helpers";
 
 /**
@@ -22,14 +23,14 @@ function ssbxWindFlyer(pokemon: Pokemon) {
 /** Soul Terrain: trampas (hacen daño al entrar, no son daño residual de un ataque): su daño no se invierte. */
 const DARK_FORCE_HAZARDS = ['stealthrock', 'spikes', 'toxicspikes', 'stickyweb', 'gmaxsteelsurge', 'burningrocks', 'electricrocks'];
 /**
- * Soul Terrain (Dark Surge): el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
+ * Soul Terrain: el daño que pasa a curar. El retroceso de los ataques (también el de Steel Beam, Mind Blown, el de
  * fallar High Jump Kick...) y el daño residual que dejan los ataques (Salt Cure, Fire Spin y demás atrapes, Leech
  * Seed, Curse, Nightmare, Fire Pledge, G-Max Vine Lash...). Los estados (veneno, quemadura...), los climas y las
  * trampas siguen haciendo daño.
  */
 function darkForceInverts(battle: Battle, target: Pokemon, source: Pokemon | null, effect: Effect) {
 	if (effect.effectType === 'Move' || effect.effectType === 'Status' || effect.effectType === 'Weather') return false;
-	if (effect.id === 'recoil' || effect.id === 'partiallytrapped') return true;
+	if (['recoil', 'partiallytrapped', 'ssbxglacialdebt'].includes(effect.id)) return true;
 	if (!battle.dex.moves.get(effect.id).exists || DARK_FORCE_HAZARDS.includes(effect.id)) return false;
 	if (target === source) return true;
 	return !!(target.volatiles[effect.id] || target.side.sideConditions[effect.id]);
@@ -395,7 +396,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.damage(pokemon.maxhp * (2 ** typeMod) / 8);
 		},
 	},
-	// Soul Terrain (Dark Surge, de +Kaipro): un campo de 5 turnos (8 con Terrain Extender) que afecta a todos, también a
+	// Soul Terrain (+Kaipro): un campo de 5 turnos (8 con Terrain Extender) que afecta a todos, también a
 	// los que no tocan el suelo y al usuario. Las curaciones hacen daño (la mitad de lo que habrían curado) y el retroceso
 	// y el daño residual de los ataques curan.
 	soulterrain: {
@@ -601,6 +602,57 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			if (!damage) return;
 			this.add('-activate', pokemon, 'move: Transfixión', '[ssbxmsg] transfixhit');
 			this.damage(damage, pokemon, source, this.dex.getActiveMove('transfixin'));
+		},
+	},
+	// Moon On Glacial River (Vistar): los turnos seguidos usándolo. Con otro movimiento, el coste vuelve a 1/3.
+	ssbxglacial: {
+		name: "SSBX Glacial",
+		noCopy: true,
+		duration: 2,
+		onRestart() {
+			this.effectState.duration = 2;
+		},
+		onTryMove(pokemon, target, move) {
+			// (Los que llaman a otro, como Patita Mañosa, no cuentan: cuenta el que sale.)
+			if (move.id === 'moononglacialriver' || move.callsMove) return;
+			pokemon.removeVolatile('ssbxglacial');
+			const debt = pokemon.side.sideConditions['ssbxglacialdebt'];
+			if (!debt || debt.source !== pokemon || debt.layers < 2) return;
+			debt.layers = 1;
+			this.add('-activate', pokemon, 'move: Moon On Glacial River', '[silent]', '[ssbxdebt] 1');
+		},
+	},
+	// Lo que pierde el siguiente que entre en ese equipo. Si no le hace daño (Magic Guard), espera al siguiente.
+	ssbxglacialdebt: {
+		name: "SSBX Glacial Debt",
+		onSwitchIn(pokemon) {
+			if (!pokemon.hp || pokemon.fainted) return;
+			const { layers, source } = this.effectState;
+			const hp = pokemon.hp;
+			this.damage(pokemon.maxhp * layers / 3, pokemon, source, this.effect);
+			// (Con Soul Terrain cura en vez de dañar: cuenta como pagado.)
+			if (pokemon.hp === hp && !this.field.isTerrain('soulterrain')) {
+				this.add('-activate', pokemon, 'move: Moon On Glacial River', '[ssbxmsg] glacialguard');
+				return;
+			}
+			pokemon.side.removeSideCondition('ssbxglacialdebt');
+			this.add('-activate', pokemon, 'move: Moon On Glacial River', '[silent]', '[ssbxdebt] 0');
+		},
+	},
+	// Lavos Shell (Scizor Boladao): 15 turnos desde la primera vez que entra Landorus-Therian, esté o no en el campo.
+	ssbxlavos: {
+		name: "SSBX Lavos",
+		duration: 15,
+		onSideStart(side) {
+			this.add('-sidestart', side, 'Lavos Shell', '[silent]');
+		},
+		onFaint(pokemon) {
+			if (pokemon === this.effectState.source) pokemon.side.removeSideCondition('ssbxlavos');
+		},
+		onSideResidualOrder: 28,
+		onSideEnd(side) {
+			this.add('-sideend', side, 'Lavos Shell', '[silent]');
+			lavosAwake(this, this.effectState.source!);
 		},
 	},
 	// Drive Check (Flowey) - Stand Trigger: el movimiento del turno siguiente tiene prioridad +3.

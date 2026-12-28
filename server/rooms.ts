@@ -1615,7 +1615,8 @@ export class GlobalRoomState {
 			if (!room) continue;
 			if (room.parent) continue;
 			if (
-				room.settings.modjoin ||
+				// (SSB X: las salas con modjoin las ve quien puede entrar, como Chiqui Mafias.)
+				(room.settings.modjoin && !room.checkModjoin(user)) ||
 				(room.settings.isPrivate && !(['hidden', 'voice'] as any).includes(room.settings.isPrivate)) ||
 				(room.settings.isPrivate === 'voice' && user.tempGroup === ' ')
 			) continue;

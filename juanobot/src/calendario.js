@@ -19,7 +19,7 @@ export const TIERS = {
 	nopivot: { nombre: 'No Pivot', formato: null, provisional: SINGLES, alias: [] },
 	superrankbros: { nombre: 'Super Rank Bros', formato: null, provisional: SINGLES, alias: ['rank bros', 'srb'] },
 	timemachine: { nombre: 'SSB Time Machine', formato: 'gen9ssbxtimemachinerandombattle', alias: ['time machine'] },
-	timemachinecc1v1: { nombre: 'SSB Time Machine CC1v1', formato: 'gen9ssbxtimemachine', alias: ['time machine cc1v1', 'cc1v1'] },
+	timemachinecc1v1: { nombre: 'SSB Time Machine CC1v1', formato: 'gen9ssbxtimemachinecc1v1', alias: ['time machine cc1v1', 'cc1v1'] },
 	doublesrandombattle: { nombre: 'SSB Doubles Random Battle', formato: 'gen9ssbxdoublesrandombattle', alias: ['doubles random battle', 'doubles random'] },
 	aggressivemons: { nombre: 'Aggressive Mons', formato: null, provisional: SINGLES, alias: ['aggresive mons', 'agressive mons'] },
 	bajandodepeso: { nombre: 'Bajando de Peso', formato: null, provisional: SINGLES, alias: [] },

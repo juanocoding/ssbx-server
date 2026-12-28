@@ -1,6 +1,7 @@
 /**
  * SSB X: lo que el servidor le da a Juanobot (el bot del evento, carpeta juanobot/).
  *
+ * - Crea la sala Chiqui Mafias, donde también está.
  * - Le da su rango de Bot (*): el nombre "juanobot" está reservado en el login y solo lo puede usar el bot.
  * - Al acabar cada combate deja un JSON en SSBX_PARTIDAS_DIR (o logs/ssbx-partidas) con los equipos, el
  *   registro (el que ve un espectador), el ganador, el torneo y el id de su replay. El bot lo lee, saca las stats y lo
@@ -93,6 +94,24 @@ function giveRank() {
 	if (Users.globalAuth.get(BOT) !== '*') Users.globalAuth.set(BOT, '*' as GroupSymbol);
 }
 setTimeout(giveRank, 3000).unref?.();
+
+/**
+ * Chiqui Mafias: sala oculta para G+ (voz global) en adelante, con Juanobot dentro. Se crea sola una vez (queda apuntado en
+ * config/chat-plugins/ssbx-salas.json): si un administrador la borra o la cambia, así se queda.
+ */
+const SALAS_FILE = 'config/chat-plugins/ssbx-salas.json';
+function crearSalas() {
+	if (Config.nofswriting || FS(SALAS_FILE).existsSync()) return;
+	const title = 'Chiqui Mafias';
+	if (!Rooms.get(toID(title)) && !Rooms.global.addChatRoom(title)) return;
+	const room = Rooms.get(toID(title))!;
+	room.setPrivate('hidden');
+	room.settings.modjoin = '+';
+	room.saveSettings();
+	FS(SALAS_FILE).writeSync(JSON.stringify({ [room.roomid]: new Date().toISOString() }));
+	Users.get(BOT)?.joinRoom(room.roomid);
+}
+setTimeout(crearSalas, 3000).unref?.();
 
 const CALENDARIO_FILE = 'config/chat-plugins/ssbx-calendario.html';
 let calendario = FS(CALENDARIO_FILE).readIfExistsSync();
