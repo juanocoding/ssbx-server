@@ -115,7 +115,8 @@ const IDS = { norecovery: 'norecovery', cleanfield: 'cleanfield', nopivot: 'nopi
 	check(!v.validateTeam(toSets(low)), 'un equipo de 24 puntos vale (sin mínimo)');
 
 	// Random Battle: con las propias reglas de La cocina.
-	let wrong = 0, seen = new Set(), t0 = Date.now();
+	let wrong = 0, sameType = 0, oneSide = 0, withS = 0, seen = new Set(), t0 = Date.now();
+	const generator = Teams.getGenerator('gen9ssbxrandombattle');
 	const N = 2000;
 	for (let i = 0; i < N; i++) {
 		const team = Teams.generate('gen9ssbxrandombattle');
@@ -126,8 +127,16 @@ const IDS = { norecovery: 'norecovery', cleanfield: 'cleanfield', nopivot: 'nopi
 			return { tier: s.tier, points: T.TIER_POINTS[s.tier], base: dex.species.get(s.species).baseSpecies, hazards: X.hazardRoles(set) };
 		});
 		if (!X.isValidTeam(cands, { viable: false, format: X.FORMATS.classic })) wrong++;
+		if (cands.some(c => c.tier === 'S')) withS++;
+		const types = team.flatMap(p => ssbxSets.find(x => x.name === p.name).types || dex.species.get(p.species).types);
+		if (types.some(type => types.filter(x => x === type).length > 3)) sameType++;
+		const sides = team.map(p => generator.attackSide(p));
+		if (!sides.includes('Physical') || !sides.includes('Special')) oneSide++;
 	}
 	check(!wrong, `Random Battle: ${N} equipos, ${wrong} incumplen la clásica de La cocina (${((Date.now() - t0) / N).toFixed(1)} ms por equipo)`);
+	check(!sameType, `Random Battle: ${sameType} equipos con más de 3 Pokémon del mismo tipo`);
+	check(!oneSide, `Random Battle: ${oneSide} equipos sin atacante físico o sin especial`);
+	check(withS > N * 0.2 && withS < N * 0.3, `Random Battle: ${(100 * withS / N).toFixed(1)} % de los equipos llevan un S (1 de cada 4)`);
 	check(seen.size === approved.filter(s => s.tier).length, `Random Battle: salen ${seen.size} de los ${approved.length} sets${approved.filter(s => !seen.has(s.name)).map(s => ', falta ' + s.species).join('')}`);
 	console.log(bad ? `\n${bad} MAL` : '\nTodo bien');
 	process.exit(bad ? 1 : 0);
