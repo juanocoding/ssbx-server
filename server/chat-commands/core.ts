@@ -1191,6 +1191,11 @@ export const commands: Chat.ChatCommands = {
 			throw new Chat.ErrorMessage(this.TL`You can only save replays for battles.`);
 		}
 
+		// SSB X: las replays de los torneos se guardan solas, pero no se enseñan (Config.secretreplays).
+		const tour = (room as GameRoom).tour || (room.parent as GameRoom | null)?.tour;
+		if (Config.secretreplays && tour && !user.can('bypassall')) {
+			throw new Chat.ErrorMessage(`Las replays de los torneos no son públicas.`);
+		}
 		const options = (target === 'forpunishment' || target === 'silent') ? target : undefined;
 		await room.uploadReplay(user, connection, options);
 	},

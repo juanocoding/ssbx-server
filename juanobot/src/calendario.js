@@ -1,36 +1,36 @@
 // El calendario del Super Sala Bros 2027 y las tiers del evento.
 //
 // - TIERS: id → nombre, otros nombres con los que se puede pedir, y formato del servidor (config/formats.ts).
+//   Las reglas y los baneos de cada formato están en data/mods/gen9ssbx/tiers.ts.
 //   `formato: null` = todavía no están sus reglas: no se puede jugar como oficial. En los torneos de test se usa
-//   `provisional` y el bot lo avisa.
+//   `provisional` y el bot lo avisa. (Worst Ones y All Stars se hacen al final, con el uso de los torneos oficiales.)
 // - CALENDARIO: las fechas en orden. Los oficiales se juegan en este orden (la fecha es orientativa).
 import { normalizar } from './util.js';
 
 const SINGLES = 'gen9ssbx';
-const DOBLES = 'gen9ssbxdoublesrandombattle';
 
 export const TIERS = {
 	randombattle: { nombre: 'SSB Random Battle', formato: 'gen9ssbxrandombattle', alias: ['random battle', 'randbats', 'random'] },
-	norecovery: { nombre: 'No Recovery', formato: null, provisional: SINGLES, alias: [] },
-	inverse: { nombre: 'Inverse', formato: null, provisional: SINGLES, alias: ['ssb inverse'] },
-	vgc: { nombre: 'SSB VGC', formato: null, provisional: DOBLES, alias: ['vgc'] },
-	cleanfield: { nombre: 'Clean Field', formato: null, provisional: SINGLES, alias: [] },
-	uu: { nombre: 'SSB UU', formato: null, provisional: SINGLES, alias: ['uu'] },
-	nopivot: { nombre: 'No Pivot', formato: null, provisional: SINGLES, alias: [] },
-	superrankbros: { nombre: 'Super Rank Bros', formato: null, provisional: SINGLES, alias: ['rank bros', 'srb'] },
+	norecovery: { nombre: 'No Recovery', formato: 'gen9ssbxnorecovery', alias: [] },
+	inverse: { nombre: 'Inverse', formato: 'gen9ssbxinverse', alias: ['ssb inverse'] },
+	vgc: { nombre: 'SSB VGC', formato: 'gen9ssbxvgc', alias: ['vgc'] },
+	cleanfield: { nombre: 'Clean Field', formato: 'gen9ssbxcleanfield', alias: [] },
+	uu: { nombre: 'SSB UU', formato: 'gen9ssbxuu', alias: ['uu'] },
+	nopivot: { nombre: 'No Pivot', formato: 'gen9ssbxnopivot', alias: [] },
+	superrankbros: { nombre: 'Super Rank Bros', formato: 'gen9ssbx', alias: ['rank bros', 'srb'] },
 	timemachine: { nombre: 'SSB Time Machine', formato: 'gen9ssbxtimemachinerandombattle', alias: ['time machine'] },
 	timemachinecc1v1: { nombre: 'SSB Time Machine CC1v1', formato: 'gen9ssbxtimemachinecc1v1', alias: ['time machine cc1v1', 'cc1v1'] },
 	doublesrandombattle: { nombre: 'SSB Doubles Random Battle', formato: 'gen9ssbxdoublesrandombattle', alias: ['doubles random battle', 'doubles random'] },
-	aggressivemons: { nombre: 'Aggressive Mons', formato: null, provisional: SINGLES, alias: ['aggresive mons', 'agressive mons'] },
-	bajandodepeso: { nombre: 'Bajando de Peso', formato: null, provisional: SINGLES, alias: [] },
-	battlespot: { nombre: 'SSB Battle Spot', formato: null, provisional: SINGLES, alias: ['battle spot'] },
-	doublesou: { nombre: 'SSB Doubles OU', formato: null, provisional: DOBLES, alias: ['doubles ou'] },
-	genpar: { nombre: 'Gen Par', formato: null, provisional: SINGLES, alias: [] },
-	muchocuidado: { nombre: 'Mucho Cuidado', formato: null, provisional: SINGLES, alias: [] },
-	ou: { nombre: 'SSB OU', formato: null, provisional: SINGLES, alias: ['ou'] },
-	twisteddimension: { nombre: 'Twisted Dimension', formato: null, provisional: SINGLES, alias: [] },
-	doublesuu: { nombre: 'SSB Doubles UU', formato: null, provisional: DOBLES, alias: ['doubles uu'] },
-	genimpar: { nombre: 'Gen Impar', formato: null, provisional: SINGLES, alias: [] },
+	aggressivemons: { nombre: 'Aggressive Mons', formato: 'gen9ssbxaggressivemons', alias: ['aggresive mons', 'agressive mons'] },
+	bajandodepeso: { nombre: 'Bajando de Peso', formato: 'gen9ssbxbajandodepeso', alias: [] },
+	battlespot: { nombre: 'SSB Battle Spot', formato: 'gen9ssbxbattlespot', alias: ['battle spot'] },
+	doublesou: { nombre: 'SSB Doubles OU', formato: 'gen9ssbxdoublesou', alias: ['doubles ou'] },
+	genpar: { nombre: 'Gen Par', formato: 'gen9ssbxgenpar', alias: [] },
+	muchocuidado: { nombre: 'Mucho Cuidado', formato: 'gen9ssbxmuchocuidado', alias: [] },
+	ou: { nombre: 'SSB OU', formato: 'gen9ssbxou', alias: ['ou'] },
+	twisteddimension: { nombre: 'Twisted Dimension', formato: 'gen9ssbxtwisteddimension', alias: [] },
+	doublesuu: { nombre: 'SSB Doubles UU', formato: 'gen9ssbxdoublesuu', alias: ['doubles uu'] },
+	genimpar: { nombre: 'Gen Impar', formato: 'gen9ssbxgenimpar', alias: [] },
 	worstones: { nombre: 'SSB Worst Ones', formato: null, provisional: SINGLES, alias: ['worst ones'] },
 	allstars: { nombre: 'SSB All Stars', formato: null, provisional: SINGLES, alias: ['all stars'] },
 };

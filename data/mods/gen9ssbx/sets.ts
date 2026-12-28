@@ -4,7 +4,7 @@ import { syncedSets } from './synced-sets';
 import type { SSBXSet } from './types';
 
 /** Cuándo se generaron. Si /ssbxsync ha traído unos más nuevos, mandan esos. */
-export const generatedAt = '2026-12-28T17:21:57.721Z';
+export const generatedAt = '2026-12-28T17:56:05.918Z';
 
 const generated: SSBXSet[] = [
 	{
@@ -3369,6 +3369,65 @@ const generated: SSBXSet[] = [
 		}
 	},
 	{
+		"name": "Scizor Boladao",
+		"species": "Landorus-Therian",
+		"item": "Clear Amulet",
+		"ability": "Lavos Shell",
+		"moves": [
+			[
+				"Scorching Sands"
+			],
+			[
+				"Air Slash"
+			],
+			[
+				"Slack Off"
+			],
+			[
+				"Lava Plume"
+			]
+		],
+		"approved": true,
+		"nature": "Modest",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B+",
+		"mode": "custom",
+		"description": "Inicia siendo Landorus-t con unaware. A los 15 turnos de entrar por primera vez, esté donde esté, se transforma en Landorus-Incarnate con Lavos Core: x1,3 a todos sus ataques.",
+		"card": {
+			"text": "Scizor Boladao (Landorus-Therian) @ Clear Amulet\nAbility: Lavos Shell\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\n- Scorching Sands\n- Air Slash\n- Slack Off\n- Lava Plume",
+			"approvalNumber": 107,
+			"origTypes": [
+				"Ground",
+				"Flying"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Lavos Shell",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Lavos Shell"
+	},
+	{
 		"name": "Seven7h",
 		"species": "Gardevoir",
 		"item": "Leftovers",
@@ -6439,65 +6498,6 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Snowball"
-	},
-	{
-		"name": "Scizor Boladao",
-		"species": "Landorus-Therian",
-		"item": "Clear Amulet",
-		"ability": "Lavos Shell",
-		"moves": [
-			[
-				"Scorching Sands"
-			],
-			[
-				"Air Slash"
-			],
-			[
-				"Slack Off"
-			],
-			[
-				"Lava Plume"
-			]
-		],
-		"approved": true,
-		"nature": "Modest",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "Inicia siendo Landorus-t con unaware. A los 15 turnos de entrar por primera vez, esté donde esté, se transforma en Landorus-Incarnate con Lavos Core: x1,3 a todos sus ataques.",
-		"card": {
-			"text": "Scizor Boladao (Landorus-Therian) @ Clear Amulet\nAbility: Lavos Shell\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\n- Scorching Sands\n- Air Slash\n- Slack Off\n- Lava Plume",
-			"approvalNumber": 107,
-			"origTypes": [
-				"Ground",
-				"Flying"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Lavos Shell",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Lavos Shell"
 	}
 ];
 

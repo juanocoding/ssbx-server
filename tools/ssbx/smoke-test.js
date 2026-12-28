@@ -1,9 +1,11 @@
 'use strict';
 // Prueba rápida del mod ssbx: comprueba que todos los customs existen, valida pastes de La cocina y juega
-// combates aleatorios (Random Battle individual y dobles, Time Machine y equipos de 6 sets al azar). Uso: node tools/ssbx/smoke-test.js [combates]
+// combates aleatorios (Random Battle individual y dobles, Time Machine, equipos de 6 sets al azar y las tiers de los torneos).
+// Uso: node tools/ssbx/smoke-test.js [combates]
 const { Dex, TeamValidator, Teams, BattleStream, getPlayerStreams, PRNG } = require('../../dist/sim');
 const { RandomPlayerAI } = require('../../dist/sim/tools/random-player-ai');
 const { ssbxSets } = require('../../dist/data/mods/gen9ssbx/sets');
+const { SSBX_TIERS } = require('../../dist/data/mods/gen9ssbx/tiers');
 
 const N = Number(process.argv[2]) || 60;
 const dex = Dex.mod('gen9ssbx');
@@ -26,7 +28,7 @@ const paste = sets => sets.map(s => `${s.name} (${s.species}) @ ${s.item}\nAbili
 const v = TeamValidator.get('gen9ssbx');
 let invalid = 0;
 for (let i = 0; i < 20; i++) {
-	const problems = v.validateTeam(Teams.import(paste(randomSets())));
+	const problems = v.validateTeam(Teams.import(Teams.export(Teams.generate('gen9ssbxrandombattle'))));
 	if (problems) { invalid++; console.log('Validación:', problems.join(' | ')); }
 }
 console.log('Pastes válidos:', 20 - invalid, 'de 20');
@@ -64,8 +66,14 @@ async function play(format, p1team, p2team) {
 	for (let i = 0; i < N / 2; i++) {
 		all += await play('gen9ssbx', Teams.pack(Teams.import(paste(randomSets()))), Teams.pack(Teams.import(paste(randomSets()))));
 	}
+	// Las tiers de los torneos: 4 combates de cada una como mínimo.
+	const tiers = Object.keys(SSBX_TIERS);
+	const each = Math.max(4, Math.ceil(N / 2 / tiers.length));
+	for (const id of tiers) {
+		for (let i = 0; i < each; i++) all += await play(`gen9ssbx${id}`, Teams.pack(Teams.import(paste(randomSets()))), Teams.pack(Teams.import(paste(randomSets()))));
+	}
 	const count = re => (all.match(re) || []).length;
-	console.log('combates terminados:', count(/^\|(win\||tie$)/gm), 'de', N / 2 * 4, '· errores del simulador:', count(/\|error\|/g),
+	console.log('combates terminados:', count(/^\|(win\||tie$)/gm), 'de', N / 2 * 4 + each * tiers.length, '· errores del simulador:', count(/\|error\|/g),
 		'· problemas:', problems.length);
 	const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 	const used = [];

@@ -2096,7 +2096,8 @@ export class GameRoom extends BasicRoom {
 			options === 'forpunishment' || (this as any).unlistReplay ? 2 :
 			isPrivate ? 1 :
 			0;
-		if (isPrivate && hidden !== 2) {
+		// SSB X (Config.secretreplays): todas llevan contraseña en la dirección, para que no se puedan ir probando números.
+		if ((isPrivate || Config.secretreplays) && hidden !== 2) {
 			password = (battle.password ||= Replays.generatePassword());
 		}
 		if (battle.replaySaved !== true && hidden === 10) {

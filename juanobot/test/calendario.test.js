@@ -28,3 +28,6 @@ test('se entiende el pedido con y sin coma, con corchetes y en español', () => 
 	}
 	assert.equal(buscarTier('SSB TIME MACHINE'), 'timemachine');
 });
+test('cada tier tiene su formato; solo faltan las dos que dependen del uso', () => {
+	assert.deepEqual(Object.keys(TIERS).filter(k => !TIERS[k].formato), ['worstones', 'allstars']);
+});

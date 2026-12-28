@@ -30,3 +30,11 @@ test('debajo va el desplegable con la guía, y toda tier del calendario tiene su
 	const otros = { genpar: 'genpar', genimpar: 'impar', uu: 'ssbuu', doublesuu: 'duu', ou: 'ssbou', doublesou: 'dou', randombattle: 'randombattle', doublesrandombattle: 'randombattle', timemachinecc1v1: 'timemachine' };
 	for (const d of CALENDARIO) assert.ok(guia.includes(otros[d.tier] ?? normalizar(TIERS[d.tier].nombre)), d.tier);
 });
+test('la guía va en el orden del calendario', () => {
+	const nombre = r => normalizar(r[0].split('/')[0]).replace(/^ssb/, '');
+	const dias = CALENDARIO.map(d => normalizar(TIERS[d.tier].nombre).replace(/^ssb/, ''));
+	// (OU / DOU van juntas: cuenta la primera de las dos.)
+	const orden = RESTRICCIONES.map(r => Math.min(...[nombre(r), `doubles${nombre(r)}`].map(n => dias.indexOf(n)).filter(i => i >= 0)));
+	assert.ok(!orden.includes(Infinity), orden.join());
+	assert.deepEqual(orden, [...orden].sort((a, b) => a - b));
+});

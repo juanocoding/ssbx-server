@@ -207,6 +207,8 @@ export class Juanobot {
 		if (!TIERS[t.tier].formato) partes.push('Las reglas de esta tier aún no están: se juega con las normales de SSB X.');
 		partes.push('Un # lo empieza con el botón Start o /tour start.');
 		this.decir(partes.join(' '));
+		// Las reglas del día y los Pokémon baneados (server/chat-plugins/ssbx-tiers.ts).
+		if (TIERS[t.tier].formato && !/^gen9ssbx(randombattle|doublesrandombattle|timemachine.*)?$/.test(t.formato)) this.decir(`!permitidos ${t.formato}`);
 	}
 	/** Tras entrar en la sala: si el torneo que había ya no está, es que el servidor se reinició. */
 	alEntrar() {

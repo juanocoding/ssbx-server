@@ -1,5 +1,7 @@
 import { ssbxSets } from './sets';
+import { SSBX_TIERS, SUPER_RANK_BROS, concreteReasons, setReasons, teamProblems } from './tiers';
 import type { SSBXSet } from './types';
+import type { ModdedDex } from '../../../sim/dex';
 
 const toID = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 /** Ids de movimientos escritos sin tilde → id real (toID quita las letras con tilde). */
@@ -38,13 +40,14 @@ const sameStats = (a: StatsTable, b: StatsTable) => STATS.every(st => a[st] === 
 /**
  * Validador de SSB X: cada Pokémon tiene que ser exactamente un set de La cocina: especie, objeto, habilidad,
  * movimientos (en los huecos "A / B" se elige una opción), naturaleza, EVs, IVs, nivel (100 si no dice otro) y, si
- * el set lo fija, el género. El mote puede cambiar.
+ * el set lo fija, el género. El mote puede cambiar. Con `tierId` (tiers.ts), además tiene que cumplir la restricción del día.
  */
-export function validateSSBXSet(set: PokemonSet): string[] | null {
+export function validateSSBXSet(set: PokemonSet, dex: ModdedDex, tierId = ''): string[] | null {
 	const found = findSet(set);
 	if (typeof found === 'string') return [found];
 	const s = found;
 	const label = `${s.name} (${s.species})`;
+	if (!s.approved) return [`${label} todavía no está aprobado en La cocina.`];
 	const problems: string[] = [];
 	if (toID(set.species) !== toID(s.species)) problems.push(`${label} tiene que ser ${s.species}.`);
 	const items = s.items || [s.item];
@@ -89,6 +92,12 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 		problems.push(`${label} tiene que ser ${s.gender === 'F' ? 'hembra' : s.gender === 'M' ? 'macho' : 'sin género'}.`);
 	}
 	if (problems.length) return problems;
+	const reasons = concreteReasons({ set: s, item: item!, ability: ability!, moves: chosen }, tierId, dex);
+	if (reasons.length) {
+		// Con otra de sus opciones ("A / B") sí valdría.
+		const other = !setReasons(s, tierId, dex).length;
+		return [`${label} no se puede usar en ${SSBX_TIERS[tierId].name}${other ? ' con esa opción' : ''}: ${reasons.join(', ')}.`];
+	}
 	// Normaliza al set aprobado
 	set.name = s.name;
 	set.species = s.species;
@@ -105,11 +114,11 @@ export function validateSSBXSet(set: PokemonSet): string[] | null {
 	return null;
 }
 
-export function validateSSBXTeam(team: PokemonSet[]): string[] | void {
-	const seen = new Set<string>();
-	for (const set of team) {
-		const id = toID(set.name);
-		if (seen.has(id)) return [`No puedes repetir el set ${set.name}.`];
-		seen.add(id);
-	}
+/** El equipo ya validado Pokémon a Pokémon (con el nombre del set puesto): puntos, estructura y especies. */
+export function validateSSBXTeam(team: PokemonSet[], dex: ModdedDex, tierId = ''): string[] | void {
+	const sets = team.map(set => ssbxSets.find(s => toID(s.name) === toID(set.name))).filter(s => !!s);
+	// (Si alguno no es un set de La cocina, ya lo ha dicho validateSSBXSet.)
+	if (sets.length !== team.length) return;
+	const problems = teamProblems(sets, (SSBX_TIERS[tierId] || SUPER_RANK_BROS).team, dex);
+	if (problems.length) return problems;
 }

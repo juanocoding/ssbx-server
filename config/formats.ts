@@ -17,7 +17,20 @@ New sections will be added to the bottom of the specified column.
 The column value will be ignored for repeat sections.
 */
 
+import { SSBX_TIERS } from '../data/mods/gen9ssbx/tiers';
 import { validateSSBXSet, validateSSBXTeam } from '../data/mods/gen9ssbx/validator';
+
+const SSBX_RULES = ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'];
+/** Las tiers de los torneos del evento (data/mods/gen9ssbx/tiers.ts), en el orden del calendario. */
+const ssbxTournamentTiers = Object.entries(SSBX_TIERS).map(([id, tier]): import('../sim/dex-formats').FormatData => ({
+	name: `[Gen 9] SSB X ${tier.name}`,
+	desc: tier.desc,
+	mod: tier.mod || 'gen9ssbx',
+	...(tier.doubles ? { gameType: 'doubles' as const } : {}),
+	ruleset: ['Team Preview', ...(tier.pick ? [`Picked Team Size = ${tier.pick}`] : []), ...SSBX_RULES, ...(tier.ruleset || [])],
+	validateSet(set) { return validateSSBXSet(set, this.dex, id); },
+	onValidateTeam(team) { return validateSSBXTeam(team, this.dex, id); },
+}));
 
 export const Formats: import('../sim/dex-formats').FormatList = [
 	// SSB X (La cocina del SSB)
@@ -29,11 +42,11 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 	},
 	{
 		name: "[Gen 9] SSB X Random Battle",
-		desc: "Equipos aleatorios para testear los sets de La cocina del SSB: un S y un A (o dos A), dos B, uno sin aprobar " +
-			"y otro sin aprobar o aprobado sin tier.",
+		desc: "Equipos al azar con los sets de La cocina del SSB: restricción clásica (de 30 a 32 puntos) y siempre con alguien " +
+			"que quite trampas y alguien que las ponga.",
 		mod: 'gen9ssbx',
 		team: 'randomSSBX',
-		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+		ruleset: SSBX_RULES,
 	},
 	{
 		name: "[Gen 9] SSB X Doubles Random Battle",
@@ -41,16 +54,24 @@ export const Formats: import('../sim/dex-formats').FormatList = [
 		mod: 'gen9ssbx',
 		gameType: 'doubles',
 		team: 'randomSSBX',
-		ruleset: ['HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
+		ruleset: SSBX_RULES,
 	},
 	{
 		name: "[Gen 9] SSB X",
-		desc: "Hazte el equipo con cualquier set aprobado de La cocina del SSB (importa el paste de la web).",
+		desc: "Super Rank Bros: tu equipo con los sets de La cocina del SSB. Restricción clásica: 32 puntos como máximo, " +
+			"SABBCD o AABBCC, máximo un S y un A+, con S hay que llevar D y S no va con A+.",
 		mod: 'gen9ssbx',
-		ruleset: ['Team Preview', 'HP Percentage Mod', 'Cancel Mod', 'Sleep Clause Mod', 'Terastal Clause', 'SSB X Sets'],
-		validateSet(set) { return validateSSBXSet(set); },
-		onValidateTeam(team) { return validateSSBXTeam(team); },
+		ruleset: ['Team Preview', ...SSBX_RULES],
+		validateSet(set) { return validateSSBXSet(set, this.dex); },
+		onValidateTeam(team) { return validateSSBXTeam(team, this.dex); },
 	},
+
+	// SSB X: las tiers de los torneos, en su propia tarjeta
+	{
+		section: "SSB X: Torneos",
+		column: 1,
+	},
+	...ssbxTournamentTiers,
 
 	// SSB X: Time Machine (sets de SSB anteriores), en su propia tarjeta
 	{

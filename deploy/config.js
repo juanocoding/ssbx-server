@@ -48,3 +48,5 @@ exports.subprocesses = {
 
 // Todas las replays se guardan solas al acabar el combate (las publica Juanobot, carpeta juanobot/).
 exports.autosavereplays = true;
+// Y cada una con una contraseña al azar en su dirección (también las de combates públicos): sin el enlace no se encuentran.
+exports.secretreplays = true;

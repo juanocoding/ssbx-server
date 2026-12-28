@@ -66,3 +66,20 @@ test('en Chiqui Mafias solo está y ayuda: los torneos se crean en la principal'
 	assert.equal(dicho.length, 1);
 	assert.equal(dicho[0][0], 'chiquimafias');
 });
+
+test('al crear un torneo con baneos, los enseña en la sala; en los aleatorios no', t => {
+	const b = bot(t), linea = (...p) => b.alLinea({ sala: 'lobby', cmd: 'tournament', p: ['tournament', ...p], historial: false });
+	const torneo = tier => {
+		b.cliente.dicho.length = 0;
+		b.alChat({ sala: 'lobby', rango: '#', nombre: 'Ana', id: 'ana', texto: `.torneotest ${tier}, elimination` });
+		const creado = b.cliente.dicho[0];
+		linea('create', 'x', 'Single Elimination', '0', b.pendiente.nombre);
+		const dicho = b.cliente.dicho.slice(1);
+		linea('forceend');
+		return [creado.split(',')[0], dicho.find(d => d.startsWith('!'))];
+	};
+	assert.deepEqual(torneo('No Pivot'), ['/tour create gen9ssbxnopivot', '!permitidos gen9ssbxnopivot']);
+	assert.deepEqual(torneo('SSB Doubles UU'), ['/tour create gen9ssbxdoublesuu', '!permitidos gen9ssbxdoublesuu']);
+	assert.deepEqual(torneo('Super Rank Bros'), ['/tour create gen9ssbx', undefined]);
+	assert.deepEqual(torneo('SSB Random Battle'), ['/tour create gen9ssbxrandombattle', undefined]);
+});

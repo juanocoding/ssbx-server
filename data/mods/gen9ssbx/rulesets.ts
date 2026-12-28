@@ -46,6 +46,31 @@ function situationKills(battle: Battle, source: Pokemon) {
 	}
 }
 
+/** Twisted Dimension: pone el Trick Room que no se acaba (no lo ha puesto ningún Pokémon). */
+function twist(battle: Battle) {
+	battle.field.pseudoWeather['trickroom'] = battle.initEffectState({ id: 'trickroom', source: null, duration: 0 });
+	battle.add('-fieldstart', 'move: Trick Room', '[ssbxtwisted]');
+}
+
+/** Al final de cada turno (los tipos de las reglas no incluyen los eventos de campo): si no está, cuenta 5 turnos y vuelve. */
+const twistResidual: object = {
+	onFieldResidualOrder: 27,
+	onFieldResidualSubOrder: 2,
+	onFieldResidual(this: Battle) {
+		const room = this.field.pseudoWeather['trickroom'];
+		if (room) {
+			// (Si lo ha vuelto a poner alguien antes de tiempo, también se queda para siempre.)
+			room.duration = 0;
+			this.effectState.off = 0;
+			return;
+		}
+		this.effectState.off = (this.effectState.off || 0) + 1;
+		if (this.effectState.off < 5) return;
+		this.effectState.off = 0;
+		twist(this);
+	},
+};
+
 export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable = {
 	ssbxsets: {
 		effectType: 'Rule',
@@ -105,9 +130,9 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				}
 			}
 		},
-		// Tipo Luz: resiste x4 a Siniestro y a Lucha (la tabla de tipos solo llega a x2 por tipo).
+		// Tipo Luz: resiste x4 a Siniestro y a Lucha, o es x4 débil en Inverse (la tabla de tipos solo llega a x2 por tipo).
 		onEffectiveness(typeMod, target, type, move) {
-			if (type === 'Light' && (move.type === 'Dark' || move.type === 'Fighting') && typeMod === -1) return -2;
+			if (type === 'Light' && (move.type === 'Dark' || move.type === 'Fighting') && Math.abs(typeMod) === 1) return 2 * typeMod;
 		},
 		// Made In Heaven (RalseiDarkPrince): Arceus no acepta que otro Pokémon le cure. Va antes que Soul Terrain.
 		onTryHealPriority: 2,
@@ -171,5 +196,27 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				this.add('-start', pokemon, 'typechange', pokemon.getTypes(true).join('/'), '[silent]');
 			}
 		},
+	},
+	// Torneo Inverse: la tabla de tipos ya va invertida en el mod gen9ssbxinverse; aquí, lo que no depende de la tabla (que los
+	// ataques Tierra le den a los Volador).
+	ssbxinverserule: {
+		effectType: 'Rule',
+		name: 'SSB X Inverse Rule',
+		desc: "La tabla de tipos va al revés: las debilidades son resistencias, y las resistencias e inmunidades, debilidades.",
+		onBegin() {
+			this.add('rule', 'Inverse: las debilidades son resistencias, y las resistencias e inmunidades, debilidades.');
+		},
+		onNegateImmunity: false,
+	},
+	// Torneo Twisted Dimension: Trick Room permanente. Si alguien lo quita usando el movimiento, vuelve a los 5 turnos.
+	ssbxtwistedrule: {
+		effectType: 'Rule',
+		name: 'SSB X Twisted Rule',
+		desc: "Trick Room permanente. Si alguien usa el movimiento, se quita durante 5 turnos y luego vuelve.",
+		onBegin() {
+			this.add('rule', 'Twisted Dimension: Trick Room permanente. Usar el movimiento lo quita durante 5 turnos.');
+			twist(this);
+		},
+		...twistResidual,
 	},
 };
