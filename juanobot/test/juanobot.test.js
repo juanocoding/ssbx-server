@@ -28,7 +28,7 @@ test('en test solo cuentan los torneos del comando; lo demás va al resto, antes
 	assert.deepEqual(tipos(), ['antes', 'antes', 'amistosa']);
 
 	b.alChat({ sala: 'lobby', rango: '#', nombre: 'Ana', id: 'ana', texto: '.torneotest SSB UU, elimination' });
-	const nombre = b.pendiente.nombre;
+	const nombre = b.mesa().pendiente.nombre;
 	linea('create', 'gen9ssbx', 'Single Elimination', '0', nombre);
 	b.apuntar(cruda('a-4', Date.now() + 1000, { name: nombre }));
 	assert.equal(tipos()[3], b.datos.tipo({ to: b.e.activo, t: 0 }));
@@ -52,19 +52,60 @@ test('el mensaje de la replay lleva los equipos como en Showdown, sin motes ni K
 	assert.match(e.description, /Gana \*\*Ana\*\*/);
 });
 
-test('en Chiqui Mafias solo está y ayuda: los torneos se crean en la principal', t => {
+test('en Chiqui Mafias los + crean torneos de test, a la vez que otro en la principal; los oficiales no', t => {
 	const b = bot(t), dicho = [];
 	Object.assign(b, { otrasSalas: ['chiquimafias'] });
 	b.cliente.decir = (sala, texto) => dicho.push([sala, texto]);
-	const escribe = (sala, texto) => b.alChat({ sala, rango: '#', nombre: 'Ana', id: 'ana', texto });
+	const escribe = (sala, texto, rango = '+') => b.alChat({ sala, rango, nombre: 'Ana', id: 'ana', texto });
+	const linea = (sala, ...p) => b.alLinea({ sala, cmd: 'tournament', p: ['tournament', ...p], historial: false });
+	const chiqui = b.mesa('chiquimafias'), principal = b.mesa();
 	escribe('otra', '.ayuda');
 	assert.equal(dicho.length, 0);
+	b.e.empezado = 'ya';
+	for (const cmd of ['.torneo SSB UU, elimination', '.forcetorneo SSB UU, elimination', '.empezarssb']) {
+		escribe('chiquimafias', cmd, '~');
+		assert.match(dicho.at(-1).join(), /^chiquimafias,Los torneos oficiales se crean en la sala principal/);
+	}
+	escribe('chiquimafias', '.torneotest SSB UU, elimination', ' ');
+	assert.match(dicho.at(-1).join(), /^chiquimafias,Los torneos los crean los \+/);
+	escribe('lobby', '.torneotest SSB UU, elimination', '+');
+	assert.match(dicho.at(-1).join(), /^lobby,Los torneos los crean los #/);
+	assert.deepEqual([chiqui.pendiente, principal.pendiente], [null, null]);
+
+	// Los dos pedidos a la vez: cada uno en su sala, con distinto número.
+	escribe('lobby', '.torneotest SSB UU, elimination', '#');
+	escribe('chiquimafias', '.torneotest No Pivot, elimination');
+	const [enLobby, enChiqui] = [principal.pendiente.nombre, chiqui.pendiente.nombre];
+	assert.notEqual(enLobby.split(':')[0], enChiqui.split(':')[0]);
+	assert.deepEqual(dicho.slice(-2).map(([s, x]) => [s, x.split(' ')[0]]), [['lobby', '/tour'], ['chiquimafias', '/tour']]);
+	dicho.length = 0;
+	linea('chiquimafias', 'create', 'gen9ssbxnopivot', 'Single Elimination', '0', enChiqui);
+	assert.ok(dicho.length && dicho.every(([s]) => s === 'chiquimafias'));
+	assert.match(dicho[0][1], /Cualquiera de la sala lo empieza/);
+	linea('lobby', 'create', 'gen9ssbxuu', 'Single Elimination', '0', enLobby);
+	assert.deepEqual([chiqui.activo.nombre, principal.activo.nombre], [enChiqui, enLobby]);
+	assert.equal(b.e.tests, 2);
 	escribe('chiquimafias', '.torneotest SSB UU, elimination');
-	assert.equal(b.pendiente, null);
-	assert.deepEqual(dicho.pop(), ['chiquimafias', 'Los torneos se crean en la sala principal.']);
+	assert.match(dicho.at(-1).join(), /^chiquimafias,Ya hay un torneo en marcha \(.*Pivot/);
+
+	// Se guarda, y al volver a arrancar el bot sigue cada uno en su sala.
+	const otro = new Datos(b.datos.carpeta);
+	assert.equal(otro.estado.activos.chiquimafias, chiqui.activo.id);
+	b.apuntar(cruda('a-9', Date.now() + 1000, { name: enChiqui }));
+	assert.equal(b.datos.tipo(b.datos.partidas[0]), 'test');
+
+	dicho.length = 0;
+	b.e.tareas.length = 0;
+	linea('chiquimafias', 'end', JSON.stringify({ format: enChiqui, generator: 'Single Elimination', results: [['Ana']], bracketData: { type: 'tree', rootNode: { team: 'Ana', children: [{ team: 'Ana' }, { team: 'Beto' }], state: 'finished', result: 'win', score: [1, 0] } } }));
+	assert.deepEqual([chiqui.activo, principal.activo.nombre, b.e.activos], [null, enLobby, {}]);
+	assert.deepEqual(b.e.tareas.map(x => x.que), ['resumen']);
+	assert.ok(dicho.length === 1 && dicho[0][0] === 'chiquimafias' && /Ana/.test(dicho[0][1]));
+
+	dicho.length = 0;
 	escribe('chiquimafias', '.ayuda');
-	assert.equal(dicho.length, 1);
 	assert.equal(dicho[0][0], 'chiquimafias');
+	assert.match(dicho[0][1], /torneotest/);
+	assert.doesNotMatch(dicho[0][1], /forcetorneo|empezarssb/);
 });
 
 test('al crear un torneo con baneos, los enseña en la sala; en los aleatorios no', t => {
@@ -73,7 +114,7 @@ test('al crear un torneo con baneos, los enseña en la sala; en los aleatorios n
 		b.cliente.dicho.length = 0;
 		b.alChat({ sala: 'lobby', rango: '#', nombre: 'Ana', id: 'ana', texto: `.torneotest ${tier}, elimination` });
 		const creado = b.cliente.dicho[0];
-		linea('create', 'x', 'Single Elimination', '0', b.pendiente.nombre);
+		linea('create', 'x', 'Single Elimination', '0', b.mesa().pendiente.nombre);
 		const dicho = b.cliente.dicho.slice(1);
 		linea('forceend');
 		return [creado.split(',')[0], dicho.find(d => d.startsWith('!'))];

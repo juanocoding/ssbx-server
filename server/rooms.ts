@@ -1679,7 +1679,9 @@ export class GlobalRoomState {
 				player.setStatusType('online');
 			}
 		}
-		if (Config.reportbattles) {
+		// SSB X: los de torneo no, que ya los anuncia el propio torneo en su sala.
+		const isTour = !!(room.tour || (room.parent as GameRoom | null)?.tour);
+		if (Config.reportbattles && !isTour) {
 			if (typeof Config.reportbattles === 'string') {
 				Config.reportbattles = [Config.reportbattles];
 			} else if (Config.reportbattles === true) {

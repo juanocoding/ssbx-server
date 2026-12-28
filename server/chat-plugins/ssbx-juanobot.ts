@@ -1,7 +1,7 @@
 /**
  * SSB X: lo que el servidor le da a Juanobot (el bot del evento, carpeta juanobot/).
  *
- * - Crea la sala Chiqui Mafias, donde también está.
+ * - Crea la sala Chiqui Mafias, donde también está y se pueden hacer torneos de test (.torneotest).
  * - Le da su rango de Bot (*): el nombre "juanobot" está reservado en el login y solo lo puede usar el bot.
  * - Al acabar cada combate deja un JSON en SSBX_PARTIDAS_DIR (o logs/ssbx-partidas) con los equipos, el
  *   registro (el que ve un espectador), el ganador, el torneo y el id de su replay. El bot lo lee, saca las stats y lo
@@ -111,7 +111,14 @@ function crearSalas() {
 	FS(SALAS_FILE).writeSync(JSON.stringify({ [room.roomid]: new Date().toISOString() }));
 	Users.get(BOT)?.joinRoom(room.roomid);
 }
-setTimeout(crearSalas, 3000).unref?.();
+/** Sus torneos los maneja cualquiera que pueda entrar (+): allí nadie tiene rango de sala. Se cambia con /permissions. */
+function permisosSalas() {
+	const room = Rooms.get('chiquimafias');
+	if (Config.nofswriting || !room?.persist || room.settings.permissions?.tournaments) return;
+	room.settings.permissions = { ...room.settings.permissions, tournaments: '+' };
+	room.saveSettings();
+}
+setTimeout(() => { crearSalas(); permisosSalas(); }, 3000).unref?.();
 
 const CALENDARIO_FILE = 'config/chat-plugins/ssbx-calendario.html';
 let calendario = FS(CALENDARIO_FILE).readIfExistsSync();

@@ -8,7 +8,7 @@ import { toID } from './util.js';
 export const BOT_DESDE = Date.UTC(2026, 11, 22);
 
 const VACIO = {
-	empezado: null, siguiente: 0, oficiales: 0, tests: 0, activo: null, torneos: {}, personas: {}, tareas: [], mensajeTabla: null,
+	empezado: null, siguiente: 0, oficiales: 0, tests: 0, activo: null, activos: {}, torneos: {}, personas: {}, tareas: [], mensajeTabla: null,
 };
 
 export class Datos {
