@@ -1941,25 +1941,13 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// Scizor Boladao. La transformación (15 turnos) está en lavosAwake y en ssbxlavos, conditions.ts.
 	lavosshell: {
-		shortDesc: "Intimidate. A los 15 turnos de entrar por primera vez, se vuelve Landorus-Incarnate con Lavos Core.",
+		shortDesc: "Unaware. A los 15 turnos de entrar por primera vez, se vuelve Landorus-Incarnate con Lavos Core.",
 		name: "Lavos Shell",
 		onStart(pokemon) {
-			// Con el efecto de Intimidate, como Bañense Sucios.
-			const intimidate = this.dex.abilities.get('intimidate');
-			let activated = false;
-			for (const target of pokemon.adjacentFoes()) {
-				if (!activated) {
-					this.add('-ability', pokemon, 'Lavos Shell', 'boost');
-					activated = true;
-				}
-				if (target.volatiles['substitute']) {
-					this.add('-immune', target);
-				} else {
-					this.boost({ atk: -1 }, target, pokemon, intimidate, true);
-				}
-			}
+			this.add('-ability', pokemon, 'Lavos Shell');
 		},
-		flags: {},
+		onAnyModifyBoost: BaseAbilities.unaware.onAnyModifyBoost,
+		flags: { breakable: 1 },
 		num: -1063,
 		gen: 9,
 		isNonstandard: "Custom",

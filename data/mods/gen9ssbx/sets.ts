@@ -4,7 +4,7 @@ import { syncedSets } from './synced-sets';
 import type { SSBXSet } from './types';
 
 /** Cuándo se generaron. Si /ssbxsync ha traído unos más nuevos, mandan esos. */
-export const generatedAt = '2026-12-28T14:34:47.871Z';
+export const generatedAt = '2026-12-28T17:21:57.721Z';
 
 const generated: SSBXSet[] = [
 	{
@@ -920,6 +920,65 @@ const generated: SSBXSet[] = [
 		"customAbility": "Predator"
 	},
 	{
+		"name": "JuanS13",
+		"species": "Blaziken-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Ceteris Paribus",
+		"moves": [
+			[
+				"Collision Course"
+			],
+			[
+				"U-turn"
+			],
+			[
+				"Blaze Kick"
+			],
+			[
+				"Trop Kick"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 48,
+			"atk": 208,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Ceteris Paribus: Al entrar en campo, la ansia de luchar de Blaziken arde en llamas y hace que todo cambio de terreno o stats sea completamente ignorado por cualquiera de los Pokémon en batalla, igualando las condiciones. Climas y Hazards no son tomados en cuenta",
+		"card": {
+			"text": "JuanS13 (Blaziken-Mega) @ Heavy-Duty Boots\nAbility: Ceteris Paribus\nEVs: 48 HP / 208 Atk / 252 Spe\nJolly Nature\n- Collision Course\n- U-turn\n- Blaze Kick\n- Trop Kick",
+			"approvalNumber": 95,
+			"origTypes": [
+				"Fire",
+				"Fighting"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Ceteris Paribus",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Ceteris Paribus"
+	},
+	{
 		"name": "StevenCox",
 		"species": "Greninja-Mega",
 		"item": "Greninjite",
@@ -1592,65 +1651,6 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "The Fool"
-	},
-	{
-		"name": "JuanS13",
-		"species": "Blaziken-Mega",
-		"item": "Heavy-Duty Boots",
-		"ability": "Ceteris Paribus",
-		"moves": [
-			[
-				"Collision Course"
-			],
-			[
-				"U-turn"
-			],
-			[
-				"Blaze Kick"
-			],
-			[
-				"Trop Kick"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 48,
-			"atk": 208,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "A",
-		"mode": "custom",
-		"description": "Ceteris Paribus: Al entrar en campo, la ansia de luchar de Blaziken arde en llamas y hace que todo cambio de terreno o stats sea completamente ignorado por cualquiera de los Pokémon en batalla, igualando las condiciones. Climas y Hazards no son tomados en cuenta",
-		"card": {
-			"text": "JuanS13 (Blaziken-Mega) @ Heavy-Duty Boots\nAbility: Ceteris Paribus\nEVs: 48 HP / 208 Atk / 252 Spe\nJolly Nature\n- Collision Course\n- U-turn\n- Blaze Kick\n- Trop Kick",
-			"approvalNumber": 95,
-			"origTypes": [
-				"Fire",
-				"Fighting"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Ceteris Paribus",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Ceteris Paribus"
 	},
 	{
 		"name": "GhiteOff",
@@ -4140,6 +4140,65 @@ const generated: SSBXSet[] = [
 		"customAbility": "Blood Wall"
 	},
 	{
+		"name": "Woo",
+		"species": "Excadrill",
+		"item": "Choice Band",
+		"ability": "Seismic Sensor",
+		"moves": [
+			[
+				"Earthquake"
+			],
+			[
+				"Iron Head"
+			],
+			[
+				"Flip Turn"
+			],
+			[
+				"Horn Leech"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B",
+		"mode": "custom",
+		"description": "El turno en que entra, si recibe un ataque de tipo Tierra no le hace daño y se lo devuelve al rival.",
+		"card": {
+			"text": "Woo (Excadrill) @ Choice Band\nAbility: Seismic Sensor\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Earthquake\n- Iron Head\n- Flip Turn\n- Horn Leech",
+			"approvalNumber": 106,
+			"origTypes": [
+				"Ground",
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Seismic Sensor",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Seismic Sensor"
+	},
+	{
 		"name": "Buchi",
 		"species": "Ivysaur",
 		"item": "Eviolite",
@@ -4792,6 +4851,69 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Panchitada Histórica"
+	},
+	{
+		"name": "Vistar",
+		"species": "Chien-Pao",
+		"item": "Heavy-Duty Boots",
+		"ability": "Mold Breaker",
+		"moves": [
+			[
+				"Moon On Glacial River"
+			],
+			[
+				"Darkest Lariat"
+			],
+			[
+				"Taunt"
+			],
+			[
+				"Extreme Speed"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 4,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B-",
+		"mode": "custom",
+		"description": "130 BP y pone nieve. El siguiente aliado en entrar pierde 1/3 de sus PS, o 2/3 si lo usa varias veces seguidas. Si solo queda Chien-Pao, 70 BP y sin nieve.",
+		"card": {
+			"text": "Vistar (Chien-Pao) @ Heavy-Duty Boots\nAbility: Mold Breaker\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Moon On Glacial River\n- Darkest Lariat\n- Taunt\n- Extreme Speed",
+			"approvalNumber": 105,
+			"origTypes": [
+				"Dark",
+				"Ice"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Moon On Glacial River",
+				"line": "Ice · Físico · Contacto · Variable BP · 16 PP · 100% · Slicy"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Moon On Glacial River",
+		"customData": {
+			"acc": 100,
+			"pp": 16
+		}
 	},
 	{
 		"name": "Jozar",
@@ -6319,72 +6441,9 @@ const generated: SSBXSet[] = [
 		"customAbility": "Snowball"
 	},
 	{
-		"name": "Vistar",
-		"species": "Chien-Pao",
-		"item": "Heavy-Duty Boots",
-		"ability": "Mold Breaker",
-		"moves": [
-			[
-				"Moon On Glacial River"
-			],
-			[
-				"Darkest Lariat"
-			],
-			[
-				"Taunt"
-			],
-			[
-				"Extreme Speed"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 4,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "130 BP y pone nieve. El siguiente aliado en entrar pierde 1/3 de sus PS, o 2/3 si lo usa varias veces seguidas. Si solo queda Chien-Pao, 70 BP y sin nieve.",
-		"card": {
-			"text": "Vistar (Chien-Pao) @ Heavy-Duty Boots\nAbility: Mold Breaker\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Moon On Glacial River\n- Darkest Lariat\n- Taunt\n- Extreme Speed",
-			"approvalNumber": null,
-			"origTypes": [
-				"Dark",
-				"Ice"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Moon On Glacial River",
-				"line": "Ice · Físico · Contacto · Variable BP · 16 PP · 100% · Slicy"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Moon On Glacial River",
-		"customData": {
-			"acc": 100,
-			"pp": 16
-		}
-	},
-	{
 		"name": "Scizor Boladao",
 		"species": "Landorus-Therian",
-		"item": "Groundium Z",
+		"item": "Clear Amulet",
 		"ability": "Lavos Shell",
 		"moves": [
 			[
@@ -6400,7 +6459,7 @@ const generated: SSBXSet[] = [
 				"Lava Plume"
 			]
 		],
-		"approved": false,
+		"approved": true,
 		"nature": "Modest",
 		"evs": {
 			"hp": 4,
@@ -6421,10 +6480,10 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": null,
 		"mode": "custom",
-		"description": "Intimidate. A los 15 turnos de entrar por primera vez, esté donde esté, se transforma en Landorus-Incarnate con Lavos Core: x1,3 a todos sus ataques.",
+		"description": "Inicia siendo Landorus-t con unaware. A los 15 turnos de entrar por primera vez, esté donde esté, se transforma en Landorus-Incarnate con Lavos Core: x1,3 a todos sus ataques.",
 		"card": {
-			"text": "Scizor Boladao (Landorus-Therian) @ Groundium Z\nAbility: Lavos Shell\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\n- Scorching Sands\n- Air Slash\n- Slack Off\n- Lava Plume",
-			"approvalNumber": null,
+			"text": "Scizor Boladao (Landorus-Therian) @ Clear Amulet\nAbility: Lavos Shell\nEVs: 4 HP / 252 SpA / 252 Spe\nModest Nature\n- Scorching Sands\n- Air Slash\n- Slack Off\n- Lava Plume",
+			"approvalNumber": 107,
 			"origTypes": [
 				"Ground",
 				"Flying"
@@ -6439,65 +6498,6 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Lavos Shell"
-	},
-	{
-		"name": "Woo",
-		"species": "Excadrill",
-		"item": "Choice Band",
-		"ability": "Seismic Sensor",
-		"moves": [
-			[
-				"Earthquake"
-			],
-			[
-				"Iron Head"
-			],
-			[
-				"Flip Turn"
-			],
-			[
-				"Horn Leech"
-			]
-		],
-		"approved": false,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 4,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": null,
-		"mode": "custom",
-		"description": "El turno en que entra, si recibe un ataque de tipo Tierra no le hace daño y se lo devuelve al rival.",
-		"card": {
-			"text": "Woo (Excadrill) @ Choice Band\nAbility: Seismic Sensor\nEVs: 4 HP / 252 Atk / 252 Spe\nJolly Nature\n- Earthquake\n- Iron Head\n- Flip Turn\n- Horn Leech",
-			"approvalNumber": null,
-			"origTypes": [
-				"Ground",
-				"Steel"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Seismic Sensor",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Seismic Sensor"
 	}
 ];
 
