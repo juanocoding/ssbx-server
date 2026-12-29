@@ -34,6 +34,16 @@ export const RoomSections: { sectionNames: { [k in RoomSection]: string }, secti
 	sections,
 };
 
+/** SSB X: las battles de ladder son siempre públicas; los retos se pueden seguir ocultando y los torneos tienen sus reglas. */
+export function checkLadderPrivacy(room: Room) {
+	const set = room.parent?.bestOf ? room.parent : room;
+	if (set.tour || set.parent?.tour) return;
+	const type = set.bestOf ? set.bestOf.options.challengeType : set.battle?.challengeType;
+	if ((set as GameRoom).rated || type === 'rated' || type === 'unrated') {
+		throw new Chat.ErrorMessage(`Las battles de ladder son siempre públicas: no se pueden ocultar.`);
+	}
+}
+
 export const commands: Chat.ChatCommands = {
 	roomsetting: 'roomsettings',
 	roomsettings(target, room, user, connection) {
@@ -266,6 +276,7 @@ export const commands: Chat.ChatCommands = {
 					`This battle is required to be public due to a player having a name prefixed by '${room.battle.forcedSettings.privacy}'.`
 				);
 			}
+			if (!this.meansNo(target)) checkLadderPrivacy(room);
 			if (room.battle.inviteOnlySetter && !user.can('mute', null, room) && room.battle.inviteOnlySetter !== user.id) {
 				throw new Chat.ErrorMessage(`Only the person who set this battle to be invite-only can turn it off.`);
 			}
@@ -1095,6 +1106,7 @@ export const commands: Chat.ChatCommands = {
 		const battle = room.battle || room.bestOf;
 		if (battle) {
 			this.checkCan('editprivacy', null, room);
+			if (cmd !== 'publicroom') checkLadderPrivacy(room);
 			if (battle.forcedSettings.privacy) {
 				throw new Chat.ErrorMessage(`This battle is required to be public because a player has a name prefixed by '${battle.forcedSettings.privacy}'.`);
 			}

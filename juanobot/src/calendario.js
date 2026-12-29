@@ -39,8 +39,8 @@ const dia = (fecha, tier, x = 1) => ({ fecha: `2027-01-${String(fecha).padStart(
 /** Temporada 1 (enero de 2027). Los días 14 y 21 son de descanso. x: por cuánto se multiplican los puntos. */
 export const CALENDARIO = [
 	dia(2, 'randombattle'), dia(3, 'norecovery'),
-	dia(4, 'inverse'), dia(5, 'vgc'), dia(6, 'cleanfield'), dia(7, 'uu'), dia(8, 'nopivot'), dia(9, 'superrankbros'), dia(10, 'timemachine', 2),
-	dia(11, 'doublesrandombattle'), dia(12, 'aggressivemons'), dia(13, 'bajandodepeso'), dia(15, 'battlespot'), dia(16, 'doublesou'), dia(17, 'timemachinecc1v1', 2),
+	dia(4, 'superrankbros'), dia(5, 'vgc'), dia(6, 'cleanfield'), dia(7, 'uu'), dia(8, 'nopivot'), dia(9, 'inverse'), dia(10, 'timemachine', 2),
+	dia(11, 'superrankbros'), dia(12, 'aggressivemons'), dia(13, 'bajandodepeso'), dia(15, 'battlespot'), dia(16, 'doublesou'), dia(17, 'timemachinecc1v1', 2),
 	dia(18, 'genpar'), dia(19, 'muchocuidado'), dia(20, 'ou'), dia(22, 'twisteddimension'), dia(23, 'doublesuu'), dia(24, 'superrankbros', 2),
 	dia(25, 'randombattle'), dia(26, 'genimpar'), dia(27, 'worstones'), dia(28, 'allstars'), dia(29, 'superrankbros', 2),
 ];

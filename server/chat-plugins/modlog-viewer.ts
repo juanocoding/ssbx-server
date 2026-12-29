@@ -49,6 +49,16 @@ function getMoreButton(
 	}
 }
 
+/** SSB X: desde el modlog de una sala se va a sus mensajes (/chatlog) y se buscan (/searchlogs), con los permisos de allí. */
+function getChatlogLinks(roomid: ModlogID) {
+	const room = Rooms.get(roomid);
+	if (!Config.logchat || !room?.persist) return '';
+	return Utils.html`<p><strong>Mensajes de ${room.title}:</strong> ` +
+		Utils.html`<a class="button" href="/view-chatlog-${roomid}--today">Los de hoy</a> ` +
+		Utils.html`<a class="button" href="/view-chatlog-${roomid}">Otros días</a> ` +
+		`<small>Para buscar: <code>/searchlogs texto</code> o <code>/searchlogs texto, user=nombre</code></small></p>`;
+}
+
 function getRoomID(id: string) {
 	if (id in ALIASES) return ALIASES[id] as ModlogID;
 	return id as ModlogID;
@@ -86,7 +96,8 @@ function prettifyResults(
 	for (const actionTaker of search.actionTaker) {
 		searchString += `${actionTaker.isExclusion ? 'not ' : ''}taken by ${actionTaker.search} `;
 	}
-	if (!resultArray.length) {
+	const chatlogLinks = getChatlogLinks(roomid);
+	if (!resultArray.length && !(chatlogLinks && !searchString)) {
 		return `|popup|No ${scope}moderator actions ${searchString}found on ${roomName}.`;
 	}
 	const title = `[${roomid}] ${searchCmd}`;
@@ -134,10 +145,10 @@ function prettifyResults(
 	const modlogid = roomid + (searchString ? '-' + Dashycode.encode(searchString) : '');
 	if (searchString) {
 		preamble = `>view-modlog-${modlogid}\n|init|html\n|title|[Modlog]${title}\n` +
-			`|pagehtml|<div class="pad"><p>The last ${scope}${Chat.count(lines, "logged actions")} ${Utils.escapeHTML(searchString)} on ${roomName}.`;
+			`|pagehtml|<div class="pad">${chatlogLinks}<p>The last ${scope}${Chat.count(lines, "logged actions")} ${Utils.escapeHTML(searchString)} on ${roomName}.`;
 	} else {
 		preamble = `>view-modlog-${modlogid}\n|init|html\n|title|[Modlog]${title}\n` +
-			`|pagehtml|<div class="pad"><p>The last ${Chat.count(lines, `${scope}lines`)} of the Moderator Log of ${roomName}.`;
+			`|pagehtml|<div class="pad">${chatlogLinks}<p>The last ${Chat.count(lines, `${scope}lines`)} of the Moderator Log of ${roomName}.`;
 	}
 	preamble += `</p><p>[${dateString}]<br /><small>[${timestamp}] \u2190 current server time</small>`;
 	const moreButton = getMoreButton(roomid, searchCmd, lines, maxLines, onlyPunishments, onlyNotes);

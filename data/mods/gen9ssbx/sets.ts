@@ -4,7 +4,7 @@ import { syncedSets } from './synced-sets';
 import type { SSBXSet } from './types';
 
 /** Cuándo se generaron. Si /ssbxsync ha traído unos más nuevos, mandan esos. */
-export const generatedAt = '2026-12-28T17:56:05.918Z';
+export const generatedAt = '2026-12-29T12:08:56.848Z';
 
 const generated: SSBXSet[] = [
 	{
@@ -1692,7 +1692,7 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Se vuelve Moltres al usar Fiery Dance y Moltres-Galar al usar Fiery Wrath, que además tiene un 50% de subir +1 la Velocidad.",
+		"description": "Se vuelve Moltres al usar Fiery Dance y Moltres-Galar al usar Fiery Wrath. Al cambiar de forma de Moltres a Moltres-Galar de nuevo, Fiery wrath tiene un 50% de subir +1 la Velocidad.",
 		"card": {
 			"text": "GhiteOff (Moltres-Galar) @ Heavy-Duty Boots\nAbility: It's Dark and Hell Is Hot\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fiery Wrath\n- Fiery Dance\n- Apple Acid\n- Oblivion Wing",
 			"approvalNumber": 39,
@@ -4180,7 +4180,7 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "B",
 		"mode": "custom",
-		"description": "Every 20% damage in recoil it takes it puts a substitute for free. The percentage stays even when switching out.",
+		"description": "Por cada 20% de vida que pierde por retroceso, pone un Sustituto gratis. La cuenta sigue aunque cambie.",
 		"card": {
 			"text": "Rebecca (Flareon) @ Heavy-Duty Boots\nAbility: Blood Wall\nEVs: 252 HP / 252 Atk / 4 SpD\nAdamant Nature\n- Flare Blitz\n- Wood Hammer\n- Toxic\n- Milk Drink",
 			"approvalNumber": 104,

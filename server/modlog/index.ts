@@ -128,7 +128,7 @@ export class Modlog {
 	}
 
 	async setupDatabase() {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) throw new Error(`SQLite is disabled.`);
+		if (!Config.usesqlitemodlog) throw new Error(`SQLite is disabled.`);
 		await this.database.exec("PRAGMA foreign_keys = ON;");
 		await this.database.exec(`PRAGMA case_sensitive_like = true;`);
 
@@ -184,7 +184,7 @@ export class Modlog {
 	 * Writes to the modlog
 	 */
 	async write(roomid: string, entry: PartialModlogEntry, overrideID?: string) {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) return;
+		if (!Config.usesqlitemodlog) return;
 		const roomID = entry.roomID || roomid;
 		const insertableEntry: ModlogEntry = {
 			action: entry.action,
@@ -204,7 +204,7 @@ export class Modlog {
 	}
 
 	async writeSQL(entries: Iterable<ModlogEntry>) {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) return;
+		if (!Config.usesqlitemodlog) return;
 		if (!this.databaseReady) {
 			this.queuedEntries.push(...entries);
 			return;
@@ -235,7 +235,7 @@ export class Modlog {
 	}
 
 	async rename(oldID: ModlogID, newID: ModlogID) {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) return;
+		if (!Config.usesqlitemodlog) return;
 		if (oldID === newID) return;
 
 		// rename SQL modlogs
@@ -253,7 +253,7 @@ export class Modlog {
 	 * Methods for reading (searching) modlog *
 	 ******************************************/
 	async getGlobalPunishments(user: User | string, days = 30) {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) return null;
+		if (!Config.usesqlitemodlog) return null;
 		return this.getGlobalPunishmentsSQL(toID(user), days);
 	}
 
@@ -281,7 +281,7 @@ export class Modlog {
 		maxLines = 20,
 		onlyPunishments = false,
 	): Promise<ModlogResults | null> {
-		if (!Config.usesqlite || !Config.usesqlitemodlog) return null;
+		if (!Config.usesqlitemodlog) return null;
 		const startTime = Date.now();
 
 		let rooms: ModlogID[] | 'all';
@@ -485,7 +485,7 @@ if (!database.isParentProcess) {
 }
 
 export function start(processCount: ConfigLoader.SubProcessesConfig) {
-	if (!Config.usesqlite || !Config.usesqlitemodlog) {
+	if (!Config.usesqlitemodlog) {
 		return;
 	}
 	database.spawn(processCount['modlog'] ?? 1);

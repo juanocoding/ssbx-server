@@ -560,11 +560,8 @@ export abstract class Searcher {
 		context: Chat.PageContext, search: string, roomid: RoomID, date: string, limit: number | null
 	) {
 		context.title = `[Search] [${roomid}] ${search}`;
-		if (!Rooms.Roomlogs.table) {
-			throw new Error(`Database logging must be enabled to use this feature.`);
-		}
 		context.setHTML(
-			`<div class="pad"><h2>Running a chatlog search for "${search}" on room ${roomid}` +
+			Utils.html`<div class="pad"><h2>Running a chatlog search for "${search}" on room ${roomid}` +
 			(date ? date !== 'all' ? `, on the date "${date}"` : ', on all dates' : '') +
 			`.</h2></div>`
 		);
@@ -632,8 +629,51 @@ export class FSLogSearcher extends Searcher {
 		super();
 		this.results = 0;
 	}
-	searchLogs(): Promise<string> {
-		throw new Chat.ErrorMessage(`Searching logs is not supported right now. Use database text logging to enable it.`);
+	/** SSB X: busca en los ficheros de un mes (el original solo sabe buscar en una base de datos). Lo más nuevo, primero. */
+	async searchLogs(roomid: RoomID, rawSearch: string, limit: number | null, month: string): Promise<string> {
+		limit = Math.min(limit || 500, 5000);
+		const words: string[] = [];
+		let user: ID = '';
+		let notUser = false;
+		for (const part of rawSearch.split(',').map(x => x.trim()).filter(Boolean)) {
+			const match = /^user(!?=|:|-)(.*)$/i.exec(part);
+			if (match) {
+				user = toID(match[2]);
+				notUser = match[1] === '!=';
+			} else {
+				words.push(part.toLowerCase());
+			}
+		}
+		const directory = Monitor.logPath(`chat/${roomid}/${month}`);
+		const files = directory.existsSync() ? (await directory.readdir()).filter(f => /^[0-9-]+\.txt$/.test(f)) : [];
+		const days: string[] = [];
+		let count = 0;
+		for (const file of files.sort().reverse()) {
+			const day = file.slice(0, -4);
+			const found: string[] = [];
+			for await (const line of Monitor.logPath(`chat/${roomid}/${month}/${file}`).createReadStream().byLine()) {
+				const match = /^[0-9:]+ \|c\|([^|]*)\|(.*)$/.exec(line);
+				if (!match) continue;
+				if (user && (toID(match[1]) === user) === notUser) continue;
+				const text = match[2].toLowerCase();
+				if (words.every(word => text.includes(word))) found.push(line);
+			}
+			const lines = found.reverse().slice(0, limit - count);
+			count += lines.length;
+			if (lines.length) {
+				days.push(`<details open><summary>[<a href="/view-chatlog-${roomid}--${day}">${day}</a>]</summary>` +
+					lines.map(line => `<div class="chat chatmessage">${LogViewer.renderLine(line, '', { roomid, date: day })}</div>`).join('') +
+					`</details>`);
+			}
+			if (count >= limit) break;
+		}
+		const link = `/join view-chatlog-${roomid}--`;
+		const search = `search-${Dashycode.encode(rawSearch)}--limit-${limit}`;
+		let buf = Utils.html`<div class="pad"><strong>"${rawSearch}" en ${roomid}, ${month}:</strong> ${count} mensajes`;
+		buf += count >= limit ? ` (solo los ${limit} últimos)<hr />` : `<hr />`;
+		buf += `<button class="button" name="send" value="${link}${LogReader.prevMonth(month)}--${search}">Mes anterior</button> `;
+		buf += `<button class="button" name="send" value="${link}${LogReader.nextMonth(month)}--${search}">Mes siguiente</button><hr />`;
+		return `${buf}${days.join('') || 'No hay nada.'}</div>`;
 	}
 	async searchLinecounts(roomid: RoomID, month: string, user?: ID) {
 		const directory = Monitor.logPath(`chat/${roomid}/${month}`);

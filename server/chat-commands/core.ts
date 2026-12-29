@@ -16,6 +16,7 @@
 import { Utils, ProcessManager } from '../../lib';
 import type { UserSettings } from '../users';
 import type { GlobalPermission, RoomPermission } from '../user-groups';
+import { checkLadderPrivacy } from './room-settings';
 
 export const crqHandlers: { [k: string]: Chat.CRQHandler } = {
 	userdetails(target, user, trustable) {
@@ -1207,6 +1208,7 @@ export const commands: Chat.ChatCommands = {
 		if (room.tour?.forcePublic) {
 			throw new Chat.ErrorMessage(this.TL`This battle can't have hidden replays, because the tournament is set to be forced public.`);
 		}
+		checkLadderPrivacy(room);
 		if (room.hideReplay) throw new Chat.ErrorMessage(this.TL`The replay for this battle is already set to hidden.`);
 		room.hideReplay = true;
 		// If a replay has already been saved, /savereplay again to update the uploaded replay's hidden status

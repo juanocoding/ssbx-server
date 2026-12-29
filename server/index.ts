@@ -137,7 +137,8 @@ function setupGlobals() {
 export const readyPromise = cleanupStale().then(() => {
 	setupGlobals();
 }).then(() => {
-	if (Config.usesqlite) {
+	// (SSB X: the modlog doesn't need the rest of the SQLite features: friends, offline PMs, alts log...)
+	if (Config.usesqlitemodlog) {
 		require('./modlog').start(Config.subprocessescache);
 	}
 

@@ -22,6 +22,8 @@ exports.disablehotpatchall = true;
 // Una VM pequeña (1 OCPU): un proceso de cada tipo.
 exports.subprocesses = {
 	network: 1, simulator: 1, validator: 1, verifier: 1,
+	// (El registro de moderación es pequeño: va en el proceso principal.)
+	modlog: 0,
 };
 
 
@@ -50,3 +52,9 @@ exports.subprocesses = {
 exports.autosavereplays = true;
 // Y cada una con una contraseña al azar en su dirección (también las de combates públicos): sin el enlace no se encuentran.
 exports.secretreplays = true;
+
+// Registro de las salas, solo para el staff: los mensajes (/chatlog y /searchlogs, en logs/chat/<sala>) y lo que hace la
+// moderación (/modlog, en databases/modlog.db). Los mensajes privados no se guardan.
+exports.logchat = true;
+exports.loguserstats = 0;
+exports.usesqlitemodlog = true;

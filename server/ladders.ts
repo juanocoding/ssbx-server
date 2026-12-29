@@ -179,6 +179,11 @@ class Ladder extends LadderStore {
 		}
 
 		const settings = { ...user.battleSettings, team: valResult.slice(1) };
+		// SSB X: las battles de ladder son siempre públicas (ver checkLadderPrivacy en room-settings.ts).
+		if (challengeType === 'rated' || challengeType === 'unrated') {
+			settings.inviteOnly = false;
+			settings.hidden = false;
+		}
 		user.battleSettings.inviteOnly = false;
 		user.battleSettings.hidden = false;
 		return new BattleReady(

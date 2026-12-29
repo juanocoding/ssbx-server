@@ -859,9 +859,6 @@ export const commands: Chat.ChatCommands = {
 				void IPTools.loadHostsAndRanges();
 				this.sendReply("DONE");
 			} else if (target === 'modlog') {
-				if (!Config.usesqlite) {
-					throw new Chat.ErrorMessage(`The moderator log is not available because SQLite is disabled.`);
-				}
 				if (!Config.usesqlitemodlog) {
 					throw new Chat.ErrorMessage(`The moderator log is not available because of the server configuration.`);
 				}

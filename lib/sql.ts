@@ -66,8 +66,63 @@ function getModule() {
 		// @ts-ignore does not exist while building NPM package???
 		return require('better-sqlite3') as typeof sqlite.default;
 	} catch {
+		return getNodeModule();
+	}
+}
+
+/**
+ * SSB X: better-sqlite3 has to be compiled and it isn't installed in the VM, but Node 24 has SQLite built in. This gives it
+ * the part of better-sqlite3's interface that is used here.
+ */
+function getNodeModule() {
+	let DatabaseSync: any;
+	try {
+		DatabaseSync = require('node:sqlite').DatabaseSync;
+	} catch {
 		return null;
 	}
+	// better-sqlite3 takes the parameters in an array, as an object or one by one, and ignores the names that aren't used.
+	const flat = (params: any[]) => params.flatMap(p => (Array.isArray(p) ? p : [p]));
+	return class {
+		db: any;
+		constructor(file: string) {
+			this.db = new DatabaseSync(file);
+		}
+		exec(source: string) {
+			this.db.exec(source);
+			return this;
+		}
+		prepare(source: string) {
+			const statement = this.db.prepare(source);
+			statement.setAllowUnknownNamedParameters(true);
+			return {
+				source,
+				run: (...params: any[]) => statement.run(...flat(params)),
+				get: (...params: any[]) => statement.get(...flat(params)),
+				all: (...params: any[]) => statement.all(...flat(params)),
+			};
+		}
+		function(name: string, callback: (...args: any) => any) {
+			this.db.function(name, callback);
+			return this;
+		}
+		transaction(callback: (...args: any) => any) {
+			return (...args: any[]) => {
+				this.db.exec('BEGIN');
+				try {
+					const result = callback(...args);
+					this.db.exec('COMMIT');
+					return result;
+				} catch (err) {
+					this.db.exec('ROLLBACK');
+					throw err;
+				}
+			};
+		}
+		close() {
+			this.db.close();
+		}
+	} as unknown as typeof sqlite.default;
 }
 
 export class Statement<R extends DataType = DataType, T = any> {
