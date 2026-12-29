@@ -44,6 +44,7 @@ export class Juanobot {
 	constructor({ cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala = 'lobby', otrasSalas = [], admin = 'juano', esperas = {} }) {
 		Object.assign(this, { cliente, datos, web, capturas, carpetaPartidas, enlaceReplay, sala, otrasSalas, admin });
 		this.esperas = { crear: 10_000, comprobar: 10_000, cierre: 4_000, partidas: 2_000, reintento: 30_000, ...esperas };
+		datos.cuentas = () => cliente.cuentas;
 		this.mesas = new Map(); // sala → mesa(sala)
 		this.calendario = null; // el último mandado al servidor (null: aún no está en la sala)
 		this.sucio = true; // hay cambios sin subir a la web

@@ -14,6 +14,8 @@ const VACIO = {
 export class Datos {
 	constructor(carpeta) {
 		this.carpeta = carpeta;
+		/** Las cuentas del login (userid → { name, discordId, bloqueado }); lo pone Juanobot. */
+		this.cuentas = () => ({});
 		fs.mkdirSync(carpeta, { recursive: true });
 		this.estado = { ...structuredClone(VACIO), ...this.leer('estado.json') };
 		this.partidas = [];
@@ -61,10 +63,11 @@ export class Datos {
 		nicks[id] = { n: String(nick).trim(), c: nicks[id]?.c ?? 0 };
 		return clave;
 	}
-	/** Su nombre a la vista: el nick con el que más ha jugado. */
+	/** Su nombre a la vista: el nick con el que más ha jugado (los desvinculados con /desvincular, solo si no tiene otro). */
 	nombre(clave) {
-		const n = Object.values(this.estado.personas[clave]?.nicks ?? {}).sort((a, b) => b.c - a.c);
-		return n[0]?.n ?? '?';
+		const suelto = id => Number(!!this.cuentas()[id]?.bloqueado);
+		const n = Object.entries(this.estado.personas[clave]?.nicks ?? {}).sort(([x, a], [y, b]) => suelto(x) - suelto(y) || b.c - a.c);
+		return n[0]?.[1].n ?? '?';
 	}
 
 	/**

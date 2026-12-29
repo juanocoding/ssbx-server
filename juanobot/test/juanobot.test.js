@@ -124,3 +124,17 @@ test('al crear un torneo con baneos, los enseña en la sala; en los aleatorios n
 	assert.deepEqual(torneo('Super Rank Bros'), ['/tour create gen9ssbx', undefined]);
 	assert.deepEqual(torneo('SSB Random Battle'), ['/tour create gen9ssbxrandombattle', undefined]);
 });
+
+test('un nombre desvinculado no cambia de persona y deja de enseñarse en cuanto juega con el nuevo', t => {
+	const b = bot(t), c = b.cliente.cuentas;
+	c.viejo = { name: 'Viejo', discordId: '1', bloqueado: false };
+	const p = b.datos.persona('Viejo', c);
+	b.datos.estado.personas[p].nicks.viejo.c = 9;
+	assert.equal(b.datos.nombre(p), 'Viejo');
+	c.viejo.bloqueado = true;
+	assert.equal(b.datos.nombre(p), 'Viejo');
+	c.nuevo = { name: 'Nuevo', discordId: '1', bloqueado: false };
+	assert.equal(b.datos.persona('Nuevo', c), p);
+	assert.equal(b.datos.persona('Viejo', c), p);
+	assert.equal(b.datos.nombre(p), 'Nuevo');
+});
