@@ -1023,6 +1023,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (!source.side.addSlotCondition(source, 'futuremove')) return;
 			Object.assign(source.side.slotConditions[source.position]['futuremove'], {
 				move: 'futuresight',
+				calamity: true, // en el combate se llama Calamity (Future Sight): ver futuremove en conditions.ts
 				source: target,
 				moveData: {
 					id: 'futuresight',
@@ -1042,7 +1043,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 				},
 			});
 			this.add('-activate', target, 'ability: Wonder of U');
-			this.add('-start', target, 'move: Future Sight');
+			this.add('-start', target, 'move: Future Sight', '[ssbxcalamity]');
 		},
 		flags: { breakable: 1 },
 		num: -1027,

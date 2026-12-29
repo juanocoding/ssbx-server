@@ -735,6 +735,33 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		name: "SSBX Raider",
 		noCopy: true,
 	},
+	// Wonder of U: su Future Sight sale en el combate como Calamity (Future Sight), con su propia animación.
+	futuremove: {
+		inherit: true,
+		onEnd(target) {
+			const data = this.effectState;
+			const move = this.dex.moves.get(data.move);
+			const name = data.calamity ? 'Calamity (Future Sight)' : move.name;
+			if (target.fainted || target === data.source) {
+				this.hint(`${name} did not hit because the target is ${(target.fainted ? 'fainted' : 'the user')}.`);
+				return;
+			}
+			if (data.calamity) {
+				this.add('-end', target, 'move: ' + move.name, '[ssbxcalamity]');
+			} else {
+				this.add('-end', target, 'move: ' + move.name);
+			}
+			if (data.source.hasAbility('infiltrator')) data.moveData.infiltrates = true;
+			if (data.source.hasAbility('normalize')) data.moveData.type = 'Normal';
+			const hitMove = new this.dex.Move(data.moveData) as ActiveMove;
+			this.actions.trySpreadMoveHit([target], data.source, hitMove, true);
+			if (data.source.isActive && data.source.hasItem('lifeorb')) {
+				this.singleEvent('AfterMoveSecondarySelf', data.source.getItem(), data.source.itemState, data.source, target, data.source.getItem());
+			}
+			this.activeMove = null;
+			this.checkWin();
+		},
+	},
 	// Confusión: con Lucy in the sky with diamonds no se golpea ni se le pasa (el +15% está en la habilidad).
 	confusion: {
 		inherit: true,
