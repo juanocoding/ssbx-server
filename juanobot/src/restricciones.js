@@ -16,7 +16,7 @@ export const RESTRICCIONES = [
 	['SSB Time Machine', 'Los Pokémon disponibles estos días serán elegidos de una pool preestablecida que incluye Pokémon de ediciones anteriores del evento; los equipos se generarán aleatoriamente de entre ellos. En el torneo CC1v1, cada ronda será al mejor de 5.'],
 	['Aggressive Mons', `Solo se permitirán Pokémon con 4 ataques de categoría física o especial, sin excepción. ${C}`],
 	['Bajando de Peso', `Solo se permitirán Pokémon de peso inferior a 100 kg. ${C}`],
-	['SSB Battle Spot', `Formato Bring 6 pick 3 en singles. ${C}`],
+	['SSB Battle Spot', `Formato Bring 6 pick 3 en singles. Cada ronda será al mejor de 3. ${C}`],
 	['SSB OU / DOU', 'Formatos donde la restricción de puntos aumenta a un máximo de 52 y se eliminan los requisitos de D+S y de doble A+.'],
 	['Gen Par / Impar', `Los Pokémon legales estos días deberán ser originalmente de una gen par o impar. Los Pokémon CAP serán contados como gen par por balanceo. ${C}`],
 	['Mucho Cuidado', `Solo se permitirán Pokémon con al menos una debilidad x4 o un mínimo de 4 debilidades normales. Cualquier habilidad que neutralice una debilidad la restará respectivamente. ${C}`],

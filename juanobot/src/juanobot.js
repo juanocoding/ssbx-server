@@ -216,6 +216,7 @@ export class Juanobot {
 			this.cambio();
 		} else if (que === 'battlestart' && activo) {
 			activo.salas.push(r[2]);
+			if (r[3] === 'final' && !activo.aMano) this.decir(`/wall 🏆 ¡EMPIEZA LA FINAL de ${activo.tierNombre}! ${chat(r[0])} vs. ${chat(r[1])}: <<${r[2]}>>`, mesa.sala);
 			this.datos.guardar();
 		} else if (que === 'forceend' && activo) this.anular('El torneo se ha cancelado', mesa);
 		else if (que === 'end') this.alAcabar(JSON.parse(r.join('|')), false, mesa);

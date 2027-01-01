@@ -179,6 +179,17 @@ test('los oficiales son siempre suizos: puntos por victoria, +2 al ganador, x2 y
 	assert.deepEqual(c.dicho.slice(0, 3), ['/tour rules Best Of = 5', '/tour forcetimer on', '/tour autodq 5']);
 	linea('end', suizo(test, [{ name: 'Ana', wins: 1, losses: 0, rested: 0, strength: 0 }, { name: 'Caro', wins: 1, losses: 1, rested: 1, strength: 0 }]));
 	assert.deepEqual(b.datos.descansos(), { beto: 1, betodos: 1 });
+	escribe('.torneotest battle spot');
+	const spot = b.mesa().pendiente.nombre;
+	c.dicho.length = 0;
+	linea('create', 'x', 'Swiss', '0', spot);
+	assert.equal(c.dicho[0], '/tour rules Best Of = 3');
+	// Solo la final se anuncia, con el enlace a su combate.
+	c.dicho.length = 0;
+	linea('battlestart', 'Ana', 'Caro', 'game-bestof3-x-1');
+	linea('battlestart', 'Ana', 'Beto', 'game-bestof3-x-2', 'final');
+	assert.deepEqual(c.dicho, ['/wall 🏆 ¡EMPIEZA LA FINAL de SSB Battle Spot! Ana vs. Beto: <<game-bestof3-x-2>>']);
+	linea('forceend');
 	escribe('.torneotest SSB UU, suizoo');
 	assert.match(c.dicho.at(-1), /No conozco el sistema "suizoo"/);
 });

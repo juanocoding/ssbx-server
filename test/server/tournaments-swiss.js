@@ -185,6 +185,8 @@ describe('Swiss tournaments in a room', () => {
 		}
 		assert.equal(battles.length, 9);
 		assert.equal(battles.filter(b => b.options.tourFinal).length, 1);
+		assert.equal(log.filter(l => /^\|tournament\|battlestart\|.*\|final$/.test(l)).length, 1);
+		assert.equal(log.filter(l => l.includes('FINAL:')).length, 1);
 		assert.deepEqual(log.filter(l => l.includes('<strong>Ronda')).map(l => /Ronda \d/.exec(l)[0]), ['Ronda 1', 'Ronda 2', 'Ronda 3']);
 		const end = JSON.parse(log.find(l => l.startsWith('|tournament|end|')).slice('|tournament|end|'.length));
 		assert.equal(end.generator, 'Swiss');

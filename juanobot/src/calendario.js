@@ -24,7 +24,7 @@ export const TIERS = {
 	doublesrandombattle: { nombre: 'SSB Doubles Random Battle', guia: 'Random Battle', formato: 'gen9ssbxdoublesrandombattle', alias: ['doubles random battle', 'doubles random'] },
 	aggressivemons: { nombre: 'Aggressive Mons', guia: 'Aggressive Mons', formato: 'gen9ssbxaggressivemons', alias: ['aggresive mons', 'agressive mons'] },
 	bajandodepeso: { nombre: 'Bajando de Peso', guia: 'Bajando de Peso', formato: 'gen9ssbxbajandodepeso', alias: [] },
-	battlespot: { nombre: 'SSB Battle Spot', guia: 'SSB Battle Spot', formato: 'gen9ssbxbattlespot', alias: ['battle spot'] },
+	battlespot: { nombre: 'SSB Battle Spot', guia: 'SSB Battle Spot', mejorDe: 3, formato: 'gen9ssbxbattlespot', alias: ['battle spot'] },
 	doublesou: { nombre: 'SSB Doubles OU', guia: 'SSB OU / DOU', formato: 'gen9ssbxdoublesou', alias: ['doubles ou'] },
 	genpar: { nombre: 'Gen Par', guia: 'Gen Par / Impar', formato: 'gen9ssbxgenpar', alias: [] },
 	muchocuidado: { nombre: 'Mucho Cuidado', guia: 'Mucho Cuidado', formato: 'gen9ssbxmuchocuidado', alias: [] },
