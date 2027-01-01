@@ -6,6 +6,9 @@ import path from 'node:path';
 import { EventEmitter } from 'node:events';
 import { BOT_DESDE, Datos } from '../src/datos.js';
 import { Juanobot } from '../src/juanobot.js';
+import { enEspana, textoAviso, tocaAvisar } from '../src/aviso.js';
+import { CALENDARIO, TIERS } from '../src/calendario.js';
+import { RESTRICCIONES } from '../src/restricciones.js';
 
 function bot(t) {
 	const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'juanobot-'));
@@ -81,7 +84,8 @@ test('en Chiqui Mafias los + crean torneos de test, a la vez que otro en la prin
 	dicho.length = 0;
 	linea('chiquimafias', 'create', 'gen9ssbxnopivot', 'Single Elimination', '0', enChiqui);
 	assert.ok(dicho.length && dicho.every(([s]) => s === 'chiquimafias'));
-	assert.match(dicho[0][1], /Cualquiera de la sala lo empieza/);
+	assert.deepEqual(dicho.slice(0, 2).map(([, x]) => x), ['/tour forcetimer on', '/tour autodq 5']);
+	assert.match(dicho[2][1], /Cualquiera de la sala lo empieza/);
 	linea('lobby', 'create', 'gen9ssbxuu', 'Single Elimination', '0', enLobby);
 	assert.deepEqual([chiqui.activo.nombre, principal.activo.nombre], [enChiqui, enLobby]);
 	assert.equal(b.e.tests, 2);
@@ -137,4 +141,72 @@ test('un nombre desvinculado no cambia de persona y deja de enseñarse en cuanto
 	assert.equal(b.datos.persona('Nuevo', c), p);
 	assert.equal(b.datos.persona('Viejo', c), p);
 	assert.equal(b.datos.nombre(p), 'Nuevo');
+});
+
+const suizo = (nombre, standings) => JSON.stringify({ format: nombre, generator: 'Swiss', results: [], bracketData: { type: 'swiss', round: 2, ended: true, standings } });
+test('los oficiales son siempre suizos: puntos por victoria, +2 al ganador, x2 y quién ha pasado libre', t => {
+	const b = bot(t), c = b.cliente, linea = (...p) => b.alLinea({ sala: 'lobby', cmd: 'tournament', p: ['tournament', ...p], historial: false });
+	const escribe = (texto, rango = '#') => b.alChat({ sala: 'lobby', rango, nombre: 'Ana', id: 'ana', texto });
+	Object.assign(c, { listo: true, cuentas: { ana: { name: 'Ana', discordId: '1' }, beto: { name: 'Beto', discordId: '2' }, betodos: { name: 'Beto Dos', discordId: '2' }, caro: { name: 'Caro', discordId: '3' } } });
+	Object.assign(b.e, { empezado: 'ya', siguiente: CALENDARIO.findIndex(d => d.x === 2) });
+	b.alEntrar('lobby');
+	const tier = TIERS[CALENDARIO[b.e.siguiente].tier].nombre;
+	escribe(`.torneo ${tier}, round robin`);
+	assert.match(c.dicho.at(-1), /siempre suizos/);
+	escribe(`.torneo ${tier}, suizoo`);
+	assert.match(c.dicho.at(-1), /siempre suizos/);
+	c.dicho.length = 0;
+	escribe(`.torneo ${tier}`);
+	assert.deepEqual(c.dicho.map(x => x.split(',').slice(0, 2).join()), ['/ssbxdescansos {}', '/tour create gen9ssbxtimemachinerandombattle, swiss']);
+	const { nombre } = b.mesa().pendiente;
+	linea('create', 'x', 'Swiss', '0', nombre);
+	linea('end', suizo(nombre, [
+		{ name: 'Ana', wins: 2, losses: 0, rested: 0, strength: 2 }, { name: 'Beto', wins: 1, losses: 1, rested: 1, strength: 2 }, { name: 'Caro', wins: 1, losses: 1, rested: 0, strength: 1 },
+	]));
+	const [torneo] = Object.values(b.e.torneos);
+	assert.deepEqual(torneo.puestos.map(j => [j.nick, j.puesto, j.puntos, j.v, j.d, j.l]), [['Ana', 1, 8, 2, 0, undefined], ['Beto', 2, 2, 0, 1, 1], ['Caro', 3, 2, 1, 1, undefined]]);
+	assert.match(c.dicho.find(x => x.startsWith('🏆')), /Ana \(\+8\).*2\.º: Beto \(\+2\)\. 3\.º: Caro \(\+2\)/);
+	// Pasar libre se apunta a la persona, con todos sus nicks.
+	assert.deepEqual(b.datos.descansos(), { beto: 1, betodos: 1 });
+	b.ponerDescansos();
+	assert.equal(c.dicho.at(-1), '/ssbxdescansos {"beto":1,"betodos":1}');
+
+	// Los de test siguen ese orden, pero no lo cambian.
+	escribe('.torneotest cc1v1');
+	const test = b.mesa().pendiente.nombre;
+	c.dicho.length = 0;
+	linea('create', 'x', 'Swiss', '0', test);
+	assert.deepEqual(c.dicho.slice(0, 3), ['/tour rules Best Of = 5', '/tour forcetimer on', '/tour autodq 5']);
+	linea('end', suizo(test, [{ name: 'Ana', wins: 1, losses: 0, rested: 0, strength: 0 }, { name: 'Caro', wins: 1, losses: 1, rested: 1, strength: 0 }]));
+	assert.deepEqual(b.datos.descansos(), { beto: 1, betodos: 1 });
+	escribe('.torneotest SSB UU, suizoo');
+	assert.match(c.dicho.at(-1), /No conozco el sistema "suizoo"/);
+});
+
+test('el aviso de cada día sale una vez, entre las 21:30 y las 22:00 de España', async t => {
+	const b = bot(t), enviado = [];
+	const a = (fecha, hora) => Date.parse(`${fecha}T${hora}:00+01:00`);
+	assert.deepEqual(enEspana(a('2027-01-02', '00:05')), { fecha: '2027-01-02', minutos: 5 });
+	assert.deepEqual(enEspana(Date.parse('2027-07-02T20:00:00Z')), { fecha: '2027-07-02', minutos: 22 * 60 });
+	for (const [hora, toca] of [['21:29', false], ['21:30', true], ['21:59', true], ['22:00', false]]) assert.equal(!!tocaAvisar(a('2027-01-02', hora)), toca, hora);
+	assert.equal(tocaAvisar(a('2027-01-14', '21:30')), null); // descanso
+	b.avisar(a('2027-01-02', '21:29'));
+	assert.deepEqual(b.e.tareas, []);
+	b.avisar(a('2027-01-02', '21:30'));
+	b.avisar(a('2027-01-02', '21:31'));
+	assert.deepEqual(b.e.tareas, [{ que: 'aviso', fecha: '2027-01-02' }]);
+	b.web.discord = async (...x) => { enviado.push(x); };
+	t.mock.timers.enable({ apis: ['Date'], now: a('2027-01-02', '21:31') });
+	await b.mandarAviso(b.e.tareas[0]);
+	assert.equal(enviado[0][0], 'noticias');
+	assert.match(enviado[0][1].content, /^@rol .*SSB Random Battle/);
+	t.mock.timers.setTime(a('2027-01-02', '22:10'));
+	await b.mandarAviso(b.e.tareas[0]);
+	assert.equal(enviado.length, 1);
+	for (const d of CALENDARIO) {
+		const texto = textoAviso(d, a(d.fecha, '21:30'));
+		assert.ok(RESTRICCIONES.some(([n]) => n === TIERS[d.tier].guia), d.tier);
+		assert.ok(texto.includes(`<t:${a(d.fecha, '22:00') / 1000}:t>`) && texto.length < 1500, d.tier);
+		assert.equal(texto.includes('Puntos x2'), d.x === 2);
+	}
 });

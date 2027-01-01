@@ -4,35 +4,36 @@
 //   Las reglas y los baneos de cada formato están en data/mods/gen9ssbx/tiers.ts.
 //   `formato: null` = todavía no están sus reglas: no se puede jugar como oficial. En los torneos de test se usa
 //   `provisional` y el bot lo avisa. (Worst Ones y All Stars se hacen al final, con el uso de los torneos oficiales.)
-// - CALENDARIO: las fechas en orden. Los oficiales se juegan en este orden (la fecha es orientativa).
+//   guia: su nombre en restricciones.js. mejorDe: en sus torneos, cada cruce es al mejor de esos combates.
+// - CALENDARIO: las fechas en orden. Los oficiales se juegan en este orden (el aviso de cada día en Discord, aviso.js, va por la fecha).
 import { normalizar } from './util.js';
 
 const SINGLES = 'gen9ssbx';
 
 export const TIERS = {
-	randombattle: { nombre: 'SSB Random Battle', formato: 'gen9ssbxrandombattle', alias: ['random battle', 'randbats', 'random'] },
-	norecovery: { nombre: 'No Recovery', formato: 'gen9ssbxnorecovery', alias: [] },
-	inverse: { nombre: 'Inverse', formato: 'gen9ssbxinverse', alias: ['ssb inverse'] },
-	vgc: { nombre: 'SSB VGC', formato: 'gen9ssbxvgc', alias: ['vgc'] },
-	cleanfield: { nombre: 'Clean Field', formato: 'gen9ssbxcleanfield', alias: [] },
-	uu: { nombre: 'SSB UU', formato: 'gen9ssbxuu', alias: ['uu'] },
-	nopivot: { nombre: 'No Pivot', formato: 'gen9ssbxnopivot', alias: [] },
-	superrankbros: { nombre: 'Super Rank Bros', formato: 'gen9ssbx', alias: ['rank bros', 'srb'] },
-	timemachine: { nombre: 'SSB Time Machine', formato: 'gen9ssbxtimemachinerandombattle', alias: ['time machine'] },
-	timemachinecc1v1: { nombre: 'SSB Time Machine CC1v1', formato: 'gen9ssbxtimemachinecc1v1', alias: ['time machine cc1v1', 'cc1v1'] },
-	doublesrandombattle: { nombre: 'SSB Doubles Random Battle', formato: 'gen9ssbxdoublesrandombattle', alias: ['doubles random battle', 'doubles random'] },
-	aggressivemons: { nombre: 'Aggressive Mons', formato: 'gen9ssbxaggressivemons', alias: ['aggresive mons', 'agressive mons'] },
-	bajandodepeso: { nombre: 'Bajando de Peso', formato: 'gen9ssbxbajandodepeso', alias: [] },
-	battlespot: { nombre: 'SSB Battle Spot', formato: 'gen9ssbxbattlespot', alias: ['battle spot'] },
-	doublesou: { nombre: 'SSB Doubles OU', formato: 'gen9ssbxdoublesou', alias: ['doubles ou'] },
-	genpar: { nombre: 'Gen Par', formato: 'gen9ssbxgenpar', alias: [] },
-	muchocuidado: { nombre: 'Mucho Cuidado', formato: 'gen9ssbxmuchocuidado', alias: [] },
-	ou: { nombre: 'SSB OU', formato: 'gen9ssbxou', alias: ['ou'] },
-	twisteddimension: { nombre: 'Twisted Dimension', formato: 'gen9ssbxtwisteddimension', alias: [] },
-	doublesuu: { nombre: 'SSB Doubles UU', formato: 'gen9ssbxdoublesuu', alias: ['doubles uu'] },
-	genimpar: { nombre: 'Gen Impar', formato: 'gen9ssbxgenimpar', alias: [] },
-	worstones: { nombre: 'SSB Worst Ones', formato: null, provisional: SINGLES, alias: ['worst ones'] },
-	allstars: { nombre: 'SSB All Stars', formato: null, provisional: SINGLES, alias: ['all stars'] },
+	randombattle: { nombre: 'SSB Random Battle', guia: 'Random Battle', formato: 'gen9ssbxrandombattle', alias: ['random battle', 'randbats', 'random'] },
+	norecovery: { nombre: 'No Recovery', guia: 'No Recovery', formato: 'gen9ssbxnorecovery', alias: [] },
+	inverse: { nombre: 'Inverse', guia: 'Inverse', formato: 'gen9ssbxinverse', alias: ['ssb inverse'] },
+	vgc: { nombre: 'SSB VGC', guia: 'SSB VGC', formato: 'gen9ssbxvgc', alias: ['vgc'] },
+	cleanfield: { nombre: 'Clean Field', guia: 'Clean Field', formato: 'gen9ssbxcleanfield', alias: [] },
+	uu: { nombre: 'SSB UU', guia: 'SSB UU / DUU', formato: 'gen9ssbxuu', alias: ['uu'] },
+	nopivot: { nombre: 'No Pivot', guia: 'No Pivot', formato: 'gen9ssbxnopivot', alias: [] },
+	superrankbros: { nombre: 'Super Rank Bros', guia: 'Super Rank Bros', formato: 'gen9ssbx', alias: ['rank bros', 'srb'] },
+	timemachine: { nombre: 'SSB Time Machine', guia: 'SSB Time Machine', formato: 'gen9ssbxtimemachinerandombattle', alias: ['time machine'] },
+	timemachinecc1v1: { nombre: 'SSB Time Machine CC1v1', guia: 'SSB Time Machine', mejorDe: 5, formato: 'gen9ssbxtimemachinecc1v1', alias: ['time machine cc1v1', 'cc1v1'] },
+	doublesrandombattle: { nombre: 'SSB Doubles Random Battle', guia: 'Random Battle', formato: 'gen9ssbxdoublesrandombattle', alias: ['doubles random battle', 'doubles random'] },
+	aggressivemons: { nombre: 'Aggressive Mons', guia: 'Aggressive Mons', formato: 'gen9ssbxaggressivemons', alias: ['aggresive mons', 'agressive mons'] },
+	bajandodepeso: { nombre: 'Bajando de Peso', guia: 'Bajando de Peso', formato: 'gen9ssbxbajandodepeso', alias: [] },
+	battlespot: { nombre: 'SSB Battle Spot', guia: 'SSB Battle Spot', formato: 'gen9ssbxbattlespot', alias: ['battle spot'] },
+	doublesou: { nombre: 'SSB Doubles OU', guia: 'SSB OU / DOU', formato: 'gen9ssbxdoublesou', alias: ['doubles ou'] },
+	genpar: { nombre: 'Gen Par', guia: 'Gen Par / Impar', formato: 'gen9ssbxgenpar', alias: [] },
+	muchocuidado: { nombre: 'Mucho Cuidado', guia: 'Mucho Cuidado', formato: 'gen9ssbxmuchocuidado', alias: [] },
+	ou: { nombre: 'SSB OU', guia: 'SSB OU / DOU', formato: 'gen9ssbxou', alias: ['ou'] },
+	twisteddimension: { nombre: 'Twisted Dimension', guia: 'Twisted Dimension', formato: 'gen9ssbxtwisteddimension', alias: [] },
+	doublesuu: { nombre: 'SSB Doubles UU', guia: 'SSB UU / DUU', formato: 'gen9ssbxdoublesuu', alias: ['doubles uu'] },
+	genimpar: { nombre: 'Gen Impar', guia: 'Gen Par / Impar', formato: 'gen9ssbxgenimpar', alias: [] },
+	worstones: { nombre: 'SSB Worst Ones', guia: 'SSB Worst Ones', formato: null, provisional: SINGLES, alias: ['worst ones'] },
+	allstars: { nombre: 'SSB All Stars', guia: 'SSB All Stars', formato: null, provisional: SINGLES, alias: ['all stars'] },
 };
 
 const dia = (fecha, tier, x = 1) => ({ fecha: `2027-01-${String(fecha).padStart(2, '0')}`, tier, x });
@@ -56,13 +57,17 @@ for (const [id, t] of Object.entries(TIERS)) {
 /** El id de la tier escrita por alguien ("ssb uu", "SSB UU", "uu"), o null. */
 export const buscarTier = texto => POR_NOMBRE.get(normalizar(texto)) ?? null;
 
+/** El de los oficiales y el que se usa si no se dice otro: server/tournaments/generator-swiss.ts. */
+export const SISTEMA = 'swiss';
 export const SISTEMAS = {
+	swiss: { nombre: 'Suizo', orden: 'swiss, , ' },
 	elimination: { nombre: 'Single Elimination', orden: 'elimination, , ' },
 	doubleelimination: { nombre: 'Double Elimination', orden: 'elimination, , 2' },
 	roundrobin: { nombre: 'Round Robin', orden: 'roundrobin, , ' },
 };
 // Los más largos primero: "double elimination" acaba también en "elimination".
 const FORMAS = [
+	['swiss', ['swiss', 'suizo']],
 	['doubleelimination', ['doubleelimination', 'dobleeliminacion', 'doubleelim', 'dobleelim', 'eliminaciondoble']],
 	['elimination', ['singleelimination', 'eliminacionsimple', 'eliminaciondirecta', 'elimination', 'eliminacion', 'elim']],
 	['roundrobin', ['roundrobin', 'todoscontratodos', 'rr']],

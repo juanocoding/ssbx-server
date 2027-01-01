@@ -1,7 +1,9 @@
 // De "|tournament|end|{...}" a la clasificación del torneo: puestos, puntos, victorias y derrotas de cada uno.
 import { toID } from './util.js';
 
-/** Puntos por puesto: 4 al ganador, 2 al finalista y 1 a los semifinalistas (3.º y 4.º en round robin y doble eliminación). */
+/** Suizo: un punto por victoria (pasar libre también suma) y estos de más al ganador. */
+export const EXTRA_GANADOR = 2;
+/** En los demás sistemas, por puesto: 4 al ganador, 2 al finalista y 1 a los semifinalistas (3.º y 4.º en round robin y doble eliminación). */
 export const PUNTOS = { 1: 4, 2: 2, 3: 1 };
 
 const esCombate = n => Array.isArray(n?.children) && n.children.length === 2;
@@ -9,10 +11,25 @@ const nombreDe = n => (typeof n?.team === 'string' && !/^\(loser's bracket/.test
 const perdedor = n => (esCombate(n) && n.state === 'finished' ? n.children.map(nombreDe).find(t => t && t !== n.team) ?? null : null);
 
 /**
- * @returns {{ puestos: { nick: string, id: string, puesto: number|null, puntos: number, v: number, d: number, e: number }[] }}
+ * @returns {{ puestos: { nick: string, id: string, puesto: number|null, puntos: number, v: number, d: number, e: number, l?: number }[] }}
+ *   l: veces que ha pasado libre (suizo); esas victorias dan punto, pero no cuentan en v, que son las jugadas.
  *   puesto: 1 campeón, 2 finalista, 3 semifinalista; null el resto. Los empatados comparten puesto (round robin).
  */
 export function clasificar(fin, x = 1) {
+	if (fin.bracketData?.type === 'swiss') {
+		// Viene ya ordenada: el ganador y, detrás, por victorias y por las de los rivales que le tocaron a cada uno.
+		const lista = fin.bracketData.standings;
+		const iguales = (a, b) => a.wins === b.wins && a.strength === b.strength;
+		return {
+			puestos: lista.map((j, i) => {
+				const puesto = i && lista.findIndex((o, k) => k > 0 && iguales(o, j));
+				return {
+					nick: j.name, id: toID(j.name), puesto: puesto < 3 ? puesto + 1 : null, puntos: (j.wins + (i ? 0 : EXTRA_GANADOR)) * x,
+					v: j.wins - j.rested, d: j.losses, e: 0, l: j.rested,
+				};
+			}),
+		};
+	}
 	const gente = new Map();
 	const de = nick => {
 		const id = toID(nick);

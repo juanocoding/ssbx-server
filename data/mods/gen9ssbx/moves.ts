@@ -175,13 +175,13 @@ function purpleVoid(battle: Battle, source: Pokemon, move: ActiveMove) {
 }
 
 /**
- * Furioso (francofrancofranco): una vez por combate, y solo con el resto de movimientos ya usados desde que entró (la
- * misma cuenta que Last Resort).
+ * Furioso (francofrancofranco): una vez por combate, y solo con el resto de movimientos ya usados en algún momento del
+ * combate, aunque se haya cambiado entre medias (los apunta deductPP, en scripts.ts).
  */
 function canFurioso(pokemon: Pokemon) {
 	if (pokemon.m.ssbxFuriosoDone || !pokemon.moveSlots.some(slot => slot.id === 'furioso')) return false;
 	const others = pokemon.moveSlots.filter(slot => slot.id !== 'furioso');
-	return !!others.length && others.every(slot => slot.used);
+	return !!others.length && others.every(slot => pokemon.m.ssbxUsedMoves?.includes(slot.id));
 }
 
 /** Draconids' Fervent Wish (francofrancofranco): ataques que mejoran al megaevolucionar. */
@@ -452,7 +452,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// #TheJesucristoOsAm
+	// #JesucristoOsAma
 	liberationbeat: {
 		num: -2054,
 		accuracy: 100,
@@ -930,11 +930,11 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		shortDesc: "Neutro contra Fantasma y Acero. Cura 50% del daño. Campo al azar. No se puede usar 2 turnos seguidos.",
 		desc: "Ataque de sonido que hace daño neutro a los tipos Fantasma y Acero y cura al usuario un 50% del daño hecho. " +
 			"Si golpea, invoca un campo al azar: Electric, Grassy, Misty, Psychic, Eclipse, Dark o Downburst Terrain (si toca el que ya está " +
-			"puesto, renueva sus turnos). El usuario no puede volver a usarlo al turno siguiente, salvo que haya fallado.",
+			"puesto, renueva sus turnos). El usuario no puede usarlo dos turnos seguidos, tampoco si ha fallado o lo ha parado Protect.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
-		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1, heal: 1, metronome: 1 },
+		flags: { protect: 1, mirror: 1, sound: 1, bypasssub: 1, heal: 1, metronome: 1, cantusetwice: 1 },
 		ignoreImmunity: { 'Normal': true },
 		onEffectiveness(typeMod, target, type) {
 			if (type === 'Ghost' || type === 'Steel') return 0;
@@ -942,7 +942,6 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		drain: [1, 2],
 		onAfterMoveSecondarySelf(source, target, move) {
 			if (!source.hp) return;
-			source.addVolatile('ssbxhearttune', source, move);
 			const terrain = this.sample(HEART_TUNE_TERRAINS);
 			// También puede tocar el que ya está puesto: vuelve a empezar con todos sus turnos.
 			if (this.field.terrain === terrain) this.field.terrain = '';
@@ -1601,7 +1600,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		desc: "Si el usuario no es Pecharunt, se debilita. Nunca falla. El usuario se golpea a sí mismo y pierde la mitad " +
 			"de sus PS actuales (si con eso baja al 50% o menos y tiene Berserk, se activa) y después recupera un 50% de " +
 			"sus PS máximos. Si golpea a un rival que no es de tipo Veneno ni Acero, le baja 2 niveles la Evasión y le " +
-			"aplica Torment (no puede usar el mismo movimiento dos veces seguidas).",
+			"aplica Torment (no puede usar el mismo movimiento dos veces seguidas). No hace daño al rival: no activa Red Card, " +
+			"Eject Button ni nada que responda a un ataque.",
 		pp: 16,
 		noPPBoosts: true,
 		priority: 0,
@@ -1634,7 +1634,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		gen: 9,
 		isNonstandard: "Custom",
 	},
-	// francofrancofranco (Annihilape). Como Last Resort, y mientras debilite al rival se repite solo (como Outrage, sin
+	// francofrancofranco (Annihilape). Con el resto de movimientos ya usados; mientras debilite al rival se repite solo (como Outrage, sin
 	// confusión). Con 1 PP y sin poder volver a elegirlo después.
 	furioso: {
 		num: -2039,
@@ -1643,8 +1643,8 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		category: "Physical",
 		name: "Furioso",
 		shortDesc: "Falla si no ha usado antes el resto. Si debilita al rival, se repite al turno siguiente. 1 vez.",
-		desc: "Como Last Resort: solo se puede usar si el usuario ya ha usado todos sus otros movimientos desde que " +
-			"entró al campo. Si debilita al rival, al turno siguiente se vuelve a usar solo (como Outrage: ni cambia ni elige " +
+		desc: "Solo se puede usar si el usuario ya ha usado todos sus otros movimientos en algún momento del combate, aunque " +
+			"se haya cambiado entre medias. Si debilita al rival, al turno siguiente se vuelve a usar solo (como Outrage: ni cambia ni elige " +
 			"otro movimiento), y así hasta que un golpe no debilite al rival. No confunde al acabar. Después no se puede " +
 			"volver a elegir en todo el combate.",
 		pp: 1,

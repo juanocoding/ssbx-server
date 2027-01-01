@@ -51,6 +51,22 @@ describe('Matchmaker', () => {
 		assert.equal(s1.rating, 1000);
 	});
 
+	it('should let the last opponent be matched again after waiting a while', function () {
+		this.p1.lastMatch = this.p2.id;
+		this.p2.lastMatch = this.p1.id;
+		const search = addSearch(this.p1);
+		addSearch(this.p2);
+		const { searches } = Ladders.searches.get(FORMATID);
+		assert.equal(searches.size, 2);
+		search.time -= 29000;
+		Ladders.Ladder.periodicMatch();
+		assert.equal(searches.size, 2);
+		search.time -= 2000;
+		Ladders.Ladder.periodicMatch();
+		assert.equal(searches.size, 0);
+		Rooms.get([...this.p1.games][0]).destroy();
+	});
+
 	it('should matchmake users when appropriate', function () {
 		addSearch(this.p1);
 		addSearch(this.p2);

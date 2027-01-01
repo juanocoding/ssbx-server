@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { analizar } from './analisis.js';
-import { CALENDARIO, SISTEMAS, TIERS, fechaCorta, leerPedido } from './calendario.js';
+import { textoAviso, tocaAvisar } from './aviso.js';
+import { CALENDARIO, SISTEMA, SISTEMAS, TIERS, fechaCorta, leerPedido } from './calendario.js';
 import { calendarioHTML } from './calendario-html.js';
 import { clasificar } from './cuadro.js';
 import { esc, sleep, toID } from './util.js';
@@ -17,7 +18,9 @@ const TIPOS = {
 	amistosa: { texto: '🤝 Amistosa', color: 0x8b8b93 },
 	antes: { texto: '🤝 Amistosa', color: 0x8b8b93 },
 };
-const LISTA_SISTEMAS = 'round robin, elimination o double elimination';
+const LISTA_SISTEMAS = 'suizo (si no pones nada), round robin, elimination o double elimination';
+/** Minutos para presentarse a cada combate de torneo. */
+const PLAZO = 5;
 /** Texto de un jugador en Discord: sin formato ni menciones. */
 const plano = s => String(s).replace(/[*_~`|\\<>@#:[\]()]/g, c => (c === '@' ? '@\u200b' : `\\${c}`));
 /** Texto en el chat de Showdown: sin su formato (**, __, ``, [[ ]]). */
@@ -25,11 +28,11 @@ const chat = s => String(s).replace(/[*_~`[\]\\^]/g, '');
 
 /** [comando, para qué sirve, ejemplo, quién puede] */
 export const AYUDA = [
-	['.torneo TIER, SISTEMA', 'Crea el torneo oficial que toca en el calendario. Cuenta para la tabla.', '.torneo SSB Random Battle, elimination', '#'],
+	['.torneo TIER', 'Crea el torneo oficial que toca en el calendario, siempre suizo: 1 punto por victoria y 2 extra para el ganador.', '.torneo SSB Random Battle', '#'],
 	['.torneo', 'Dice qué torneo oficial toca ahora.', '', '#'],
-	['.torneotest TIER, SISTEMA', 'Torneo de prueba de cualquier tier. No cuenta para la tabla.', '.torneotest SSB UU, round robin', '#'],
+	['.torneotest TIER, SISTEMA', 'Torneo de prueba de cualquier tier. No cuenta para la tabla.', '.torneotest SSB UU', '#'],
 	['.empezarssb', 'Empieza el SSB: desde entonces se pueden crear torneos oficiales.', '', 'juano'],
-	['.forcetorneo TIER, SISTEMA', 'Torneo oficial con otra tier en lugar de la que toca ese día.', '.forcetorneo No Pivot, double elimination', 'juano'],
+	['.forcetorneo TIER, SISTEMA', 'Torneo oficial con otra tier en lugar de la que toca ese día.', '.forcetorneo No Pivot', 'juano'],
 	['/calendario', 'Enseña el calendario con los ganadores y la guía de restricciones. Con !calendario lo ve toda la sala.', '', 'Todos (con !, +)'],
 	['.ayuda', 'Enseña esta lista.', '', 'Todos'],
 ];
@@ -47,13 +50,14 @@ export class Juanobot {
 		datos.cuentas = () => cliente.cuentas;
 		this.mesas = new Map(); // sala → mesa(sala)
 		this.calendario = null; // el último mandado al servidor (null: aún no está en la sala)
+		this.descansos = null; // igual, con cuántas veces ha pasado libre cada uno
 		this.sucio = true; // hay cambios sin subir a la web
 		this.subidos = new Map(); // bloque → texto ya subido
 		this.fallos = 0;
 		cliente.on('chat', m => this.alChat(m));
 		cliente.on('linea', l => this.alLinea(l));
 		cliente.on('entrado', s => this.alEntrar(s));
-		cliente.on('desconectado', () => { this.calendario = null; for (const m of this.mesas.values()) { m.vivo = false; m.pendiente = null; } });
+		cliente.on('desconectado', () => { this.calendario = this.descansos = null; for (const m of this.mesas.values()) { m.vivo = false; m.pendiente = null; } });
 	}
 	get e() { return this.datos.estado; }
 	esMia(sala) { return sala === this.sala || this.otrasSalas.includes(sala); }
@@ -119,7 +123,7 @@ export class Juanobot {
 	textoSiguiente() {
 		const d = CALENDARIO[this.e.siguiente];
 		if (!d) return 'El calendario de la temporada ya está completo.';
-		return `Toca ${TIERS[d.tier].nombre} (${fechaCorta(d.fecha)}${d.x > 1 ? `, puntos x${d.x}` : ''}): .torneo ${TIERS[d.tier].nombre}, sistema`;
+		return `Toca ${TIERS[d.tier].nombre} (${fechaCorta(d.fecha)}${d.x > 1 ? `, puntos x${d.x}` : ''}): .torneo ${TIERS[d.tier].nombre}`;
 	}
 	/** Lo común a los tres comandos. Devuelve el pedido o null (ya ha contestado). */
 	leer(resto, cmd, mesa) {
@@ -130,20 +134,21 @@ export class Juanobot {
 		}
 		const p = leerPedido(resto);
 		if (!p.tier) {
-			this.decir(p.textoTier ? `No conozco la tier "${chat(p.textoTier).slice(0, 40)}". Son: ${Object.values(TIERS).map(t => t.nombre).join(', ')}.` : `Escribe .${cmd} TIER, SISTEMA (${LISTA_SISTEMAS}).`, mesa.sala);
+			this.decir(p.textoTier ? `No conozco la tier "${chat(p.textoTier).slice(0, 40)}". Son: ${Object.values(TIERS).map(t => t.nombre).join(', ')}.` : `Escribe .${cmd} TIER${cmd === 'torneo' ? '' : `, SISTEMA. Sistemas: ${LISTA_SISTEMAS}`}.`, mesa.sala);
 			return null;
 		}
 		return p;
 	}
 	cmdTorneo({ esDueno, nombre }, resto, mesa) {
 		if (!esDueno) return this.decir('Los torneos los crean los # de la sala.');
-		if (!this.e.empezado) return this.decir('Todavía no ha empezado el SSB: juano tiene que usar .empezarssb. Para probar, .torneotest TIER, SISTEMA.');
+		if (!this.e.empezado) return this.decir('Todavía no ha empezado el SSB: juano tiene que usar .empezarssb. Para probar, .torneotest TIER.');
 		const toca = CALENDARIO[this.e.siguiente];
 		if (mesa.activo && !resto) return this.decir(`Ahora mismo se juega ${mesa.activo.tierNombre}.`);
 		if (!toca || !resto) return this.decir(this.textoSiguiente());
 		const p = this.leer(resto, 'torneo', mesa);
 		if (!p) return;
 		if (p.tier !== toca.tier) return this.decir(`${TIERS[p.tier].nombre} no es la que toca. ${this.textoSiguiente()}`);
+		if ((p.sistema ?? SISTEMA) !== SISTEMA || p.sobra) return this.decir(`Los torneos oficiales son siempre suizos: .torneo ${TIERS[p.tier].nombre}`);
 		this.crear({ tipo: 'oficial', p, x: toca.x, fecha: toca.fecha, nombre }, mesa);
 	}
 	cmdForce({ esAdmin, nombre }, resto, mesa) {
@@ -170,17 +175,19 @@ export class Juanobot {
 	}
 	crear({ tipo, p, x, fecha = null, sustituye = null, nombre }, mesa) {
 		const tier = TIERS[p.tier];
-		if (!p.sistema) return this.decir(`Falta el sistema: ${LISTA_SISTEMAS}. Por ejemplo: .${tipo === 'test' ? 'torneotest' : sustituye ? 'forcetorneo' : 'torneo'} ${tier.nombre}, elimination`, mesa.sala);
+		if (!p.sistema && p.sobra) return this.decir(`No conozco el sistema "${chat(p.sobra).slice(0, 40)}". Son: ${LISTA_SISTEMAS}.`, mesa.sala);
+		const sistema = p.sistema ?? SISTEMA;
 		if (tipo === 'oficial' && !tier.formato) return this.decir(`${tier.nombre} todavía no tiene sus reglas en el servidor, así que no puede ser oficial. Se puede probar con .torneotest.`);
 		// (contando el que se esté creando a la vez en otra sala)
 		const numero = (tipo === 'oficial' ? this.e.oficiales : this.e.tests) + 1 + [...this.mesas.values()].filter(m => m !== mesa && m.pendiente?.tipo === tipo).length;
 		const formato = tier.formato ?? tier.provisional;
 		const este = mesa.pendiente = {
-			id: this.idNuevo(tipo === 'oficial' ? 'o' : 't'), tipo, numero, tier: p.tier, tierNombre: tier.nombre, sistema: p.sistema, formato, x, fecha, sustituye,
+			id: this.idNuevo(tipo === 'oficial' ? 'o' : 't'), tipo, numero, tier: p.tier, tierNombre: tier.nombre, sistema, formato, x, fecha, sustituye,
 			nombre: `SSB X ${tipo === 'oficial' ? `nº ${numero}` : `Test ${numero}`}: ${tier.nombre}`,
 			creadoPor: nombre, creado: Date.now(), inicio: null, fin: null, estado: 'abierto', puestos: [], salas: [],
 		};
-		this.decir(`/tour create ${formato}, ${SISTEMAS[p.sistema].orden}, ${este.nombre}`, mesa.sala);
+		this.ponerDescansos();
+		this.decir(`/tour create ${formato}, ${SISTEMAS[sistema].orden}, ${este.nombre}`, mesa.sala);
 		setTimeout(() => {
 			if (mesa.pendiente !== este) return;
 			mesa.pendiente = null;
@@ -233,10 +240,16 @@ export class Juanobot {
 		mesa.vivo = true;
 		this.cambio();
 		if (t.aMano) return;
+		// Quien no se presenta en PLAZO minutos queda fuera, y los combates llevan siempre el temporizador.
+		const { mejorDe } = TIERS[t.tier];
+		if (mejorDe) this.decir(`/tour rules Best Of = ${mejorDe}`, mesa.sala);
+		this.decir('/tour forcetimer on', mesa.sala);
+		this.decir(`/tour autodq ${PLAZO}`, mesa.sala);
 		const partes = [t.tipo === 'oficial' ? `**Torneo oficial nº ${t.numero}: ${t.tierNombre}**` : `**Torneo de test: ${t.tierNombre}** (no cuenta para la tabla)`];
 		if (t.x > 1) partes.push(`¡Puntos x${t.x}!`);
 		if (t.sustituye) partes.push(`Sustituye a ${TIERS[t.sustituye].nombre}.`);
 		if (!TIERS[t.tier].formato) partes.push('Las reglas de esta tier aún no están: se juega con las normales de SSB X.');
+		if (mejorDe) partes.push(`Cada ronda es al mejor de ${mejorDe}.`);
 		partes.push(`${mesa.principal ? 'Un #' : 'Cualquiera de la sala'} lo empieza con el botón Start o /tour start.`);
 		this.decir(partes.join(' '), mesa.sala);
 		// Las reglas del día y los Pokémon baneados (server/chat-plugins/ssbx-tiers.ts).
@@ -245,7 +258,7 @@ export class Juanobot {
 	/** Tras entrar en la sala: si el torneo que había ya no está, es que el servidor se reinició. */
 	alEntrar(sala) {
 		if (!this.esMia(sala)) return;
-		if (sala === this.sala) this.calendario = ''; // se vuelve a mandar, por si el servidor no lo tiene
+		if (sala === this.sala) this.calendario = this.descansos = ''; // se vuelve a mandar, por si el servidor no lo tiene
 		const mesa = this.mesa(sala), t = mesa.activo;
 		if (!t) return;
 		setTimeout(() => {
@@ -264,7 +277,7 @@ export class Juanobot {
 		const t = mesa.activo;
 		if (!t || fin.format !== t.nombre) return;
 		const { puestos } = clasificar(fin, t.tipo === 'oficial' ? t.x : 0);
-		t.puestos = puestos.map(j => ({ p: this.datos.persona(j.nick, this.cliente.cuentas), nick: j.nick, puesto: j.puesto, puntos: j.puntos, v: j.v, d: j.d, e: j.e }));
+		t.puestos = puestos.map(j => ({ p: this.datos.persona(j.nick, this.cliente.cuentas), nick: j.nick, puesto: j.puesto, puntos: j.puntos, v: j.v, d: j.d, e: j.e, ...(j.l ? { l: j.l } : {}) }));
 		Object.assign(t, { estado: 'fin', fin: Date.now() });
 		mesa.activo = null;
 		if (t.tipo === 'oficial') this.e.siguiente++;
@@ -275,7 +288,8 @@ export class Juanobot {
 		if (historial) return;
 		const de = n => t.puestos.filter(j => j.puesto === n).map(j => `${chat(j.nick)}${j.puntos ? ` (+${j.puntos})` : ''}`).join(' y ');
 		this.decir(`🏆 **${de(1)}** gana ${t.tipo === 'oficial' ? `el torneo oficial nº ${t.numero}` : 'el torneo'} de ${t.tierNombre}.` +
-			`${de(2) ? ` Finalista: ${de(2)}.` : ''}${de(3) ? ` ${t.sistema === 'elimination' ? 'Semis' : '3.º y 4.º'}: ${de(3)}.` : ''}`, mesa.sala);
+			(t.sistema === 'swiss' ? `${de(2) ? ` 2.º: ${de(2)}.` : ''}${de(3) ? ` 3.º: ${de(3)}.` : ''}` :
+				`${de(2) ? ` Finalista: ${de(2)}.` : ''}${de(3) ? ` ${t.sistema === 'elimination' ? 'Semis' : '3.º y 4.º'}: ${de(3)}.` : ''}`), mesa.sala);
 		if (t.tipo === 'oficial') this.decir(this.textoSiguiente());
 	}
 
@@ -337,9 +351,33 @@ export class Juanobot {
 		this.decir(`/ssbxcalendario ${html}`);
 	}
 
+	/** Le dice al servidor cuántas veces ha pasado libre cada uno, para el reparto del suizo. */
+	ponerDescansos() {
+		if (this.descansos === null || !this.cliente.listo || !Object.keys(this.cliente.cuentas).length) return;
+		const lista = JSON.stringify(this.datos.descansos());
+		if (lista === this.descansos) return;
+		this.descansos = lista;
+		this.decir(`/ssbxdescansos ${lista}`);
+	}
+	/** A las 21:30 de cada día de torneo, el aviso del canal de noticias. Una vez al día. */
+	avisar(ahora = Date.now()) {
+		const d = tocaAvisar(ahora);
+		if (!d || this.e.avisado === d.fecha) return;
+		this.e.avisado = d.fecha;
+		this.e.tareas.unshift({ que: 'aviso', fecha: d.fecha });
+		this.datos.guardar();
+	}
+	async mandarAviso({ fecha }) {
+		const d = tocaAvisar();
+		if (d?.fecha !== fecha) return; // se ha hecho tarde (la web o Discord no iban): mejor no avisar que avisar mal
+		await this.web.discord('noticias', { content: textoAviso(d) });
+	}
+
 	/** Sube lo que haya cambiado y hace las tareas pendientes en orden. Si falla, lo reintenta; nada se pierde. */
 	async trabajar() {
 		this.ponerCalendario();
+		this.ponerDescansos();
+		this.avisar();
 		if (Date.now() < (this.hasta ?? 0) || !Object.keys(this.cliente.cuentas).length) return;
 		try {
 			if (this.sucio) await this.publicar();
@@ -349,7 +387,7 @@ export class Juanobot {
 				await this.recogerPartidas();
 				if (this.sucio) await this.publicar();
 			}
-			await this[{ replay: 'mandarReplay', resumen: 'mandarResumen', tabla: 'mandarTabla' }[tarea.que]](tarea);
+			await this[{ replay: 'mandarReplay', resumen: 'mandarResumen', tabla: 'mandarTabla', aviso: 'mandarAviso' }[tarea.que]](tarea);
 			this.e.tareas.splice(this.e.tareas.indexOf(tarea), 1);
 			this.datos.guardar();
 			this.fallos = 0;

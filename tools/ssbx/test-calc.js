@@ -90,7 +90,7 @@ const TERRAINS = {
 		if (moveName === 'Moonstare') a.m.ssbxMoonstare = true;
 		if (b.ability === 'seismicsensor') b.newlySwitched = true;
 		// Furioso solo sale cuando ya se han usado los demás.
-		if (moveName === 'Furioso') for (const slot of a.moveSlots) slot.used = true;
+		if (moveName === 'Furioso') a.m.ssbxUsedMoves = a.moveSlots.map(slot => slot.id);
 		if (moveName === 'Sweep Up') battle.p1.addSideCondition('stealthrock', b);
 		battle.randomizer = damage => Math.trunc(damage);
 		battle.randomChance = (n, d) => d === 100;

@@ -9,6 +9,7 @@
  *
  * - /ssbxcalendario: el bot deja aquí el calendario con los ganadores. Se ve con /calendario (solo tú) o !calendario
  *   (toda la sala), en cualquier sala o por privado.
+ * - /ssbxdescansos: el bot trae cuántas veces ha pasado libre cada uno en los torneos oficiales, para repartirlo en el suizo.
  * - Los torneos a mano (/tour create) son solo para el rango ~: ver server/tournaments/index.ts.
  *
  * Todas las replays se guardan solas (Config.autosavereplays en deploy/config.js).
@@ -18,6 +19,7 @@ import * as path from 'path';
 import type { RoomBattle } from '../room-battle';
 import { FS } from '../../lib';
 import { roomFaqs, saveRoomFaqs } from './room-faqs';
+import { swissRests } from '../tournaments/generator-swiss';
 
 const BOT = 'juanobot' as ID;
 /** Si el bot lleva mucho apagado, no se acumulan ficheros sin fin. */
@@ -152,5 +154,15 @@ export const commands: Chat.ChatCommands = {
 		if (calendario === source) return;
 		calendario = source;
 		FS(CALENDARIO_FILE).writeUpdate(() => calendario);
+	},
+	ssbxdescansos(target, room, user) {
+		if (user.id !== BOT) throw new Chat.ErrorMessage('Es solo para Juanobot.');
+		// { "nick": veces }, con todos los nicks de cada persona.
+		let data: AnyObject;
+		try { data = JSON.parse(target); } catch { throw new Chat.ErrorMessage('Lista no válida.'); }
+		swissRests.clear();
+		for (const [id, times] of Object.entries(data)) {
+			if (toID(id) === id && Number.isInteger(times) && times > 0) swissRests.set(id, times);
+		}
 	},
 };

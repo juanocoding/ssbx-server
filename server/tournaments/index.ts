@@ -1,5 +1,6 @@
 import { Elimination } from './generator-elimination';
 import { RoundRobin } from './generator-round-robin';
+import { Swiss } from './generator-swiss';
 import { Utils } from '../../lib';
 import { PRNG } from '../../sim/prng';
 import type { BattleReady } from '../ladders-challenges';
@@ -20,10 +21,12 @@ export interface TournamentRoomSettings {
 	blockRecents?: boolean;
 }
 
-type Generator = RoundRobin | Elimination;
+type Generator = RoundRobin | Elimination | Swiss;
 
 const BRACKET_MINIMUM_UPDATE_INTERVAL = 2 * 1000;
 const AUTO_DISQUALIFY_WARNING_TIMEOUT = 30 * 1000;
+/** SSB X: cada cuánto se mira si alguien no se ha presentado (antes, cada `autoDisqualifyTimeout`: se iba al doble). */
+const AUTO_DISQUALIFY_CHECK_INTERVAL = 10 * 1000;
 const MAX_AUTO_DISQUALIFY_TIMEOUT = 60 * 60 * 1000;
 const AUTO_START_MINIMUM_TIMEOUT = 30 * 1000;
 const MAX_REASON_LENGTH = 300;
@@ -39,7 +42,13 @@ const TournamentGenerators = {
 	__proto__: null,
 	roundrobin: RoundRobin,
 	elimination: Elimination,
+	swiss: Swiss,
 };
+
+/** SSB X: el equipo, sin que importe el orden de los Pokémon. Vacío si el formato los da al azar. */
+function lockableTeam(ready: BattleReady) {
+	return (ready.settings.team || '').split(']').sort().join(']');
+}
 
 function usersToNames(users: TournamentPlayer[]) {
 	return users.map(user => user.name);
@@ -59,6 +68,8 @@ export class TournamentPlayer extends Rooms.RoomGamePlayer<Tournament> {
 	losses: number;
 	games: number;
 	score: number;
+	/** SSB X: el equipo de su primer combate. Con otro no se puede seguir jugando el torneo. */
+	lockedTeam: string | null;
 	constructor(user: User | string | null, game: Tournament, num: number) {
 		super(user, game, num);
 		this.pendingMatch = null;
@@ -75,6 +86,7 @@ export class TournamentPlayer extends Rooms.RoomGamePlayer<Tournament> {
 		this.losses = 0;
 		this.games = 0;
 		this.score = 0;
+		this.lockedTeam = null;
 	}
 }
 
@@ -108,6 +120,8 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 	autoDisqualifyTimer: NodeJS.Timeout | null;
 	autoStartTimeout: number;
 	autoStartTimer: NodeJS.Timeout | null;
+	/** SSB X: la última ronda del suizo anunciada en la sala. */
+	announcedRound = 0;
 
 	constructor(
 		room: ChatRoom, format: Format, generator: Generator,
@@ -304,7 +318,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 					isJoined = true;
 				}
 			} else {
-				isJoined = true;
+				isJoined = !possiblePlayer.isDisqualified;
 			}
 		}
 		const update: {
@@ -497,6 +511,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 
 		// Replace the player
 		this.setPlayerUser(player, replacementUser);
+		player.lockedTeam = null;
 
 		// Reset and invalidate any in progress battles
 		let matchPlayer = null;
@@ -618,14 +633,30 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 		this.isTournamentStarted = true;
 		if (this.autoStartTimer) clearTimeout(this.autoStartTimer);
 		if (this.autoDisqualifyTimeout !== Infinity) {
-			this.autoDisqualifyTimer = setTimeout(() => this.runAutoDisqualify(), this.autoDisqualifyTimeout);
+			this.autoDisqualifyTimer = setTimeout(() => this.runAutoDisqualify(), AUTO_DISQUALIFY_CHECK_INTERVAL);
 		}
 		this.isBracketInvalidated = true;
 		this.room.add(`|tournament|start|${this.players.length}`);
 		output.modlog('TOUR START', null, `${this.players.length} players`);
 		this.room.send('|tournament|update|{"isStarted":true}');
 		this.update();
+		this.announceRound();
 		return true;
+	}
+	/** SSB X: al empezar cada ronda del suizo, los cruces y quién pasa libre. */
+	announceRound() {
+		if (!(this.generator instanceof Swiss) || this.ended) return;
+		const { rounds } = this.generator;
+		if (rounds.length <= this.announcedRound) return;
+		this.announcedRound = rounds.length;
+		const { matches, rest } = rounds[rounds.length - 1];
+		const unbeaten = this.generator.unbeaten();
+		const wins = (p: TournamentPlayer) => (this.generator as Swiss).entries.get(p)!.wins - (p === rest ? 1 : 0);
+		let buf = `<div class="infobox"><strong>Ronda ${rounds.length}</strong>`;
+		if (rounds.length > 1) buf += Utils.html` &ndash; invictos: ${unbeaten.map(p => p.name).join(', ') || 'ninguno'}`;
+		buf += `<br />` + matches.map(({ p1, p2 }) => Utils.html`${p1.name} <small>(${wins(p1)})</small> vs. ${p2.name} <small>(${wins(p2)})</small>`).join('<br />');
+		if (rest) buf += Utils.html`<br /><em>${rest.name} pasa libre y suma la victoria.</em>`;
+		this.room.add(`|raw|${buf}<br /><small>Entre paréntesis, las victorias de cada uno.</small></div>`).update();
 	}
 	getPlayerUpdate(player?: TournamentPlayer) {
 		const canReady = player && this.isTournamentStarted && !this.ended && !player.isBusy &&
@@ -733,6 +764,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 			this.onTournamentEnd();
 		} else {
 			this.update();
+			this.announceRound();
 		}
 
 		return true;
@@ -790,6 +822,8 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 		if (this.isAvailableMatchesInvalidated) this.update();
 
 		const now = Date.now();
+		// SSB X: primero se mira quién falta y luego se les echa, para que no gane el que tampoco se había presentado.
+		const noShows: TournamentPlayer[] = [];
 		for (const player of this.players) {
 			const time = player.lastActionTime;
 			if (!player.pendingMatch || player.isBusy || player.isDisqualified || player.isEliminated) {
@@ -799,8 +833,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 			if (player.ready) continue;
 
 			if (now > time + this.autoDisqualifyTimeout && player.autoDisqualifyWarned) {
-				this.disqualifyUser(player.id, output, "You failed to ready up for your match in time.");
-				this.room.update();
+				noShows.push(player);
 			} else if (now > time + this.autoDisqualifyTimeout - AUTO_DISQUALIFY_WARNING_TIMEOUT) {
 				if (player.autoDisqualifyWarned) continue;
 				let remainingTime = this.autoDisqualifyTimeout - now + time;
@@ -815,7 +848,17 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 				player.autoDisqualifyWarned = false;
 			}
 		}
-		if (!this.ended) this.autoDisqualifyTimer = setTimeout(() => this.runAutoDisqualify(), this.autoDisqualifyTimeout);
+		if (this.generator instanceof Swiss) this.generator.noShows = new Set(noShows);
+		for (const player of noShows) {
+			if (this.ended || player.isDisqualified || !(player.id in this.playerTable)) continue;
+			// (en los demás sistemas, el rival de quien acaba de caer ya no tiene a quién esperar)
+			if (!(this.generator instanceof Swiss) && !player.pendingMatch) continue;
+			this.disqualifyUser(player.id, output, "You failed to ready up for your match in time.");
+			this.room.update();
+		}
+		if (this.generator instanceof Swiss) this.generator.noShows.clear();
+		if (this.autoDisqualifyTimer) clearTimeout(this.autoDisqualifyTimer);
+		if (!this.ended) this.autoDisqualifyTimer = setTimeout(() => this.runAutoDisqualify(), AUTO_DISQUALIFY_CHECK_INTERVAL);
 
 		if (output) output.sendReply("All available matches were checked for automatic disqualification.");
 	}
@@ -883,6 +926,13 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 		player.readyRequest = null;
 		if (!ready || this.ended || this.playerTable[user.id] !== player || ready.userid !== player.id ||
 			!user.connected || player.isBusy || player.isDisqualified || player.isEliminated) return;
+		if (player.lockedTeam && lockableTeam(ready) !== player.lockedTeam) {
+			user.popup(
+				`Ese no es el equipo con el que empezaste el torneo.\n\nEn los torneos se juega siempre con el mismo equipo: ` +
+				`elige el de tu primer combate (sin cambiarle nada) y vuelve a darle a listo.`
+			);
+			return;
+		}
 
 		player.ready = ready;
 		this.isAvailableMatchesInvalidated = true;
@@ -948,6 +998,8 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 				continue;
 			}
 			this.clearMatch(p1);
+			p1.lockedTeam ||= lockableTeam(ready1);
+			p2.lockedTeam ||= lockableTeam(ready2);
 			p1.inProgressMatch = { to: p2, room };
 			this.room.add(`|tournament|battlestart|${u1.name}|${u2.name}|${room.roomid}`).update();
 			this.isBracketInvalidated = true;
@@ -1060,6 +1112,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 		} else {
 			if (this.autoDisqualifyTimeout !== Infinity) this.runAutoDisqualify();
 			this.update();
+			this.announceRound();
 		}
 		this.room.update();
 	}
@@ -1093,8 +1146,9 @@ function getGenerator(generator: string | undefined) {
 	switch (generator) {
 	case 'elim': generator = 'elimination'; break;
 	case 'rr': generator = 'roundrobin'; break;
+	case 'suizo': generator = 'swiss'; break;
 	}
-	return TournamentGenerators[generator as 'elimination' | 'roundrobin'];
+	return TournamentGenerators[generator as 'elimination' | 'roundrobin' | 'swiss'];
 }
 
 function createTournamentGenerator(
@@ -1214,7 +1268,7 @@ const commands: Chat.ChatCommands = {
 			function renderLink(tour: Tournament) {
 				const name = Dex.formats.get(tour.name).exists ? Dex.formats.get(tour.name).name : tour.name;
 				const icon = tour.generator.name === 'Round Robin' ? '<i class="fa fa-th"></i>' :
-					tour.generator.name === 'Single Elimination' ? '<i class="fa fa-share-alt"></i>' :
+					['Single Elimination', 'Swiss'].includes(tour.generator.name) ? '<i class="fa fa-share-alt"></i>' :
 					'<i class="fa fa-share-alt"></i><i class="fa fa-share-alt"></i>';
 				const plural = tour.players.length !== 1 ? 's' : '';
 				return `<li><a href="/${tour.room.roomid}" class="blocklink">&laquo;<strong>${tour.room.roomid}</strong>&raquo;<small style="float:right">(${tour.players.length} player${plural})</small><br />${icon} <small>${Utils.escapeHTML(name)} ${tour.generator.name}</small></a></li>`;

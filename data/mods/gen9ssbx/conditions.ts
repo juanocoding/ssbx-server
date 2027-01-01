@@ -344,14 +344,6 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 		},
 	},
 	// Soul Linker (~lmena): marca al rival encadenado (solo para enseñar las cadenas). Se va con él o con el de la habilidad.
-	ssbxhearttune: {
-		// Mayonaka Heart Tune (Wamr): si ha funcionado, no se puede usar al turno siguiente.
-		name: 'ssbxhearttune',
-		duration: 2,
-		onDisableMove(pokemon) {
-			pokemon.disableMove('mayonakahearttune');
-		},
-	},
 	ssbxsoullink: {
 		name: "SSBX Soul Link",
 		noCopy: true,
@@ -572,7 +564,7 @@ export const Conditions: { [id: IDEntry]: ModdedConditionData & { inherit?: true
 			this.boost({ [target.getBestStat(true, true)]: 1 }, target, target, this.effect);
 		},
 	},
-	// Liberation Beat (#TheJesucristoOsAm): si el usuario se va con el movimiento, cura el estado de quien entra.
+	// Liberation Beat (#JesucristoOsAma): si el usuario se va con el movimiento, cura el estado de quien entra.
 	ssbxlatido: {
 		name: "SSBX Latido",
 		duration: 1,

@@ -4,7 +4,7 @@ import { syncedSets } from './synced-sets';
 import type { SSBXSet } from './types';
 
 /** Cuándo se generaron. Si /ssbxsync ha traído unos más nuevos, mandan esos. */
-export const generatedAt = '2026-12-29T12:08:56.848Z';
+export const generatedAt = '2027-01-01T22:03:12.316Z';
 
 const generated: SSBXSet[] = [
 	{
@@ -242,28 +242,28 @@ const generated: SSBXSet[] = [
 		"customAbility": "Chiqui Tapia"
 	},
 	{
-		"name": "Mery",
-		"species": "Golurk-Mega",
-		"item": "Assault Vest",
-		"ability": "Agua Purificadora",
+		"name": "ROSADITO",
+		"species": "Garchomp-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Prism Armor",
 		"moves": [
 			[
-				"Land's Wrath"
+				"Dragon Break"
 			],
 			[
-				"Shadow Bone"
+				"Thousand Arrows"
 			],
 			[
-				"Shadow Sneak"
+				"Recover"
 			],
 			[
-				"U-turn"
+				"Flip Turn"
 			]
 		],
 		"approved": true,
-		"nature": "Brave",
+		"nature": "Adamant",
 		"evs": {
-			"hp": 252,
+			"hp": 0,
 			"atk": 252,
 			"def": 4,
 			"spa": 0,
@@ -276,29 +276,35 @@ const generated: SSBXSet[] = [
 			"def": 31,
 			"spa": 31,
 			"spd": 31,
-			"spe": 0
+			"spe": 31
 		},
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "Inmune a los ataques Agua. Cada turno tiene un 50% de curarse el estado.",
+		"description": "Es del tipo principal del usuario. Después de golpear, su tipo Dragón pasa a Hada, o al revés. Se mantiene al cambiar.",
+		"shiny": true,
 		"card": {
-			"text": "Mery (Golurk-Mega) @ Assault Vest\nAbility: Agua Purificadora\nEVs: 252 HP / 252 Atk / 4 Def\nBrave Nature\nIVs: 0 Spe\n- Land's Wrath\n- Shadow Bone\n- Shadow Sneak\n- U-turn",
-			"approvalNumber": 93,
+			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- Dragon Break\n- Thousand Arrows\n- Recover\n- Flip Turn",
+			"approvalNumber": 37,
 			"origTypes": [
-				"Ground",
-				"Ghost"
+				"Dragon",
+				"Ground"
 			],
 			"statsLine": null,
 			"custom": {
-				"kind": "ability",
-				"name": "Agua Purificadora",
-				"line": null
+				"kind": "move",
+				"name": "Dragon Break",
+				"line": "Dragon · Físico · No contacto · 80 BP · 24 PP · 100%"
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customAbility": "Agua Purificadora"
+		"customMove": "Dragon Break",
+		"customData": {
+			"bp": 80,
+			"acc": 100,
+			"pp": 24
+		}
 	},
 	{
 		"name": "+juano",
@@ -425,71 +431,6 @@ const generated: SSBXSet[] = [
 		"customAbility": "Arctic Resilience"
 	},
 	{
-		"name": "ROSADITO",
-		"species": "Garchomp-Mega",
-		"item": "Heavy-Duty Boots",
-		"ability": "Prism Armor",
-		"moves": [
-			[
-				"Dragon Break"
-			],
-			[
-				"Thousand Arrows"
-			],
-			[
-				"Recover"
-			],
-			[
-				"U-turn"
-			]
-		],
-		"approved": true,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "A+",
-		"mode": "custom",
-		"description": "Es del tipo principal del usuario. Después de golpear, su tipo Dragón pasa a Hada, o al revés. Se mantiene al cambiar.",
-		"shiny": true,
-		"card": {
-			"text": "ROSADITO (Garchomp-Mega) @ Heavy-Duty Boots\nAbility: Prism Armor\nShiny: Yes\nEVs: 252 Atk / 4 Def\nAdamant Nature\n- Dragon Break\n- Thousand Arrows\n- Recover\n- U-turn",
-			"approvalNumber": 37,
-			"origTypes": [
-				"Dragon",
-				"Ground"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Dragon Break",
-				"line": "Dragon · Físico · No contacto · 80 BP · 24 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Dragon Break",
-		"customData": {
-			"bp": 80,
-			"acc": 100,
-			"pp": 24
-		}
-	},
-	{
 		"name": "&Crocs",
 		"species": "Naganadel",
 		"item": "Draco Plate",
@@ -551,64 +492,6 @@ const generated: SSBXSet[] = [
 			"acc": 100,
 			"pp": 24
 		}
-	},
-	{
-		"name": "Gogods",
-		"species": "Snorlax",
-		"item": "Leftovers",
-		"ability": "Medio Tempo",
-		"moves": [
-			[
-				"Will-O-Wisp"
-			],
-			[
-				"Hyper Drill"
-			],
-			[
-				"Psychic Fangs"
-			],
-			[
-				"Rock Slide"
-			]
-		],
-		"approved": true,
-		"nature": "Brave",
-		"evs": {
-			"hp": 252,
-			"atk": 80,
-			"def": 0,
-			"spa": 0,
-			"spd": 176,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "M",
-		"tier": "A+",
-		"mode": "custom",
-		"description": "Al entrar pone Trick Room si no estaba. Sus ataques tienen 100% de precisión. No quita su propio trick room.",
-		"card": {
-			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Rock Slide",
-			"approvalNumber": 48,
-			"origTypes": [
-				"Normal"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Medio Tempo",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Medio Tempo"
 	},
 	{
 		"name": "Fran",
@@ -797,70 +680,6 @@ const generated: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "Flowey",
-		"species": "Camerupt-Mega",
-		"item": "Heavy-Duty Boots",
-		"ability": "Magic Bounce",
-		"moves": [
-			[
-				"Drive Check"
-			],
-			[
-				"Fusion Flare"
-			],
-			[
-				"Earth Power"
-			],
-			[
-				"Moonlight"
-			]
-		],
-		"approved": true,
-		"nature": "Modest",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 4,
-			"spa": 252,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 0,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "A+",
-		"mode": "custom",
-		"description": "Tira una carta dos veces antes de atacar. Cada tirada tiene un 10% de cada efecto: daño x2, +1 a una stat al azar, curar el 50% del daño o +3 de prioridad el turno siguiente. Si sale el daño x2 y el rival iba a cambiar, le pega antes de que salga.",
-		"card": {
-			"text": "Flowey (Camerupt-Mega) @ Heavy-Duty Boots\nAbility: Magic Bounce\nEVs: 252 HP / 4 Def / 252 SpA\nModest Nature\nIVs: 0 Atk\n- Drive Check\n- Fusion Flare\n- Earth Power\n- Moonlight",
-			"approvalNumber": 82,
-			"origTypes": [
-				"Fire",
-				"Ground"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Drive Check",
-				"line": "Fighting · Especial · 75 BP · 16 PP · 100%"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Drive Check",
-		"customData": {
-			"bp": 75,
-			"acc": 100,
-			"pp": 16
-		}
-	},
-	{
 		"name": "Pavo",
 		"species": "Muk-Alola",
 		"item": "Leftovers",
@@ -977,6 +796,248 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Ceteris Paribus"
+	},
+	{
+		"name": "bastiansito",
+		"species": "Slowbro-Mega",
+		"item": "Assault Vest",
+		"ability": "Teravolt",
+		"moves": [
+			[
+				"Pyro Ball"
+			],
+			[
+				"Liquidation"
+			],
+			[
+				"Ice Spinner"
+			],
+			[
+				"Psychic Fangs"
+			]
+		],
+		"approved": true,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "F",
+		"tier": "A+",
+		"mode": "stats",
+		"description": "",
+		"shiny": true,
+		"baseStats": {
+			"hp": 95,
+			"atk": 130,
+			"def": 75,
+			"spa": 30,
+			"spd": 80,
+			"spe": 180
+		},
+		"card": {
+			"text": "bastiansito (Slowbro-Mega) (F) @ Assault Vest\nAbility: Teravolt\nShiny: Yes\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nAdamant Nature\n- Pyro Ball\n- Liquidation\n- Ice Spinner\n- Psychic Fangs",
+			"approvalNumber": 81,
+			"origTypes": [
+				"Water",
+				"Psychic"
+			],
+			"statsLine": "HP 95 / Atk 130 / Def 75 / SpA 30 / SpD 80 / Spe 180",
+			"custom": null,
+			"customAbilityName": null,
+			"abilityDescription": ""
+		}
+	},
+	{
+		"name": "Dorriggy",
+		"species": "Silvally-Steel",
+		"item": "Leftovers",
+		"ability": "The Fool",
+		"moves": [
+			[
+				"G-Max Steelsurge"
+			],
+			[
+				"Shore Up"
+			],
+			[
+				"Iron Tail"
+			],
+			[
+				"Coil"
+			]
+		],
+		"approved": true,
+		"nature": "Careful",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 0,
+			"spd": 216,
+			"spe": 40
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Inmune a los ataques Tierra y a los hazards de suelo. Hace x2 de daño a los débiles a Tierra.",
+		"card": {
+			"text": "Dorriggy (Silvally-Steel) @ Leftovers\nAbility: The Fool\nEVs: 252 HP / 216 SpD / 40 Spe\nCareful Nature\n- G-Max Steelsurge\n- Shore Up\n- Iron Tail\n- Coil",
+			"approvalNumber": 45,
+			"origTypes": [
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "The Fool",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "The Fool"
+	},
+	{
+		"name": "ahmed adil 🐫",
+		"species": "Saharaja",
+		"item": "Clear Amulet",
+		"ability": "Sand Force",
+		"moves": [
+			[
+				"La Maldición de Ahmed Adil"
+			],
+			[
+				"Diamond Storm"
+			],
+			[
+				"Thousand Arrows"
+			],
+			[
+				"Bitter Blade"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 24,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 0,
+			"spe": 232
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Pone rain, sun, snow y sand seguidos (se queda la sand), activa Tailwind y sube +1 el Ataque del usuario.",
+		"card": {
+			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La Maldición de Ahmed Adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
+			"approvalNumber": 34,
+			"origTypes": [
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "La Maldición de Ahmed Adil",
+				"line": "Ground · Estado · BP - · 24 PP · 100% · Viento"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "La Maldición de Ahmed Adil",
+		"customData": {
+			"acc": 100,
+			"pp": 24
+		}
+	},
+	{
+		"name": "Mery",
+		"species": "Golurk-Mega",
+		"item": "Assault Vest",
+		"ability": "Agua Purificadora",
+		"moves": [
+			[
+				"Land's Wrath"
+			],
+			[
+				"Shadow Claw"
+			],
+			[
+				"Shadow Sneak"
+			],
+			[
+				"Flip Turn"
+			]
+		],
+		"approved": true,
+		"nature": "Brave",
+		"evs": {
+			"hp": 252,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "",
+		"tier": "A+",
+		"mode": "custom",
+		"description": "Inmune a los ataques Agua. Cada turno tiene un 50% de curarse el estado.",
+		"card": {
+			"text": "Mery (Golurk-Mega) @ Assault Vest\nAbility: Agua Purificadora\nEVs: 252 HP / 252 Atk / 4 Def\nBrave Nature\nIVs: 0 Spe\n- Land's Wrath\n- Shadow Claw\n- Shadow Sneak\n- Flip Turn",
+			"approvalNumber": 93,
+			"origTypes": [
+				"Ground",
+				"Ghost"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Agua Purificadora",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Agua Purificadora"
 	},
 	{
 		"name": "StevenCox",
@@ -1411,131 +1472,6 @@ const generated: SSBXSet[] = [
 		"customAbility": "Gold Experience"
 	},
 	{
-		"name": "ahmed adil 🐫",
-		"species": "Saharaja",
-		"item": "Clear Amulet",
-		"ability": "Sand Force",
-		"moves": [
-			[
-				"La Maldición de Ahmed Adil"
-			],
-			[
-				"Diamond Storm"
-			],
-			[
-				"Thousand Arrows"
-			],
-			[
-				"Bitter Blade"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 24,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 0,
-			"spe": 232
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "A",
-		"mode": "custom",
-		"description": "Pone rain, sun, snow y sand seguidos (se queda la sand), activa Tailwind y sube +1 el Ataque del usuario.",
-		"card": {
-			"text": "ahmed adil 🐫 (Saharaja) @ Clear Amulet\nAbility: Sand Force\nTera Type: Ground\nEVs: 24 HP / 252 Atk / 232 Spe\nJolly Nature\n- La Maldición de Ahmed Adil\n- Diamond Storm\n- Thousand Arrows\n- Bitter Blade",
-			"approvalNumber": 34,
-			"origTypes": [
-				"Ground"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "La Maldición de Ahmed Adil",
-				"line": "Ground · Estado · BP - · 24 PP · 100% · Viento"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "La Maldición de Ahmed Adil",
-		"customData": {
-			"acc": 100,
-			"pp": 24
-		}
-	},
-	{
-		"name": "bastiansito",
-		"species": "Slowbro-Mega",
-		"item": "Assault Vest",
-		"ability": "Teravolt",
-		"moves": [
-			[
-				"Pyro Ball"
-			],
-			[
-				"Liquidation"
-			],
-			[
-				"Ice Spinner"
-			],
-			[
-				"Psychic Fangs"
-			]
-		],
-		"approved": true,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "F",
-		"tier": "A",
-		"mode": "stats",
-		"description": "",
-		"shiny": true,
-		"baseStats": {
-			"hp": 95,
-			"atk": 130,
-			"def": 75,
-			"spa": 30,
-			"spd": 80,
-			"spe": 180
-		},
-		"card": {
-			"text": "bastiansito (Slowbro-Mega) (F) @ Assault Vest\nAbility: Teravolt\nShiny: Yes\nTera Type: Water\nEVs: 252 Atk / 4 SpD / 252 Spe\nAdamant Nature\n- Pyro Ball\n- Liquidation\n- Ice Spinner\n- Psychic Fangs",
-			"approvalNumber": 81,
-			"origTypes": [
-				"Water",
-				"Psychic"
-			],
-			"statsLine": "HP 95 / Atk 130 / Def 75 / SpA 30 / SpD 80 / Spe 180",
-			"custom": null,
-			"customAbilityName": null,
-			"abilityDescription": ""
-		}
-	},
-	{
 		"name": "Bictero",
 		"species": "Skeledirge",
 		"item": "Heavy-Duty Boots",
@@ -1595,37 +1531,37 @@ const generated: SSBXSet[] = [
 		"customAbility": "Réquiem"
 	},
 	{
-		"name": "Dorriggy",
-		"species": "Silvally-Steel",
-		"item": "Leftovers",
-		"ability": "The Fool",
+		"name": "Flowey",
+		"species": "Camerupt-Mega",
+		"item": "Heavy-Duty Boots",
+		"ability": "Magic Bounce",
 		"moves": [
 			[
-				"G-Max Steelsurge"
+				"Drive Check"
 			],
 			[
-				"Shore Up"
+				"Fusion Flare"
 			],
 			[
-				"Iron Tail"
+				"Earth Power"
 			],
 			[
-				"Coil"
+				"Moonlight"
 			]
 		],
 		"approved": true,
-		"nature": "Careful",
+		"nature": "Modest",
 		"evs": {
 			"hp": 252,
 			"atk": 0,
-			"def": 0,
-			"spa": 0,
-			"spd": 216,
-			"spe": 40
+			"def": 4,
+			"spa": 252,
+			"spd": 0,
+			"spe": 0
 		},
 		"ivs": {
 			"hp": 31,
-			"atk": 31,
+			"atk": 0,
 			"def": 31,
 			"spa": 31,
 			"spd": 31,
@@ -1634,23 +1570,87 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "A",
 		"mode": "custom",
-		"description": "Inmune a los ataques Tierra y a los hazards de suelo. Hace x2 de daño a los débiles a Tierra.",
+		"description": "Tira una carta dos veces antes de atacar. Cada tirada tiene un 10% de cada efecto: daño x2, +1 a una stat al azar, curar el 50% del daño o +3 de prioridad el turno siguiente. Si sale el daño x2 y el rival iba a cambiar, le pega antes de que salga.",
 		"card": {
-			"text": "Dorriggy (Silvally-Steel) @ Leftovers\nAbility: The Fool\nEVs: 252 HP / 216 SpD / 40 Spe\nCareful Nature\n- G-Max Steelsurge\n- Shore Up\n- Iron Tail\n- Coil",
-			"approvalNumber": 45,
+			"text": "Flowey (Camerupt-Mega) @ Heavy-Duty Boots\nAbility: Magic Bounce\nEVs: 252 HP / 4 Def / 252 SpA\nModest Nature\nIVs: 0 Atk\n- Drive Check\n- Fusion Flare\n- Earth Power\n- Moonlight",
+			"approvalNumber": 82,
 			"origTypes": [
-				"Steel"
+				"Fire",
+				"Ground"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Drive Check",
+				"line": "Fighting · Especial · 75 BP · 16 PP · 100%"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Drive Check",
+		"customData": {
+			"bp": 75,
+			"acc": 100,
+			"pp": 16
+		}
+	},
+	{
+		"name": "Gogods",
+		"species": "Snorlax",
+		"item": "Leftovers",
+		"ability": "Medio Tempo",
+		"moves": [
+			[
+				"Will-O-Wisp"
+			],
+			[
+				"Hyper Drill"
+			],
+			[
+				"Psychic Fangs"
+			],
+			[
+				"Rock Slide"
+			]
+		],
+		"approved": true,
+		"nature": "Brave",
+		"evs": {
+			"hp": 252,
+			"atk": 80,
+			"def": 0,
+			"spa": 0,
+			"spd": 176,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "M",
+		"tier": "A",
+		"mode": "custom",
+		"description": "Al entrar pone Trick Room si no estaba. Sus ataques tienen 100% de precisión. No quita su propio trick room.",
+		"card": {
+			"text": "Gogods (Snorlax) (M) @ Leftovers\nAbility: Medio Tempo\nTera Type: Normal\nEVs: 252 HP / 80 Atk / 176 SpD\nBrave Nature\nIVs: 0 Spe\n- Will-O-Wisp\n- Hyper Drill\n- Psychic Fangs\n- Rock Slide",
+			"approvalNumber": 48,
+			"origTypes": [
+				"Normal"
 			],
 			"statsLine": null,
 			"custom": {
 				"kind": "ability",
-				"name": "The Fool",
+				"name": "Medio Tempo",
 				"line": null
 			},
 			"customAbilityName": null,
 			"abilityDescription": ""
 		},
-		"customAbility": "The Fool"
+		"customAbility": "Medio Tempo"
 	},
 	{
 		"name": "GhiteOff",
@@ -1692,7 +1692,7 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "A-",
 		"mode": "custom",
-		"description": "Se vuelve Moltres al usar Fiery Dance y Moltres-Galar al usar Fiery Wrath. Al cambiar de forma de Moltres a Moltres-Galar de nuevo, Fiery wrath tiene un 50% de subir +1 la Velocidad.",
+		"description": "Se vuelve Moltres al usar Fiery Dance y Moltres-Galar al usar Fiery Wrath. Al cambiar de forma de Moltres a Moltres-Galar de nuevo, tiene un 50% de subir +1 la Velocidad.",
 		"card": {
 			"text": "GhiteOff (Moltres-Galar) @ Heavy-Duty Boots\nAbility: It's Dark and Hell Is Hot\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Fiery Wrath\n- Fiery Dance\n- Apple Acid\n- Oblivion Wing",
 			"approvalNumber": 39,
@@ -1832,65 +1832,6 @@ const generated: SSBXSet[] = [
 			"acc": 100,
 			"pp": 16
 		}
-	},
-	{
-		"name": "daniel UX mur",
-		"species": "Abomasnow-Mega",
-		"item": "Abomasite",
-		"ability": "Ice Age",
-		"moves": [
-			[
-				"Ice Hammer"
-			],
-			[
-				"Horn Leech"
-			],
-			[
-				"Jet Punch"
-			],
-			[
-				"Earthquake"
-			]
-		],
-		"approved": true,
-		"nature": "Adamant",
-		"evs": {
-			"hp": 252,
-			"atk": 252,
-			"def": 4,
-			"spa": 0,
-			"spd": 0,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "A-",
-		"mode": "custom",
-		"description": "Mientras esté en el campo hay un clima helado: los ataques Fuego no funcionan, los de Agua pasan a Hielo y los tipo Hielo ganan un 50% de Defensa. Solo lo quita un clima primigenio.",
-		"card": {
-			"text": "daniel UX mur (Abomasnow-Mega) @ Abomasite\nAbility: Ice Age\nEVs: 252 HP / 252 Atk / 4 Def\nAdamant Nature\n- Ice Hammer\n- Horn Leech\n- Jet Punch\n- Earthquake",
-			"approvalNumber": 35,
-			"origTypes": [
-				"Grass",
-				"Ice"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Ice Age",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Ice Age"
 	},
 	{
 		"name": "lanzallamasmou",
@@ -2560,6 +2501,70 @@ const generated: SSBXSet[] = [
 		"customAbility": "Falta Envido y Truco"
 	},
 	{
+		"name": "Wamr",
+		"species": "Meloetta",
+		"item": "Assault Vest",
+		"ability": "Mimicry",
+		"moves": [
+			[
+				"Mayonaka Heart Tune"
+			],
+			[
+				"Terrain Pulse"
+			],
+			[
+				"Volt Switch"
+			],
+			[
+				"Psychic Noise"
+			]
+		],
+		"approved": true,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "A-",
+		"mode": "custom",
+		"description": "Daño neutro a Fantasma y Acero. Cura el 50% del daño hecho y pone un campo al azar. No se puede usar dos turnos seguidos.",
+		"card": {
+			"text": "Wamr (Meloetta) @ Assault Vest\nAbility: Mimicry\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Mayonaka Heart Tune\n- Terrain Pulse\n- Volt Switch\n- Psychic Noise",
+			"approvalNumber": 65,
+			"origTypes": [
+				"Normal",
+				"Psychic"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Mayonaka Heart Tune",
+				"line": "Normal · Especial · 80 BP · 16 PP · 100% · Sonido"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Mayonaka Heart Tune",
+		"customData": {
+			"bp": 80,
+			"acc": 100,
+			"pp": 16
+		}
+	},
+	{
 		"name": "ZetaAlfa",
 		"species": "Latios",
 		"item": "Soul Dew",
@@ -2931,70 +2936,6 @@ const generated: SSBXSet[] = [
 		}
 	},
 	{
-		"name": "Wamr",
-		"species": "Meloetta",
-		"item": "Assault Vest",
-		"ability": "Mimicry",
-		"moves": [
-			[
-				"Mayonaka Heart Tune"
-			],
-			[
-				"Terrain Pulse"
-			],
-			[
-				"Volt Switch"
-			],
-			[
-				"Psychic Noise"
-			]
-		],
-		"approved": true,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "B+",
-		"mode": "custom",
-		"description": "Daño neutro a Fantasma y Acero. Cura el 50% del daño hecho y pone un campo al azar. No se puede usar dos turnos seguidos.",
-		"card": {
-			"text": "Wamr (Meloetta) @ Assault Vest\nAbility: Mimicry\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Mayonaka Heart Tune\n- Terrain Pulse\n- Volt Switch\n- Psychic Noise",
-			"approvalNumber": 65,
-			"origTypes": [
-				"Normal",
-				"Psychic"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Mayonaka Heart Tune",
-				"line": "Normal · Especial · 80 BP · 16 PP · 100% · Sonido"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Mayonaka Heart Tune",
-		"customData": {
-			"bp": 80,
-			"acc": 100,
-			"pp": 16
-		}
-	},
-	{
 		"name": "francofrancofranco",
 		"species": "Annihilape",
 		"item": "Assault Vest",
@@ -3305,7 +3246,7 @@ const generated: SSBXSet[] = [
 		"customAbility": "The Situation"
 	},
 	{
-		"name": "#TheJesucristoOsAm",
+		"name": "#JesucristoOsAma",
 		"species": "Infernape",
 		"item": "Wise Glasses",
 		"ability": "Multiscale",
@@ -3346,7 +3287,7 @@ const generated: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Movimiento custom \"Liberation Beat\": También llamado como el Latido de la Liberación, hace que el corazón de Infernape resuene y desate un pulso rítmico de energía feérica que golpea al rival, cambia de Pokémon y disipe cualquier estado alterado del Pokémon aliado que salgue si es que tiene alguno (quemadura, parálisis, veneno, sueño o congelación).",
 		"card": {
-			"text": "#TheJesucristoOsAm (Infernape) @ Wise Glasses\nAbility: Multiscale\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Liberation Beat\n- Secret Sword\n- Thunderbolt\n- Torch Song",
+			"text": "#JesucristoOsAma (Infernape) @ Wise Glasses\nAbility: Multiscale\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Liberation Beat\n- Secret Sword\n- Thunderbolt\n- Torch Song",
 			"approvalNumber": 102,
 			"origTypes": [
 				"Fire",
@@ -3428,6 +3369,65 @@ const generated: SSBXSet[] = [
 		"customAbility": "Lavos Shell"
 	},
 	{
+		"name": "daniel UX mur",
+		"species": "Abomasnow-Mega",
+		"item": "Abomasite",
+		"ability": "Ice Age",
+		"moves": [
+			[
+				"Ice Hammer"
+			],
+			[
+				"Horn Leech"
+			],
+			[
+				"Jet Punch"
+			],
+			[
+				"Earthquake"
+			]
+		],
+		"approved": true,
+		"nature": "Adamant",
+		"evs": {
+			"hp": 252,
+			"atk": 252,
+			"def": 4,
+			"spa": 0,
+			"spd": 0,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B+",
+		"mode": "custom",
+		"description": "Mientras esté en el campo hay un clima helado: los ataques Fuego no funcionan, los de Agua pasan a Hielo y los tipo Hielo ganan un 50% de Defensa. Solo lo quita un clima primigenio.",
+		"card": {
+			"text": "daniel UX mur (Abomasnow-Mega) @ Abomasite\nAbility: Ice Age\nEVs: 252 HP / 252 Atk / 4 Def\nAdamant Nature\n- Ice Hammer\n- Horn Leech\n- Jet Punch\n- Earthquake",
+			"approvalNumber": 35,
+			"origTypes": [
+				"Grass",
+				"Ice"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Ice Age",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Ice Age"
+	},
+	{
 		"name": "Seven7h",
 		"species": "Gardevoir",
 		"item": "Leftovers",
@@ -3485,65 +3485,6 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Planning"
-	},
-	{
-		"name": "Caspell",
-		"species": "Tyranitar",
-		"item": "Leftovers",
-		"ability": "Antiheroe",
-		"moves": [
-			[
-				"Knock Off"
-			],
-			[
-				"Stone Edge"
-			],
-			[
-				"Fire Blast"
-			],
-			[
-				"Earth Power"
-			]
-		],
-		"approved": true,
-		"nature": "Mild",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 0,
-			"spa": 32,
-			"spd": 0,
-			"spe": 224
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "B",
-		"mode": "custom",
-		"description": "Una vez por combate, el primer golpe supereficaz le hace la mitad, gana +1 Ataque Especial y Velocidad y se vuelve Mega Tyranitar. Desde entonces, los movimientos de pivot del rival no le hacen cambiar.",
-		"card": {
-			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
-			"approvalNumber": 30,
-			"origTypes": [
-				"Rock",
-				"Dark"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Antiheroe",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Antiheroe"
 	},
 	{
 		"name": "MaxiHuenu",
@@ -4258,6 +4199,123 @@ const generated: SSBXSet[] = [
 		"customAbility": "Seismic Sensor"
 	},
 	{
+		"name": "PandaG",
+		"species": "Sliggoo-Hisui",
+		"item": "Eviolite",
+		"ability": "Valar Dohaeris",
+		"moves": [
+			[
+				"Scald"
+			],
+			[
+				"G-Max Resonance"
+			],
+			[
+				"Core Enforcer"
+			],
+			[
+				"Rapid Spin"
+			]
+		],
+		"approved": true,
+		"nature": "Calm",
+		"evs": {
+			"hp": 248,
+			"atk": 0,
+			"def": 160,
+			"spa": 0,
+			"spd": 100,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B",
+		"mode": "custom",
+		"description": "Al debilitarse, el siguiente en entrar cura un 25% de PS y su estado, y gana +1 en su mejor stat.",
+		"card": {
+			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- G-Max Resonance\n- Core Enforcer\n- Rapid Spin",
+			"approvalNumber": 73,
+			"origTypes": [
+				"Steel",
+				"Dragon"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Valar Dohaeris",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Valar Dohaeris"
+	},
+	{
+		"name": "DYA",
+		"species": "Zeraora",
+		"item": "Expert Belt",
+		"ability": "Un Cegarro Amego",
+		"moves": [
+			[
+				"Icicle Crash"
+			],
+			[
+				"Baton Pass"
+			],
+			[
+				"Plasma Fists"
+			],
+			[
+				"Stealth Rock"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B",
+		"mode": "custom",
+		"description": "Al entrar roba al rival sus cambios de stats y su tipo principal, adquiriéndolos Zeraora.",
+		"card": {
+			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
+			"approvalNumber": 24,
+			"origTypes": [
+				"Electric"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Un Cegarro Amego",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Un Cegarro Amego"
+	},
+	{
 		"name": "Buchi",
 		"species": "Ivysaur",
 		"item": "Eviolite",
@@ -4373,64 +4431,6 @@ const generated: SSBXSet[] = [
 			"customAbilityName": null,
 			"abilityDescription": ""
 		}
-	},
-	{
-		"name": "DYA",
-		"species": "Zeraora",
-		"item": "Expert Belt",
-		"ability": "Un Cegarro Amego",
-		"moves": [
-			[
-				"Icicle Crash"
-			],
-			[
-				"Baton Pass"
-			],
-			[
-				"Plasma Fists"
-			],
-			[
-				"Stealth Rock"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "B-",
-		"mode": "custom",
-		"description": "Al entrar roba al rival sus cambios de stats y su tipo principal, adquiriéndolos Zeraora.",
-		"card": {
-			"text": "DYA (Zeraora) @ Expert Belt\nAbility: Un Cegarro Amego\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Icicle Crash\n- Baton Pass\n- Plasma Fists\n- Stealth Rock",
-			"approvalNumber": 24,
-			"origTypes": [
-				"Electric"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Un Cegarro Amego",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Un Cegarro Amego"
 	},
 	{
 		"name": "King",
@@ -4555,65 +4555,6 @@ const generated: SSBXSet[] = [
 		"customAbility": "Astral Conversion"
 	},
 	{
-		"name": "PandaG",
-		"species": "Sliggoo-Hisui",
-		"item": "Eviolite",
-		"ability": "Valar Dohaeris",
-		"moves": [
-			[
-				"Scald"
-			],
-			[
-				"G-Max Resonance"
-			],
-			[
-				"Core Enforcer"
-			],
-			[
-				"Rapid Spin"
-			]
-		],
-		"approved": true,
-		"nature": "Calm",
-		"evs": {
-			"hp": 248,
-			"atk": 0,
-			"def": 160,
-			"spa": 0,
-			"spd": 100,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "B-",
-		"mode": "custom",
-		"description": "Al debilitarse, el siguiente en entrar cura un 25% de PS y su estado, y gana +1 en su mejor stat.",
-		"card": {
-			"text": "PandaG (Sliggoo-Hisui) @ Eviolite\nAbility: Valar Dohaeris\nTera Type: Water\nEVs: 248 HP / 160 Def / 100 SpD\nCalm Nature\n- Scald\n- G-Max Resonance\n- Core Enforcer\n- Rapid Spin",
-			"approvalNumber": 73,
-			"origTypes": [
-				"Steel",
-				"Dragon"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Valar Dohaeris",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Valar Dohaeris"
-	},
-	{
 		"name": "Kiss",
 		"species": "Musharna",
 		"item": "Leftovers",
@@ -4728,69 +4669,6 @@ const generated: SSBXSet[] = [
 			"abilityDescription": ""
 		},
 		"customAbility": "Vaporizacion"
-	},
-	{
-		"name": "Volcan",
-		"species": "Typhlosion",
-		"item": "Heavy-Duty Boots",
-		"ability": "Steam Engine",
-		"moves": [
-			[
-				"Volcanic Power"
-			],
-			[
-				"Eruption"
-			],
-			[
-				"Blue Flare"
-			],
-			[
-				"Energy Ball"
-			]
-		],
-		"approved": true,
-		"nature": "Timid",
-		"evs": {
-			"hp": 4,
-			"atk": 0,
-			"def": 0,
-			"spa": 252,
-			"spd": 0,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "B-",
-		"mode": "custom",
-		"description": "Golpea a todos los rivales. El segundo tipo del usuario pasa a ser Tierra y resiste el Agua hasta que salga del campo.",
-		"card": {
-			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Blue Flare\n- Energy Ball",
-			"approvalNumber": 62,
-			"origTypes": [
-				"Fire"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "move",
-				"name": "Volcanic Power",
-				"line": "Ground · Especial · 80 BP · 16 PP · 100% · Pulso"
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customMove": "Volcanic Power",
-		"customData": {
-			"bp": 80,
-			"acc": 100,
-			"pp": 16
-		}
 	},
 	{
 		"name": "~lmena",
@@ -4973,6 +4851,65 @@ const generated: SSBXSet[] = [
 			"acc": 100,
 			"pp": 16
 		}
+	},
+	{
+		"name": "Caspell",
+		"species": "Tyranitar",
+		"item": "Leftovers",
+		"ability": "Antiheroe",
+		"moves": [
+			[
+				"Knock Off"
+			],
+			[
+				"Stone Edge"
+			],
+			[
+				"Fire Blast"
+			],
+			[
+				"Earth Power"
+			]
+		],
+		"approved": true,
+		"nature": "Mild",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 0,
+			"spa": 32,
+			"spd": 0,
+			"spe": 224
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "B-",
+		"mode": "custom",
+		"description": "Una vez por combate, el primer golpe supereficaz le hace la mitad, gana +1 Ataque Especial y Velocidad y se vuelve Mega Tyranitar. Desde entonces, los movimientos de pivot del rival no le hacen cambiar.",
+		"card": {
+			"text": "Caspell (Tyranitar) @ Leftovers\nAbility: Antiheroe\nEVs: 252 HP / 32 SpA / 224 Spe\nMild Nature\n- Knock Off\n- Stone Edge\n- Fire Blast\n- Earth Power",
+			"approvalNumber": 30,
+			"origTypes": [
+				"Rock",
+				"Dark"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Antiheroe",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Antiheroe"
 	},
 	{
 		"name": "Jozar",
@@ -5320,7 +5257,7 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "C+",
 		"mode": "movability",
-		"description": "Copia el movimiento custom de un rival vivo al azar. Si no tiene, ataca con 80 de potencia, tipo y categoría al azar.",
+		"description": "Elige un rival al azar vivo del equipo contrario. Si el pokemon elegido tiene un movimiento custom, lo utiliza, si no lo tiene, ataca con 80 de potencia, tipo y categoría al azar.",
 		"card": {
 			"text": "Kroevitz (Hoopa) @ Heavy-Duty Boots\nAbility: Sello Roto\nEVs: 60 HP / 100 Atk / 100 SpA / 248 Spe\nSerious Nature\n- Espejo de Anillos\n- Knock Off\n- Psystrike\n- Drain Punch",
 			"approvalNumber": 90,
@@ -5343,65 +5280,6 @@ const generated: SSBXSet[] = [
 			"pp": 16
 		},
 		"customAbility": "Sello Roto"
-	},
-	{
-		"name": "Miojo",
-		"species": "Purugly",
-		"item": "Choice Band",
-		"ability": "Mr. Self Destruct",
-		"moves": [
-			[
-				"Frustration"
-			],
-			[
-				"Self-Destruct"
-			],
-			[
-				"Knock Off"
-			],
-			[
-				"U-turn"
-			]
-		],
-		"approved": true,
-		"nature": "Jolly",
-		"evs": {
-			"hp": 0,
-			"atk": 252,
-			"def": 0,
-			"spa": 0,
-			"spd": 4,
-			"spe": 252
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 31
-		},
-		"gender": "",
-		"tier": "C+",
-		"mode": "custom",
-		"description": "Si el rival cambia, sus ataques Normal le golpean antes de salir, con la mitad de daño.",
-		"happiness": 0,
-		"card": {
-			"text": "Miojo (Purugly) @ Choice Band\nAbility: Mr. Self Destruct\nHappiness: 0\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Frustration\n- Self-Destruct\n- Knock Off\n- U-turn",
-			"approvalNumber": 98,
-			"origTypes": [
-				"Normal"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Mr. Self Destruct",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Mr. Self Destruct"
 	},
 	{
 		"name": "ddex",
@@ -5463,6 +5341,69 @@ const generated: SSBXSet[] = [
 		"customMove": "Bug Taser",
 		"customData": {
 			"bp": 95,
+			"acc": 100,
+			"pp": 16
+		}
+	},
+	{
+		"name": "Volcan",
+		"species": "Typhlosion",
+		"item": "Heavy-Duty Boots",
+		"ability": "Steam Engine",
+		"moves": [
+			[
+				"Volcanic Power"
+			],
+			[
+				"Eruption"
+			],
+			[
+				"Blue Flare"
+			],
+			[
+				"Energy Ball"
+			]
+		],
+		"approved": true,
+		"nature": "Timid",
+		"evs": {
+			"hp": 4,
+			"atk": 0,
+			"def": 0,
+			"spa": 252,
+			"spd": 0,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "C+",
+		"mode": "custom",
+		"description": "Golpea a todos los rivales. El segundo tipo del usuario pasa a ser Tierra y resiste el Agua hasta que salga del campo.",
+		"card": {
+			"text": "Volcan (Typhlosion) @ Heavy-Duty Boots\nAbility: Steam Engine\nEVs: 4 HP / 252 SpA / 252 Spe\nTimid Nature\n- Volcanic Power\n- Eruption\n- Blue Flare\n- Energy Ball",
+			"approvalNumber": 62,
+			"origTypes": [
+				"Fire"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "move",
+				"name": "Volcanic Power",
+				"line": "Ground · Especial · 80 BP · 16 PP · 100% · Pulso"
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customMove": "Volcanic Power",
+		"customData": {
+			"bp": 80,
 			"acc": 100,
 			"pp": 16
 		}
@@ -5891,6 +5832,65 @@ const generated: SSBXSet[] = [
 		"customAbility": "Color Match"
 	},
 	{
+		"name": "Miojo",
+		"species": "Purugly",
+		"item": "Choice Band",
+		"ability": "Mr. Self Destruct",
+		"moves": [
+			[
+				"Frustration"
+			],
+			[
+				"Self-Destruct"
+			],
+			[
+				"Knock Off"
+			],
+			[
+				"U-turn"
+			]
+		],
+		"approved": true,
+		"nature": "Jolly",
+		"evs": {
+			"hp": 0,
+			"atk": 252,
+			"def": 0,
+			"spa": 0,
+			"spd": 4,
+			"spe": 252
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 31
+		},
+		"gender": "",
+		"tier": "C",
+		"mode": "custom",
+		"description": "Si el rival cambia, sus ataques Normal le golpean antes de salir, con la mitad de daño.",
+		"happiness": 0,
+		"card": {
+			"text": "Miojo (Purugly) @ Choice Band\nAbility: Mr. Self Destruct\nHappiness: 0\nEVs: 252 Atk / 4 SpD / 252 Spe\nJolly Nature\n- Frustration\n- Self-Destruct\n- Knock Off\n- U-turn",
+			"approvalNumber": 98,
+			"origTypes": [
+				"Normal"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Mr. Self Destruct",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Mr. Self Destruct"
+	},
+	{
 		"name": "Platanomajoncho",
 		"species": "Blacephalon",
 		"item": "Red Card",
@@ -6202,6 +6202,64 @@ const generated: SSBXSet[] = [
 		}
 	},
 	{
+		"name": "DESI CHIQUITO",
+		"species": "Meltan",
+		"item": "Toxic Orb",
+		"ability": "Power of the Tide",
+		"moves": [
+			[
+				"Flip Turn"
+			],
+			[
+				"Silk Trap"
+			],
+			[
+				"Psycho Shift"
+			],
+			[
+				"Court Change"
+			]
+		],
+		"approved": true,
+		"nature": "Relaxed",
+		"evs": {
+			"hp": 252,
+			"atk": 0,
+			"def": 252,
+			"spa": 0,
+			"spd": 4,
+			"spe": 0
+		},
+		"ivs": {
+			"hp": 31,
+			"atk": 31,
+			"def": 31,
+			"spa": 31,
+			"spd": 31,
+			"spe": 0
+		},
+		"gender": "",
+		"tier": "C-",
+		"mode": "custom",
+		"description": "Poison Heal. Pasa a ser tipo Agua y los hazards no le hacen daño.",
+		"card": {
+			"text": "DESI CHIQUITO (Meltan) @ Toxic Orb\nAbility: Power of the Tide\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Spe\n- Flip Turn\n- Silk Trap\n- Psycho Shift\n- Court Change",
+			"approvalNumber": 51,
+			"origTypes": [
+				"Steel"
+			],
+			"statsLine": null,
+			"custom": {
+				"kind": "ability",
+				"name": "Power of the Tide",
+				"line": null
+			},
+			"customAbilityName": null,
+			"abilityDescription": ""
+		},
+		"customAbility": "Power of the Tide"
+	},
+	{
 		"name": "Peum",
 		"species": "Dudunsparce",
 		"item": "Leftovers",
@@ -6241,7 +6299,7 @@ const generated: SSBXSet[] = [
 			"spe": 31
 		},
 		"gender": "",
-		"tier": "D",
+		"tier": "C-",
 		"mode": "slashes",
 		"description": "",
 		"card": {
@@ -6255,64 +6313,6 @@ const generated: SSBXSet[] = [
 			"customAbilityName": null,
 			"abilityDescription": ""
 		}
-	},
-	{
-		"name": "DESI CHIQUITO",
-		"species": "Meltan",
-		"item": "Toxic Orb",
-		"ability": "Power of the Tide",
-		"moves": [
-			[
-				"Flip Turn"
-			],
-			[
-				"Silk Trap"
-			],
-			[
-				"Psycho Shift"
-			],
-			[
-				"Court Change"
-			]
-		],
-		"approved": true,
-		"nature": "Relaxed",
-		"evs": {
-			"hp": 252,
-			"atk": 0,
-			"def": 252,
-			"spa": 0,
-			"spd": 4,
-			"spe": 0
-		},
-		"ivs": {
-			"hp": 31,
-			"atk": 31,
-			"def": 31,
-			"spa": 31,
-			"spd": 31,
-			"spe": 0
-		},
-		"gender": "",
-		"tier": "D",
-		"mode": "custom",
-		"description": "Poison Heal. Pasa a ser tipo Agua y los hazards no le hacen daño.",
-		"card": {
-			"text": "DESI CHIQUITO (Meltan) @ Toxic Orb\nAbility: Power of the Tide\nTera Type: Steel\nEVs: 252 HP / 252 Def / 4 SpD\nRelaxed Nature\nIVs: 0 Spe\n- Flip Turn\n- Silk Trap\n- Psycho Shift\n- Court Change",
-			"approvalNumber": 51,
-			"origTypes": [
-				"Steel"
-			],
-			"statsLine": null,
-			"custom": {
-				"kind": "ability",
-				"name": "Power of the Tide",
-				"line": null
-			},
-			"customAbilityName": null,
-			"abilityDescription": ""
-		},
-		"customAbility": "Power of the Tide"
 	},
 	{
 		"name": "Totogito45",
@@ -6380,7 +6380,7 @@ const generated: SSBXSet[] = [
 	{
 		"name": "Michexlr9",
 		"species": "Miraidon",
-		"item": "Ability Shield",
+		"item": "Leftovers",
 		"ability": "Slow Start",
 		"moves": [
 			[
@@ -6390,7 +6390,7 @@ const generated: SSBXSet[] = [
 				"Breaking Swipe"
 			],
 			[
-				"Meteor Mash"
+				"Stealth Rock"
 			],
 			[
 				"Spark"
@@ -6419,7 +6419,7 @@ const generated: SSBXSet[] = [
 		"mode": "custom",
 		"description": "Pone 5 turnos de Pantano (Velocidad rival a un cuarto) o Arcoíris (doble de efectos secundarios para tu equipo), al azar. Falla si ya hay uno.",
 		"card": {
-			"text": "Michexlr9 (Miraidon) @ Ability Shield\nAbility: Slow Start\nEVs: 8 HP / 252 Atk / 248 Spe\nAdamant Nature\n- Doble Voto\n- Breaking Swipe\n- Meteor Mash\n- Spark",
+			"text": "Michexlr9 (Miraidon) @ Leftovers\nAbility: Slow Start\nEVs: 8 HP / 252 Atk / 248 Spe\nAdamant Nature\n- Doble Voto\n- Breaking Swipe\n- Stealth Rock\n- Spark",
 			"approvalNumber": 60,
 			"origTypes": [
 				"Electric",

@@ -6,6 +6,7 @@ import { clasificar } from '../src/cuadro.js';
 
 const require = createRequire(import.meta.url);
 const { Elimination } = require('../../dist/server/tournaments/generator-elimination.js');
+const { Swiss } = require('../../dist/server/tournaments/generator-swiss.js');
 const { RoundRobin } = require('../../dist/server/tournaments/generator-round-robin.js');
 
 class Jugador {
@@ -88,3 +89,17 @@ test('un descalificado en eliminación no rompe el cuadro', () => {
 		assert.equal(puestos(clasificar(fin), 1).length, 1);
 	}
 });
+for (const n of [6, 7, 11, 16]) {
+	test(`suizo con ${n}: un punto por victoria y dos más al ganador`, () => {
+		const { fin, orden } = jugar(new Swiss(), n);
+		const { puestos: r } = clasificar(fin, 2);
+		const jugadas = (i, nick) => orden.filter(o => o[i] === nick).length;
+		assert.deepEqual([r.length, r[0].puesto, r.filter(p => p.puesto === 1).length], [n, 1, 1]);
+		for (const [i, p] of r.entries()) {
+			assert.deepEqual([p.v, p.d], [jugadas(0, p.nick), jugadas(1, p.nick)]);
+			assert.equal(p.puntos, 2 * (p.v + p.l + (i ? 0 : 2)));
+		}
+		assert.equal(r.reduce((s, p) => s + p.l, 0), n % 2 ? fin.bracketData.round : 0);
+		assert.ok(r.filter(p => p.puesto).every(p => p.puesto <= 3) && r.some(p => p.puesto === 2));
+	});
+}

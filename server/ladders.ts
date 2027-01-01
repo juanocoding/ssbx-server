@@ -17,7 +17,9 @@ const LadderStore: typeof RemoteLadderStore = (
 );
 
 const SECONDS = 1000;
-const PERIODIC_MATCH_INTERVAL = 60 * SECONDS;
+const PERIODIC_MATCH_INTERVAL = 10 * 1000;
+/** SSB X: cuánto hay que llevar buscando para que pueda volver a tocar el último rival. */
+const REMATCH_WAIT = 30 * 1000;
 
 import type { ChallengeType } from './room-battle';
 import { BattleReady, BattleChallenge, GameChallenge, BattleInvite, challenges } from './ladders-challenges';
@@ -409,9 +411,9 @@ class Ladder extends LadderStore {
 		if (new Set(users.map(user => user.latestIp)).size !== users.length) return false;
 
 		// users must not have been matched immediately previously
-		for (const user of users) {
-			if (userids.includes(user.lastMatch)) return false;
-		}
+		// SSB X: somos pocos, así que si en un rato no ha salido nadie más, se puede repetir rival
+		const waited = Date.now() - Math.min(...matches.map(([search]) => search.time));
+		if (waited < REMATCH_WAIT && users.some(user => userids.includes(user.lastMatch))) return false;
 
 		// if one user is a bot and one is a suspect user or a ladder tour player, do not match
 		// if one user is a bot and the other non-bot users have not all opted in to matchmaking bots, do not match

@@ -8,7 +8,7 @@ import { toID } from './util.js';
 export const BOT_DESDE = Date.UTC(2026, 11, 22);
 
 const VACIO = {
-	empezado: null, siguiente: 0, oficiales: 0, tests: 0, activo: null, activos: {}, torneos: {}, personas: {}, tareas: [], mensajeTabla: null,
+	empezado: null, siguiente: 0, oficiales: 0, tests: 0, activo: null, activos: {}, torneos: {}, personas: {}, tareas: [], mensajeTabla: null, avisado: null,
 };
 
 export class Datos {
@@ -78,6 +78,21 @@ export class Datos {
 		const t = this.estado.torneos[partida.to];
 		if (t) return t.estado === 'anulado' ? 'amistosa' : t.tipo;
 		return partida.t < BOT_DESDE ? 'antes' : 'amistosa';
+	}
+	/** Cuántas veces ha pasado libre cada uno en los torneos oficiales acabados, con todos los nicks de cada persona: { nick: veces }. */
+	descansos() {
+		const veces = {}, nicks = {};
+		for (const t of Object.values(this.estado.torneos)) {
+			if (t.tipo !== 'oficial' || t.estado !== 'fin') continue;
+			for (const j of t.puestos) if (j.l) veces[j.p] = (veces[j.p] ?? 0) + j.l;
+		}
+		const cuentas = Object.entries(this.cuentas());
+		for (const [p, n] of Object.entries(veces)) {
+			const { discord, nicks: suyos } = this.estado.personas[p];
+			for (const id of Object.keys(suyos)) nicks[id] = n;
+			if (discord) for (const [id, c] of cuentas) if (c.discordId === discord) nicks[id] = n;
+		}
+		return nicks;
 	}
 	/** La tabla de los oficiales, hecha de cero con los torneos acabados. */
 	tabla() {

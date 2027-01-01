@@ -77,6 +77,8 @@ function ssbxBasePowers(pokemon: Pokemon) {
 const ssbxPokemon: any = {
 	/** Thesis: tras usarlo 3 veces, los movimientos del usuario no gastan PP (Pressure, Spite, etc. tampoco quitan). */
 	deductPP(this: Pokemon, move: string | Move, amount?: number | null, target?: Pokemon | null | false) {
+		// Furioso: los movimientos que ha usado en todo el combate (sin cantidad; con cantidad son Pressure, Spite...).
+		if (!amount) (this.m.ssbxUsedMoves ||= []).push(this.battle.toID(move));
 		if (!this.m.ssbxInfinitePP) return Object.getPrototypeOf(this).deductPP.call(this, move, amount, target);
 		const ppData = this.getMoveData(move);
 		if (!ppData) return 0;
@@ -287,6 +289,11 @@ export const Scripts: ModdedBattleScriptsData = {
 			const holders: Pokemon[] = (moveData as any).ssbxOnlyDamage || [];
 			const others = holders.length ? targets.map(target => (target && holders.includes(target) ? false : target)) : targets;
 			return BattleActions.prototype.runMoveEffects.call(this, damage, others, source, move, moveData, isSecondary, isSelf);
+		},
+		// Schizophrenic Paranoia es especial pero no golpea al rival: no activa Red Card, Tarjeta Roja, Eject Button...
+		afterMoveSecondaryEvent(targets, pokemon, move) {
+			if (move.id === 'schizophrenicparanoia') return undefined;
+			return BattleActions.prototype.afterMoveSecondaryEvent.call(this, targets, pokemon, move);
 		},
 		getZMove(move, pokemon, skipChecks) {
 			if (!hasPurple(move, pokemon)) return BattleActions.prototype.getZMove.call(this, move, pokemon, skipChecks);

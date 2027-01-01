@@ -19,7 +19,8 @@ test('se entiende el pedido con y sin coma, con corchetes y en español', () => 
 		['SSB Doubles OU, eliminación', 'doublesou', 'elimination'],
 		['no pivot', 'nopivot', null],
 		['cosa rara, elimination', null, 'elimination'],
-		['no pivot, suizo', 'nopivot', null],
+		['no pivot, suizo', 'nopivot', 'swiss'],
+		['no pivot, suizoo', 'nopivot', null],
 		['', null, null],
 	];
 	for (const [t, tier, sistema] of casos) {
