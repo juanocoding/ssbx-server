@@ -569,6 +569,9 @@ export class RoomBattle extends RoomGame<RoomBattlePlayer> {
 		// SSB X: el torneo va primero (también si puntúa): el cliente saca de aquí la presentación y la música de la final.
 		if (this.room.tour) {
 			ratedMessage = options.tourFinal ? 'Tournament battle (Final)' : 'Tournament battle';
+			// En un mejor de 3 o de 5, el número de la serie: todos sus combates llevan el mismo escenario y la misma canción.
+			const series = options.isBestOfSubBattle && /-(\d+)(?:-[a-z0-9]+pw)?$/.exec(this.room.parent?.roomid || '');
+			if (series) ratedMessage += `|${series[1]}`;
 		} else if (this.rated) {
 			ratedMessage = 'Rated battle';
 		}

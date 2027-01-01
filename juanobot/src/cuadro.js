@@ -17,9 +17,9 @@ const perdedor = n => (esCombate(n) && n.state === 'finished' ? n.children.map(n
  */
 export function clasificar(fin, x = 1) {
 	if (fin.bracketData?.type === 'swiss') {
-		// Viene ya ordenada: el ganador y, detrás, por victorias y por las de los rivales que le tocaron a cada uno.
+		// Viene ya ordenada: el ganador, quien perdió la final (si la hubo) y, detrás, por victorias y por las de los rivales que le tocaron a cada uno.
 		const lista = fin.bracketData.standings;
-		const iguales = (a, b) => a.wins === b.wins && a.strength === b.strength;
+		const iguales = (a, b) => a.wins === b.wins && a.strength === b.strength && !a.finalist === !b.finalist;
 		return {
 			puestos: lista.map((j, i) => {
 				const puesto = i && lista.findIndex((o, k) => k > 0 && iguales(o, j));

@@ -161,7 +161,7 @@ test('los oficiales son siempre suizos: puntos por victoria, +2 al ganador, x2 y
 	const { nombre } = b.mesa().pendiente;
 	linea('create', 'x', 'Swiss', '0', nombre);
 	linea('end', suizo(nombre, [
-		{ name: 'Ana', wins: 2, losses: 0, rested: 0, strength: 2 }, { name: 'Beto', wins: 1, losses: 1, rested: 1, strength: 2 }, { name: 'Caro', wins: 1, losses: 1, rested: 0, strength: 1 },
+		{ name: 'Ana', wins: 2, losses: 0, rested: 0, strength: 2 }, { name: 'Beto', wins: 1, losses: 1, rested: 1, strength: 1, finalist: true }, { name: 'Caro', wins: 1, losses: 1, rested: 0, strength: 1 },
 	]));
 	const [torneo] = Object.values(b.e.torneos);
 	assert.deepEqual(torneo.puestos.map(j => [j.nick, j.puesto, j.puntos, j.v, j.d, j.l]), [['Ana', 1, 8, 2, 0, undefined], ['Beto', 2, 2, 0, 1, 1], ['Caro', 3, 2, 1, 1, undefined]]);

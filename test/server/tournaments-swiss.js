@@ -97,15 +97,18 @@ describe('Swiss tournament generator', () => {
 		for (let k = 0; k < 100; k++) {
 			const gen = new Swiss();
 			gen.freezeBracket(fakePlayers(16));
+			let loser;
 			while (!gen.isTournamentEnded()) {
 				const match = gen.getAvailableMatches()[0];
 				const final = gen.isFinal(...match);
+				if (final) loser = match[1];
 				const round = gen.rounds.length;
 				gen.setMatchResult(match, 'win');
 				if (final) assert.equal(round, 4);
 				else if (gen.rounds.length === round && round === 4) assert(gen.unbeaten().length >= 1);
 			}
 			assert.equal(gen.rounds.length, 4);
+			assert.equal(gen.standings()[1], loser);
 		}
 	});
 });
@@ -190,7 +193,10 @@ describe('Swiss tournaments in a room', () => {
 		assert.deepEqual(log.filter(l => l.includes('<strong>Ronda')).map(l => /Ronda \d/.exec(l)[0]), ['Ronda 1', 'Ronda 2', 'Ronda 3']);
 		const end = JSON.parse(log.find(l => l.startsWith('|tournament|end|')).slice('|tournament|end|'.length));
 		assert.equal(end.generator, 'Swiss');
-		assert.deepEqual(end.results.map(r => r.length), [1, 3, 3]);
+		assert.deepEqual(end.results.map(r => r.length), [1, 1, 2, 3]);
+		const final = battles.find(b => b.options.tourFinal);
+		assert.equal(end.results[1][0], final.p2.name); // gana siempre el p1
+		assert.equal(end.bracketData.standings[1].finalist, true);
 		assert.equal(end.bracketData.type, 'swiss');
 		assert.equal(end.bracketData.standings[0].wins, 3);
 		assert.equal(end.bracketData.standings.filter(p => p.rested).length, 3);

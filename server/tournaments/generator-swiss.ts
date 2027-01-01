@@ -43,6 +43,8 @@ export class Swiss {
 	entries = new Map<TournamentPlayer, Entry>();
 	rounds: SwissRound[] = [];
 	ended = false;
+	/** Quien ha perdido la final: queda segundo, aunque otros tengan las mismas victorias. */
+	finalist: TournamentPlayer | null = null;
 	/** Los que se descalifican a la vez por no presentarse: si faltan los dos de un combate, no lo gana nadie. */
 	noShows = new Set<TournamentPlayer>();
 
@@ -60,7 +62,7 @@ export class Swiss {
 			standings: this.standings().map(p => {
 				const { wins, losses, rested, out } = this.entries.get(p)!;
 				return {
-					name: p.name, wins, losses, rested, out, strength: this.strength(p),
+					name: p.name, wins, losses, rested, out, strength: this.strength(p), finalist: this.ended && p === this.finalist,
 					rounds: this.rounds.map(round => {
 						if (round.rest === p) return { state: 'rest' };
 						const match = round.matches.find(m => m.p1 === p || m.p2 === p);
@@ -101,7 +103,8 @@ export class Swiss {
 		const champion = this.ended ? this.leader() : null;
 		return Utils.sortBy([...this.players], p => {
 			const { wins, losses, out } = this.entries.get(p)!;
-			return [p === champion ? 0 : 1, -wins, -this.strength(p), losses];
+			const place = p === champion ? 0 : this.ended && p === this.finalist ? 1 : 2;
+			return [place, -wins, -this.strength(p), losses];
 		});
 	}
 	/** El único invicto o, si no queda ninguno, el que más victorias lleva él solo. */
@@ -142,6 +145,7 @@ export class Swiss {
 			entry.wins++;
 		}
 		pairs.unshift(...final);
+		this.finalist = null;
 		for (const [p1, p2] of pairs) {
 			this.entries.get(p1)!.opponents.push(p2);
 			this.entries.get(p2)!.opponents.push(p1);
@@ -201,15 +205,16 @@ export class Swiss {
 		this.advance();
 	}
 	finish(match: SwissMatch, winner: TournamentPlayer) {
+		const loser = winner === match.p1 ? match.p2 : match.p1;
+		if (this.isFinal(match.p1, match.p2)) this.finalist = loser;
 		match.winner = winner;
 		this.entries.get(winner)!.wins++;
-		this.entries.get(winner === match.p1 ? match.p2 : match.p1)!.losses++;
+		this.entries.get(loser)!.losses++;
 	}
 	/** Se va del torneo con lo que lleve ganado. Si tenía un combate pendiente, lo gana su rival. */
 	disqualifyUser(user: TournamentPlayer) {
 		if (!this.isBracketFrozen) return 'BracketNotFrozen';
 		const entry = this.entries.get(user)!;
-		entry.out = true;
 		const match = this.rounds[this.rounds.length - 1].matches.find(m => !m.winner && (m.p1 === user || m.p2 === user));
 		if (match) {
 			const rival = match.p1 === user ? match.p2 : match.p1;
@@ -222,6 +227,7 @@ export class Swiss {
 				this.finish(match, rival);
 			}
 		}
+		entry.out = true;
 		user.game.setPlayerUser(user, null);
 		this.advance();
 	}
@@ -239,11 +245,12 @@ export class Swiss {
 	isTournamentEnded() {
 		return this.isBracketFrozen && this.ended;
 	}
-	/** El ganador y, detrás, los demás agrupados por victorias. */
+	/** El ganador, el finalista (si ha habido final) y, detrás, los demás agrupados por victorias. */
 	getResults() {
 		if (!this.isTournamentEnded()) return 'TournamentNotEnded';
 		const [champion, ...others] = this.standings();
 		const results: TournamentPlayer[][] = [[champion]];
+		if (others[0] && others[0] === this.finalist) results.push([others.shift()!]);
 		let wins = -1;
 		for (const p of others) {
 			if (this.entries.get(p)!.wins !== wins) results.push([]);
