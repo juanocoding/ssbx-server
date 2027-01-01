@@ -189,6 +189,8 @@ test('los oficiales son siempre suizos: puntos por victoria, +2 al ganador, x2 y
 	linea('battlestart', 'Ana', 'Caro', 'game-bestof3-x-1');
 	linea('battlestart', 'Ana', 'Beto', 'game-bestof3-x-2', 'final');
 	assert.deepEqual(c.dicho, ['/wall 🏆 ¡EMPIEZA LA FINAL de SSB Battle Spot! Ana vs. Beto: <<game-bestof3-x-2>>']);
+	linea('battlestart', 'Ana', 'Beto', 'game-bestof3-x-3', 'possiblefinal');
+	assert.equal(c.dicho.at(-1), '/wall 🏆 ¡Duelo de invictos en SSB Battle Spot, PUEDE SER LA FINAL! Ana vs. Beto: <<game-bestof3-x-3>>');
 	linea('forceend');
 	escribe('.torneotest SSB UU, suizoo');
 	assert.match(c.dicho.at(-1), /No conozco el sistema "suizoo"/);

@@ -93,6 +93,31 @@ describe('Swiss tournament generator', () => {
 		assert.equal(gen.rounds[0].rest.id, 'j6');
 	});
 
+	it('always announces the battle that decides the tournament, and its loser is second', () => {
+		let possible = 0;
+		for (let k = 0; k < 4000; k++) {
+			const n = 6 + k % 35;
+			const gen = new Swiss();
+			gen.freezeBracket(fakePlayers(n));
+			let announced = new Map();
+			let round = 0;
+			while (!gen.isTournamentEnded()) {
+				if (gen.rounds.length !== round) {
+					round = gen.rounds.length;
+					announced = new Map(gen.getAvailableMatches().map(m => [m, gen.isFinal(...m)]).filter(x => x[1]));
+					assert(announced.size <= 1, 'un aviso por ronda como mucho');
+				}
+				const matches = gen.getAvailableMatches();
+				gen.setMatchResult(matches[Math.floor(Math.random() * matches.length)], Math.random() < 0.5 ? 'win' : 'loss');
+			}
+			const [champion, second] = gen.standings();
+			const [[match, kind]] = [...announced, [[], false]];
+			assert(match.includes(champion) && match.includes(second), `${n}: sin anunciar`);
+			if (kind === 'possible') possible++;
+		}
+		assert(possible > 100);
+	});
+
 	it('marks only the battle between the last two unbeaten players as the final', () => {
 		for (let k = 0; k < 100; k++) {
 			const gen = new Swiss();

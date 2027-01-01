@@ -655,7 +655,7 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 		let buf = `<div class="infobox"><strong>Ronda ${rounds.length}</strong>`;
 		if (rounds.length > 1) buf += Utils.html` &ndash; invictos: ${unbeaten.map(p => p.name).join(', ') || 'ninguno'}`;
 		const isFinal = ({ p1, p2 }: typeof matches[0]) => (this.generator as Swiss).isFinal(p1, p2);
-		buf += `<br />` + matches.map(match => (isFinal(match) ? '🏆 <strong>FINAL:</strong> ' : '') + Utils.html`${match.p1.name} <small>(${wins(match.p1)})</small> vs. ${match.p2.name} <small>(${wins(match.p2)})</small>`).join('<br />');
+		buf += `<br />` + matches.map(match => (!isFinal(match) ? '' : isFinal(match) === 'possible' ? '🏆 <strong>PUEDE SER LA FINAL:</strong> ' : '🏆 <strong>FINAL:</strong> ') + Utils.html`${match.p1.name} <small>(${wins(match.p1)})</small> vs. ${match.p2.name} <small>(${wins(match.p2)})</small>`).join('<br />');
 		if (rest) buf += Utils.html`<br /><em>${rest.name} pasa libre y suma la victoria.</em>`;
 		this.room.add(`|raw|${buf}<br /><small>Entre paréntesis, las victorias de cada uno.</small></div>`).update();
 	}
@@ -1003,8 +1003,8 @@ export class Tournament extends Rooms.RoomGame<TournamentPlayer> {
 			p1.lockedTeam ||= lockableTeam(ready1);
 			p2.lockedTeam ||= lockableTeam(ready2);
 			p1.inProgressMatch = { to: p2, room };
-			// SSB X: con "final" detrás, Juanobot lo anuncia en la sala (el cliente no lo usa).
-			this.room.add(`|tournament|battlestart|${u1.name}|${u2.name}|${room.roomid}${isFinal ? '|final' : ''}`).update();
+			// SSB X: con "final" o "possiblefinal" detrás, Juanobot lo anuncia en la sala (el cliente no lo usa).
+			this.room.add(`|tournament|battlestart|${u1.name}|${u2.name}|${room.roomid}${isFinal ? `|${isFinal === 'possible' ? 'possiblefinal' : 'final'}` : ''}`).update();
 			this.isBracketInvalidated = true;
 			if (this.forceTimer) room.game.startTimer();
 		}
