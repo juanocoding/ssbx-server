@@ -150,11 +150,9 @@ export function lavosAwake(battle: Battle, pokemon: Pokemon) {
 	pokemon.m.ssbxLavosReady = false;
 	pokemon.formeChange(species, battle.dex.abilities.get('lavosshell'), true);
 }
-/** Neutralizing Gas y Chiqui Tapia (#faku, que lo lleva incluido): anulan las habilidades de los demás. */
-export const GAS_ABILITIES = ['neutralizinggas', 'chiquitapia'];
 /** Lo que se acaba en cuanto le anulan la habilidad a su Pokémon (como Desolate Land, o el tipo Agua de Power of the Tide). */
 const FIELD_LOCK_ABILITIES = ['desolateland', 'primordialsea', 'deltastream', 'iceage', 'happyday', 'powerofthetide', 'ceterisparibus'];
-/** Al entrar con Neutralizing Gas o Chiqui Tapia (como Neutralizing Gas, con sus climas y campos de habilidad). */
+/** Al entrar con Neutralizing Gas (también con los climas y campos de las habilidades custom). */
 function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
 	battle.add('-ability', pokemon, pokemon.getAbility().name);
 	pokemon.abilityState.ending = false;
@@ -177,11 +175,11 @@ function gasSwitchIn(battle: Battle, pokemon: Pokemon) {
 		}
 	}
 }
-/** Al salir el último Pokémon con Neutralizing Gas o Chiqui Tapia: las demás habilidades vuelven a empezar. */
+/** Al salir el último Pokémon con Neutralizing Gas: las demás habilidades vuelven a empezar. */
 function gasEnd(battle: Battle, source: Pokemon) {
 	if (source.transformed) return;
 	for (const pokemon of battle.getAllActive()) {
-		if (pokemon !== source && pokemon.hasAbility(GAS_ABILITIES)) return;
+		if (pokemon !== source && pokemon.hasAbility('neutralizinggas')) return;
 	}
 	battle.add('-end', source, `ability: ${source.getAbility().name}`);
 	if (source.abilityState.ending) return;
@@ -231,7 +229,7 @@ export function situationSteal(battle: Battle, pokemon: Pokemon, id: string, fro
 	// (true = como un cambio de forma: ni las que no se pueden quitar lo impiden, y el aviso ya ha salido.)
 	pokemon.baseAbility = ability.id;
 	delete pokemon.m.ssbxTruth;
-	const gas = GAS_ABILITIES.includes(ability.id);
+	const gas = ability.id === 'neutralizinggas';
 	pokemon.setAbility(ability, null, null, true);
 	battle.add('-ability', pokemon, ability.name, '[silent]');
 	if (gas) gasSwitchIn(battle, pokemon);
@@ -1280,27 +1278,25 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 	},
 	// #faku
 	chiquitapia: {
-		shortDesc: "Neutralizing Gas + Mountaineer.",
-		desc: "Neutralizing Gas: mientras esté en el campo, se anulan las habilidades de todos los demás Pokémon. " +
-			"Mountaineer: Stealth Rock no le hace daño, y el turno en que entra es inmune a los ataques de tipo Roca.",
+		shortDesc: "Al entrar baja 1 nivel el Ataque Especial de los rivales.",
+		desc: "Al entrar en combate baja 1 nivel el Ataque Especial de los rivales que tiene al lado, como un Intimidate " +
+			"especial. No afecta a los que están detrás de un Sustituto.",
 		name: "Chiqui Tapia",
-		onSwitchInPriority: 2,
-		onSwitchIn(pokemon) {
-			gasSwitchIn(this, pokemon);
-		},
-		onEnd(source) {
-			gasEnd(this, source);
-		},
-		onDamage(damage, target, source, effect) {
-			if (effect?.id === 'stealthrock') return false;
-		},
-		onTryHit(target, source, move) {
-			if (move.type === 'Rock' && !target.activeTurns) {
-				this.add('-immune', target, '[from] ability: Chiqui Tapia');
-				return null;
+		onStart(pokemon) {
+			let activated = false;
+			for (const target of pokemon.adjacentFoes()) {
+				if (!activated) {
+					this.add('-ability', pokemon, 'Chiqui Tapia', 'boost');
+					activated = true;
+				}
+				if (target.volatiles['substitute']) {
+					this.add('-immune', target);
+				} else {
+					this.boost({ spa: -1 }, target, pokemon, null, true);
+				}
 			}
 		},
-		flags: { failroleplay: 1, noreceiver: 1, noentrain: 1, notrace: 1, failskillswap: 1, notransform: 1, breakable: 1 },
+		flags: {},
 		num: -1037,
 		gen: 9,
 		isNonstandard: "Custom",
@@ -2122,7 +2118,7 @@ export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTa
 			if (primalBlocks(this, 'deltastream', source, weather)) return false;
 		},
 	},
-	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom (y cuenta con Chiqui Tapia).
+	// Neutralizing Gas también acaba con los climas y campos de las habilidades custom.
 	neutralizinggas: {
 		inherit: true,
 		onSwitchIn(pokemon) {

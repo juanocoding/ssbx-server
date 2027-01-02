@@ -12,7 +12,6 @@ const CETERIS_SIDE = [
 	// Los de los Votos (Doble Voto): mar de fuego, pantano y arcoíris.
 	'firepledge', 'grasspledge', 'waterpledge',
 ];
-const GAS = ['neutralizinggas', 'chiquitapia'];
 /**
  * Si hay un Pokémon con Ceteris Paribus activa. (Mira los datos a mano, sin hasAbility ni hasItem: esos preguntan por
  * Magic Room, que pregunta por Ceteris Paribus.)
@@ -22,7 +21,7 @@ export function ceterisActive(battle: Battle) {
 		if (pokemon.ability !== 'ceterisparibus' || !pokemon.hp || pokemon.abilityState.ending) continue;
 		if (pokemon.volatiles['gastroacid']) continue;
 		const gas = pokemon.item !== 'abilityshield' && battle.getAllActive().some(p => (
-			GAS.includes(p.ability) && !p.volatiles['gastroacid'] && !p.transformed && !p.abilityState.ending
+			p.ability === 'neutralizinggas' && !p.volatiles['gastroacid'] && !p.transformed && !p.abilityState.ending
 		));
 		if (!gas) return true;
 	}

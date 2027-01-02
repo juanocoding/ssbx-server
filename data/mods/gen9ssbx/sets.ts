@@ -4,7 +4,7 @@ import { syncedSets } from './synced-sets';
 import type { SSBXSet } from './types';
 
 /** Cuándo se generaron. Si /ssbxsync ha traído unos más nuevos, mandan esos. */
-export const generatedAt = '2027-01-01T22:03:12.316Z';
+export const generatedAt = '2027-01-02T15:51:49.987Z';
 
 const generated: SSBXSet[] = [
 	{
@@ -185,7 +185,7 @@ const generated: SSBXSet[] = [
 	{
 		"name": "#faku",
 		"species": "Zapdos",
-		"item": "Leftovers",
+		"item": "Heavy-Duty Boots",
 		"ability": "Chiqui Tapia",
 		"moves": [
 			[
@@ -222,9 +222,9 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "S",
 		"mode": "custom",
-		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos, hace que el equipo rival esté en desventaja deportiva en todo momento (Neutralizing Gas + Mountaineer).",
+		"description": "La malicia de una liga de 30 equipos, corrupta y favorecida por algunos pocos, hace que el equipo rival esté en desventaja deportiva en todo momento (al entrar, baja 1 el Ataque Especial del rival).",
 		"card": {
-			"text": "#faku (Zapdos) @ Leftovers\nAbility: Chiqui Tapia\nTera Type: Electric\nEVs: 248 HP / 8 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Cage\n- Hurricane\n- Taunt\n- Roost",
+			"text": "#faku (Zapdos) @ Heavy-Duty Boots\nAbility: Chiqui Tapia\nTera Type: Electric\nEVs: 248 HP / 8 Def / 252 Spe\nTimid Nature\nIVs: 0 Atk\n- Thunder Cage\n- Hurricane\n- Taunt\n- Roost",
 			"approvalNumber": 61,
 			"origTypes": [
 				"Electric",
@@ -2975,7 +2975,7 @@ const generated: SSBXSet[] = [
 		"gender": "",
 		"tier": "B+",
 		"mode": "custom",
-		"description": "Solo funciona si ya has usado tus otros movimientos desde que entraste. Se repite solo mientras siga debilitando rivales. Un uso por combate.",
+		"description": "Solo funciona si ya has usado tus otros movimientos en el combate, aunque cambies entre medias. Se repite solo mientras siga debilitando rivales. Un uso por combate.",
 		"card": {
 			"text": "francofrancofranco (Annihilape) @ Assault Vest\nAbility: Chilling Neigh\nEVs: 116 HP / 252 Atk / 140 Spe\nAdamant Nature\n- Furioso\n- Drain Punch\n- Aqua Step\n- Spectral Thief",
 			"approvalNumber": 71,

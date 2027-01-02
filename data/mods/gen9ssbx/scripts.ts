@@ -1,5 +1,4 @@
 import { BattleActions } from '../../../sim/battle-actions';
-import { GAS_ABILITIES } from './abilities';
 import { ssbxDescs } from './descs';
 import {
 	SITUATION_INERT, bagExtras, bagHas, ceterisActive, ceterisBlocks, ceterisHandlers, fullBag, roomWorks, syncBag,
@@ -374,7 +373,6 @@ export const Scripts: ModdedBattleScriptsData = {
 		positiveBoosts(this: any) {
 			return ceterisActive(this.battle) ? 0 : Object.getPrototypeOf(this).positiveBoosts.call(this);
 		},
-		// Chiqui Tapia (#faku) anula las habilidades como Neutralizing Gas (el simulador solo mira el id de este).
 		ignoringAbility() {
 			if (this.battle.gen >= 5 && !this.isActive) return true;
 			// The Situation (Cloud): las que Haxorus roba pero no le hacen nada.
@@ -382,10 +380,10 @@ export const Scripts: ModdedBattleScriptsData = {
 			if (this.getAbility().flags['notransform'] && this.transformed) return true;
 			if (this.getAbility().flags['cantsuppress']) return false;
 			if (this.volatiles['gastroacid']) return true;
-			if (this.hasItem('Ability Shield') || GAS_ABILITIES.includes(this.ability)) return false;
+			if (this.hasItem('Ability Shield') || this.ability === 'neutralizinggas') return false;
 			for (const pokemon of this.battle.getAllActive()) {
 				// can't use hasAbility because it would lead to infinite recursion
-				if (GAS_ABILITIES.includes(pokemon.ability) && !pokemon.volatiles['gastroacid'] &&
+				if (pokemon.ability === 'neutralizinggas' && !pokemon.volatiles['gastroacid'] &&
 					!pokemon.transformed && !pokemon.abilityState.ending && !this.volatiles['commanding']) {
 					return true;
 				}
