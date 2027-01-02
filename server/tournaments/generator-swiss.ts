@@ -4,7 +4,7 @@
  * - Nadie se elimina: en cada ronda todos juegan contra alguien con sus mismas victorias, sin repetir rival.
  * - Siendo impares, uno pasa libre y suma la victoria: de los que menos victorias llevan, el que menos veces ha pasado
  *   libre en los torneos anteriores (`swissRests`, lo trae Juanobot). Nadie pasa libre dos veces en el mismo torneo
- *   mientras quede otro que no lo haya hecho.
+ *   mientras quede otro que no lo haya hecho. Si luego se va sin haber jugado ningún combate, pierde esa victoria.
  * - Acaba al terminar la ronda en la que queda un solo invicto. Si no queda ninguno (se han ido), sigue hasta que haya
  *   uno con más victorias que los demás.
  */
@@ -27,6 +27,8 @@ interface Entry {
 	wins: number;
 	losses: number;
 	rested: number;
+	/** Ha empezado algún combate, o lo ha ganado porque su rival no estaba. */
+	played: boolean;
 	out: boolean;
 	opponents: TournamentPlayer[];
 }
@@ -80,7 +82,7 @@ export class Swiss {
 	freezeBracket(players: TournamentPlayer[]) {
 		this.players = players;
 		this.isBracketFrozen = true;
-		for (const p of players) this.entries.set(p, { wins: 0, losses: 0, rested: 0, out: false, opponents: [] });
+		for (const p of players) this.entries.set(p, { wins: 0, losses: 0, rested: 0, played: false, out: false, opponents: [] });
 		this.nextRound();
 	}
 
@@ -210,6 +212,7 @@ export class Swiss {
 		if (!this.entries.has(p1) || !this.entries.has(p2)) return 'UserNotAdded';
 		const match = this.rounds[this.rounds.length - 1].matches.find(m => m.p1 === p1 && m.p2 === p2);
 		if (!match || match.winner) return 'InvalidMatch';
+		this.entries.get(p1)!.played = this.entries.get(p2)!.played = true;
 		this.finish(match, result === 'win' ? p1 : p2);
 		this.advance();
 	}
@@ -219,21 +222,30 @@ export class Swiss {
 		this.entries.get(winner)!.wins++;
 		this.entries.get(loser)!.losses++;
 	}
-	/** Se va del torneo con lo que lleve ganado. Si tenía un combate pendiente, lo gana su rival. */
+	/**
+	 * Se va del torneo con lo que lleve ganado, menos la victoria de pasar libre si no ha jugado nada. Si tenía un combate
+	 * pendiente, lo gana su rival.
+	 */
 	disqualifyUser(user: TournamentPlayer) {
 		if (!this.isBracketFrozen) return 'BracketNotFrozen';
 		const entry = this.entries.get(user)!;
 		const match = this.rounds[this.rounds.length - 1].matches.find(m => !m.winner && (m.p1 === user || m.p2 === user));
 		if (match) {
 			const rival = match.p1 === user ? match.p2 : match.p1;
+			if (user.inProgressMatch?.to === rival || rival.inProgressMatch?.to === user) entry.played = true;
 			if (this.entries.get(rival)!.out) {
 				// (el otro se fue antes y no se presentó: no gana ninguno)
 				entry.losses++;
 			} else if (this.noShows.has(rival)) {
 				entry.losses++;
 			} else {
+				this.entries.get(rival)!.played = true;
 				this.finish(match, rival);
 			}
+		}
+		if (!entry.played) {
+			entry.wins -= entry.rested;
+			entry.rested = 0;
 		}
 		entry.out = true;
 		user.game.setPlayerUser(user, null);

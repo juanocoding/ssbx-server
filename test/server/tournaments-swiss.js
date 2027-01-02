@@ -280,6 +280,33 @@ describe('Swiss tournaments in a room', () => {
 		assert(p1.isDisqualified && tour.ended);
 	});
 
+	it('takes the win of the bye from whoever leaves without having played, but not from whoever has', async () => {
+		create(5);
+		start();
+		const { rest } = tour.generator.rounds[0];
+		assert.equal(tour.generator.entries.get(rest).wins, 1);
+		tour.disqualifyUser(rest.id);
+		let { wins, rested, losses } = tour.generator.entries.get(rest);
+		assert.deepEqual([wins, rested, losses], [0, 0, 0]);
+
+		tour.forceEnd();
+		room.destroy();
+		for (const user of users) {
+			user.disconnectAll();
+			user.destroy();
+		}
+		create(5);
+		start();
+		const player = tour.generator.rounds[0].rest;
+		await playRound();
+		await ready(player);
+		await ready(player.pendingMatch[0] === player ? player.pendingMatch[1] : player.pendingMatch[0]);
+		assert(player.isBusy);
+		tour.disqualifyUser(player.id); // a mitad del combate: ese sí lo ha jugado
+		({ wins, rested, losses } = tour.generator.entries.get(player));
+		assert.deepEqual([wins, rested, losses], [1, 1, 1]);
+	});
+
 	it('hands out the win of a player who leaves in the middle of a battle', async () => {
 		create(4);
 		start();
