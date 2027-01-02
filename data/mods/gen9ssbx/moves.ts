@@ -1,7 +1,7 @@
 // Movimientos custom de SSB X. Uno por set, con el nombre del dueño encima.
 // Tipo, categoría, potencia, PP, precisión y flags salen del formulario de La cocina (los PP ya son los finales).
 import { Moves as BaseMoves } from '../../moves';
-import { BAG_MAX, bagExtras, fullBag, showBag, syncBag } from './helpers';
+import { BAG_MAX, bagExtras, ceterisActive, fullBag, showBag, syncBag } from './helpers';
 import { executorReady, ssbxDirectHeal, ssbxRefusesHeal } from './conditions';
 
 const WEATHERS = ['sunnyday', 'raindance', 'sandstorm', 'snowscape'];
@@ -2074,6 +2074,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	terrainpulse: {
 		inherit: true,
 		onModifyType(move, pokemon) {
+			if (ceterisActive(this)) return; // (Ceteris Paribus: como si no hubiera campo)
 			(BaseMoves.terrainpulse as any).onModifyType.call(this, move, pokemon);
 			// El Campo de Vientos afecta a todos, también a los que no tocan el suelo.
 			if (this.field.isTerrain('downburstterrain')) move.type = 'Flying';
@@ -2083,6 +2084,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		},
 		// La potencia ya se duplica con cualquier campo en el Terrain Pulse normal, pero solo si toca el suelo.
 		onModifyMove(move, pokemon) {
+			if (ceterisActive(this)) return;
 			(BaseMoves.terrainpulse as any).onModifyMove.call(this, move, pokemon);
 			if (this.field.isTerrain('downburstterrain') && !pokemon.isGrounded()) move.basePower *= 2;
 		},
